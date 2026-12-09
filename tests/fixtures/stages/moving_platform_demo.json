@@ -1,0 +1,50 @@
+{
+  "name": "Motion Lab",
+  "baseStage": "battlefield",
+  "blocks": [
+    {
+      "type": "battlefield_base",
+      "x": 0,
+      "y": -20,
+      "width": 171,
+      "height": 40,
+      "dropThrough": false,
+      "ledgeGrab": true,
+      "material": "basic",
+      "texture": "battlefield_platform",
+      "color": "#5a8a4a"
+    },
+    {
+      "type": "platform",
+      "x": -35,
+      "y": 34,
+      "width": 48,
+      "height": 4,
+      "dropThrough": true,
+      "ledgeGrab": false,
+      "material": "wood",
+      "texture": "battlefield_platform",
+      "color": "#d8b46a",
+      "motion": {
+        "type": "linear",
+        "dx": 70,
+        "dy": 0,
+        "period": 240
+      }
+    }
+  ],
+  "spawnPoints": [
+    { "x": -35, "y": 48, "player": 1 },
+    { "x": 0, "y": 4, "player": 2 },
+    { "x": 35, "y": 4, "player": 3 },
+    { "x": 0, "y": 4, "player": 4 }
+  ],
+  "respawnPoints": [
+    { "x": -65, "y": 75 },
+    { "x": 65, "y": 75 },
+    { "x": -20, "y": 90 },
+    { "x": 20, "y": 90 }
+  ],
+  "blastZone": { "left": -230, "right": 230, "top": 200, "bottom": -120 },
+  "cameraBounds": { "left": -175, "right": 175, "top": 138, "bottom": -72 }
+}

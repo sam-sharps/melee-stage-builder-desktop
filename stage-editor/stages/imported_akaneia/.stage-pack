@@ -1,0 +1,28 @@
+{
+  "schema": "melee.stage_pack/v1",
+  "name": "Editable Akaneia Sources",
+  "package_options": {
+    "ucf": true,
+    "unlock_all_characters": true,
+    "boot_to_vs_css": true,
+    "disable_items": true,
+    "disable_rumble": true,
+    "play_with_sound": true,
+    "autostart_single_stage_preview": false,
+    "include_original_tournament_stages": true,
+    "external_stage_ids": [
+      "akaneia_hyrule_castle_64",
+      "akaneia_village",
+      "akaneia_peachs_castle_64",
+      "akaneia_metal_cavern",
+      "akaneia_delfino_plaza",
+      "akaneia_sector_z",
+      "akaneia_planet_zebes_64",
+      "akaneia_gamecube"
+    ],
+    "external_stage_music": {},
+    "tournament_stocks": 4,
+    "tournament_timer_minutes": 8
+  },
+  "purpose": "reference"
+}

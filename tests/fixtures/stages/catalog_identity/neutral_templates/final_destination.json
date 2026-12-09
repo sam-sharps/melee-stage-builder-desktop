@@ -1,0 +1,83 @@
+{
+  "name": "Final Destination",
+  "baseStage": "final_destination",
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "final_destination",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native"
+  },
+  "components": [
+    {
+      "id": "final_destination_base_1",
+      "definitionId": "final_destination_base",
+      "transform": {
+        "x": 0,
+        "y": -27.6941,
+        "width": 171.1314,
+        "height": 55.3882,
+        "rotation": 0
+      },
+      "surface": {
+        "material": "native",
+        "dropThrough": false,
+        "ledgeGrab": true
+      }
+    }
+  ],
+  "blocks": [],
+  "spawnPoints": [
+    {
+      "x": -30,
+      "y": 10,
+      "player": 1
+    },
+    {
+      "x": -10,
+      "y": 10,
+      "player": 2
+    },
+    {
+      "x": 10,
+      "y": 10,
+      "player": 3
+    },
+    {
+      "x": 30,
+      "y": 10,
+      "player": 4
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": -50,
+      "y": 70
+    },
+    {
+      "x": 50,
+      "y": 70
+    },
+    {
+      "x": -25,
+      "y": 45
+    },
+    {
+      "x": 25,
+      "y": 45
+    }
+  ],
+  "blastZone": {
+    "left": -246,
+    "right": 246,
+    "top": 188,
+    "bottom": -140
+  },
+  "cameraBounds": {
+    "left": -170,
+    "right": 170,
+    "top": 114,
+    "bottom": -80
+  },
+  "id": "neutral_template_final_destination"
+}

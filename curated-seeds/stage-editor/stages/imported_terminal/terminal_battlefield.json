@@ -1,0 +1,345 @@
+{
+  "schema": "melee.stage_builder.source_stage_project/v1",
+  "name": "Terminal Battlefield",
+  "baseStage": "battlefield",
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "battlefield",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native",
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "terminal_battlefield",
+      "sourceDat": "stage-editor/components/assets/terminal/terminal_battlefield.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    }
+  },
+  "sourceManifest": {
+    "manifest": "stage-editor/components/manifests/terminal_battlefield_manifest.json",
+    "source": {
+      "project": "Super Smash Bros. Terminal V2",
+      "projectRevision": "v2",
+      "stage": "Terminal Battlefield",
+      "stageId": "terminal_battlefield",
+      "file": "/GrNBa.dat",
+      "sourceDat": "stage-editor/components/assets/terminal/terminal_battlefield.dat",
+      "size": 1578219,
+      "sha1": "b95654c5507a17c495e87b25057372d9b030503b",
+      "md5": "8a8bd0c3d088709c803ae2f608c17f12",
+      "opaqueFallbackId": "terminal_battlefield",
+      "originalSource": {
+        "path": "stage-editor/external-stages/terminal_v2/source-dats/GrNBa.dat",
+        "sha1": "96d210738f77b4bde3b760b78591db8d54f459eb",
+        "worldScale": 0.8
+      },
+      "geometryCoordinates": {
+        "hostStage": "battlefield",
+        "hostWorldScale": 0.8,
+        "sourceToHostLocal": 1.0
+      }
+    },
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_complete",
+      "label": "Static coverage complete",
+      "editableVisualCoverage": 1.0,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "Complete visible source scene frozen at its bind pose; source joint/material animation and callbacks are not imported."
+      ]
+    },
+    "warnings": [
+      "Complete visible source scene frozen at its bind pose; source joint/material animation and callbacks are not imported.",
+      "The unchanged opaque source stage remains available and is the parity fallback for source callbacks, hazards, and items."
+    ],
+    "landmarks": {
+      "schema": "melee.stage_builder.source_stage_landmarks/v1",
+      "parser": "map_head_point_ids_world_space",
+      "fields": {
+        "spawnPoints": {
+          "source": "map_head_point_ids_world_space",
+          "sourcePointIds": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fallback": false,
+          "description": "Exact native point map with original world scale."
+        },
+        "respawnPoints": {
+          "source": "map_head_point_ids_world_space",
+          "sourcePointIds": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "fallback": false,
+          "description": "Exact native point map with original world scale."
+        },
+        "blastZone": {
+          "source": "map_head_point_ids_world_space",
+          "sourcePointIds": [
+            151,
+            152
+          ],
+          "fallback": false,
+          "description": "Exact native point map with original world scale."
+        },
+        "cameraBounds": {
+          "source": "map_head_point_ids_world_space",
+          "sourcePointIds": [
+            149,
+            150
+          ],
+          "fallback": false,
+          "description": "Exact native point map with original world scale."
+        }
+      },
+      "fallbacks": [],
+      "warnings": []
+    }
+  },
+  "importedStage": {
+    "assetId": "terminal_battlefield",
+    "sourceDat": "stage-editor/components/assets/terminal/terminal_battlefield.dat",
+    "visualInventory": "stage-editor/components/assets/terminal_battlefield_visuals.json",
+    "preserveSourceVisuals": true,
+    "sourceEnvironmentRoots": [
+      "map_plit"
+    ],
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "terminal_battlefield",
+      "sourceDat": "stage-editor/components/assets/terminal/terminal_battlefield.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    },
+    "opaqueFallbackId": "terminal_battlefield",
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_complete",
+      "label": "Static coverage complete",
+      "editableVisualCoverage": 1.0,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "Complete visible source scene frozen at its bind pose; source joint/material animation and callbacks are not imported."
+      ]
+    },
+    "capabilities": {
+      "locked_visual_collision": true,
+      "static_source_meshes": true,
+      "complete_static_source_mesh_coverage": true,
+      "collision_editing": true,
+      "cross_stage_reuse": false,
+      "source_animations": false,
+      "source_runtime_callbacks": false,
+      "opaque_fallback": true
+    }
+  },
+  "components": [
+    {
+      "id": "terminal_battlefield_surface_01:source",
+      "definitionId": "terminal_battlefield_surface_01",
+      "transform": {
+        "x": 0.0,
+        "y": -25.0,
+        "width": 171.0,
+        "height": 50.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": true
+      }
+    },
+    {
+      "id": "terminal_battlefield_surface_02:source",
+      "definitionId": "terminal_battlefield_surface_02",
+      "transform": {
+        "x": -48.5,
+        "y": 34.0,
+        "width": 47.0,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "terminal_battlefield_surface_03:source",
+      "definitionId": "terminal_battlefield_surface_03",
+      "transform": {
+        "x": 0.0,
+        "y": 68.0,
+        "width": 47.0,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "terminal_battlefield_surface_04:source",
+      "definitionId": "terminal_battlefield_surface_04",
+      "transform": {
+        "x": 48.5,
+        "y": 34.0,
+        "width": 47.0,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "terminal_battlefield_scenery_05:source",
+      "definitionId": "terminal_battlefield_scenery_05",
+      "transform": {
+        "x": -856.6868,
+        "y": -75.0004,
+        "width": 9541.2411,
+        "height": 2550.0016,
+        "rotation": 0.0
+      }
+    }
+  ],
+  "blocks": [],
+  "landmarkProvenance": {
+    "schema": "melee.stage_builder.source_stage_landmarks/v1",
+    "parser": "map_head_point_ids_world_space",
+    "fields": {
+      "spawnPoints": {
+        "source": "map_head_point_ids_world_space",
+        "sourcePointIds": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "fallback": false,
+        "description": "Exact native point map with original world scale."
+      },
+      "respawnPoints": {
+        "source": "map_head_point_ids_world_space",
+        "sourcePointIds": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "fallback": false,
+        "description": "Exact native point map with original world scale."
+      },
+      "blastZone": {
+        "source": "map_head_point_ids_world_space",
+        "sourcePointIds": [
+          151,
+          152
+        ],
+        "fallback": false,
+        "description": "Exact native point map with original world scale."
+      },
+      "cameraBounds": {
+        "source": "map_head_point_ids_world_space",
+        "sourcePointIds": [
+          149,
+          150
+        ],
+        "fallback": false,
+        "description": "Exact native point map with original world scale."
+      }
+    },
+    "fallbacks": [],
+    "warnings": []
+  },
+  "spawnPoints": [
+    {
+      "x": 0.0,
+      "y": 8.0
+    },
+    {
+      "x": 0.0,
+      "y": 62.4
+    },
+    {
+      "x": -38.8,
+      "y": 35.2
+    },
+    {
+      "x": 38.8,
+      "y": 35.2
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": 12.8,
+      "y": 80.0
+    },
+    {
+      "x": -40.0,
+      "y": 80.0
+    },
+    {
+      "x": 40.0,
+      "y": 80.0
+    },
+    {
+      "x": -12.0,
+      "y": 80.0
+    }
+  ],
+  "blastZone": {
+    "left": -224.0,
+    "right": 224.0,
+    "top": 200.0,
+    "bottom": -108.8
+  },
+  "cameraBounds": {
+    "left": -160.0,
+    "right": 160.0,
+    "top": 136.0,
+    "bottom": -47.2
+  },
+  "music": [
+    {
+      "track": "terminal:142:battlefield_ssf2",
+      "weight": 75
+    },
+    {
+      "track": "melee:81:sp_zako",
+      "weight": 50
+    },
+    {
+      "track": "melee:80:sp_metal",
+      "weight": 50
+    }
+  ]
+}

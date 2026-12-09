@@ -1,0 +1,1955 @@
+{
+  "description": "Controller-only repeated stage duplication. Requires a disposable copy of the migrated Air generation11 editor card (one Fountain copy, next logical ID2), with original Yoshi at catalog index2. Reopens default Edit between copies; full mode exercises every action detail, rename/music/move/delete cancellation, and net-zero random toggles. Never resets a card. Run verify_stage_duplicate_runtime.py against exact ISO, seed and resulting isolated runtime.",
+  "boot": {
+    "iso": ".runtime/artifacts/meta_stage_decomp_main_dol.iso",
+    "fresh_stage_editor_card": false,
+    "visual_keepalive_interval_frames": 300
+  },
+  "timeout_seconds": 240,
+  "actions": [
+    {
+      "id": "select_vs_css_p1_fox",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.0,
+          "sy": 1.0,
+          "buttons": []
+        },
+        {
+          "frame": 90,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 98,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 107,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 120,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 131,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 140,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 148,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "select_vs_css_p2_falco",
+      "type": "script",
+      "pad": 2,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.0,
+          "sy": 1.0,
+          "buttons": []
+        },
+        {
+          "frame": 90,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 98,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 102,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 120,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 131,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 140,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 148,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "start_ready_vs_css_to_custom_sss",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "vs_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 16
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-position-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "lockout": 0
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 60,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 66,
+          "sx": 0.5,
+          "sy": 1.0
+        },
+        {
+          "frame": 126,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 132,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 147,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 153,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 154,
+          "sx": 0.5,
+          "sy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "duplicate-baseline",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "lockout": 0
+        },
+        "after_frames": 394
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-baseline.png"
+    },
+    {
+      "id": "duplicate-original-options-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-baseline.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Y"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-original-options",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-baseline.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-original-options.png"
+    },
+    {
+      "id": "duplicate-copy1-saved-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-original-options.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "A"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-copy1-saved",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-original-options.png"
+        },
+        "after_frames": 398
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy1-saved.png"
+    },
+    {
+      "id": "duplicate-copy2-close-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy1-saved.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "B"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-copy2-close",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy1-saved.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy2-close.png"
+    },
+    {
+      "id": "duplicate-copy2-edit-detail-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy2-close.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Y"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-copy2-edit-detail",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy2-close.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy2-edit-detail.png"
+    },
+    {
+      "id": "duplicate-copy2-duplicate-detail-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy2-edit-detail.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "D_DOWN"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-copy2-duplicate-detail",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy2-edit-detail.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy2-duplicate-detail.png"
+    },
+    {
+      "id": "duplicate-copy2-saved-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy2-duplicate-detail.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "A"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-copy2-saved",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy2-duplicate-detail.png"
+        },
+        "after_frames": 398
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy2-saved.png"
+    },
+    {
+      "id": "duplicate-copy3-close-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy2-saved.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "B"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-copy3-close",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy2-saved.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy3-close.png"
+    },
+    {
+      "id": "duplicate-copy3-edit-detail-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy3-close.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Y"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-copy3-edit-detail",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy3-close.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy3-edit-detail.png"
+    },
+    {
+      "id": "duplicate-copy3-duplicate-detail-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy3-edit-detail.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "D_DOWN"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-copy3-duplicate-detail",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy3-edit-detail.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy3-duplicate-detail.png"
+    },
+    {
+      "id": "duplicate-copy3-saved-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy3-duplicate-detail.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "A"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-copy3-saved",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy3-duplicate-detail.png"
+        },
+        "after_frames": 398
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy3-saved.png"
+    },
+    {
+      "id": "duplicate-copy4-close-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy3-saved.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "B"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-copy4-close",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy3-saved.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy4-close.png"
+    },
+    {
+      "id": "duplicate-copy4-edit-detail-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy4-close.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Y"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-copy4-edit-detail",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy4-close.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy4-edit-detail.png"
+    },
+    {
+      "id": "duplicate-copy4-duplicate-detail-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy4-edit-detail.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "D_DOWN"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-copy4-duplicate-detail",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy4-edit-detail.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy4-duplicate-detail.png"
+    },
+    {
+      "id": "duplicate-copy4-saved-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy4-duplicate-detail.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "A"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-copy4-saved",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy4-duplicate-detail.png"
+        },
+        "after_frames": 398
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy4-saved.png"
+    },
+    {
+      "id": "duplicate-copy5-close-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy4-saved.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "B"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-copy5-close",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy4-saved.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy5-close.png"
+    },
+    {
+      "id": "duplicate-copy5-edit-detail-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy5-close.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Y"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-copy5-edit-detail",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy5-close.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy5-edit-detail.png"
+    },
+    {
+      "id": "duplicate-copy5-duplicate-detail-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy5-edit-detail.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "D_DOWN"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-copy5-duplicate-detail",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy5-edit-detail.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy5-duplicate-detail.png"
+    },
+    {
+      "id": "duplicate-copy5-saved-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy5-duplicate-detail.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "A"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-copy5-saved",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy5-duplicate-detail.png"
+        },
+        "after_frames": 398
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy5-saved.png"
+    },
+    {
+      "id": "duplicate-copy6-close-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy5-saved.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "B"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-copy6-close",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy5-saved.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy6-close.png"
+    },
+    {
+      "id": "duplicate-copy6-edit-detail-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy6-close.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Y"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-copy6-edit-detail",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy6-close.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy6-edit-detail.png"
+    },
+    {
+      "id": "duplicate-copy6-duplicate-detail-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy6-edit-detail.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "D_DOWN"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-copy6-duplicate-detail",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy6-edit-detail.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy6-duplicate-detail.png"
+    },
+    {
+      "id": "duplicate-copy6-saved-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy6-duplicate-detail.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "A"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-copy6-saved",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy6-duplicate-detail.png"
+        },
+        "after_frames": 398
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy6-saved.png"
+    },
+    {
+      "id": "duplicate-details-close-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy6-saved.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "B"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-details-close",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-copy6-saved.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-details-close.png"
+    },
+    {
+      "id": "duplicate-details-edit-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-details-close.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Y"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-details-edit",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-details-close.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-details-edit.png"
+    },
+    {
+      "id": "duplicate-details-duplicate-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-details-edit.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "D_DOWN"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-details-duplicate",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-details-edit.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-details-duplicate.png"
+    },
+    {
+      "id": "duplicate-details-rename-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-details-duplicate.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "D_DOWN"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-details-rename",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-details-duplicate.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-details-rename.png"
+    },
+    {
+      "id": "duplicate-rename-open-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-details-rename.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "A"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-rename-open",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-details-rename.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-rename-open.png"
+    },
+    {
+      "id": "duplicate-rename-cancel-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-rename-open.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "B"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-rename-cancel",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-rename-open.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-rename-cancel.png"
+    },
+    {
+      "id": "duplicate-details-music-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-rename-cancel.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "D_DOWN"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-details-music",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-rename-cancel.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-details-music.png"
+    },
+    {
+      "id": "duplicate-music-open-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-details-music.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "A"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-music-open",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-details-music.png"
+        },
+        "after_frames": 218
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-music-open.png"
+    },
+    {
+      "id": "duplicate-music-back-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-music-open.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "B"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-music-back",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-music-open.png"
+        },
+        "after_frames": 218
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-music-back.png"
+    },
+    {
+      "id": "duplicate-details-move-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-music-back.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "D_DOWN"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-details-move",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-music-back.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-details-move.png"
+    },
+    {
+      "id": "duplicate-move-open-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-details-move.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "A"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-move-open",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-details-move.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-move-open.png"
+    },
+    {
+      "id": "duplicate-move-cancel-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-move-open.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "B"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-move-cancel",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-move-open.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-move-cancel.png"
+    },
+    {
+      "id": "duplicate-delete-options-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-move-cancel.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Y"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-delete-options",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-move-cancel.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-delete-options.png"
+    },
+    {
+      "id": "duplicate-details-back-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-delete-options.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "D_UP"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-details-back",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-delete-options.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-details-back.png"
+    },
+    {
+      "id": "duplicate-details-delete-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-details-back.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "D_UP"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-details-delete",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-details-back.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-details-delete.png"
+    },
+    {
+      "id": "duplicate-delete-confirmation-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-details-delete.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "A"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-delete-confirmation",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-details-delete.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-delete-confirmation.png"
+    },
+    {
+      "id": "duplicate-delete-cancel-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-delete-confirmation.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "B"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-delete-cancel",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-delete-confirmation.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-delete-cancel.png"
+    },
+    {
+      "id": "duplicate-all-options-closed-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-delete-cancel.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "B"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-all-options-closed",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-delete-cancel.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-all-options-closed.png"
+    },
+    {
+      "id": "duplicate-random-toggled-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-all-options-closed.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Z"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-random-toggled",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-all-options-closed.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-random-toggled.png"
+    },
+    {
+      "id": "duplicate-random-restored-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-random-toggled.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Z"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-random-restored",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-random-toggled.png"
+        },
+        "after_frames": 128
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-random-restored.png"
+    },
+    {
+      "id": "duplicate-left-to-css-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-random-restored.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "B"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "duplicate-left-to-css",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-random-restored.png"
+        },
+        "after_frames": 518
+      },
+      "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-left-to-css.png"
+    },
+    {
+      "id": "duplicate-stop",
+      "type": "stop",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-duplicate-proof/screenshots/duplicate-left-to-css.png"
+        },
+        "after_frames": 120
+      }
+    },
+    {
+      "id": "duplicate-failsafe",
+      "type": "stop",
+      "at": {
+        "frame": 24000
+      }
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "name": "Hyrule Castle 64 Original",
+  "thumbnailPath": "/thumbnails/meta_stage_test_suite__18_hyrule_castle_64_original.png",
+  "baseStage": "battlefield",
+  "sourceManifest": {
+    "schema": "melee.stage_builder.stage_source_manifest/v1",
+    "source": "Akaneia Build Hyrule Castle 64",
+    "sourceStageId": 72,
+    "sourceFile": "/GrOHy.dat",
+    "manifest": "stage-editor/components/manifests/akaneia_hyrule64_manifest.json",
+    "conversion": "model-backed-component-import"
+  },
+  "importedStage": {
+    "assetId": "akaneia_hyrule64",
+    "sourceFile": "/GrOHy.dat",
+    "sourceDat": "stage-editor/components/assets/akaneia_hyrule64/GrOHy.dat",
+    "visualInventory": "stage-editor/components/assets/akaneia_hyrule64_visuals.json",
+    "preserveSourceVisuals": true
+  },
+  "components": [
+    {
+      "id": "main-floor",
+      "definitionId": "akaneia_hyrule64_main_floor"
+    },
+    {
+      "id": "left-slope",
+      "definitionId": "akaneia_hyrule64_left_slope"
+    },
+    {
+      "id": "tower-lip",
+      "definitionId": "akaneia_hyrule64_tower_lip"
+    },
+    {
+      "id": "left-boundary-wall",
+      "definitionId": "akaneia_hyrule64_left_boundary_wall"
+    },
+    {
+      "id": "lower-platform",
+      "definitionId": "akaneia_hyrule64_lower_platform"
+    },
+    {
+      "id": "mid-platform",
+      "definitionId": "akaneia_hyrule64_mid_platform"
+    },
+    {
+      "id": "top-platform",
+      "definitionId": "akaneia_hyrule64_top_platform"
+    },
+    {
+      "id": "tent-roof",
+      "definitionId": "akaneia_hyrule64_tent_roof"
+    },
+    {
+      "id": "right-walkway",
+      "definitionId": "akaneia_hyrule64_right_walkway"
+    },
+    {
+      "id": "castle-backdrop",
+      "definitionId": "akaneia_hyrule64_castle_backdrop"
+    }
+  ],
+  "spawnPoints": [
+    {
+      "x": -45,
+      "y": -16,
+      "player": 1
+    },
+    {
+      "x": -5,
+      "y": -16,
+      "player": 2
+    },
+    {
+      "x": 35,
+      "y": -16,
+      "player": 3
+    },
+    {
+      "x": 82,
+      "y": -16,
+      "player": 4
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": -90,
+      "y": 88
+    },
+    {
+      "x": -15,
+      "y": 105
+    },
+    {
+      "x": 55,
+      "y": 88
+    },
+    {
+      "x": 120,
+      "y": 70
+    }
+  ],
+  "blastZone": {
+    "left": -286,
+    "right": 286,
+    "top": 260,
+    "bottom": -150
+  },
+  "cameraBounds": {
+    "left": -205,
+    "right": 205,
+    "top": 160,
+    "bottom": -88
+  },
+  "id": "hyrule_castle_64_original",
+  "description": "Editable meta-stage Hyrule original used for UI/runtime parity testing."
+}

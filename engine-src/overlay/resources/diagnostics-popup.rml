@@ -1,0 +1,20 @@
+<rml><head><title>Diagnostics menu</title><style>
+div, p, h3 { display: block; }
+body { font-family: "Liberation Sans"; font-size: 14px; color: #e9edf5; position: absolute; top: 0; left: 0; width: 100%; height: 100%; margin: 0; padding: 0; z-index: 210; }
+#diagnostics-panel { position: absolute; top: 2.571429em; left: 7.428571em; width: 20.857143em; max-width: 92%; box-sizing: border-box; padding: 0.428571em; background-color: #182334; border: 0.071429em #526176; border-radius: 0.357143em; }
+button { display: block; width: 100%; box-sizing: border-box; font-family: "Liberation Sans"; font-size: 1em; text-align: left; color: #edf1f7; background-color: #182334; border: 0; padding: 0.714286em 0.642857em; tab-index: auto; cursor: pointer; }
+button:hover, button:focus { background-color: #34475f; }
+button:active { background-color: #455a73; }
+#diag-details { border-bottom: 0.071429em #526176; margin-bottom: 0.357143em; }
+p { color: #a9b9cf; font-size: 0.857143em; margin: 0.285714em 0.642857em 0.428571em; }
+</style></head><body id="diagnostics-backdrop">
+<div id="diagnostics-panel">
+<button id="diag-details">Match report…</button>
+<button id="diag-quality">Connection quality: Off</button>
+<button id="diag-window">History: Current match</button>
+<button id="diag-counters">Compact counters: Off</button>
+<button id="diag-google">Internet check: On</button>
+<p>Once a second</p>
+
+<p>Esc / controller B closes. </p>
+</div></body></rml>

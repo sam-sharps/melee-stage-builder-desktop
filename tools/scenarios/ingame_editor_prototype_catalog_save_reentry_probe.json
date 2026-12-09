@@ -1,0 +1,456 @@
+{
+  "timeout_seconds": 150,
+  "description": "Cold boot the prototype ISO through real VS CSS/SSS, enter Y with an empty working selection, open catalog R+A, create draft A, place A, then START save/play, START stock pause, and Y+B reentry. Mode and lifecycle captures are telemetry gated. Input timing and the initial catalog choice remain provisional until the integrated model is calibrated. The sole guest write places the real SSS cursor using the ISO manifest; it never fabricates editor state. Captured visuals require review.",
+  "boot": {
+    "iso": ".runtime/artifacts/in-game-editor-prototype/editor.iso",
+    "fresh_stage_editor_card": true
+  },
+  "manifest_stage_targets": {
+    "editor_target": {
+      "manifest": ".runtime/artifacts/in-game-editor-prototype/editor.iso.manifest.json",
+      "selector": {
+        "stage_slug": "ingame_editor_battlefield_all_components"
+      }
+    }
+  },
+  "assertions": [
+    {
+      "id": "prototype_catalog_entry_freeze",
+      "type": "ingame_editor_freeze",
+      "max_request_frames_before_freeze": 180,
+      "min_observed_frames": 2,
+      "require_final_event": true
+    },
+    {
+      "id": "prototype_catalog_reentry_preserved",
+      "type": "ingame_editor_reentry",
+      "minimum_reentry_count": 1
+    }
+  ],
+  "actions": [
+    {
+      "id": "select_vs_css_p1_fox",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 107, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "select_vs_css_p2_falco",
+      "type": "script",
+      "pad": 2,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 102, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "prototype_catalog_css_start",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "vs_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 16
+      },
+      "entries": [
+        {"frame": 0, "buttons": ["START"]},
+        {"frame": 8, "buttons": []}
+      ]
+    },
+    {
+      "id": "prototype_catalog_sss_cursor",
+      "type": "guest_write",
+      "manifest_stage_cursor_snap": "editor_target",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_sss"
+        },
+        "after_frames": 60
+      }
+    },
+    {
+      "id": "prototype_catalog_sss",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "cursor_snap_applied": 1,
+          "selection_state": "stage_hover"
+        },
+        "after_frames": 120
+      },
+      "path": "./.runtime/artifacts/in-game-editor-prototype/catalog-sss.png"
+    },
+    {
+      "id": "prototype_catalog_enter_y",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": "./.runtime/artifacts/in-game-editor-prototype/catalog-sss.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Y"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "prototype_catalog_empty",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "schema": "melee.stage_editor.state/v7",
+          "state": 3,
+          "prototype_offsets_present": true,
+          "prototype_mode": 0,
+          "selection_count": 0,
+          "help_open": 0,
+          "model_error": 0,
+          "item_count": 4,
+          "hud_live": 1,
+          "pause_owned": 1
+        },
+        "after_frames": 45
+      },
+      "path": "./.runtime/artifacts/in-game-editor-prototype/catalog-empty.png"
+    },
+    {
+      "id": "prototype_catalog_open",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": "./.runtime/artifacts/in-game-editor-prototype/catalog-empty.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "R",
+            "A"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "prototype_catalog_tiles",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "prototype_mode": 1,
+          "model_error": 0
+        },
+        "after_frames": 30
+      },
+      "path": "./.runtime/artifacts/in-game-editor-prototype/catalog-tiles.png"
+    },
+    {
+      "id": "prototype_catalog_choose",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": "./.runtime/artifacts/in-game-editor-prototype/catalog-tiles.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "prototype_catalog_draft",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "prototype_mode": 2,
+          "item_count": 4,
+          "model_error": 0
+        },
+        "after_frames": 30
+      },
+      "path": "./.runtime/artifacts/in-game-editor-prototype/catalog-draft.png"
+    },
+    {
+      "id": "prototype_catalog_place",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": "./.runtime/artifacts/in-game-editor-prototype/catalog-draft.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.7,
+          "sy": 0.7
+        },
+        {
+          "frame": 30,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 40,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 48,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "prototype_catalog_placed",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "prototype_mode": 0,
+          "item_count": 5,
+          "selection_count": 1,
+          "selected_is_clone": 1,
+          "history_position": 1,
+          "model_error": 0,
+          "clone_wrapper_live_count": 1
+        },
+        "after_frames": 30
+      },
+      "path": "./.runtime/artifacts/in-game-editor-prototype/catalog-placed.png"
+    },
+    {
+      "id": "prototype_catalog_save_play",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": "./.runtime/artifacts/in-game-editor-prototype/catalog-placed.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "prototype_catalog_playing",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 5,
+          "item_count": 5,
+          "model_error": 0,
+          "card_result": 0,
+          "card_state": 0,
+          "card_operation": 0,
+          "card_mount_active": 0,
+          "card_shutdown_requested": 0,
+          "workspace_active": 1,
+          "session_retained": 1,
+          "hud_live": 0,
+          "pause_owned": 0,
+          "clone_wrapper_live_count": 1
+        },
+        "after_frames": 120
+      },
+      "path": "./.runtime/artifacts/in-game-editor-prototype/catalog-playing.png"
+    },
+    {
+      "id": "prototype_catalog_reenter",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": "./.runtime/artifacts/in-game-editor-prototype/catalog-playing.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "prototype_catalog_stock_pause_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 5,
+          "workspace_active": 1,
+          "session_retained": 1,
+          "pause_owned": 0,
+          "hud_live": 0,
+          "reentry_count": 0,
+          "start_intercept_count": 0,
+          "stock_start_pass_through_count": 1,
+          "stock_pause_probe_ready": true,
+          "stock_pauser": 0
+        },
+        "after_frames": 15
+      },
+      "path": "./.runtime/artifacts/in-game-editor-prototype/catalog-stock-pause.png"
+    },
+    {
+      "id": "prototype_catalog_paused_editor_chord",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": "./.runtime/artifacts/in-game-editor-prototype/catalog-stock-pause.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Y",
+            "B"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "prototype_catalog_reentry",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "prototype_mode": 0,
+          "item_count": 5,
+          "model_error": 0,
+          "workspace_active": 1,
+          "session_retained": 1,
+          "hud_live": 1,
+          "pause_owned": 1,
+          "reentry_count": 1,
+          "reentry_preserved": 1,
+          "start_intercept_count": 1,
+          "clone_wrapper_live_count": 1
+        },
+        "after_frames": 45
+      },
+      "path": "./.runtime/artifacts/in-game-editor-prototype/catalog-reentry.png"
+    },
+    {
+      "id": "prototype_catalog_stop",
+      "type": "stop",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": "./.runtime/artifacts/in-game-editor-prototype/catalog-reentry.png"
+        },
+        "after_frames": 30
+      }
+    },
+    {
+      "id": "prototype_catalog_fail_safe",
+      "type": "stop",
+      "at": {
+        "frame": 3000
+      }
+    }
+  ]
+}

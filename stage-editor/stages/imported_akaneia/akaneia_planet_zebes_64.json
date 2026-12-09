@@ -1,0 +1,360 @@
+{
+  "schema": "melee.stage_builder.source_stage_project/v1",
+  "name": "Planet Zebes 64",
+  "baseStage": "battlefield",
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "battlefield",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native",
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "akaneia_planet_zebes_64",
+      "sourceDat": "stage-editor/external-stages/akaneia/planet_zebes_64/GrOPz.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    }
+  },
+  "sourceManifest": {
+    "manifest": "stage-editor/components/manifests/akaneia_planet_zebes_64_manifest.json",
+    "source": {
+      "project": "Akaneia Build 1.0.1",
+      "projectRevision": "dc1b405",
+      "stage": "Planet Zebes 64",
+      "stageId": "akaneia_planet_zebes_64",
+      "file": "/GrOPz.dat",
+      "sourceDat": "stage-editor/external-stages/akaneia/planet_zebes_64/GrOPz.dat",
+      "size": 221560,
+      "sha1": "ffff0030dcbea318a3a404be5664a9eba439c4bd",
+      "md5": "631c28eaccbc6c12946587c532a77290",
+      "opaqueFallbackId": "akaneia_planet_zebes_64"
+    },
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_partial",
+      "label": "Static coverage partial",
+      "editableVisualCoverage": 1.0,
+      "collisionGroupCoverage": 0.8,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "1 of 5 collision groups were merged into nearby editable components",
+        "source animation is represented by bind-pose meshes only",
+        "source runtime callbacks are not imported"
+      ]
+    },
+    "warnings": [
+      "The inventory decodes source DObj meshes for constrained component authoring; runtime callbacks are not imported.",
+      "Source model descriptors contain animation data; static mesh components preserve their bind-pose visuals only.",
+      "The unchanged opaque source stage remains available and is the parity fallback for source callbacks, hazards, and items.",
+      "Runtime function roots are intentionally not imported into editable components: grFunction",
+      "1 collision groups had no supported static visual and were explicitly merged into the nearest gameplay component; see collision_group_merges before editing those components."
+    ],
+    "landmarks": {
+      "schema": "melee.stage_builder.source_stage_landmarks/v1",
+      "parser": "map_head_desc0_child_chain",
+      "fields": {
+        "spawnPoints": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "dataOffsets": [
+            "0x2FC44",
+            "0x2FC84",
+            "0x2FCC4",
+            "0x2FD04"
+          ]
+        },
+        "respawnPoints": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "dataOffsets": [
+            "0x2FD44",
+            "0x2FD84",
+            "0x2FDC4",
+            "0x2FE04"
+          ]
+        },
+        "blastZone": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            3,
+            4
+          ],
+          "dataOffsets": [
+            "0x2FBC4",
+            "0x2FC04"
+          ]
+        },
+        "cameraBounds": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            1,
+            2
+          ],
+          "dataOffsets": [
+            "0x2FB44",
+            "0x2FB84"
+          ]
+        }
+      },
+      "fallbacks": [],
+      "warnings": []
+    }
+  },
+  "importedStage": {
+    "assetId": "akaneia_planet_zebes_64",
+    "sourceDat": "stage-editor/external-stages/akaneia/planet_zebes_64/GrOPz.dat",
+    "visualInventory": "stage-editor/components/assets/akaneia_planet_zebes_64_visuals.json",
+    "preserveSourceVisuals": true,
+    "sourceEnvironmentRoots": [
+      "map_plit"
+    ],
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "akaneia_planet_zebes_64",
+      "sourceDat": "stage-editor/external-stages/akaneia/planet_zebes_64/GrOPz.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    },
+    "opaqueFallbackId": "akaneia_planet_zebes_64",
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_partial",
+      "label": "Static coverage partial",
+      "editableVisualCoverage": 1.0,
+      "collisionGroupCoverage": 0.8,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "1 of 5 collision groups were merged into nearby editable components",
+        "source animation is represented by bind-pose meshes only",
+        "source runtime callbacks are not imported"
+      ]
+    },
+    "capabilities": {
+      "locked_visual_collision": true,
+      "static_source_meshes": true,
+      "complete_static_source_mesh_coverage": true,
+      "collision_editing": true,
+      "cross_stage_reuse": false,
+      "source_animations": false,
+      "source_runtime_callbacks": false,
+      "opaque_fallback": true
+    }
+  },
+  "components": [
+    {
+      "id": "akaneia_planet_zebes_64_surface_01:source",
+      "definitionId": "akaneia_planet_zebes_64_surface_01",
+      "transform": {
+        "x": -15.585,
+        "y": 4.8,
+        "width": 180.63,
+        "height": 27.52,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": true
+      }
+    },
+    {
+      "id": "akaneia_planet_zebes_64_surface_02:source",
+      "definitionId": "akaneia_planet_zebes_64_surface_02",
+      "transform": {
+        "x": 12.25,
+        "y": 103.53,
+        "width": 42.36,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "akaneia_planet_zebes_64_surface_03:source",
+      "definitionId": "akaneia_planet_zebes_64_surface_03",
+      "transform": {
+        "x": -51.21,
+        "y": 78.03,
+        "width": 64.7,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "akaneia_planet_zebes_64_surface_04:source",
+      "definitionId": "akaneia_planet_zebes_64_surface_04",
+      "transform": {
+        "x": 38.265,
+        "y": 60.645,
+        "width": 67.87,
+        "height": 11.97,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "akaneia_planet_zebes_64_scenery_01:source",
+      "definitionId": "akaneia_planet_zebes_64_scenery_01",
+      "transform": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 693.0,
+        "height": 531.3124,
+        "rotation": 0.0
+      }
+    }
+  ],
+  "blocks": [],
+  "landmarkProvenance": {
+    "schema": "melee.stage_builder.source_stage_landmarks/v1",
+    "parser": "map_head_desc0_child_chain",
+    "fields": {
+      "spawnPoints": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "dataOffsets": [
+          "0x2FC44",
+          "0x2FC84",
+          "0x2FCC4",
+          "0x2FD04"
+        ]
+      },
+      "respawnPoints": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "dataOffsets": [
+          "0x2FD44",
+          "0x2FD84",
+          "0x2FDC4",
+          "0x2FE04"
+        ]
+      },
+      "blastZone": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          3,
+          4
+        ],
+        "dataOffsets": [
+          "0x2FBC4",
+          "0x2FC04"
+        ]
+      },
+      "cameraBounds": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          1,
+          2
+        ],
+        "dataOffsets": [
+          "0x2FB44",
+          "0x2FB84"
+        ]
+      }
+    },
+    "fallbacks": [],
+    "warnings": []
+  },
+  "spawnPoints": [
+    {
+      "x": -50.0,
+      "y": 100.0
+    },
+    {
+      "x": 35.0,
+      "y": 80.0
+    },
+    {
+      "x": 10.0,
+      "y": 120.0
+    },
+    {
+      "x": 36.5,
+      "y": 20.2215
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": 0.0,
+      "y": 35.0
+    },
+    {
+      "x": -36.5,
+      "y": 20.2215
+    },
+    {
+      "x": 58.5,
+      "y": 20.2215
+    },
+    {
+      "x": -71.5,
+      "y": 49.3215
+    }
+  ],
+  "blastZone": {
+    "left": -260.0,
+    "right": 260.0,
+    "top": 270.0,
+    "bottom": -120.0
+  },
+  "cameraBounds": {
+    "left": -195.0,
+    "right": 195.0,
+    "top": 200.0,
+    "bottom": -70.0
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "boot": {
+    "iso": ".runtime/artifacts/meta_stage_decomp_main_dol.iso",
+    "fresh_stage_editor_card": false,
+    "visual_keepalive_interval_frames": 300
+  },
+  "timeout_seconds": 100,
+  "description": "Isolated-card stage catalog regression. Only cursor positioning uses the documented harness snap request. All duplicate, delete, move, edit, and save actions use controller input; no catalog, card, editor, or match state is injected.",
+  "actions": [
+    {
+      "id": "select_vs_css_p1_fox",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.0,
+          "sy": 1.0,
+          "buttons": []
+        },
+        {
+          "frame": 90,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 98,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 107,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 120,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 131,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 140,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 148,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "select_vs_css_p2_falco",
+      "type": "script",
+      "pad": 2,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.0,
+          "sy": 1.0,
+          "buttons": []
+        },
+        {
+          "frame": 90,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 98,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 102,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 120,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 131,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 140,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 148,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "library_css_start",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "vs_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 16
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "cold-cursor",
+      "type": "guest_write",
+      "writes": [
+        {
+          "symbol": "grCustomStageSssCursorSnapRequest",
+          "size": 1,
+          "value": 1
+        }
+      ],
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_sss"
+        },
+        "after_frames": 120
+      }
+    },
+    {
+      "id": "cold-sss",
+      "type": "screenshot",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_sss"
+        },
+        "after_frames": 240
+      },
+      "path": ".runtime/artifacts/stage-catalog-2026-10-02/management/cold-sss.png"
+    },
+    {
+      "id": "cold-enter",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-catalog-2026-10-02/management/cold-sss.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Y"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "cold-editor",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 5,
+          "prototype_mode": 0,
+          "model_error": 0
+        },
+        "after_frames": 90
+      },
+      "path": ".runtime/artifacts/stage-catalog-2026-10-02/management/cold-editor.png"
+    },
+    {
+      "id": "cold-play",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-catalog-2026-10-02/management/cold-editor.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "cold-playing",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 5,
+          "item_count": 5,
+          "card_result": 0,
+          "model_error": 0
+        },
+        "after_frames": 180
+      },
+      "path": ".runtime/artifacts/stage-catalog-2026-10-02/management/cold-playing.png"
+    },
+    {
+      "id": "cold-stop",
+      "type": "stop",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-catalog-2026-10-02/management/cold-playing.png"
+        },
+        "after_frames": 80
+      }
+    },
+    {
+      "id": "cold-failsafe",
+      "type": "stop",
+      "at": {
+        "frame": 14000
+      }
+    }
+  ]
+}

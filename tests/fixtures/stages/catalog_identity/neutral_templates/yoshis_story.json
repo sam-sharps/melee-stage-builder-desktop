@@ -1,0 +1,131 @@
+{
+  "name": "Yoshi's Story",
+  "baseStage": "yoshis_story",
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "yoshis_story",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native"
+  },
+  "components": [
+    {
+      "id": "yoshis_story_base_1",
+      "definitionId": "yoshis_story_base",
+      "transform": {
+        "x": 0,
+        "y": -97.5,
+        "width": 160,
+        "height": 195,
+        "rotation": 0
+      },
+      "surface": {
+        "material": "native",
+        "dropThrough": false,
+        "ledgeGrab": true
+      }
+    },
+    {
+      "id": "yoshis_story_left_platform_2",
+      "definitionId": "yoshis_story_left_platform",
+      "transform": {
+        "x": -62.5,
+        "y": 32.5,
+        "width": 45,
+        "height": 2,
+        "rotation": 0
+      },
+      "surface": {
+        "material": "native",
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "yoshis_story_right_platform_3",
+      "definitionId": "yoshis_story_right_platform",
+      "transform": {
+        "x": 62.5,
+        "y": 32.5,
+        "width": 45,
+        "height": 2,
+        "rotation": 0
+      },
+      "surface": {
+        "material": "native",
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "yoshis_story_top_platform_4",
+      "definitionId": "yoshis_story_top_platform",
+      "transform": {
+        "x": 0,
+        "y": 59,
+        "width": 45,
+        "height": 2,
+        "rotation": 0
+      },
+      "surface": {
+        "material": "native",
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    }
+  ],
+  "blocks": [],
+  "spawnPoints": [
+    {
+      "x": -30,
+      "y": 10,
+      "player": 1
+    },
+    {
+      "x": -10,
+      "y": 10,
+      "player": 2
+    },
+    {
+      "x": 10,
+      "y": 10,
+      "player": 3
+    },
+    {
+      "x": 30,
+      "y": 10,
+      "player": 4
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": -53,
+      "y": 20
+    },
+    {
+      "x": 53,
+      "y": 20
+    },
+    {
+      "x": -32,
+      "y": 90
+    },
+    {
+      "x": 32,
+      "y": 90
+    }
+  ],
+  "blastZone": {
+    "left": -175.7,
+    "right": 173.6,
+    "top": 168,
+    "bottom": -91
+  },
+  "cameraBounds": {
+    "left": -126,
+    "right": 125.3,
+    "top": 118.3,
+    "bottom": -49.7
+  },
+  "id": "neutral_template_yoshis_story"
+}

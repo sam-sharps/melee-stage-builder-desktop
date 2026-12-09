@@ -1,0 +1,363 @@
+{
+  "schema": "melee.stage_builder.source_stage_project/v1",
+  "name": "Cookie Land",
+  "baseStage": "battlefield",
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "battlefield",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native",
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "project_rs_cookie_land",
+      "sourceDat": "stage-editor/external-stages/project_rs_1_0/source-dats/GrCl.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    }
+  },
+  "sourceManifest": {
+    "manifest": "stage-editor/components/manifests/project_rs_cookie_land_manifest.json",
+    "source": {
+      "project": "project//RS Public Beta 1.0",
+      "projectRevision": "0bfc74402976183ed8f98b2e8b9e5cd4b0ed56d4",
+      "stage": "Cookie Land",
+      "stageId": "project_rs_cookie_land",
+      "file": "/GrCl.dat",
+      "sourceDat": "stage-editor/external-stages/project_rs_1_0/source-dats/GrCl.dat",
+      "size": 522016,
+      "sha1": "07ec85c6d79373763d39059b5f35843e3a8ecba9",
+      "md5": "d15834e86e66b7ce9c64b9cc84f5f3c3",
+      "opaqueFallbackId": "project_rs_cookie_land"
+    },
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_complete",
+      "label": "Static coverage complete",
+      "editableVisualCoverage": 1.0,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "source animation is represented by bind-pose meshes only",
+        "source runtime callbacks are not imported"
+      ]
+    },
+    "warnings": [
+      "The inventory decodes source DObj meshes for constrained component authoring; runtime callbacks are not imported.",
+      "Source model descriptors contain animation data; static mesh components preserve their bind-pose visuals only.",
+      "The unchanged opaque source stage remains available and is the parity fallback for source callbacks, hazards, and items.",
+      "External runtime callback sources are intentionally not imported into editable components: MxDt.dat stage descriptor 87 callbacks",
+      "Fell back to estimated respawn points."
+    ],
+    "landmarks": {
+      "schema": "melee.stage_builder.source_stage_landmarks/v1",
+      "parser": "map_head_desc0_child_chain",
+      "fields": {
+        "spawnPoints": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "dataOffsets": [
+            "0x7AFD8",
+            "0x7B018",
+            "0x7B058",
+            "0x7BBBC"
+          ]
+        },
+        "respawnPoints": {
+          "source": "collision_extent_estimate",
+          "description": "Estimated from the imported collision extents because the source DAT did not expose a complete authored landmark set for this field.",
+          "fallbackReason": "required desc[0] landmark indices were missing or invalid"
+        },
+        "blastZone": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            3,
+            4
+          ],
+          "dataOffsets": [
+            "0x7AF58",
+            "0x7AF98"
+          ]
+        },
+        "cameraBounds": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            1,
+            2
+          ],
+          "dataOffsets": [
+            "0x7AED8",
+            "0x7AF18"
+          ]
+        }
+      },
+      "fallbacks": [
+        {
+          "field": "respawnPoints",
+          "source": "collision_extent_estimate",
+          "reason": "required desc[0] landmark indices were missing or invalid"
+        }
+      ],
+      "warnings": [
+        "Fell back to estimated respawn points."
+      ]
+    }
+  },
+  "importedStage": {
+    "assetId": "project_rs_cookie_land",
+    "sourceDat": "stage-editor/external-stages/project_rs_1_0/source-dats/GrCl.dat",
+    "visualInventory": "stage-editor/components/assets/project_rs_cookie_land_visuals.json",
+    "preserveSourceVisuals": true,
+    "sourceEnvironmentRoots": [
+      "map_plit"
+    ],
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "project_rs_cookie_land",
+      "sourceDat": "stage-editor/external-stages/project_rs_1_0/source-dats/GrCl.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    },
+    "opaqueFallbackId": "project_rs_cookie_land",
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_complete",
+      "label": "Static coverage complete",
+      "editableVisualCoverage": 1.0,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "source animation is represented by bind-pose meshes only",
+        "source runtime callbacks are not imported"
+      ]
+    },
+    "capabilities": {
+      "locked_visual_collision": true,
+      "static_source_meshes": true,
+      "complete_static_source_mesh_coverage": true,
+      "collision_editing": true,
+      "cross_stage_reuse": false,
+      "source_animations": false,
+      "source_runtime_callbacks": false,
+      "opaque_fallback": true
+    }
+  },
+  "components": [
+    {
+      "id": "project_rs_cookie_land_surface_01:source",
+      "definitionId": "project_rs_cookie_land_surface_01",
+      "transform": {
+        "x": 0.0,
+        "y": -80.5,
+        "width": 198.0,
+        "height": 159.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": true
+      }
+    },
+    {
+      "id": "project_rs_cookie_land_surface_02:source",
+      "definitionId": "project_rs_cookie_land_surface_02",
+      "transform": {
+        "x": 0.0,
+        "y": 54.4,
+        "width": 50.0,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "project_rs_cookie_land_surface_03:source",
+      "definitionId": "project_rs_cookie_land_surface_03",
+      "transform": {
+        "x": -100.0,
+        "y": 48.0,
+        "width": 50.0,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "project_rs_cookie_land_surface_04:source",
+      "definitionId": "project_rs_cookie_land_surface_04",
+      "transform": {
+        "x": 100.0,
+        "y": 48.0,
+        "width": 50.0,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "project_rs_cookie_land_scenery_01:source",
+      "definitionId": "project_rs_cookie_land_scenery_01",
+      "transform": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 2014.5102,
+        "height": 2082.3562,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "project_rs_cookie_land_scenery_02:source",
+      "definitionId": "project_rs_cookie_land_scenery_02",
+      "transform": {
+        "x": 16.0156,
+        "y": -61.418,
+        "width": 641.4063,
+        "height": 350.5547,
+        "rotation": 0.0
+      }
+    }
+  ],
+  "blocks": [],
+  "landmarkProvenance": {
+    "schema": "melee.stage_builder.source_stage_landmarks/v1",
+    "parser": "map_head_desc0_child_chain",
+    "fields": {
+      "spawnPoints": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "dataOffsets": [
+          "0x7AFD8",
+          "0x7B018",
+          "0x7B058",
+          "0x7BBBC"
+        ]
+      },
+      "respawnPoints": {
+        "source": "collision_extent_estimate",
+        "description": "Estimated from the imported collision extents because the source DAT did not expose a complete authored landmark set for this field.",
+        "fallbackReason": "required desc[0] landmark indices were missing or invalid"
+      },
+      "blastZone": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          3,
+          4
+        ],
+        "dataOffsets": [
+          "0x7AF58",
+          "0x7AF98"
+        ]
+      },
+      "cameraBounds": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          1,
+          2
+        ],
+        "dataOffsets": [
+          "0x7AED8",
+          "0x7AF18"
+        ]
+      }
+    },
+    "fallbacks": [
+      {
+        "field": "respawnPoints",
+        "source": "collision_extent_estimate",
+        "reason": "required desc[0] landmark indices were missing or invalid"
+      }
+    ],
+    "warnings": [
+      "Fell back to estimated respawn points."
+    ]
+  },
+  "spawnPoints": [
+    {
+      "x": -50.0,
+      "y": 80.0
+    },
+    {
+      "x": -50.0,
+      "y": 5.0
+    },
+    {
+      "x": 0.0,
+      "y": 90.0
+    },
+    {
+      "x": 50.0,
+      "y": 5.0
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": -62.5,
+      "y": 99.4
+    },
+    {
+      "x": -20.0,
+      "y": 99.4
+    },
+    {
+      "x": 20.0,
+      "y": 99.4
+    },
+    {
+      "x": 62.5,
+      "y": 99.4
+    }
+  ],
+  "blastZone": {
+    "left": -400.0,
+    "right": 400.0,
+    "top": 350.0,
+    "bottom": -180.0
+  },
+  "cameraBounds": {
+    "left": -300.0,
+    "right": 300.0,
+    "top": 235.0,
+    "bottom": -80.0
+  }
+}

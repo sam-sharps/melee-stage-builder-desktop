@@ -1,0 +1,236 @@
+{
+  "timeout_seconds": 40,
+  "description": "Calibrated probe only: attempts title -> main menu -> Training -> Training CSS -> Training SSS using timed inputs derived from the older go_to_training calibration and cross-checked against preview_stage.py. Validates delayed/repeated menu.ready handling and captures the settled no-hover Training SSS fixture. Assumes an unlocked save file and current menu defaults; may need retuning on drift.",
+  "calibration_sources": [
+    "stage-editor/preview_stage.py:title_scene_to_training_sss_inputs",
+    "../../project-archive/OLD-melee-custom-stages/mod/go_to_training.py"
+  ],
+  "actions": [
+    {
+      "id": "timed_title_to_training_sss_inputs",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "frame": 0
+      },
+      "entries": [
+        {
+          "frame": 300,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 304,
+          "buttons": []
+        },
+        {
+          "frame": 400,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 404,
+          "buttons": []
+        },
+        {
+          "frame": 700,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 704,
+          "buttons": []
+        },
+        {
+          "frame": 750,
+          "sx": 0.5,
+          "sy": 1.0
+        },
+        {
+          "frame": 760,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 770,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 774,
+          "buttons": []
+        },
+        {
+          "frame": 950,
+          "sx": 0.0,
+          "sy": 1.0
+        },
+        {
+          "frame": 990,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 1000,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 1007,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 1008,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 1011,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 1015,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1019,
+          "buttons": []
+        },
+        {
+          "frame": 1100,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 1104,
+          "buttons": []
+        },
+        {
+          "frame": 1350,
+          "sx": 0.5,
+          "sy": 1.0
+        },
+        {
+          "frame": 1353,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 1360,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1364,
+          "buttons": []
+        },
+        {
+          "frame": 1700,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "training_css_menu_ready_shot",
+      "type": "screenshot",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "training_css"
+        },
+        "after_frames": 8
+      },
+      "path": "./.runtime/artifacts/title_to_training_css_menu_ready_probe.png"
+    },
+    {
+      "id": "training_css_character_select_ready_shot",
+      "type": "screenshot",
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "training_css",
+          "ready": true
+        },
+        "after_frames": 6
+      },
+      "path": "./.runtime/artifacts/title_to_training_css_character_select_ready_probe.png"
+    },
+    {
+      "id": "training_css_character_select_ready_state",
+      "type": "savestate",
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "training_css",
+          "ready": true
+        },
+        "after_frames": 10
+      },
+      "path": "./.runtime/artifacts/title_to_training_css_character_select_ready_probe.sav"
+    },
+    {
+      "id": "training_sss_menu_ready_shot",
+      "type": "screenshot",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "training_sss"
+        },
+        "occurrence": 2,
+        "after_frames": 8
+      },
+      "path": "./.runtime/artifacts/title_to_training_sss_menu_ready_probe.png"
+    },
+    {
+      "id": "training_sss_stage_select_ready_shot",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "training_sss",
+          "ready": true,
+          "selection_state": "no_hover"
+        },
+        "after_frames": 4
+      },
+      "path": "./.runtime/artifacts/title_to_training_sss_stage_select_ready_probe.png"
+    },
+    {
+      "id": "training_sss_stage_select_ready_state",
+      "type": "savestate",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "training_sss",
+          "ready": true,
+          "selection_state": "no_hover"
+        },
+        "after_frames": 8
+      },
+      "path": "./.runtime/artifacts/title_to_training_sss_stage_select_ready_probe.sav"
+    },
+    {
+      "id": "training_sss_probe_stop",
+      "type": "stop",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "training_sss",
+          "ready": true,
+          "selection_state": "no_hover"
+        },
+        "after_frames": 90
+      }
+    }
+  ]
+}

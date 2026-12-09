@@ -1,0 +1,141 @@
+{
+  "name": "Hyrule Castle 64 Original",
+  "thumbnailPath": "/thumbnails/meta_stage_test_suite__18_hyrule_castle_64_original.png",
+  "baseStage": "battlefield",
+  "sourceManifest": {
+    "schema": "melee.stage_builder.stage_source_manifest/v1",
+    "source": "Akaneia Build Hyrule Castle 64",
+    "sourceStageId": 72,
+    "sourceFile": "/GrOHy.dat",
+    "manifest": "stage-editor/components/manifests/akaneia_hyrule64_terrain_manifest.json",
+    "conversion": "isolated-source-triangle-components"
+  },
+  "importedStage": {
+    "assetId": "akaneia_hyrule64_editable",
+    "sourceFile": "/GrOHy.dat",
+    "sourceDat": "stage-editor/components/assets/akaneia_hyrule64/GrOHy.dat",
+    "visualInventory": "stage-editor/components/assets/akaneia_hyrule64_visuals.json",
+    "preserveSourceVisuals": true,
+    "sourceEnvironmentRoots": [
+      "map_plit"
+    ],
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "akaneia_hyrule_castle_64",
+      "sourceDat": "stage-editor/components/assets/akaneia_hyrule64/GrOHy.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    }
+  },
+  "components": [
+    {
+      "id": "castle-terrain",
+      "definitionId": "akaneia_hyrule64_terrain"
+    },
+    {
+      "id": "lower-platform",
+      "definitionId": "akaneia_hyrule64_editable_lower_platform"
+    },
+    {
+      "id": "mid-platform",
+      "definitionId": "akaneia_hyrule64_editable_mid_platform"
+    },
+    {
+      "id": "top-platform",
+      "definitionId": "akaneia_hyrule64_editable_top_platform"
+    },
+    {
+      "id": "tent-roof",
+      "definitionId": "akaneia_hyrule64_editable_tent_roof"
+    },
+    {
+      "id": "hyrule-sky",
+      "definitionId": "akaneia_hyrule64_sky"
+    },
+    {
+      "id": "hyrule_tornado",
+      "definitionId": "akaneia_hyrule64_tornado",
+      "transform": {
+        "x": 30.0,
+        "y": 19.2672,
+        "width": 58.3086,
+        "height": 42.125,
+        "rotation": 0.0
+      }
+    }
+  ],
+  "spawnPoints": [
+    {
+      "x": -35,
+      "y": 6,
+      "player": 1
+    },
+    {
+      "x": 10,
+      "y": 6,
+      "player": 2
+    },
+    {
+      "x": 50,
+      "y": 6,
+      "player": 3
+    },
+    {
+      "x": 90,
+      "y": -21,
+      "player": 4
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": -90,
+      "y": 88
+    },
+    {
+      "x": -15,
+      "y": 105
+    },
+    {
+      "x": 55,
+      "y": 88
+    },
+    {
+      "x": 120,
+      "y": 70
+    }
+  ],
+  "blastZone": {
+    "left": -286,
+    "right": 286,
+    "top": 260,
+    "bottom": -150
+  },
+  "cameraBounds": {
+    "left": -205,
+    "right": 205,
+    "top": 160,
+    "bottom": -88
+  },
+  "id": "hyrule_castle_64_original",
+  "description": "Editable meta-stage Hyrule original used for UI/runtime parity testing.",
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "battlefield",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native",
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "akaneia_hyrule_castle_64",
+      "sourceDat": "stage-editor/components/assets/akaneia_hyrule64/GrOHy.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    }
+  }
+}

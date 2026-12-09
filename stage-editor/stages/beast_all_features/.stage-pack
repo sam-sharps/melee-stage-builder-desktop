@@ -1,0 +1,49 @@
+{
+  "schema": "melee.stage_pack/v1",
+  "name": "Beast All Features",
+  "package_options": {
+    "ucf": true,
+    "unlock_all_characters": true,
+    "boot_to_vs_css": true,
+    "disable_items": true,
+    "disable_rumble": true,
+    "play_with_sound": false,
+    "autostart_single_stage_preview": false,
+    "include_original_tournament_stages": true,
+    "external_stage_ids": [
+      "akaneia_hyrule_castle_64",
+      "akaneia_village",
+      "akaneia_peachs_castle_64",
+      "akaneia_metal_cavern",
+      "akaneia_delfino_plaza",
+      "akaneia_sector_z",
+      "akaneia_planet_zebes_64",
+      "akaneia_gamecube",
+      "akaneia_fichina",
+      "beyond_melee_smashville",
+      "beyond_melee_sprout_tower",
+      "beyond_melee_kongo_falls",
+      "beyond_melee_yoshi_island_zone",
+      "beyond_melee_wasteland",
+      "beyond_melee_baby_bowsers_castle",
+      "beyond_melee_dual_zone",
+      "beyond_melee_vapor_story",
+      "beyond_melee_kongo_jungle_64",
+      "beyond_melee_bmfd",
+      "beyond_melee_diet_ps",
+      "ace_build_arena_ferox",
+      "project_rs_cookie_land"
+    ],
+    "external_stage_music": {},
+    "tournament_stocks": 4,
+    "tournament_timer_minutes": 8
+  },
+  "stage_order": [
+    "sam_test/05_luigi_s_story"
+  ],
+  "selected_stage_slugs": [
+    "sam_test/05_luigi_s_story"
+  ],
+  "launch_stage_slug": "sam_test/05_luigi_s_story",
+  "purpose": "test"
+}

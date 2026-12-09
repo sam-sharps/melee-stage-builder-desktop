@@ -1,0 +1,99 @@
+{
+  "baseStage": "dream_land",
+  "blast_zone": {
+    "bottom": -123,
+    "left": -255,
+    "right": 255,
+    "top": 250
+  },
+  "blocks": [
+    {
+      "dropThrough": false,
+      "height": 35.765,
+      "ledgeGrab": true,
+      "material": "native",
+      "rotation": 0.0,
+      "type": "dream_land_base",
+      "width": 154.5426,
+      "x": 0.0,
+      "y": -17.8737
+    },
+    {
+      "dropThrough": true,
+      "height": 2,
+      "ledgeGrab": false,
+      "material": "wood",
+      "rotation": 0,
+      "type": "dream_land_left_platform",
+      "width": 29.67,
+      "x": -46.56,
+      "y": 29.14
+    },
+    {
+      "dropThrough": true,
+      "height": 3.0,
+      "ledgeGrab": false,
+      "material": "ice",
+      "rotation": -20.0,
+      "type": "dream_land_right_platform",
+      "width": 46.0,
+      "x": 55.0,
+      "y": 43.0
+    },
+    {
+      "dropThrough": true,
+      "height": 2,
+      "ledgeGrab": false,
+      "material": "wood",
+      "rotation": 0,
+      "type": "dream_land_top_platform",
+      "width": 38.04,
+      "x": 0,
+      "y": 50.43
+    }
+  ],
+  "camera_bounds": {
+    "bottom": -81,
+    "left": -165,
+    "right": 165,
+    "top": 190
+  },
+  "id": "dream_land_modified_right_platform",
+  "name": "DL Tilted Right",
+  "respawns": [
+    {
+      "x": -56.5,
+      "y": 20.22
+    },
+    {
+      "x": -36.5,
+      "y": 20.22
+    },
+    {
+      "x": 36.5,
+      "y": 20.22
+    },
+    {
+      "x": 58.5,
+      "y": 20.22
+    }
+  ],
+  "spawns": [
+    {
+      "x": -28,
+      "y": 12
+    },
+    {
+      "x": -8,
+      "y": 12
+    },
+    {
+      "x": 12,
+      "y": 12
+    },
+    {
+      "x": 30,
+      "y": 12
+    }
+  ]
+}

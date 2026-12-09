@@ -1,0 +1,29 @@
+{
+  "description": "Smoke test for the title-scene event trigger, screenshot capture, and savestate capture.",
+  "timeout_seconds": 90,
+  "actions": [
+    {
+      "type": "screenshot",
+      "at": {
+        "event": "scene.title",
+        "after_frames": 180
+      },
+      "path": "./.runtime/artifacts/title_probe.png"
+    },
+    {
+      "type": "savestate",
+      "at": {
+        "event": "scene.title",
+        "after_frames": 180
+      },
+      "path": "./.runtime/artifacts/title_probe.sav"
+    },
+    {
+      "type": "stop",
+      "at": {
+        "event": "scene.title",
+        "after_frames": 260
+      }
+    }
+  ]
+}

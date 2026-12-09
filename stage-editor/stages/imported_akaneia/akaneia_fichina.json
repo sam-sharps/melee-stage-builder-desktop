@@ -1,0 +1,376 @@
+{
+  "schema": "melee.stage_builder.source_stage_project/v1",
+  "name": "Fichina",
+  "baseStage": "battlefield",
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "battlefield",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native",
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "akaneia_fichina",
+      "sourceDat": "stage-editor/external-stages/akaneia/fichina/GrFc.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    }
+  },
+  "sourceManifest": {
+    "manifest": "stage-editor/components/manifests/akaneia_fichina_manifest.json",
+    "source": {
+      "project": "Akaneia Build 1.0.1",
+      "projectRevision": "dc1b405",
+      "stage": "Fichina",
+      "stageId": "akaneia_fichina",
+      "file": "/GrFc.dat",
+      "sourceDat": "stage-editor/external-stages/akaneia/fichina/GrFc.dat",
+      "size": 1215510,
+      "sha1": "269196830196fc686899b8b4d7f5bd87f7c02045",
+      "md5": "e6418e8c29aa87b3be76fb4022899bbc",
+      "opaqueFallbackId": "akaneia_fichina"
+    },
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "experimental",
+      "label": "Experimental decomposition",
+      "editableVisualCoverage": 0.4299,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "61 of 107 source visual groups require the opaque fallback",
+        "1 animation or environment bind-pose groups are excluded from component authoring",
+        "source animation is represented by bind-pose meshes only",
+        "source runtime callbacks are not imported"
+      ]
+    },
+    "warnings": [
+      "The inventory decodes source DObj meshes for constrained component authoring; runtime callbacks are not imported.",
+      "Source model descriptors contain animation data; static mesh components preserve their bind-pose visuals only.",
+      "The unchanged opaque source stage remains available and is the parity fallback for source callbacks, hazards, and items.",
+      "Runtime function roots are intentionally not imported into editable components: grFunction",
+      "60 skinned, envelope, or shape-animated mesh groups remain on the opaque fallback; editable components use the remaining static source meshes.",
+      "1 callback-controlled or out-of-envelope bind-pose mesh groups remain on the opaque fallback.",
+      "3 static gameplay components use exact source collision groups and visual selectors; executable source callbacks were not imported.",
+      "This is a high-complexity decomposition; inspect component boundaries before treating it as gameplay-parity evidence."
+    ],
+    "landmarks": {
+      "schema": "melee.stage_builder.source_stage_landmarks/v1",
+      "parser": "map_head_desc0_child_chain",
+      "fields": {
+        "spawnPoints": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "dataOffsets": [
+            "0x10F870",
+            "0x10F8B0",
+            "0x10F8F0",
+            "0x10F930"
+          ]
+        },
+        "respawnPoints": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "dataOffsets": [
+            "0x10F970",
+            "0x10F9B0",
+            "0x110018",
+            "0x110058"
+          ]
+        },
+        "blastZone": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            3,
+            4
+          ],
+          "dataOffsets": [
+            "0x10F7F0",
+            "0x10F830"
+          ]
+        },
+        "cameraBounds": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            1,
+            2
+          ],
+          "dataOffsets": [
+            "0x10F770",
+            "0x10F7B0"
+          ]
+        }
+      },
+      "fallbacks": [],
+      "warnings": []
+    }
+  },
+  "importedStage": {
+    "assetId": "akaneia_fichina",
+    "sourceDat": "stage-editor/external-stages/akaneia/fichina/GrFc.dat",
+    "visualInventory": "stage-editor/components/assets/akaneia_fichina_visuals.json",
+    "preserveSourceVisuals": true,
+    "sourceEnvironmentRoots": [
+      "map_plit"
+    ],
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "akaneia_fichina",
+      "sourceDat": "stage-editor/external-stages/akaneia/fichina/GrFc.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    },
+    "opaqueFallbackId": "akaneia_fichina",
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "experimental",
+      "label": "Experimental decomposition",
+      "editableVisualCoverage": 0.4299,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "61 of 107 source visual groups require the opaque fallback",
+        "1 animation or environment bind-pose groups are excluded from component authoring",
+        "source animation is represented by bind-pose meshes only",
+        "source runtime callbacks are not imported"
+      ]
+    },
+    "capabilities": {
+      "locked_visual_collision": true,
+      "static_source_meshes": true,
+      "complete_static_source_mesh_coverage": false,
+      "collision_editing": true,
+      "cross_stage_reuse": false,
+      "source_animations": false,
+      "source_runtime_callbacks": false,
+      "opaque_fallback": true
+    }
+  },
+  "components": [
+    {
+      "id": "akaneia_fichina_surface_01:source",
+      "definitionId": "akaneia_fichina_surface_01",
+      "transform": {
+        "x": 0.0,
+        "y": -23.75,
+        "width": 190.0,
+        "height": 47.5,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": true
+      }
+    },
+    {
+      "id": "akaneia_fichina_surface_02:source",
+      "definitionId": "akaneia_fichina_surface_02",
+      "transform": {
+        "x": -66.4939,
+        "y": 27.2736,
+        "width": 42.4989,
+        "height": 11.3974,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "akaneia_fichina_surface_03:source",
+      "definitionId": "akaneia_fichina_surface_03",
+      "transform": {
+        "x": 66.4641,
+        "y": 27.2804,
+        "width": 42.5586,
+        "height": 11.411,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "akaneia_fichina_surface_04:source",
+      "definitionId": "akaneia_fichina_surface_04",
+      "transform": {
+        "x": 0.0,
+        "y": 37.2957,
+        "width": 44.0086,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "akaneia_fichina_scenery_01:source",
+      "definitionId": "akaneia_fichina_scenery_01",
+      "transform": {
+        "x": 0.0,
+        "y": -91.7401,
+        "width": 159.1798,
+        "height": 22.211,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "akaneia_fichina_scenery_02:source",
+      "definitionId": "akaneia_fichina_scenery_02",
+      "transform": {
+        "x": 0.1012,
+        "y": -84.3394,
+        "width": 1899.6527,
+        "height": 1348.7339,
+        "rotation": 0.0
+      }
+    }
+  ],
+  "blocks": [],
+  "landmarkProvenance": {
+    "schema": "melee.stage_builder.source_stage_landmarks/v1",
+    "parser": "map_head_desc0_child_chain",
+    "fields": {
+      "spawnPoints": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "dataOffsets": [
+          "0x10F870",
+          "0x10F8B0",
+          "0x10F8F0",
+          "0x10F930"
+        ]
+      },
+      "respawnPoints": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "dataOffsets": [
+          "0x10F970",
+          "0x10F9B0",
+          "0x110018",
+          "0x110058"
+        ]
+      },
+      "blastZone": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          3,
+          4
+        ],
+        "dataOffsets": [
+          "0x10F7F0",
+          "0x10F830"
+        ]
+      },
+      "cameraBounds": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          1,
+          2
+        ],
+        "dataOffsets": [
+          "0x10F770",
+          "0x10F7B0"
+        ]
+      }
+    },
+    "fallbacks": [],
+    "warnings": []
+  },
+  "spawnPoints": [
+    {
+      "x": -70.0,
+      "y": 80.0
+    },
+    {
+      "x": -70.0,
+      "y": 33.0
+    },
+    {
+      "x": 0.0,
+      "y": 90.0
+    },
+    {
+      "x": -30.0,
+      "y": 15.0
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": 30.0,
+      "y": 15.0
+    },
+    {
+      "x": 70.0,
+      "y": 33.0
+    },
+    {
+      "x": 70.0,
+      "y": 80.0
+    },
+    {
+      "x": 0.0,
+      "y": 80.0
+    }
+  ],
+  "blastZone": {
+    "left": -220.0,
+    "right": 220.0,
+    "top": 190.0,
+    "bottom": -158.0
+  },
+  "cameraBounds": {
+    "left": -180.0,
+    "right": 180.0,
+    "top": 130.0,
+    "bottom": -120.0
+  }
+}

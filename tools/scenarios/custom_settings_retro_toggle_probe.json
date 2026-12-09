@@ -1,0 +1,55 @@
+{
+  "description": "Main menu -> VS -> Tournament custom settings visual and state-toggle proof.",
+  "timeout_seconds": 60,
+  "actions": [
+    {
+      "id": "navigate_to_custom_settings",
+      "type": "script",
+      "pad": 1,
+      "at": { "frame": 0 },
+      "entries": [
+        { "frame": 300, "buttons": ["START"] },
+        { "frame": 304, "buttons": [] },
+        { "frame": 350, "sx": 0.5, "sy": 0.0 },
+        { "frame": 360, "sx": 0.5, "sy": 0.5 },
+        { "frame": 400, "buttons": ["A"] },
+        { "frame": 404, "buttons": [] },
+        { "frame": 650, "sx": 0.5, "sy": 0.0 },
+        { "frame": 660, "sx": 0.5, "sy": 0.5 },
+        { "frame": 700, "buttons": ["A"] },
+        { "frame": 704, "buttons": [] },
+        { "frame": 900, "sx": 0.5, "sy": 0.0 },
+        { "frame": 910, "sx": 0.5, "sy": 0.5 },
+        { "frame": 950, "buttons": ["A"] },
+        { "frame": 954, "buttons": [] },
+        { "frame": 1090, "buttons": ["A"] },
+        { "frame": 1094, "buttons": [] },
+        { "frame": 1190, "buttons": ["B"] },
+        { "frame": 1194, "buttons": [] }
+      ]
+    },
+    {
+      "id": "custom_settings_open",
+      "type": "screenshot",
+      "at": { "frame": 1050 },
+      "path": "./.runtime/artifacts/custom_settings_menu_calibration.png"
+    },
+    {
+      "id": "custom_settings_retro_on",
+      "type": "screenshot",
+      "at": { "frame": 1150 },
+      "path": "./.runtime/artifacts/custom_settings_retro_on.png"
+    },
+    {
+      "id": "custom_settings_closed",
+      "type": "screenshot",
+      "at": { "frame": 1250 },
+      "path": "./.runtime/artifacts/custom_settings_closed.png"
+    },
+    {
+      "id": "stop",
+      "type": "stop",
+      "at": { "frame": 1300 }
+    }
+  ]
+}

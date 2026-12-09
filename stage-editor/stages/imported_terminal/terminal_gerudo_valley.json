@@ -1,0 +1,354 @@
+{
+  "schema": "melee.stage_builder.source_stage_project/v1",
+  "name": "Gerudo Valley",
+  "baseStage": "battlefield",
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "battlefield",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native",
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "terminal_gerudo_valley",
+      "sourceDat": "stage-editor/components/assets/terminal/terminal_gerudo_valley.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    }
+  },
+  "sourceManifest": {
+    "manifest": "stage-editor/components/manifests/terminal_gerudo_valley_manifest.json",
+    "source": {
+      "project": "Super Smash Bros. Terminal V2",
+      "projectRevision": "v2",
+      "stage": "Gerudo Valley",
+      "stageId": "terminal_gerudo_valley",
+      "file": "/GrGv.dat",
+      "sourceDat": "stage-editor/components/assets/terminal/terminal_gerudo_valley.dat",
+      "size": 926035,
+      "sha1": "5a5cde47125ab90c4929fe4c7c11d79a3400c65f",
+      "md5": "a3f2cbba6ec9fb99dd58e3a590fa59f1",
+      "opaqueFallbackId": "terminal_gerudo_valley",
+      "originalSource": {
+        "path": "stage-editor/external-stages/terminal_v2/source-dats/GrGv.dat",
+        "sha1": "bd89defe710dbdb91de8ee96e26c2b97de1407e3",
+        "worldScale": 1.3
+      },
+      "geometryCoordinates": {
+        "hostStage": "battlefield",
+        "hostWorldScale": 0.8,
+        "sourceToHostLocal": 1.625
+      }
+    },
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_complete",
+      "label": "Static coverage complete",
+      "editableVisualCoverage": 1.0,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "Complete visible source scene frozen at its bind pose; source joint/material animation and callbacks are not imported."
+      ]
+    },
+    "warnings": [
+      "Complete visible source scene frozen at its bind pose; source joint/material animation and callbacks are not imported.",
+      "The unchanged opaque source stage remains available and is the parity fallback for source callbacks, hazards, and items.",
+      "Unspawned descriptor 2 and zero-scale legacy tree descriptors 5/6/7 are intentionally absent, matching the source runtime.",
+      "Timber scaffolding is independent decorative geometry. Moving a platform does not stretch or carry the posts."
+    ],
+    "landmarks": {
+      "schema": "melee.stage_builder.source_stage_landmarks/v1",
+      "parser": "map_head_point_ids_world_space",
+      "fields": {
+        "spawnPoints": {
+          "source": "map_head_point_ids_world_space",
+          "sourcePointIds": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fallback": false,
+          "description": "Exact native point map with original world scale."
+        },
+        "respawnPoints": {
+          "source": "map_head_point_ids_world_space",
+          "sourcePointIds": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "fallback": false,
+          "description": "Exact native point map with original world scale."
+        },
+        "blastZone": {
+          "source": "map_head_point_ids_world_space",
+          "sourcePointIds": [
+            151,
+            152
+          ],
+          "fallback": false,
+          "description": "Exact native point map with original world scale."
+        },
+        "cameraBounds": {
+          "source": "map_head_point_ids_world_space",
+          "sourcePointIds": [
+            149,
+            150
+          ],
+          "fallback": false,
+          "description": "Exact native point map with original world scale."
+        }
+      },
+      "fallbacks": [],
+      "warnings": []
+    }
+  },
+  "importedStage": {
+    "assetId": "terminal_gerudo_valley",
+    "sourceDat": "stage-editor/components/assets/terminal/terminal_gerudo_valley.dat",
+    "visualInventory": "stage-editor/components/assets/terminal_gerudo_valley_visuals.json",
+    "preserveSourceVisuals": true,
+    "sourceEnvironmentRoots": [
+      "map_plit"
+    ],
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "terminal_gerudo_valley",
+      "sourceDat": "stage-editor/components/assets/terminal/terminal_gerudo_valley.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    },
+    "opaqueFallbackId": "terminal_gerudo_valley",
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_complete",
+      "label": "Static coverage complete",
+      "editableVisualCoverage": 1.0,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "Complete visible source scene frozen at its bind pose; source joint/material animation and callbacks are not imported."
+      ]
+    },
+    "capabilities": {
+      "locked_visual_collision": true,
+      "static_source_meshes": true,
+      "complete_static_source_mesh_coverage": true,
+      "collision_editing": true,
+      "cross_stage_reuse": false,
+      "source_animations": false,
+      "source_runtime_callbacks": false,
+      "opaque_fallback": true
+    }
+  },
+  "components": [
+    {
+      "id": "terminal_gerudo_valley_surface_01:source",
+      "definitionId": "terminal_gerudo_valley_surface_01",
+      "transform": {
+        "x": -25.2728,
+        "y": 47.2225,
+        "width": 65.6256,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "terminal_gerudo_valley_surface_02:source",
+      "definitionId": "terminal_gerudo_valley_surface_02",
+      "transform": {
+        "x": 68.1687,
+        "y": 58.8087,
+        "width": 55.77,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "terminal_gerudo_valley_surface_03:source",
+      "definitionId": "terminal_gerudo_valley_surface_03",
+      "transform": {
+        "x": -54.4456,
+        "y": 80.1287,
+        "width": 55.7537,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "terminal_gerudo_valley_surface_04:source",
+      "definitionId": "terminal_gerudo_valley_surface_04",
+      "transform": {
+        "x": -5.2812,
+        "y": -137.1906,
+        "width": 294.9375,
+        "height": 275.8437,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": true
+      }
+    },
+    {
+      "id": "terminal_gerudo_valley_scenery_05:source",
+      "definitionId": "terminal_gerudo_valley_scenery_05",
+      "transform": {
+        "x": 12.454,
+        "y": 41.522,
+        "width": 147.004,
+        "height": 82.732,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "terminal_gerudo_valley_scenery_06:source",
+      "definitionId": "terminal_gerudo_valley_scenery_06",
+      "transform": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1126.125,
+        "height": 863.3828,
+        "rotation": 0.0
+      }
+    }
+  ],
+  "blocks": [],
+  "landmarkProvenance": {
+    "schema": "melee.stage_builder.source_stage_landmarks/v1",
+    "parser": "map_head_point_ids_world_space",
+    "fields": {
+      "spawnPoints": {
+        "source": "map_head_point_ids_world_space",
+        "sourcePointIds": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "fallback": false,
+        "description": "Exact native point map with original world scale."
+      },
+      "respawnPoints": {
+        "source": "map_head_point_ids_world_space",
+        "sourcePointIds": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "fallback": false,
+        "description": "Exact native point map with original world scale."
+      },
+      "blastZone": {
+        "source": "map_head_point_ids_world_space",
+        "sourcePointIds": [
+          151,
+          152
+        ],
+        "fallback": false,
+        "description": "Exact native point map with original world scale."
+      },
+      "cameraBounds": {
+        "source": "map_head_point_ids_world_space",
+        "sourcePointIds": [
+          149,
+          150
+        ],
+        "fallback": false,
+        "description": "Exact native point map with original world scale."
+      }
+    },
+    "fallbacks": [],
+    "warnings": []
+  },
+  "spawnPoints": [
+    {
+      "x": -21.125,
+      "y": 46.15
+    },
+    {
+      "x": 56.485,
+      "y": 55.12
+    },
+    {
+      "x": -58.5,
+      "y": 9.1
+    },
+    {
+      "x": 20.8,
+      "y": 9.1
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": 0.0,
+      "y": 91.0
+    },
+    {
+      "x": 0.0,
+      "y": 91.0
+    },
+    {
+      "x": 0.0,
+      "y": 91.0
+    },
+    {
+      "x": 0.0,
+      "y": 91.0
+    }
+  ],
+  "blastZone": {
+    "left": -286.0,
+    "right": 286.0,
+    "top": 273.0,
+    "bottom": -195.0
+  },
+  "cameraBounds": {
+    "left": -208.0,
+    "right": 208.0,
+    "top": 195.0,
+    "bottom": -117.0
+  },
+  "music": [
+    {
+      "track": "terminal:140:gerudo_valley_sr",
+      "weight": 100
+    },
+    {
+      "track": "terminal:141:gerudo_valley_3ds",
+      "weight": 100
+    }
+  ]
+}

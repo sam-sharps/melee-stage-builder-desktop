@@ -1,0 +1,451 @@
+{
+  "description": "Optional verified CSS name-save regression probe. PRECONDITION: an initialized disposable Melee game save with ZERO existing names, US language, VS CSS autoboot and P1 human at its native initial hand position. Uses only real controller input to open P1 name list, select NAME ENTRY, type TEST, confirm/save, capture its automatic application, reopen the list and explicitly select TEST. This creates a persistent TEST name on that disposable card. Do not run against a personal card or rerun after TEST exists without separately preparing another disposable initialized card. The harness has no fresh_game_card option; fresh_stage_editor_card does not clear Melee names. All input is gated by vs_css readiness. Screenshots need semantic visual review; action completion alone does not assert the text or saved tag.",
+  "timeout_seconds": 70,
+  "boot": {
+    "config": [
+      "Dolphin.Core.EmulationSpeed=1.0"
+    ],
+    "visual_keepalive_interval_frames": 300
+  },
+  "actions": [
+    {
+      "id": "css_tag_create_select_test",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sy": 1.0
+        },
+        {
+          "frame": 2,
+          "sy": 0.5
+        },
+        {
+          "frame": 30,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 38,
+          "buttons": []
+        },
+        {
+          "frame": 200,
+          "sy": 1.0
+        },
+        {
+          "frame": 202,
+          "sy": 0.5
+        },
+        {
+          "frame": 230,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 238,
+          "buttons": []
+        },
+        {
+          "frame": 500,
+          "buttons": [
+            "D_RIGHT"
+          ]
+        },
+        {
+          "frame": 504,
+          "buttons": []
+        },
+        {
+          "frame": 530,
+          "buttons": [
+            "D_RIGHT"
+          ]
+        },
+        {
+          "frame": 534,
+          "buttons": []
+        },
+        {
+          "frame": 560,
+          "buttons": [
+            "D_RIGHT"
+          ]
+        },
+        {
+          "frame": 564,
+          "buttons": []
+        },
+        {
+          "frame": 590,
+          "buttons": [
+            "D_RIGHT"
+          ]
+        },
+        {
+          "frame": 594,
+          "buttons": []
+        },
+        {
+          "frame": 620,
+          "buttons": [
+            "D_RIGHT"
+          ]
+        },
+        {
+          "frame": 624,
+          "buttons": []
+        },
+        {
+          "frame": 650,
+          "buttons": [
+            "D_RIGHT"
+          ]
+        },
+        {
+          "frame": 654,
+          "buttons": []
+        },
+        {
+          "frame": 680,
+          "buttons": [
+            "D_RIGHT"
+          ]
+        },
+        {
+          "frame": 684,
+          "buttons": []
+        },
+        {
+          "frame": 710,
+          "buttons": [
+            "D_RIGHT"
+          ]
+        },
+        {
+          "frame": 714,
+          "buttons": []
+        },
+        {
+          "frame": 740,
+          "buttons": [
+            "D_RIGHT"
+          ]
+        },
+        {
+          "frame": 744,
+          "buttons": []
+        },
+        {
+          "frame": 770,
+          "buttons": [
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 774,
+          "buttons": []
+        },
+        {
+          "frame": 800,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 804,
+          "buttons": []
+        },
+        {
+          "frame": 830,
+          "buttons": [
+            "D_UP"
+          ]
+        },
+        {
+          "frame": 834,
+          "buttons": []
+        },
+        {
+          "frame": 860,
+          "buttons": [
+            "D_LEFT"
+          ]
+        },
+        {
+          "frame": 864,
+          "buttons": []
+        },
+        {
+          "frame": 890,
+          "buttons": [
+            "D_LEFT"
+          ]
+        },
+        {
+          "frame": 894,
+          "buttons": []
+        },
+        {
+          "frame": 920,
+          "buttons": [
+            "D_LEFT"
+          ]
+        },
+        {
+          "frame": 924,
+          "buttons": []
+        },
+        {
+          "frame": 950,
+          "buttons": [
+            "D_LEFT"
+          ]
+        },
+        {
+          "frame": 954,
+          "buttons": []
+        },
+        {
+          "frame": 980,
+          "buttons": [
+            "D_LEFT"
+          ]
+        },
+        {
+          "frame": 984,
+          "buttons": []
+        },
+        {
+          "frame": 1010,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1014,
+          "buttons": []
+        },
+        {
+          "frame": 1040,
+          "buttons": [
+            "D_RIGHT"
+          ]
+        },
+        {
+          "frame": 1044,
+          "buttons": []
+        },
+        {
+          "frame": 1070,
+          "buttons": [
+            "D_RIGHT"
+          ]
+        },
+        {
+          "frame": 1074,
+          "buttons": []
+        },
+        {
+          "frame": 1100,
+          "buttons": [
+            "D_RIGHT"
+          ]
+        },
+        {
+          "frame": 1104,
+          "buttons": []
+        },
+        {
+          "frame": 1130,
+          "buttons": [
+            "D_RIGHT"
+          ]
+        },
+        {
+          "frame": 1134,
+          "buttons": []
+        },
+        {
+          "frame": 1160,
+          "buttons": [
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 1164,
+          "buttons": []
+        },
+        {
+          "frame": 1190,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1194,
+          "buttons": []
+        },
+        {
+          "frame": 1220,
+          "buttons": [
+            "D_RIGHT"
+          ]
+        },
+        {
+          "frame": 1224,
+          "buttons": []
+        },
+        {
+          "frame": 1250,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1254,
+          "buttons": []
+        },
+        {
+          "frame": 1430,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1438,
+          "buttons": []
+        },
+        {
+          "frame": 1730,
+          "sy": 1.0
+        },
+        {
+          "frame": 1732,
+          "sy": 0.5
+        },
+        {
+          "frame": 1760,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1768,
+          "buttons": []
+        },
+        {
+          "frame": 1910,
+          "sy": 1.0
+        },
+        {
+          "frame": 1912,
+          "sy": 0.5
+        },
+        {
+          "frame": 1940,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1948,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "css_tag_menu",
+      "type": "screenshot",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 220
+      },
+      "path": ".runtime/artifacts/name-entry-menu-proof/css-tag-menu.png"
+    },
+    {
+      "id": "css_name_keyboard",
+      "type": "screenshot",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 520
+      },
+      "path": ".runtime/artifacts/name-entry-menu-proof/css-name-keyboard.png"
+    },
+    {
+      "id": "css_name_typed_test",
+      "type": "screenshot",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 1460
+      },
+      "path": ".runtime/artifacts/name-entry-menu-proof/css-name-typed-test.png"
+    },
+    {
+      "id": "css_name_saved",
+      "type": "screenshot",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 1730
+      },
+      "path": ".runtime/artifacts/name-entry-menu-proof/css-name-saved.png"
+    },
+    {
+      "id": "css_saved_tag_list",
+      "type": "screenshot",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 1950
+      },
+      "path": ".runtime/artifacts/name-entry-menu-proof/css-saved-tag-list.png"
+    },
+    {
+      "id": "css_tag_selected",
+      "type": "screenshot",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 2180
+      },
+      "path": ".runtime/artifacts/name-entry-menu-proof/css-tag-selected.png"
+    },
+    {
+      "id": "stop",
+      "type": "stop",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 2250
+      }
+    }
+  ]
+}

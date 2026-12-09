@@ -1,0 +1,64 @@
+{
+  "timeout_seconds": 20,
+  "description": "Load the stable Training CSS savestate, nudge the live P1 hand upward into the P1 door grab zone, and validate higher-level holding semantics. Run with --load-state ./.runtime/artifacts/title_to_training_css_character_select_ready_probe.sav.",
+  "actions": [
+    {
+      "id": "move_to_p1_door_grab",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "savestate.loaded",
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.5,
+          "sy": 1.0
+        },
+        {
+          "frame": 40,
+          "sx": 0.5,
+          "sy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "training_css_door_grab_shot",
+      "type": "screenshot",
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "training_css",
+          "ready": true,
+          "active_hand_port": 1,
+          "hand_holding": true,
+          "hand_target_kind": "door",
+          "hand_target_port": 1,
+          "tag_menu_open": false,
+          "focus_mode_key": "holding_door"
+        },
+        "after_frames": 4
+      },
+      "path": "./.runtime/artifacts/training_css_door_grab_probe.png"
+    },
+    {
+      "id": "training_css_door_grab_stop",
+      "type": "stop",
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "training_css",
+          "ready": true,
+          "active_hand_port": 1,
+          "hand_holding": true,
+          "hand_target_kind": "door",
+          "hand_target_port": 1,
+          "tag_menu_open": false,
+          "focus_mode_key": "holding_door"
+        },
+        "after_frames": 10
+      }
+    }
+  ]
+}

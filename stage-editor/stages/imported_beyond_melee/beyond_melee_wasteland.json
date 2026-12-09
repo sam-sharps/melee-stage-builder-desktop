@@ -1,0 +1,363 @@
+{
+  "schema": "melee.stage_builder.source_stage_project/v1",
+  "name": "Wasteland",
+  "baseStage": "battlefield",
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "battlefield",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native",
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "beyond_melee_wasteland",
+      "sourceDat": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrOpSmog.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    }
+  },
+  "sourceManifest": {
+    "manifest": "stage-editor/components/manifests/beyond_melee_wasteland_manifest.json",
+    "source": {
+      "project": "Beyond Melee 1.1.1",
+      "projectRevision": "v0.2.0-offline",
+      "stage": "Wasteland",
+      "stageId": "beyond_melee_wasteland",
+      "file": "/GrOpSmog.dat",
+      "sourceDat": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrOpSmog.dat",
+      "size": 953776,
+      "sha1": "4b918d90634c24c24ff9a1c58e2303067b390864",
+      "md5": "c4965233485c2918da6abcf460c973cc",
+      "opaqueFallbackId": "beyond_melee_wasteland"
+    },
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_complete",
+      "label": "Static coverage complete",
+      "editableVisualCoverage": 1.0,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "source animation is represented by bind-pose meshes only",
+        "source runtime callbacks are not imported"
+      ]
+    },
+    "warnings": [
+      "The inventory decodes source DObj meshes for constrained component authoring; runtime callbacks are not imported.",
+      "Source model descriptors contain animation data; static mesh components preserve their bind-pose visuals only.",
+      "The unchanged opaque source stage remains available and is the parity fallback for source callbacks, hazards, and items.",
+      "External runtime callback sources are intentionally not imported into editable components: MxDt.dat stage descriptor callbacks",
+      "Fell back to estimated respawn points."
+    ],
+    "landmarks": {
+      "schema": "melee.stage_builder.source_stage_landmarks/v1",
+      "parser": "map_head_desc0_child_chain",
+      "fields": {
+        "spawnPoints": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "dataOffsets": [
+            "0xE4794",
+            "0xE47D4",
+            "0xE4814",
+            "0xE4DFC"
+          ]
+        },
+        "respawnPoints": {
+          "source": "collision_extent_estimate",
+          "description": "Estimated from the imported collision extents because the source DAT did not expose a complete authored landmark set for this field.",
+          "fallbackReason": "required desc[0] landmark indices were missing or invalid"
+        },
+        "blastZone": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            3,
+            4
+          ],
+          "dataOffsets": [
+            "0xE4714",
+            "0xE4754"
+          ]
+        },
+        "cameraBounds": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            1,
+            2
+          ],
+          "dataOffsets": [
+            "0xE4694",
+            "0xE46D4"
+          ]
+        }
+      },
+      "fallbacks": [
+        {
+          "field": "respawnPoints",
+          "source": "collision_extent_estimate",
+          "reason": "required desc[0] landmark indices were missing or invalid"
+        }
+      ],
+      "warnings": [
+        "Fell back to estimated respawn points."
+      ]
+    }
+  },
+  "importedStage": {
+    "assetId": "beyond_melee_wasteland",
+    "sourceDat": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrOpSmog.dat",
+    "visualInventory": "stage-editor/components/assets/beyond_melee_wasteland_visuals.json",
+    "preserveSourceVisuals": true,
+    "sourceEnvironmentRoots": [
+      "map_plit"
+    ],
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "beyond_melee_wasteland",
+      "sourceDat": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrOpSmog.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    },
+    "opaqueFallbackId": "beyond_melee_wasteland",
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_complete",
+      "label": "Static coverage complete",
+      "editableVisualCoverage": 1.0,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "source animation is represented by bind-pose meshes only",
+        "source runtime callbacks are not imported"
+      ]
+    },
+    "capabilities": {
+      "locked_visual_collision": true,
+      "static_source_meshes": true,
+      "complete_static_source_mesh_coverage": true,
+      "collision_editing": true,
+      "cross_stage_reuse": false,
+      "source_animations": false,
+      "source_runtime_callbacks": false,
+      "opaque_fallback": true
+    }
+  },
+  "components": [
+    {
+      "id": "beyond_melee_wasteland_surface_01:source",
+      "definitionId": "beyond_melee_wasteland_surface_01",
+      "transform": {
+        "x": -46.5591,
+        "y": 30.1421,
+        "width": 29.6675,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "beyond_melee_wasteland_surface_02:source",
+      "definitionId": "beyond_melee_wasteland_surface_02",
+      "transform": {
+        "x": 47.3891,
+        "y": 30.2425,
+        "width": 31.3709,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "beyond_melee_wasteland_surface_03:source",
+      "definitionId": "beyond_melee_wasteland_surface_03",
+      "transform": {
+        "x": -0.0005,
+        "y": 51.4253,
+        "width": 38.0352,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "beyond_melee_wasteland_surface_04:source",
+      "definitionId": "beyond_melee_wasteland_surface_04",
+      "transform": {
+        "x": 0.0,
+        "y": -17.8737,
+        "width": 154.5426,
+        "height": 35.765,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": true
+      }
+    },
+    {
+      "id": "beyond_melee_wasteland_scenery_01:source",
+      "definitionId": "beyond_melee_wasteland_scenery_01",
+      "transform": {
+        "x": 0.0,
+        "y": 5.375,
+        "width": 1731.125,
+        "height": 653.1876,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "beyond_melee_wasteland_scenery_02:source",
+      "definitionId": "beyond_melee_wasteland_scenery_02",
+      "transform": {
+        "x": -2.625,
+        "y": 50.3554,
+        "width": 150.0782,
+        "height": 113.0859,
+        "rotation": 0.0
+      }
+    }
+  ],
+  "blocks": [],
+  "landmarkProvenance": {
+    "schema": "melee.stage_builder.source_stage_landmarks/v1",
+    "parser": "map_head_desc0_child_chain",
+    "fields": {
+      "spawnPoints": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "dataOffsets": [
+          "0xE4794",
+          "0xE47D4",
+          "0xE4814",
+          "0xE4DFC"
+        ]
+      },
+      "respawnPoints": {
+        "source": "collision_extent_estimate",
+        "description": "Estimated from the imported collision extents because the source DAT did not expose a complete authored landmark set for this field.",
+        "fallbackReason": "required desc[0] landmark indices were missing or invalid"
+      },
+      "blastZone": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          3,
+          4
+        ],
+        "dataOffsets": [
+          "0xE4714",
+          "0xE4754"
+        ]
+      },
+      "cameraBounds": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          1,
+          2
+        ],
+        "dataOffsets": [
+          "0xE4694",
+          "0xE46D4"
+        ]
+      }
+    },
+    "fallbacks": [
+      {
+        "field": "respawnPoints",
+        "source": "collision_extent_estimate",
+        "reason": "required desc[0] landmark indices were missing or invalid"
+      }
+    ],
+    "warnings": [
+      "Fell back to estimated respawn points."
+    ]
+  },
+  "spawnPoints": [
+    {
+      "x": -50.0,
+      "y": 80.0
+    },
+    {
+      "x": -46.6,
+      "y": 37.2215
+    },
+    {
+      "x": 46.6,
+      "y": 37.2215
+    },
+    {
+      "x": -54.0,
+      "y": 7.0953
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": -38.6356,
+      "y": 96.4253
+    },
+    {
+      "x": -12.3634,
+      "y": 96.4253
+    },
+    {
+      "x": 12.3634,
+      "y": 96.4253
+    },
+    {
+      "x": 38.6356,
+      "y": 96.4253
+    }
+  ],
+  "blastZone": {
+    "left": -255.0,
+    "right": 255.0,
+    "top": 250.0,
+    "bottom": -123.0
+  },
+  "cameraBounds": {
+    "left": -165.0,
+    "right": 165.0,
+    "top": 190.0,
+    "bottom": -81.0
+  }
+}

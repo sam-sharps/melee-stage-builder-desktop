@@ -1,0 +1,51 @@
+{
+  "schema": "melee.asset-recipe/v1",
+  "source_id": "beyond_melee_1_1_1",
+  "execution": "documentation_only; acquisition CLI never executes these steps",
+  "tools_in_code_repository": [
+    "tools/extract_gamecube_iso_file.py"
+  ],
+  "steps": [
+    {
+      "operation": "verify_original_inputs"
+    },
+    {
+      "operation": "extract_pinned_patch_as_data",
+      "input": "archive",
+      "output_input": "patch",
+      "method": "bounded_byte_slice",
+      "archive_offset": 145698890,
+      "length": 78819673,
+      "length_prefix_offset": 145698886,
+      "length_prefix_encoding": "uint32_little_endian",
+      "description": "Full Beyond 1.1.1 VCDIFF stream stored as a .NET resource; upstream executable never run.",
+      "expected_size": 78819673,
+      "expected_sha256": "3c94ba6a2068e3f76f14310b49c260038cd47c4b5508e1fe62f3aa146b3d5951"
+    },
+    {
+      "operation": "xdelta3_decode",
+      "base_source": "melee_ntsc_1_02",
+      "verify_patched_disc": {
+        "project_revision": "v0.2.0-offline",
+        "disc_md5": "f06ad217b8c0c1abd58ea3a5afeb71a3",
+        "disc_sha1": "fc07db30a93b9894654ad3b8d807d1e2ed6e9d3d"
+      },
+      "verified_output": {
+        "disc_size": 1459978240,
+        "disc_sha256": "e44ed0eb0a23c0b3c56782060b5d1c93f1bdcdce5bb9b6b70afc58f1d3d122d1",
+        "disc_sha1": "fc07db30a93b9894654ad3b8d807d1e2ed6e9d3d",
+        "disc_md5": "f06ad217b8c0c1abd58ea3a5afeb71a3",
+        "decoder": "xdelta3 3.2.0"
+      }
+    },
+    {
+      "operation": "extract_iso_files",
+      "selection": "stage-editor/external-stages/catalog.json entries with matching source ID; resolve original FST name from preserved source mapping, fail on ambiguity",
+      "preserve": "Stage DAT, support archives, soundbanks, MxDt and source music; do not import donor gameplay executable."
+    }
+  ],
+  "validation": "Every prepared byte must match the selected profile before packaging. Input hashes alone do not qualify gameplay.",
+  "notes": [
+    "Prepared thumbnails and geometry exports are separately preserved, hashed inputs to the exact build profile. They are not assumed to regenerate bit-for-bit from a screenshot."
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "description": "From the Stage Editor's default VS CSS autoboot, click Back, open Custom Rules > Additional Rules > Random Stage, switch to package page 2 with R, toggle a row, close, reopen, and switch back to page 2 to prove the choice persisted. Use this against the exact editor-built ISO when changing Random Stage menu code.",
+  "timeout_seconds": 80,
+  "actions": [
+    {
+      "id": "navigate_from_css_to_random_stage",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": { "menu_key": "vs_css" },
+        "after_frames": 120
+      },
+      "entries": [
+        { "frame": 0, "sx": 1.0, "sy": 1.0 },
+        { "frame": 90, "sx": 0.5, "sy": 0.5 },
+        { "frame": 130, "buttons": ["A"] },
+        { "frame": 138, "buttons": [] },
+
+        { "frame": 400, "sy": 0.0 },
+        { "frame": 410, "sy": 0.5 },
+        { "frame": 480, "sy": 0.0 },
+        { "frame": 490, "sy": 0.5 },
+        { "frame": 560, "sy": 0.0 },
+        { "frame": 570, "sy": 0.5 },
+        { "frame": 650, "buttons": ["A"] },
+        { "frame": 658, "buttons": [] },
+
+        { "frame": 820, "sy": 0.0 },
+        { "frame": 830, "sy": 0.5 },
+        { "frame": 900, "sy": 0.0 },
+        { "frame": 910, "sy": 0.5 },
+        { "frame": 980, "sy": 0.0 },
+        { "frame": 990, "sy": 0.5 },
+        { "frame": 1060, "sy": 0.0 },
+        { "frame": 1070, "sy": 0.5 },
+        { "frame": 1140, "sy": 0.0 },
+        { "frame": 1150, "sy": 0.5 },
+        { "frame": 1220, "sy": 0.0 },
+        { "frame": 1230, "sy": 0.5 },
+        { "frame": 1320, "buttons": ["A"] },
+        { "frame": 1328, "buttons": [] },
+
+        { "frame": 1520, "sy": 0.0 },
+        { "frame": 1530, "sy": 0.5 },
+        { "frame": 1600, "sy": 0.0 },
+        { "frame": 1610, "sy": 0.5 },
+        { "frame": 1680, "sy": 0.0 },
+        { "frame": 1690, "sy": 0.5 },
+        { "frame": 1760, "sy": 0.0 },
+        { "frame": 1770, "sy": 0.5 },
+        { "frame": 1860, "buttons": ["A"] },
+        { "frame": 1868, "buttons": [] },
+
+        { "frame": 2220, "buttons": ["R"] },
+        { "frame": 2228, "buttons": [] },
+        { "frame": 2460, "buttons": ["A"] },
+        { "frame": 2468, "buttons": [] },
+        { "frame": 2740, "buttons": ["B"] },
+        { "frame": 2748, "buttons": [] },
+        { "frame": 3000, "buttons": ["A"] },
+        { "frame": 3008, "buttons": [] },
+        { "frame": 3220, "buttons": ["R"] },
+        { "frame": 3228, "buttons": [] }
+      ]
+    },
+    {
+      "id": "random_stage_menu",
+      "type": "screenshot",
+      "at": {
+        "kind": "menu.ready",
+        "where": { "menu_key": "vs_css" },
+        "after_frames": 2140
+      },
+      "path": "./.runtime/artifacts/random-stage-menu-css-proof/random-stage-menu.png"
+    },
+    {
+      "id": "random_stage_page_2",
+      "type": "screenshot",
+      "at": {
+        "kind": "menu.ready",
+        "where": { "menu_key": "vs_css" },
+        "after_frames": 2380
+      },
+      "path": "./.runtime/artifacts/random-stage-menu-css-proof/random-stage-menu-page-2.png"
+    },
+    {
+      "id": "random_stage_after_toggle",
+      "type": "screenshot",
+      "at": {
+        "kind": "menu.ready",
+        "where": { "menu_key": "vs_css" },
+        "after_frames": 2660
+      },
+      "path": "./.runtime/artifacts/random-stage-menu-css-proof/random-stage-menu-after-toggle.png"
+    },
+    {
+      "id": "additional_rules_after_close",
+      "type": "screenshot",
+      "at": {
+        "kind": "menu.ready",
+        "where": { "menu_key": "vs_css" },
+        "after_frames": 2920
+      },
+      "path": "./.runtime/artifacts/random-stage-menu-css-proof/additional-rules-after-close.png"
+    },
+    {
+      "id": "random_stage_reopened",
+      "type": "screenshot",
+      "at": {
+        "kind": "menu.ready",
+        "where": { "menu_key": "vs_css" },
+        "after_frames": 3420
+      },
+      "path": "./.runtime/artifacts/random-stage-menu-css-proof/random-stage-menu-reopened.png"
+    },
+    {
+      "id": "stop",
+      "type": "stop",
+      "at": {
+        "kind": "menu.ready",
+        "where": { "menu_key": "vs_css" },
+        "after_frames": 3540
+      }
+    }
+  ]
+}

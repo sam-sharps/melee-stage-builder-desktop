@@ -1,0 +1,191 @@
+{
+  "boot": {"visual_keepalive_interval_frames": 600},
+  "timeout_seconds": 180,
+  "description": "Long-window Akaneia Village canary: boot the exact external stage, keep the match alive past the balloon actor window, require explicit actor quarantine, and prove three late-window gameplay frames remain visible and distinct.",
+  "manifest_stage_targets": {
+    "village": {
+      "manifest": "./.runtime/artifacts/meta_stage_decomp_main_dol.iso.manifest.json",
+      "selector": {
+        "external_stage_id": "akaneia_village"
+      }
+    }
+  },
+  "assertions": [
+    {
+      "id": "village_actor_window_match_survives",
+      "type": "match_survival",
+      "scene_key": "vs_match",
+      "manifest_stage": "village",
+      "require_stage_identity_latched": true,
+      "min_match_rows": 14800,
+      "min_player_rows": 100,
+      "required_player_ports": [1, 2],
+      "max_abs_position": 2000,
+      "min_actor_proc_call_count": 1,
+      "min_actor_quarantine_count": 1,
+      "expected_actor_binding_miss_count": 0,
+      "required_quarantined_map_ids": [11]
+    },
+    {
+      "id": "village_actor_window_frames_remain_live",
+      "type": "stage_visual_sequence",
+      "screenshots": [
+        "./.runtime/artifacts/external-stage-village-actor-window/early.png",
+        "./.runtime/artifacts/external-stage-village-actor-window/middle.png",
+        "./.runtime/artifacts/external-stage-village-actor-window/late.png"
+      ],
+      "min_distinct_images": 3,
+      "min_pair_delta": 0.25,
+      "require_all_distinct": true,
+      "require_foreground_each": true
+    }
+  ],
+  "actions": [
+    {
+      "id": "select_vs_css_p1_fox",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 107, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "select_vs_css_p2_falco",
+      "type": "script",
+      "pad": 2,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 102, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "village_actor_window_force_vs_stage_select",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "vs_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 16
+      },
+      "entries": [
+        {"frame": 0, "buttons": ["START"]},
+        {"frame": 8, "buttons": []}
+      ]
+    },
+    {
+      "id": "village_actor_window_force_stage_slot",
+      "type": "guest_write",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "lockout": 0
+        },
+        "after_frames": 60
+      },
+      "manifest_stage_select": "village"
+    },
+    {
+      "id": "village_actor_window_warmup_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "vs_match",
+          "stage_identity_latched": true
+        },
+        "after_frames": 14500
+      },
+      "path": "./.runtime/artifacts/external-stage-village-actor-window/warmup.png"
+    },
+    {
+      "id": "village_actor_window_early_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "vs_match",
+          "stage_identity_latched": true
+        },
+        "after_frames": 14600
+      },
+      "path": "./.runtime/artifacts/external-stage-village-actor-window/early.png"
+    },
+    {
+      "id": "village_actor_window_middle_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "vs_match",
+          "stage_identity_latched": true
+        },
+        "after_frames": 14700
+      },
+      "path": "./.runtime/artifacts/external-stage-village-actor-window/middle.png"
+    },
+    {
+      "id": "village_actor_window_late_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "vs_match",
+          "stage_identity_latched": true
+        },
+        "after_frames": 14800
+      },
+      "path": "./.runtime/artifacts/external-stage-village-actor-window/late.png"
+    },
+    {
+      "id": "village_actor_window_stop",
+      "type": "stop",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": "./.runtime/artifacts/external-stage-village-actor-window/late.png"
+        },
+        "after_frames": 60
+      }
+    },
+    {
+      "id": "village_actor_window_timeout_stop",
+      "type": "stop",
+      "at": {
+        "frame": 18000
+      }
+    }
+  ]
+}

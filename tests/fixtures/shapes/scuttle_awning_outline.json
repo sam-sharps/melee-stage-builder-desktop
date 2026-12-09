@@ -1,0 +1,25 @@
+{
+  "description": "Exact normalized Scuttle awning 03 floor; the hidden box top is 1.5 world units above it.",
+  "package_sha1": "e2f98a700ef8b63b6dcbdee61d82f2807e6b2f77",
+  "component_index": 30,
+  "prototype": "ace_build_scuttle_town_surface_03_portable",
+  "extraction": "calibrate.py using grCustomMetaNextPackageComponentSourceLine and grCustomMetaGetPackageComponentLocalBounds on exact binary package",
+  "lines": [
+    [
+      46,
+      184,
+      185,
+      1,
+      0.0,
+      0.5,
+      1.0,
+      0.5
+    ]
+  ],
+  "bounds": [
+    -10.4902344,
+    -1.5,
+    10.4907227,
+    1.5
+  ]
+}

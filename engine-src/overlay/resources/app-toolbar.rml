@@ -1,0 +1,22 @@
+<rml>
+  <head>
+    <title>Native Melee / App menu</title>
+    <style>
+      body { font-family: "Liberation Sans"; font-size: 14px; color: #e9edf5; position: absolute; top: 0; left: 0; width: 100%; height: 32px; margin: 0; padding: 0 0.571429em; box-sizing: border-box; background-color: #111827; display: flex; align-items: center; z-index: 200; }
+      button { font-family: "Liberation Sans"; font-size: 1em; color: #e9edf5; background-color: #111827; border: 0; padding: 0.357143em 0.857143em; margin-right: 0.285714em; tab-index: none; cursor: pointer; }
+      button:hover { background-color: #334155; }
+      button:active { background-color: #475569; }
+      .key { color: #a9b3c5; margin-left: 0.666667em; font-size: 0.857143em; }
+      #app-stop { margin-left: auto; }
+    </style>
+  </head>
+  <body>
+    <button id="app-settings">Settings <span class="key">F1</span></button>
+    <button id="app-stage-controls" style="display: none;">Stage controls <span class="key">F3</span></button>
+    <button id="app-edit-play" style="display: none;">Edit / Play <span class="key">F2</span></button>
+    <button id="app-stage-fighter" style="display: none;">Test fighter <span class="key">F5</span></button>
+    <button id="app-diagnostics">Diagnostics</button>
+    <button id="app-fullscreen">Fullscreen <span class="key" id="fullscreen-shortcut">Alt + Enter</span></button>
+    <button id="app-stop">Back to Home</button>
+  </body>
+</rml>

@@ -1,0 +1,33 @@
+{
+  "schema": "melee.stage_pack/v1",
+  "name": "Shape Workshop",
+  "package_options": {
+    "ucf": true,
+    "unlock_all_characters": true,
+    "unlock_all_trophies": true,
+    "boot_to_vs_css": true,
+    "disable_items": true,
+    "disable_rumble": true,
+    "play_with_sound": true,
+    "autostart_single_stage_preview": false,
+    "include_original_tournament_stages": true,
+    "external_stage_ids": [],
+    "external_stage_music": {},
+    "tournament_stocks": 4,
+    "tournament_timer_minutes": 8
+  },
+  "stage_order": [
+    "shape_workshop/terrain",
+    "shape_workshop/yoshi_hills",
+    "shape_workshop/moving_pieces",
+    "shape_workshop/dense_yoshi"
+  ],
+  "selected_stage_slugs": [
+    "shape_workshop/terrain",
+    "shape_workshop/yoshi_hills",
+    "shape_workshop/moving_pieces",
+    "shape_workshop/dense_yoshi"
+  ],
+  "launch_stage_slug": "shape_workshop/terrain",
+  "purpose": "test"
+}

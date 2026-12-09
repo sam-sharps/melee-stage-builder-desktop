@@ -1,0 +1,181 @@
+{
+  "timeout_seconds": 90,
+  "description": "Negative lifecycle proof for external DAT stages: boot a package ISO at VS CSS, resolve and select the non-editable imported Hyrule Castle 64 stage from the current build manifest, wait for a VS match, press START during gameplay, release it, attempt Y+B while paused, and require stock pause telemetry instead of in-game editor re-entry.",
+  "manifest_stage_targets": {
+    "external_pause_target": {
+      "manifest": ".runtime/artifacts/meta_stage_decomp_main_dol.iso.manifest.json",
+      "selector": {
+        "external_stage_id": "akaneia_hyrule_castle_64"
+      }
+    }
+  },
+  "assertions": [
+    {
+      "id": "external_stage_pause_target_match_survives",
+      "type": "match_survival",
+      "scene_key": "vs_match",
+      "manifest_stage": "external_pause_target",
+      "require_stage_identity_latched": true,
+      "min_match_rows": 300,
+      "min_player_rows": 10,
+      "required_player_ports": [
+        1,
+        2
+      ],
+      "max_abs_position": 2000
+    },
+    {
+      "id": "external_stage_start_uses_stock_pause",
+      "type": "ingame_editor_reentry",
+      "minimum_reentry_count": 0,
+      "require_stock_pause": true
+    }
+  ],
+  "actions": [
+    {
+      "id": "select_vs_css_p1_fox",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 107, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "select_vs_css_p2_falco",
+      "type": "script",
+      "pad": 2,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 102, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "external_pause_force_vs_stage_select",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "vs_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 16
+      },
+      "entries": [
+        {"frame": 0, "buttons": ["START"]},
+        {"frame": 8, "buttons": []}
+      ]
+    },
+    {
+      "id": "external_pause_force_hyrule_slot",
+      "type": "guest_write",
+      "manifest_stage_select": "external_pause_target",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "lockout": 0
+        },
+        "after_frames": 90
+      }
+    },
+    {
+      "id": "external_pause_press_start",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "vs_match",
+          "stage_identity_latched": true
+        },
+        "after_frames": 900
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        },
+        {
+          "frame": 40,
+          "buttons": [
+            "Y",
+            "B"
+          ]
+        },
+        {
+          "frame": 48,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "external_pause_stock_pause_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 0,
+          "workspace_active": 0,
+          "hud_live": 0,
+          "reentry_count": 0,
+          "stock_start_pass_through_count": 1,
+          "stock_pause_probe_ready": true,
+          "start_intercept_count": 0
+        },
+        "after_frames": 80
+      },
+      "path": "./.runtime/artifacts/ingame-stage-editor-lifecycle/external-start-stock-pause.png"
+    },
+    {
+      "id": "external_pause_stop",
+      "type": "stop",
+      "at": {
+        "kind": "screenshot.saved",
+        "after_frames": 30
+      }
+    },
+    {
+      "id": "external_pause_timeout_stop",
+      "type": "stop",
+      "at": {
+        "frame": 5400
+      }
+    }
+  ]
+}

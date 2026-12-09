@@ -1,0 +1,2464 @@
+{
+  "source": "Animelee Complete Edition 1.0 English MnSlChr.usd",
+  "source_sha256": "99c0409dd43699aebda5594d46044b688dac615bf9de541ada276da67b44bdb6",
+  "extraction": "Original CI8 index and RGB5A3 palette payloads preserved byte-for-byte; public roots are paired ImageDesc/TlutDesc pointers. PNG previews are lossless decodes, not repainted artwork.",
+  "source_image_table": 3674352,
+  "source_palette_table": 3674824,
+  "css_image_keyframes": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      6,
+      6
+    ],
+    [
+      7,
+      7
+    ],
+    [
+      8,
+      8
+    ],
+    [
+      9,
+      9
+    ],
+    [
+      10,
+      10
+    ],
+    [
+      11,
+      11
+    ],
+    [
+      12,
+      12
+    ],
+    [
+      13,
+      13
+    ],
+    [
+      14,
+      14
+    ],
+    [
+      15,
+      15
+    ],
+    [
+      16,
+      16
+    ],
+    [
+      17,
+      17
+    ],
+    [
+      18,
+      18
+    ],
+    [
+      19,
+      19
+    ],
+    [
+      20,
+      20
+    ],
+    [
+      21,
+      21
+    ],
+    [
+      22,
+      22
+    ],
+    [
+      23,
+      23
+    ],
+    [
+      24,
+      24
+    ],
+    [
+      30,
+      25
+    ],
+    [
+      31,
+      26
+    ],
+    [
+      32,
+      27
+    ],
+    [
+      33,
+      28
+    ],
+    [
+      34,
+      29
+    ],
+    [
+      35,
+      30
+    ],
+    [
+      36,
+      31
+    ],
+    [
+      37,
+      32
+    ],
+    [
+      38,
+      33
+    ],
+    [
+      39,
+      34
+    ],
+    [
+      40,
+      35
+    ],
+    [
+      41,
+      36
+    ],
+    [
+      42,
+      37
+    ],
+    [
+      43,
+      38
+    ],
+    [
+      44,
+      39
+    ],
+    [
+      45,
+      40
+    ],
+    [
+      46,
+      41
+    ],
+    [
+      47,
+      42
+    ],
+    [
+      48,
+      43
+    ],
+    [
+      49,
+      44
+    ],
+    [
+      50,
+      45
+    ],
+    [
+      51,
+      46
+    ],
+    [
+      52,
+      47
+    ],
+    [
+      53,
+      48
+    ],
+    [
+      54,
+      49
+    ],
+    [
+      60,
+      50
+    ],
+    [
+      61,
+      51
+    ],
+    [
+      62,
+      52
+    ],
+    [
+      63,
+      53
+    ],
+    [
+      64,
+      54
+    ],
+    [
+      65,
+      55
+    ],
+    [
+      66,
+      56
+    ],
+    [
+      67,
+      57
+    ],
+    [
+      68,
+      58
+    ],
+    [
+      69,
+      59
+    ],
+    [
+      70,
+      60
+    ],
+    [
+      71,
+      61
+    ],
+    [
+      72,
+      62
+    ],
+    [
+      73,
+      63
+    ],
+    [
+      74,
+      64
+    ],
+    [
+      75,
+      65
+    ],
+    [
+      76,
+      66
+    ],
+    [
+      77,
+      67
+    ],
+    [
+      78,
+      68
+    ],
+    [
+      79,
+      69
+    ],
+    [
+      80,
+      70
+    ],
+    [
+      81,
+      71
+    ],
+    [
+      82,
+      72
+    ],
+    [
+      83,
+      73
+    ],
+    [
+      84,
+      74
+    ],
+    [
+      90,
+      75
+    ],
+    [
+      91,
+      76
+    ],
+    [
+      92,
+      77
+    ],
+    [
+      93,
+      78
+    ],
+    [
+      94,
+      79
+    ],
+    [
+      95,
+      80
+    ],
+    [
+      96,
+      81
+    ],
+    [
+      97,
+      82
+    ],
+    [
+      98,
+      83
+    ],
+    [
+      99,
+      84
+    ],
+    [
+      100,
+      85
+    ],
+    [
+      101,
+      86
+    ],
+    [
+      102,
+      87
+    ],
+    [
+      103,
+      88
+    ],
+    [
+      104,
+      89
+    ],
+    [
+      105,
+      90
+    ],
+    [
+      106,
+      91
+    ],
+    [
+      107,
+      92
+    ],
+    [
+      108,
+      93
+    ],
+    [
+      109,
+      94
+    ],
+    [
+      110,
+      95
+    ],
+    [
+      111,
+      96
+    ],
+    [
+      112,
+      97
+    ],
+    [
+      113,
+      98
+    ],
+    [
+      114,
+      99
+    ],
+    [
+      120,
+      100
+    ],
+    [
+      121,
+      101
+    ],
+    [
+      124,
+      102
+    ],
+    [
+      126,
+      103
+    ],
+    [
+      128,
+      104
+    ],
+    [
+      129,
+      114
+    ],
+    [
+      132,
+      113
+    ],
+    [
+      135,
+      115
+    ],
+    [
+      136,
+      105
+    ],
+    [
+      137,
+      106
+    ],
+    [
+      138,
+      107
+    ],
+    [
+      140,
+      108
+    ],
+    [
+      141,
+      109
+    ],
+    [
+      142,
+      117
+    ],
+    [
+      144,
+      116
+    ],
+    [
+      150,
+      110
+    ],
+    [
+      154,
+      111
+    ],
+    [
+      167,
+      112
+    ],
+    [
+      600,
+      112
+    ]
+  ],
+  "portraits": [
+    {
+      "asset_id": "animelee_ca_0",
+      "symbol": "animelee_ca_0_portrait",
+      "css_frame": 0,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Ca0.png",
+      "image_index": 0,
+      "image_descriptor": 3671520,
+      "image_payload": 272512,
+      "palette_descriptor": 1439008,
+      "palette_payload": 272000,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "b524231ab2e4ac392f7e45f01f383bf959137c9d033df9678f35200a9abf28e6",
+      "source_index_sha256": "45f509006255deaf53ffe5df7b0cdae53a5162368c18b56a82f39f94b6bcccba",
+      "source_palette_sha256": "9cd7c9514231a780474c0cb0b7349bfaa3ea60b1d7c309641cd0aeeda02e220d"
+    },
+    {
+      "asset_id": "animelee_ca_1",
+      "symbol": "animelee_ca_1_portrait",
+      "css_frame": 30,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Ca1.png",
+      "image_index": 25,
+      "image_descriptor": 3672120,
+      "image_payload": 2170176,
+      "palette_descriptor": 2196256,
+      "palette_payload": 2195744,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "62edd2e263149421586d8b3f6cab61e23f3bfce878d2167ed21ca19f2c6d1c1b",
+      "source_index_sha256": "c27ba28a7f4faea94f1a0569dd0263335762b85aab814f45f91e66b9874bb654",
+      "source_palette_sha256": "01778457c33762f376b4b788683942b24c095de1c191c001479a0933ccd4252b"
+    },
+    {
+      "asset_id": "animelee_ca_2",
+      "symbol": "animelee_ca_2_portrait",
+      "css_frame": 60,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Ca2.png",
+      "image_index": 50,
+      "image_descriptor": 3672720,
+      "image_payload": 2666304,
+      "palette_descriptor": 2692384,
+      "palette_payload": 2691872,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "605b04ef4bca8b65b46542d71383e8e002546f40f21398ddd6ce9a523900236c",
+      "source_index_sha256": "cf252b2a512d831eaf99345d1ac4fa5389e01970d5fd600eefe6fefbe32582b6",
+      "source_palette_sha256": "cbbef14107334af8d8d9b96759f0fc451d9559c34390e90f75c4661fca50875a"
+    },
+    {
+      "asset_id": "animelee_ca_3",
+      "symbol": "animelee_ca_3_portrait",
+      "css_frame": 90,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Ca3.png",
+      "image_index": 75,
+      "image_descriptor": 3673320,
+      "image_payload": 3214656,
+      "palette_descriptor": 3240736,
+      "palette_payload": 3240224,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "88500e79bded48294fcb0f0e1b69848d53a4fb5e39e4fda4bfcbf35a870070aa",
+      "source_index_sha256": "b45a81959128dfdec62c28d56a063c6d22690dd67ad3e71702d947ba9904aac9",
+      "source_palette_sha256": "d22073ffe1161802db7d0235fd7d70de97d3a79f44f173513f7477c435764123"
+    },
+    {
+      "asset_id": "animelee_ca_4",
+      "symbol": "animelee_ca_4_portrait",
+      "css_frame": 120,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Ca4.png",
+      "image_index": 100,
+      "image_descriptor": 3673920,
+      "image_payload": 1674048,
+      "palette_descriptor": 1700128,
+      "palette_payload": 1699616,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "c6c7c3c4d8f52445eefc995314aff2d3e4146f657a87734df15119ce0aaf3db8",
+      "source_index_sha256": "78cf7539cd29f83a03acdc1a7db1b09762e7f821182c203452664b8f2c9dc00e",
+      "source_palette_sha256": "8bae5581bed87b0fcc3a1529fc048b540c2d5b5ace3f40847a28e8796c2c532c"
+    },
+    {
+      "asset_id": "animelee_ca_5",
+      "symbol": "animelee_ca_5_portrait",
+      "css_frame": 150,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Ca5.png",
+      "image_index": 110,
+      "image_descriptor": 3674160,
+      "image_payload": 838432,
+      "palette_descriptor": 864512,
+      "palette_payload": 864000,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "9de7077a2a75868406ed91076e600c098af1e5d267b1b8598986d1b35b90a321",
+      "source_index_sha256": "8f690ed75f640e96e710394cc037c4d857f574d2595e92be304b5fee52adcbeb",
+      "source_palette_sha256": "50dbe897252d7b7f6222a5d5e4ef77ba8afc8dc6a62ba137a286111d1af66266"
+    },
+    {
+      "asset_id": "animelee_cl_0",
+      "symbol": "animelee_cl_0_portrait",
+      "css_frame": 20,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Cl0.png",
+      "image_index": 20,
+      "image_descriptor": 3672000,
+      "image_payload": 1439040,
+      "palette_descriptor": 1465120,
+      "palette_payload": 1464608,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "137a603f4be4020f28f86628b6ff662910a300f60cb9e8dbb584ce9371f92b6e",
+      "source_index_sha256": "bca88c6c0910f98449b0063b460ab0ec61d66b7693fe8a57a39bb41c08910f98",
+      "source_palette_sha256": "d5745213bd88a38f992f3c513246df49718420a81caffefb3e65dfb06b7af1c9"
+    },
+    {
+      "asset_id": "animelee_cl_1",
+      "symbol": "animelee_cl_1_portrait",
+      "css_frame": 50,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Cl1.png",
+      "image_index": 45,
+      "image_descriptor": 3672600,
+      "image_payload": 2692416,
+      "palette_descriptor": 2718496,
+      "palette_payload": 2717984,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "8eaa42937a32dbed504d93db6674b774077ea53d8c44c9057d99c13b8a28de8a",
+      "source_index_sha256": "7e6ddb69d9ef99c5c0954e6831d9b239101a362e0963715d602a8fa5338e5844",
+      "source_palette_sha256": "122e015a922825ed77c6ad48df2da3265942a1f597c1bbd1eacdb5fd69f3636a"
+    },
+    {
+      "asset_id": "animelee_cl_2",
+      "symbol": "animelee_cl_2_portrait",
+      "css_frame": 80,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Cl2.png",
+      "image_index": 70,
+      "image_descriptor": 3673200,
+      "image_payload": 864544,
+      "palette_descriptor": 890624,
+      "palette_payload": 890112,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "69debb0e85435cdf7a916e603a8e4959b613a44f1e87b4e57a4d1ebaa610d3b4",
+      "source_index_sha256": "0386d11ad91ce842c5e5df65753d54466ed736054f1548e074a3ac8eb62ac251",
+      "source_palette_sha256": "d48e7f5581509ccb39924732143891aac208765db97ee72aa9b030b6382da6d0"
+    },
+    {
+      "asset_id": "animelee_cl_3",
+      "symbol": "animelee_cl_3_portrait",
+      "css_frame": 110,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Cl3.png",
+      "image_index": 95,
+      "image_descriptor": 3673800,
+      "image_payload": 3240768,
+      "palette_descriptor": 3266848,
+      "palette_payload": 3266336,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "c0373139dd4b3f3634bdeb129715d9a84a249e9d6079835e9e73a726e6453f6c",
+      "source_index_sha256": "3e2aa8007f435567a87d8922f0c971353b902c51e8e38ef817532bb0422d8f83",
+      "source_palette_sha256": "6e01f9b4c9e8be8eaea57755141348cd97f9d7f4836e32ee21f2dda516fe5808"
+    },
+    {
+      "asset_id": "animelee_cl_4",
+      "symbol": "animelee_cl_4_portrait",
+      "css_frame": 140,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Cl4.png",
+      "image_index": 108,
+      "image_descriptor": 3674112,
+      "image_payload": 733984,
+      "palette_descriptor": 760064,
+      "palette_payload": 759552,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "f0586611d8e7fc7c6367c85628f31f809021e6884b3d7d5dcc1e78d7627b2f62",
+      "source_index_sha256": "ad506ef8ca21f3af07c72fc7eb295df3d6e8af022ed807a0848ee1f552b4a692",
+      "source_palette_sha256": "93e6f5afd7cf601954ff418522195270f8e038a4fb5da1c3a474ffeb91e913ac"
+    },
+    {
+      "asset_id": "animelee_dk_0",
+      "symbol": "animelee_dk_0_portrait",
+      "css_frame": 1,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Dk0.png",
+      "image_index": 1,
+      "image_descriptor": 3671544,
+      "image_payload": 1491264,
+      "palette_descriptor": 1517344,
+      "palette_payload": 1516832,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "33d1039049dadbebf1ae92ed68c23d7de99ac850902837f157b3a622c5619a8f",
+      "source_index_sha256": "36244c2175e79ccbf83c458f93e59ecbc2334188300cb8afc951519eebca3a21",
+      "source_palette_sha256": "e795b5f17e67b8bfcf5c52ca13df804e76bdb4d769a63acfb47c7cf5a8d7361e"
+    },
+    {
+      "asset_id": "animelee_dk_1",
+      "symbol": "animelee_dk_1_portrait",
+      "css_frame": 31,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Dk1.png",
+      "image_index": 26,
+      "image_descriptor": 3672144,
+      "image_payload": 760096,
+      "palette_descriptor": 786176,
+      "palette_payload": 785664,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "cc0d30e4fb502a96fa1bd64f0cb1234e1c60c02608363bf930165f5d53725d13",
+      "source_index_sha256": "afa7b9f1e3ceaf0041a216530c68d7e76ae2ddeb17c78b2bb1b272580a7bc5ea",
+      "source_palette_sha256": "63ceef3d765a19fa0615c8a23c4c55e0f8291ed78c7970675fad6758bd4e4bc5"
+    },
+    {
+      "asset_id": "animelee_dk_2",
+      "symbol": "animelee_dk_2_portrait",
+      "css_frame": 61,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Dk2.png",
+      "image_index": 51,
+      "image_descriptor": 3672744,
+      "image_payload": 2718528,
+      "palette_descriptor": 2744608,
+      "palette_payload": 2744096,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "39d6819cff6cce14eda6c0fbd9168b7c0ed97e5a28528223f84d3502ccd71d83",
+      "source_index_sha256": "d6a2715eee09e42c9b3a94e751cfa9107e5f082e3e59df73974c3c0847deb181",
+      "source_palette_sha256": "1a59f2a9ff376ee6c2d3ce1077eec562c023a41a88322a8e3ffbfca91014338f"
+    },
+    {
+      "asset_id": "animelee_dk_3",
+      "symbol": "animelee_dk_3_portrait",
+      "css_frame": 91,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Dk3.png",
+      "image_index": 76,
+      "image_descriptor": 3673344,
+      "image_payload": 890656,
+      "palette_descriptor": 916736,
+      "palette_payload": 916224,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "85a1a1bbba4a9e07d8c177817ac18db53c83450963ba30221cdb0343f433dade",
+      "source_index_sha256": "d60dda5b9b2cbb363d8755127036bf14a63bf2e9dd2b1557f77d225ff35b104e",
+      "source_palette_sha256": "1dbb1d58f94812a06ea8c1709500124f35c647e021168a738db12610092eec00"
+    },
+    {
+      "asset_id": "animelee_dk_4",
+      "symbol": "animelee_dk_4_portrait",
+      "css_frame": 121,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Dk4.png",
+      "image_index": 101,
+      "image_descriptor": 3673944,
+      "image_payload": 1700160,
+      "palette_descriptor": 1726240,
+      "palette_payload": 1725728,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "d0462f22d7e8f9b0644944c2afb1f88471ce2460dedeaa0770fadbaffe9eb847",
+      "source_index_sha256": "69d28852ddf62eed4bba68973d7e860347c500bf1cf83bcc69bb7adb90754e6e",
+      "source_palette_sha256": "271a5c0d38ba3cb01598b8ca957689cfe1f002fc74ae6f6f7d5168ae23233130"
+    },
+    {
+      "asset_id": "animelee_dr_0",
+      "symbol": "animelee_dr_0_portrait",
+      "css_frame": 21,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Dr0.png",
+      "image_index": 21,
+      "image_descriptor": 3672024,
+      "image_payload": 1517376,
+      "palette_descriptor": 1543456,
+      "palette_payload": 1542944,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "8556881ca2b2fcd829af14facd2d72d473af683995bf21e9eafb172d8f026aa8",
+      "source_index_sha256": "9eac6b2492abdf5ec21580dcc8411a1bc32eb7db59d5cc2bf1a49b932acceaef",
+      "source_palette_sha256": "740519d885ef924a25e8e22dfa6a136913427d759a5f17ad4d7082367c525382"
+    },
+    {
+      "asset_id": "animelee_dr_1",
+      "symbol": "animelee_dr_1_portrait",
+      "css_frame": 51,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Dr1.png",
+      "image_index": 46,
+      "image_descriptor": 3672624,
+      "image_payload": 2744640,
+      "palette_descriptor": 2770720,
+      "palette_payload": 2770208,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "cd2b70064b4fcfa7996bdee6d66e4c439e1fcbdaf1cf54698e07be0ccd072bac",
+      "source_index_sha256": "1625fb1af39ef8edeed1c544c521cdc86cb924427e9d103c9cb1bf278f939b35",
+      "source_palette_sha256": "e33a464011ec8ff3097bdee39473473cd49411d899e57f9817a8f80989d4fbbc"
+    },
+    {
+      "asset_id": "animelee_dr_2",
+      "symbol": "animelee_dr_2_portrait",
+      "css_frame": 81,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Dr2.png",
+      "image_index": 71,
+      "image_descriptor": 3673224,
+      "image_payload": 916768,
+      "palette_descriptor": 942848,
+      "palette_payload": 942336,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "97f6ab9deac0e570efff53bc917b0df428920dd78651c84ff9bebf2dc73fd8a1",
+      "source_index_sha256": "256d488de055169656368e7afd161706330bdcea04ef55ca2dec7cc3512cc05f",
+      "source_palette_sha256": "e0ca1698a87556df03e177e7a41f7358a48b1dba4bedb43e6938284006d27031"
+    },
+    {
+      "asset_id": "animelee_dr_3",
+      "symbol": "animelee_dr_3_portrait",
+      "css_frame": 111,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Dr3.png",
+      "image_index": 96,
+      "image_descriptor": 3673824,
+      "image_payload": 1726272,
+      "palette_descriptor": 1752352,
+      "palette_payload": 1751840,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "8640fe26dedbe29fd2b469b253b1ef45a68a09c0deb29c98ee5b557c9d448e13",
+      "source_index_sha256": "969d99d6508f16622e7b716419c5589a457ac2af429df22795b5bdf3f0c3e16a",
+      "source_palette_sha256": "60e0ff5c89b4dbe06b46c2c77d9b01ea0774ca6a8ee11a0a03928fb15de75e00"
+    },
+    {
+      "asset_id": "animelee_dr_4",
+      "symbol": "animelee_dr_4_portrait",
+      "css_frame": 141,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Dr4.png",
+      "image_index": 109,
+      "image_descriptor": 3674136,
+      "image_payload": 786208,
+      "palette_descriptor": 812288,
+      "palette_payload": 811776,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "d6a0cccae13e5404252636467ddeaea69f035f9a3110753f1c75286b2fd3b6a3",
+      "source_index_sha256": "f304f7cf66e7e1ad5a1f3152b246027c63f6b0286f5eda591acceeb6b19a2be5",
+      "source_palette_sha256": "3f0a685c90772476c5d43f069e6cc98766064b1bfede3e0ca3507c210677b979"
+    },
+    {
+      "asset_id": "animelee_fc_0",
+      "symbol": "animelee_fc_0_portrait",
+      "css_frame": 19,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Fc0.png",
+      "image_index": 19,
+      "image_descriptor": 3671976,
+      "image_payload": 1569600,
+      "palette_descriptor": 1595680,
+      "palette_payload": 1595168,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "c64271b274115c91aae98d4b6ad7c1761aa892bc978b91cedf3743dc6fbf2a55",
+      "source_index_sha256": "8fd454f8c22f462e9814f693f7ec0bf71cadfc1e59ce696923a150f7136e59bc",
+      "source_palette_sha256": "cd90562efd10bdd8295a51b7d7f4b0b8cd7c37c0ff9f3601a25e6213cd343cd0"
+    },
+    {
+      "asset_id": "animelee_fc_1",
+      "symbol": "animelee_fc_1_portrait",
+      "css_frame": 49,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Fc1.png",
+      "image_index": 44,
+      "image_descriptor": 3672576,
+      "image_payload": 2796864,
+      "palette_descriptor": 2822944,
+      "palette_payload": 2822432,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "8295a30f7cb4cb10a80ea569e87fbbf92c738943e4151fda53d3f57986fcbfa7",
+      "source_index_sha256": "991bc5413b776a741c1c16bf00d1193b384f1524815d3ffa3d4788707b398254",
+      "source_palette_sha256": "868e1b99c22e02d1d848ee4626721ddb7b4079b9b4f203e731c710735e4117c8"
+    },
+    {
+      "asset_id": "animelee_fc_2",
+      "symbol": "animelee_fc_2_portrait",
+      "css_frame": 79,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Fc2.png",
+      "image_index": 69,
+      "image_descriptor": 3673176,
+      "image_payload": 942880,
+      "palette_descriptor": 968960,
+      "palette_payload": 968448,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "20641bd294d98a16f1e33448ed11fe13665f67e434f8e717b62fd41dc11c0ad4",
+      "source_index_sha256": "c375c37e8dcec4cf6fafa038af49967b4a726f3e78f216bf1887eff1fe5f2a43",
+      "source_palette_sha256": "bb3fef1a92c8212107ca8e6c4e53a98f67ebd3602745652401f1edfff3032b3d"
+    },
+    {
+      "asset_id": "animelee_fc_3",
+      "symbol": "animelee_fc_3_portrait",
+      "css_frame": 109,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Fc3.png",
+      "image_index": 94,
+      "image_descriptor": 3673776,
+      "image_payload": 1778496,
+      "palette_descriptor": 1804576,
+      "palette_payload": 1804064,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "0bda5f55ab15203511138d7e7e4169804fc30df015ce4040b0171695f4936065",
+      "source_index_sha256": "10369246ee8be2314826222909116cab9797dd16ed76a7002245d7fe639c1a22",
+      "source_palette_sha256": "b041399638a0944fc65567056b5ca734e37facab6a94a43279c82d7d11bd6777"
+    },
+    {
+      "asset_id": "animelee_fe_0",
+      "symbol": "animelee_fe_0_portrait",
+      "css_frame": 22,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Fe0.png",
+      "image_index": 22,
+      "image_descriptor": 3672048,
+      "image_payload": 2222400,
+      "palette_descriptor": 2248480,
+      "palette_payload": 2247968,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "74fbfcffc21cc41f9d696f70f07593c06e21845e7a3e0fcd080824e4a3d58845",
+      "source_index_sha256": "3e281178335887315e741fc951db980a2ad19f7365f39cff9cb091a96c747acb",
+      "source_palette_sha256": "07241c4a6190920bdba3ab9e0fe1e1d49084feefac1734e2b9543488418ba62e"
+    },
+    {
+      "asset_id": "animelee_fe_1",
+      "symbol": "animelee_fe_1_portrait",
+      "css_frame": 52,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Fe1.png",
+      "image_index": 47,
+      "image_descriptor": 3672648,
+      "image_payload": 2901312,
+      "palette_descriptor": 2927392,
+      "palette_payload": 2926880,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "84e9885fe5531b10ace19d6173ee587fddcc5dfb284308793032d877773dcea3",
+      "source_index_sha256": "8f94def8ac1a39b00424069312d2f94c7f76d601e313305b6bb3846eb8299820",
+      "source_palette_sha256": "1814fc4b2d593fd3b5751fe0ef42a6642d8fbde9453b5422116f209853c5f8fd"
+    },
+    {
+      "asset_id": "animelee_fe_2",
+      "symbol": "animelee_fe_2_portrait",
+      "css_frame": 82,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Fe2.png",
+      "image_index": 72,
+      "image_descriptor": 3673248,
+      "image_payload": 1047328,
+      "palette_descriptor": 1073408,
+      "palette_payload": 1072896,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "f05fa864606a71b4c785600eae6c9abdd8b6f92e5208e0d402c7b9a90fd7b7d9",
+      "source_index_sha256": "dede4b790f6c7687736686e855602caee3321d95f35fef6ab40d8c1889f656b7",
+      "source_palette_sha256": "fbbf8c2d9b0f262b5434e748ea4a1f71b896caa741357dfdcb61b5d0b55977e9"
+    },
+    {
+      "asset_id": "animelee_fe_3",
+      "symbol": "animelee_fe_3_portrait",
+      "css_frame": 112,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Fe3.png",
+      "image_index": 97,
+      "image_descriptor": 3673848,
+      "image_payload": 1882944,
+      "palette_descriptor": 1909024,
+      "palette_payload": 1908512,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "2432fb75660744cf37071913dee019cb3caaa498afb3f59e066ff584abe6717c",
+      "source_index_sha256": "91491e0a72cdab242bc52b7b2e05208a815c3df24438d037fb4d062ac7c19ff3",
+      "source_palette_sha256": "5ffaf256926f98bef6a590009d35cd863523d3a97a4fb845fc20e30dc45185d0"
+    },
+    {
+      "asset_id": "animelee_fe_4",
+      "symbol": "animelee_fe_4_portrait",
+      "css_frame": 142,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Fe4.png",
+      "image_index": 117,
+      "image_descriptor": 3674328,
+      "image_payload": 3423552,
+      "palette_descriptor": 3449632,
+      "palette_payload": 3449120,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "d466b667e416888e904fd20655b94037daec20f733a0abe0158f90318f3ab272",
+      "source_index_sha256": "387821f9535396c5acef9fd4565ad3294edd83f28a012c12b792f27a8c94f46d",
+      "source_palette_sha256": "84bef4a3f434c86151c6a0229ec7c98a69b823a59d866182f8b63aa47fec6118"
+    },
+    {
+      "asset_id": "animelee_fx_0",
+      "symbol": "animelee_fx_0_portrait",
+      "css_frame": 2,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Fx0.png",
+      "image_index": 2,
+      "image_descriptor": 3671568,
+      "image_payload": 1595712,
+      "palette_descriptor": 1621792,
+      "palette_payload": 1621280,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "e53be64104372f4df617ffa5a07e680a39f1ba68e18ed0e178cd6b8927dcc02f",
+      "source_index_sha256": "4dedaaa7a9deb37bbb4cb347dd65a8e458602cc7480521278311693e24bb6297",
+      "source_palette_sha256": "7e3b4085ee2b920b6ab364a7ba1136f17d5a7929353dd15a93f5f3c7b65b7349"
+    },
+    {
+      "asset_id": "animelee_fx_1",
+      "symbol": "animelee_fx_1_portrait",
+      "css_frame": 32,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Fx1.png",
+      "image_index": 27,
+      "image_descriptor": 3672168,
+      "image_payload": 2822976,
+      "palette_descriptor": 2849056,
+      "palette_payload": 2848544,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "e96b201040861a6151fdafeef815a2c784ee62c8f8a7dc1de0bd7f6e16688037",
+      "source_index_sha256": "bbe415904bfaf9cc4c0dae4db3c95ff44c1d41834a4519acee66daac6c764213",
+      "source_palette_sha256": "18f3434a9ef2e4ec7f7a345f755cbb2f0bbef3a410cd1bd799502de775003e45"
+    },
+    {
+      "asset_id": "animelee_fx_2",
+      "symbol": "animelee_fx_2_portrait",
+      "css_frame": 62,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Fx2.png",
+      "image_index": 52,
+      "image_descriptor": 3672768,
+      "image_payload": 968992,
+      "palette_descriptor": 995072,
+      "palette_payload": 994560,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "73a5ccc5ac6000f85af45f2a3f3258c407a896a008a7f899d93fc5ec28959e24",
+      "source_index_sha256": "6f7c2bd9d3dbcb00ec3b2ac7db09a8e1e895feb53c51d237ab57cb333f121c1c",
+      "source_palette_sha256": "816c90efe9a9fddd6db365659e98b10d58cc878a89e13d95abb0745c0621a399"
+    },
+    {
+      "asset_id": "animelee_fx_3",
+      "symbol": "animelee_fx_3_portrait",
+      "css_frame": 92,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Fx3.png",
+      "image_index": 77,
+      "image_descriptor": 3673368,
+      "image_payload": 1804608,
+      "palette_descriptor": 1830688,
+      "palette_payload": 1830176,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "44a8d48e444809fc33002c63c126501e83ceefc30c428d7a95db87517743b6b8",
+      "source_index_sha256": "ee72075fbfc496ea768abdbfcd9538b293bc5600b2a83956df73692e308c2691",
+      "source_palette_sha256": "79848a3b9c87d515d194c38320980f2bae66a55f8b53478df2c2664d5c2fe738"
+    },
+    {
+      "asset_id": "animelee_gn_0",
+      "symbol": "animelee_gn_0_portrait",
+      "css_frame": 24,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Gn0.png",
+      "image_index": 24,
+      "image_descriptor": 3672096,
+      "image_payload": 1621824,
+      "palette_descriptor": 1647904,
+      "palette_payload": 1647392,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "94243f04c7e1f585574813b7cc24a960f99570f0c631416cdedbc460c41ad036",
+      "source_index_sha256": "8502c3d15c7f30f276453026fa64ec6ac35b8c33c777f882ad213d08836d733d",
+      "source_palette_sha256": "27f47bb9c1ba4db7df9446b2ac30223837e911db0cfc13b35cffba10beea3a73"
+    },
+    {
+      "asset_id": "animelee_gn_1",
+      "symbol": "animelee_gn_1_portrait",
+      "css_frame": 54,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Gn1.png",
+      "image_index": 49,
+      "image_descriptor": 3672696,
+      "image_payload": 2849088,
+      "palette_descriptor": 2875168,
+      "palette_payload": 2874656,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "d9a77ef749c962184bef950b80a9c3d7e9e2b53943977082930a88909170a8ab",
+      "source_index_sha256": "f96e00f84fc670956e602d525a457c15f8386cf313ddf753296268ad3720d036",
+      "source_palette_sha256": "e425e601058d3ff56ec81764fb090b76fd10db0718dc4950578e8ff82d266f51"
+    },
+    {
+      "asset_id": "animelee_gn_2",
+      "symbol": "animelee_gn_2_portrait",
+      "css_frame": 84,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Gn2.png",
+      "image_index": 74,
+      "image_descriptor": 3673296,
+      "image_payload": 995104,
+      "palette_descriptor": 1021184,
+      "palette_payload": 1020672,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "5f7ed2f8f61fd6557757bb84b9d53678e8ccf41d4fcdb7c500599fa223e5fe44",
+      "source_index_sha256": "3be164df911cc7a03be5f5083fa98d4436a7c7e12a8d71cf0ee4fa50dd23299d",
+      "source_palette_sha256": "3123c3039da027641c0c1d7c44dab59e4aa3cd43b5ab79ddba323e7891e64d81"
+    },
+    {
+      "asset_id": "animelee_gn_3",
+      "symbol": "animelee_gn_3_portrait",
+      "css_frame": 114,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Gn3.png",
+      "image_index": 99,
+      "image_descriptor": 3673896,
+      "image_payload": 1830720,
+      "palette_descriptor": 1856800,
+      "palette_payload": 1856288,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "c19c06b24e1f282d4caf1de3817311f8e7e423804ebe97fee61924d2456eaf42",
+      "source_index_sha256": "be47388bcce8eb0b82de6e587e5dca44d4ce54610d45b1e94a4b99b9765c5c15",
+      "source_palette_sha256": "386193552072759a9c172cbde000628c98f3e038562c80c19c7b75293bacdb14"
+    },
+    {
+      "asset_id": "animelee_gn_4",
+      "symbol": "animelee_gn_4_portrait",
+      "css_frame": 144,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Gn4.png",
+      "image_index": 116,
+      "image_descriptor": 3674304,
+      "image_payload": 2457408,
+      "palette_descriptor": 2483488,
+      "palette_payload": 2482976,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "8f5dfb796bd259a8af6148a44af060b60678c044f6e676bc4b3449ad39ec90f7",
+      "source_index_sha256": "a666be1ade43716a9a5fdcd15899831416546b9aed8c2c07bcdc7b9b51736f50",
+      "source_palette_sha256": "3e569cb6045ff64bba8f8c38a9b29659ee3d1526cf00716cdea5433a939f3309"
+    },
+    {
+      "asset_id": "animelee_kb_0",
+      "symbol": "animelee_kb_0_portrait",
+      "css_frame": 4,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Kb0.png",
+      "image_index": 4,
+      "image_descriptor": 3671616,
+      "image_payload": 2274624,
+      "palette_descriptor": 2300704,
+      "palette_payload": 2300192,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "05ec5a9087f8c1309c66ad53010798ba1e09fcf72c7e0851d5eacbcbbf94ba5d",
+      "source_index_sha256": "d2feced3d2968ed4cc2477b617af556b0f83c152000604aec07729129ff0f267",
+      "source_palette_sha256": "a3063aeec20edfeba467f9b504831256de9dc1bf81a68b9f6de97dabceca23c0"
+    },
+    {
+      "asset_id": "animelee_kb_1",
+      "symbol": "animelee_kb_1_portrait",
+      "css_frame": 34,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Kb1.png",
+      "image_index": 29,
+      "image_descriptor": 3672216,
+      "image_payload": 3449664,
+      "palette_descriptor": 3475744,
+      "palette_payload": 3475232,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "86558303829da1f96c80e93c50935b42affb88e6b2ac209a6a98b9e7f114ea0a",
+      "source_index_sha256": "23e3c1fc938e3445efbe005eaf244db7ba6713e9dcc64397c68056df64902224",
+      "source_palette_sha256": "a7cdc2d3d92013ae784a50e16be442a04fd8728bce19696859875bbd98404635"
+    },
+    {
+      "asset_id": "animelee_kb_2",
+      "symbol": "animelee_kb_2_portrait",
+      "css_frame": 64,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Kb2.png",
+      "image_index": 54,
+      "image_descriptor": 3672816,
+      "image_payload": 1073440,
+      "palette_descriptor": 1099520,
+      "palette_payload": 1099008,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "47535ed8fffbde84ad6c36dc68c82a0efe3362a153aa3628edbcf69a74c151bf",
+      "source_index_sha256": "2f4ff75610ac8a77b65666690b9bbd4bad997a7eeeeb04caffae985451613dba",
+      "source_palette_sha256": "d2997a28bc164b9bb0ebc158a127d2db07601e321e9582690fd635b2d9b771f5"
+    },
+    {
+      "asset_id": "animelee_kb_3",
+      "symbol": "animelee_kb_3_portrait",
+      "css_frame": 94,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Kb3.png",
+      "image_index": 79,
+      "image_descriptor": 3673416,
+      "image_payload": 2927424,
+      "palette_descriptor": 2953504,
+      "palette_payload": 2952992,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "acbf29fe8b8204108f6b2b65c439f93815a237f264b49007549a613269920d1f",
+      "source_index_sha256": "5582cc635f28b054081dc18db413f88b34e76d3a38ba05c24fd2d3b42f89e31f",
+      "source_palette_sha256": "a3d29cf2e30a2b4788bc9c7950f94649563a5a09ef5ab64a49dc9beda286e01d"
+    },
+    {
+      "asset_id": "animelee_kb_4",
+      "symbol": "animelee_kb_4_portrait",
+      "css_frame": 124,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Kb4.png",
+      "image_index": 102,
+      "image_descriptor": 3673968,
+      "image_payload": 1909056,
+      "palette_descriptor": 1935136,
+      "palette_payload": 1934624,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "f4d7e523404009bd62182180e953b53f23526a9f6e27f5075a40f26a52bc96cf",
+      "source_index_sha256": "820e867a22d5412494cece8eb173b82421e8b5cdfc9c97b9a3038e540000f062",
+      "source_palette_sha256": "c19884888b6352e1819eff200904509b06bed2deed42d9f5e3997ad543bdd151"
+    },
+    {
+      "asset_id": "animelee_kb_5",
+      "symbol": "animelee_kb_5_portrait",
+      "css_frame": 154,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Kb5.png",
+      "image_index": 111,
+      "image_descriptor": 3674184,
+      "image_payload": 3292992,
+      "palette_descriptor": 3319072,
+      "palette_payload": 3318560,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "e3d7739f5bc8f024f6b26f932731be9b9e14716af9a6f9ad4f4a04eccabdcbf8",
+      "source_index_sha256": "d94ac77a9e1c73035c875be41a1c9d9786a00559b5c3b27047640ab6ff804d89",
+      "source_palette_sha256": "b79983fc0653b88f9111f38c12f3fddcf269042969efaadd288848b9aac33b3b"
+    },
+    {
+      "asset_id": "animelee_kp_0",
+      "symbol": "animelee_kp_0_portrait",
+      "css_frame": 5,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Kp0.png",
+      "image_index": 5,
+      "image_descriptor": 3671640,
+      "image_payload": 2300736,
+      "palette_descriptor": 2326816,
+      "palette_payload": 2326304,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "a7913e30248f59892f3e29b0102323753a6871ad2a798548de0469a89c90434d",
+      "source_index_sha256": "e205fc09e6cef40d44b2569a6cd835abd6d9b9b07c158d2f3032b32121db1396",
+      "source_palette_sha256": "69ae31ba7bf54a013f06d58426351f18422784762e3f6e34564ec89892bf9b6c"
+    },
+    {
+      "asset_id": "animelee_kp_1",
+      "symbol": "animelee_kp_1_portrait",
+      "css_frame": 35,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Kp1.png",
+      "image_index": 30,
+      "image_descriptor": 3672240,
+      "image_payload": 2953536,
+      "palette_descriptor": 2979616,
+      "palette_payload": 2979104,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "549930b7bca035b1d9bd048b22e51bd376ae3245bfdfa63bfa921c8ed558be29",
+      "source_index_sha256": "8641a66ac8063fa689ed53b3bb039234966969ee23b6f0615a54ba8450cb96b0",
+      "source_palette_sha256": "6db4a12e3b0115c81107de5e4b85f710e280986275ae7350f3fe5c41431d46ab"
+    },
+    {
+      "asset_id": "animelee_kp_2",
+      "symbol": "animelee_kp_2_portrait",
+      "css_frame": 65,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Kp2.png",
+      "image_index": 55,
+      "image_descriptor": 3672840,
+      "image_payload": 1099552,
+      "palette_descriptor": 1125632,
+      "palette_payload": 1125120,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "9f5ca5352c210088228db39214977839827fb4e12da1bd4be62ccb2a4daab37c",
+      "source_index_sha256": "5b6931e8757092aeaf92c40975c8b86271642b7b0ae13d1baf7da8a250a4d27a",
+      "source_palette_sha256": "8bd3f0f70d207d66d22a16f721bc62e9eb3a71695e6e59ef971bf0a56654ecdc"
+    },
+    {
+      "asset_id": "animelee_kp_3",
+      "symbol": "animelee_kp_3_portrait",
+      "css_frame": 95,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Kp3.png",
+      "image_index": 80,
+      "image_descriptor": 3673440,
+      "image_payload": 603424,
+      "palette_descriptor": 629504,
+      "palette_payload": 628992,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "a483b03a9453e442f106dd76583490a35e405d917c27ffef62bf1df3616267c3",
+      "source_index_sha256": "36f930064828ab38490334b962fdf0d0c475aebc86c61ab2dd182bc534314fc5",
+      "source_palette_sha256": "6a13de10a13a84f8080f48580b358eafd23538eae21e7f3fb6d681dfe798b857"
+    },
+    {
+      "asset_id": "animelee_lg_0",
+      "symbol": "animelee_lg_0_portrait",
+      "css_frame": 7,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Lg0.png",
+      "image_index": 7,
+      "image_descriptor": 3671688,
+      "image_payload": 2352960,
+      "palette_descriptor": 2379040,
+      "palette_payload": 2378528,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "884dfb0c3942c1604e6d47e01850f36a801dbc79c99c4591298e778905491a3d",
+      "source_index_sha256": "6def52344f4e29daebc642ec40fee7ec0cc2b3ea34288e74cb44bd5c16de6b21",
+      "source_palette_sha256": "c44dc95a1bb4735f614df43342184bfbf2dff395b7544b1595cc37b57abcb608"
+    },
+    {
+      "asset_id": "animelee_lg_1",
+      "symbol": "animelee_lg_1_portrait",
+      "css_frame": 37,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Lg1.png",
+      "image_index": 32,
+      "image_descriptor": 3672288,
+      "image_payload": 3345216,
+      "palette_descriptor": 3371296,
+      "palette_payload": 3370784,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "8511d51edd5c6dda5e98b98225ee408f4d931041d97ffdc6e39ea73f8d8da4a7",
+      "source_index_sha256": "406ccaeca834f7454884323cac7fdf74d5c8a30e35a9e1bf6dd8e5da672894e0",
+      "source_palette_sha256": "ee4062aa1f2858ba2a5f1984211e19eddc82d7e18e2180a5419738ad6073f770"
+    },
+    {
+      "asset_id": "animelee_lg_2",
+      "symbol": "animelee_lg_2_portrait",
+      "css_frame": 67,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Lg2.png",
+      "image_index": 57,
+      "image_descriptor": 3672888,
+      "image_payload": 1151776,
+      "palette_descriptor": 1177856,
+      "palette_payload": 1177344,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "d0da6e49930679edf48c775f0e68d8eff120c134ebb69b5fce98c2686f2fc9e8",
+      "source_index_sha256": "ca7e9265c1260ea3cde06eda65ba51905248eb6bfc7ea2a2d8aec06aadbdcac7",
+      "source_palette_sha256": "d9ad4468e4e3312a3874dd9401e4675e9cb57d1292066d7b0f7333e3eb1336ed"
+    },
+    {
+      "asset_id": "animelee_lg_3",
+      "symbol": "animelee_lg_3_portrait",
+      "css_frame": 97,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Lg3.png",
+      "image_index": 82,
+      "image_descriptor": 3673488,
+      "image_payload": 3005760,
+      "palette_descriptor": 3031840,
+      "palette_payload": 3031328,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "c50f55b60e831cb7e4e3417a884e9d76224ec3697aabdf5950fce1385b6eba57",
+      "source_index_sha256": "c6e8443be33d539229e3231681b6ffdd1027ac167db2ad856b069cf39be4d413",
+      "source_palette_sha256": "177d7e2a733a3d2bfe372265beaaac2118d0d846af6d67947dd5c26eebe144d0"
+    },
+    {
+      "asset_id": "animelee_lk_0",
+      "symbol": "animelee_lk_0_portrait",
+      "css_frame": 6,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Lk0.png",
+      "image_index": 6,
+      "image_descriptor": 3671664,
+      "image_payload": 2326848,
+      "palette_descriptor": 2352928,
+      "palette_payload": 2352416,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "4f1803b8abb9d0b9180d4dab9b9337c47af613c6a0f54595cf836a44df1c28dd",
+      "source_index_sha256": "f38892537ebcd45dbfcff6c48c2b8a6f0f7551818fcba3229e1dedfdd44d8133",
+      "source_palette_sha256": "ace26597cdf8a195ffa401d99bb5d077ecac2e1cd4c2c4b73f82bac6b30cf057"
+    },
+    {
+      "asset_id": "animelee_lk_1",
+      "symbol": "animelee_lk_1_portrait",
+      "css_frame": 36,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Lk1.png",
+      "image_index": 31,
+      "image_descriptor": 3672264,
+      "image_payload": 2979648,
+      "palette_descriptor": 3005728,
+      "palette_payload": 3005216,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "d921f6ff7a0d01ab1a6d6338ceacd912df52110adb0c7c78c7a254108397e34b",
+      "source_index_sha256": "ca400e429258a8c51b733104e4e2262538b0f7e11af49b4d2792c02cec820517",
+      "source_palette_sha256": "a312974c78633829b34fa4fdc097977182286b6bdabb4fbc3344e22a768802c6"
+    },
+    {
+      "asset_id": "animelee_lk_2",
+      "symbol": "animelee_lk_2_portrait",
+      "css_frame": 66,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Lk2.png",
+      "image_index": 56,
+      "image_descriptor": 3672864,
+      "image_payload": 1125664,
+      "palette_descriptor": 1151744,
+      "palette_payload": 1151232,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "f2ed45e68e622940ee8d24e5d4f3b4fd498e29afe8bcfb22d27ddab1904f3d0e",
+      "source_index_sha256": "f95c6145418b96dcdd4f15bd46778eb40cbeac7bbdee42126402286add13df66",
+      "source_palette_sha256": "5f5f51e347d91ff2aec907cfe466c1e2f2241e16353c807d6964e2e01aa4d2be"
+    },
+    {
+      "asset_id": "animelee_lk_3",
+      "symbol": "animelee_lk_3_portrait",
+      "css_frame": 96,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Lk3.png",
+      "image_index": 81,
+      "image_descriptor": 3673464,
+      "image_payload": 629536,
+      "palette_descriptor": 655616,
+      "palette_payload": 655104,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "07f709d019a494da1df137ac79b6b745b7cd00c493a8a92d3287934c3a987345",
+      "source_index_sha256": "eff94ca2c3026d9121292289f5c3c15320edd5b26430ce2bc5ea1d05a1d397f0",
+      "source_palette_sha256": "d4d87489a0d992adb8c59e3b8e7451db091335adafeb6cf46d3f7aabf03d10f1"
+    },
+    {
+      "asset_id": "animelee_lk_4",
+      "symbol": "animelee_lk_4_portrait",
+      "css_frame": 126,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Lk4.png",
+      "image_index": 103,
+      "image_descriptor": 3673992,
+      "image_payload": 3319104,
+      "palette_descriptor": 3345184,
+      "palette_payload": 3344672,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "0072e7471479f0e1c4f59d91d38dfd5b490ad696c2a93b795ac0fe8256d88b3b",
+      "source_index_sha256": "5eadb4959151dee778e17016ea9ad04f5bdfee777d4d50d7c176aa994556f886",
+      "source_palette_sha256": "c8552ac32e5d138713859a5211f79b676960f56bdcf83c78667f9c14966f62bc"
+    },
+    {
+      "asset_id": "animelee_mr_0",
+      "symbol": "animelee_mr_0_portrait",
+      "css_frame": 8,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Mr0.png",
+      "image_index": 8,
+      "image_descriptor": 3671712,
+      "image_payload": 2379072,
+      "palette_descriptor": 2405152,
+      "palette_payload": 2404640,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "d3571737e6e682893065c5e6c29de64d8051eec7c9437db7e6ff832086b5a9bb",
+      "source_index_sha256": "35b6931805f92ed5892e48ea75388e90d4accf81f6c73c640a58a4c38e512104",
+      "source_palette_sha256": "40892f80ccde4a85d74f59b401eab488fe344f0a5eaaa3aac49d8664e381ff61"
+    },
+    {
+      "asset_id": "animelee_mr_1",
+      "symbol": "animelee_mr_1_portrait",
+      "css_frame": 38,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Mr1.png",
+      "image_index": 33,
+      "image_descriptor": 3672312,
+      "image_payload": 3475776,
+      "palette_descriptor": 3501856,
+      "palette_payload": 3501344,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "daf2467fc74274b6e3ce4d8ad72eb2d5558e6baad514f1ca377cf0956f5d0070",
+      "source_index_sha256": "46c78c4de1b07bdf3449dd5576f733a6ca5b45f289e7df00ea7000765a3580f5",
+      "source_palette_sha256": "5842302a78c80f4a30bf2290dccc97b13e68eada4a82858ede97252ecbf4bb23"
+    },
+    {
+      "asset_id": "animelee_mr_2",
+      "symbol": "animelee_mr_2_portrait",
+      "css_frame": 68,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Mr2.png",
+      "image_index": 58,
+      "image_descriptor": 3672912,
+      "image_payload": 655648,
+      "palette_descriptor": 681728,
+      "palette_payload": 681216,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "105a95235e8b25b6ba559f2a6122033a19f99caa95f82db3e13ddbb1d9b39002",
+      "source_index_sha256": "09eabe712bdddf302ccce809ab54e6e4a93911e475d77db2060852b81c588409",
+      "source_palette_sha256": "6c48d844c09de8fcf5b9f163513a0ddd0e1e3d92c37d6d66c17690ad07a9f92c"
+    },
+    {
+      "asset_id": "animelee_mr_3",
+      "symbol": "animelee_mr_3_portrait",
+      "css_frame": 98,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Mr3.png",
+      "image_index": 83,
+      "image_descriptor": 3673512,
+      "image_payload": 1177888,
+      "palette_descriptor": 1203968,
+      "palette_payload": 1203456,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "101cc90a6ab390813efdd78ecb9a079de4aa196f703b155b6ec274e6460017b8",
+      "source_index_sha256": "ed99e90eee683e208699839ea75436e31cd788022b44bb76bebaaebd676164d8",
+      "source_palette_sha256": "070abd4ac433d2e06764418d50856b12eb571fbe589fdce33a8d9e6385894d73"
+    },
+    {
+      "asset_id": "animelee_mr_4",
+      "symbol": "animelee_mr_4_portrait",
+      "css_frame": 128,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Mr4.png",
+      "image_index": 104,
+      "image_descriptor": 3674016,
+      "image_payload": 1935168,
+      "palette_descriptor": 1961248,
+      "palette_payload": 1960736,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "22d715908725501931825e315fb5042d5c42b753edf3a9650966afe46462f445",
+      "source_index_sha256": "9def5b361ab2eadbc864c3bae714b422fc38fe62001af3569eda47152d50aa31",
+      "source_palette_sha256": "c62daf7666863ba48be1028e19e53eba05d12e3270d2d21f173a9f2ea7bc317c"
+    },
+    {
+      "asset_id": "animelee_ms_0",
+      "symbol": "animelee_ms_0_portrait",
+      "css_frame": 9,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Ms0.png",
+      "image_index": 9,
+      "image_descriptor": 3671736,
+      "image_payload": 1543488,
+      "palette_descriptor": 1569568,
+      "palette_payload": 1569056,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "0399e6e380915f503a2d3a371273c8da720f65bbfa41685290d07a024098ed87",
+      "source_index_sha256": "d28cf58f8d2634831eba6351114003155afc0b93e8140dd228e75b1b35dfc48c",
+      "source_palette_sha256": "0648311eeab19c352b75d2f0dd565861346e30fa4fa09a408235fc6c34cfa5ff"
+    },
+    {
+      "asset_id": "animelee_ms_1",
+      "symbol": "animelee_ms_1_portrait",
+      "css_frame": 39,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Ms1.png",
+      "image_index": 34,
+      "image_descriptor": 3672336,
+      "image_payload": 2770752,
+      "palette_descriptor": 2796832,
+      "palette_payload": 2796320,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "4a4d085ffa12bd220981258fc7002fda873ae310a35f3dc2f617d65f3197ff01",
+      "source_index_sha256": "234020ba6ecf0ac5dd22242e8053e02fe651199b6cc92042079e2bef4c2cd1c0",
+      "source_palette_sha256": "0aaab414ecc664db69a0d35c3580adcdf6f4e2acde267d1a966c89a52a9538bd"
+    },
+    {
+      "asset_id": "animelee_ms_2",
+      "symbol": "animelee_ms_2_portrait",
+      "css_frame": 69,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Ms2.png",
+      "image_index": 59,
+      "image_descriptor": 3672936,
+      "image_payload": 1752384,
+      "palette_descriptor": 1778464,
+      "palette_payload": 1777952,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "b5a47dc4ad8ce61945056ae7cb73d6999e3796ea4c07417fbbe7ce810f539a4c",
+      "source_index_sha256": "1041e0d293d98f3d1dc921bec4c04d9388d7e05c4cfc12bf88da79bcb8506d1e",
+      "source_palette_sha256": "1efa79775d653560af9e3d20512bd5fd4bd430cc88fbbbedddb6a6c5db345c4e"
+    },
+    {
+      "asset_id": "animelee_ms_3",
+      "symbol": "animelee_ms_3_portrait",
+      "css_frame": 99,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Ms3.png",
+      "image_index": 84,
+      "image_descriptor": 3673536,
+      "image_payload": 577312,
+      "palette_descriptor": 603392,
+      "palette_payload": 602880,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "0a020651a1637e82ee5b41dbc55d2df507841fea3eca5c1d57e3de6843b7b957",
+      "source_index_sha256": "0696b53cbf746c10d95f31ce730a30fc15e2ed8571cbe09821797d017c1616a3",
+      "source_palette_sha256": "2cca80e766d1afacd28f7b47abb259301c6fe84832200daad57891b171f4ef66"
+    },
+    {
+      "asset_id": "animelee_ms_4",
+      "symbol": "animelee_ms_4_portrait",
+      "css_frame": 129,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Ms4.png",
+      "image_index": 114,
+      "image_descriptor": 3674256,
+      "image_payload": 3266880,
+      "palette_descriptor": 3292960,
+      "palette_payload": 3292448,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "bb8b52e577a6f25e921cf1e122dabbc27df2bb0ac05f03d767a00999cb4d9ec1",
+      "source_index_sha256": "907c5d2b7e21912d94bb1c2679e82e76c4509131522e66f5f0f237466f57499f",
+      "source_palette_sha256": "3f16c0769e5e3c4e2d2405d54ed4522c07f5f5f24046dd0aff7003c564a1d3e0"
+    },
+    {
+      "asset_id": "animelee_mt_0",
+      "symbol": "animelee_mt_0_portrait",
+      "css_frame": 10,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Mt0.png",
+      "image_index": 10,
+      "image_descriptor": 3671760,
+      "image_payload": 2405184,
+      "palette_descriptor": 2431264,
+      "palette_payload": 2430752,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "d969cd6bb56a17719a86faedb77e7939f3a0918176efbbd878587a6039fb3c50",
+      "source_index_sha256": "c9dc3ad68205708d2f7562ebe93e9f5e56482d37de3d63909a24bd2b9aa372ce",
+      "source_palette_sha256": "a85bb9c8de5fba2681aa49a7c5ef52ce60ffcd9cc3ad4771be2ee3ddcdfc5bcd"
+    },
+    {
+      "asset_id": "animelee_mt_1",
+      "symbol": "animelee_mt_1_portrait",
+      "css_frame": 40,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Mt1.png",
+      "image_index": 35,
+      "image_descriptor": 3672360,
+      "image_payload": 3031872,
+      "palette_descriptor": 3057952,
+      "palette_payload": 3057440,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "f95b90487c7add4f88ec2919017c50342638110bcf99b292a5d94bdb854a2bd1",
+      "source_index_sha256": "f9b4740c534aab67a96a34e80c25f48e454860cd6f0418e0506f2240339c115d",
+      "source_palette_sha256": "18cad3021c9bd8dd7ea8ee229b65e05aac90465c9a6af5fccfcfcc204dfd2cbd"
+    },
+    {
+      "asset_id": "animelee_mt_2",
+      "symbol": "animelee_mt_2_portrait",
+      "css_frame": 70,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Mt2.png",
+      "image_index": 60,
+      "image_descriptor": 3672960,
+      "image_payload": 1204000,
+      "palette_descriptor": 1230080,
+      "palette_payload": 1229568,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "6a631a2585b872fe13e1f3925186d2748d82bf882fcb6b8afa0f12cd35318156",
+      "source_index_sha256": "e3a2d7e05201a1855f3f92554d90dd095eaede44aa81b1cac9c56d7932652dd8",
+      "source_palette_sha256": "51fe3cd48c1a2c792fdc5cf6e1c0e235e7a0e6fa82c8e6dcd2222557caa7d36d"
+    },
+    {
+      "asset_id": "animelee_mt_3",
+      "symbol": "animelee_mt_3_portrait",
+      "css_frame": 100,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Mt3.png",
+      "image_index": 85,
+      "image_descriptor": 3673560,
+      "image_payload": 1961280,
+      "palette_descriptor": 1987360,
+      "palette_payload": 1986848,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "2ea944b425a0bf3aad831a4829ada90f9add42c796532eb4f51768fb025cc469",
+      "source_index_sha256": "8b42f0d1f155e2f5cc91074be5134740e72261166b8fe5ff1ed867eb43483393",
+      "source_palette_sha256": "47148fd6b773ffc5e83e04a4b35688939a893c36d2d06991c9cd0a67529062db"
+    },
+    {
+      "asset_id": "animelee_nn_0",
+      "symbol": "animelee_nn_0_portrait",
+      "css_frame": 14,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Nn0.png",
+      "image_index": 14,
+      "image_descriptor": 3671856,
+      "image_payload": 2196288,
+      "palette_descriptor": 2222368,
+      "palette_payload": 2221856,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "39569f1841ff8acb352a65d6a75a882a3197a99d1d1d8d142181f178d91df01a",
+      "source_index_sha256": "1a02771a10acdd25e0ec367f0bc84a5041dd896954f3da5627933d9c4d843663",
+      "source_palette_sha256": "12667f17f3bcdc3abdc54d9d3228ec2987d295663c3850da3882c7228ef384d8"
+    },
+    {
+      "asset_id": "animelee_nn_1",
+      "symbol": "animelee_nn_1_portrait",
+      "css_frame": 44,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Nn1.png",
+      "image_index": 39,
+      "image_descriptor": 3672456,
+      "image_payload": 1856832,
+      "palette_descriptor": 1882912,
+      "palette_payload": 1882400,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "d83b0893f15c4bd27973262299b2622584142ad92fabc682551dd4a333c2f69f",
+      "source_index_sha256": "de00b079ee92bb3dfbaf553247396d292f3dc364c7577a2583fd175128f2d1f7",
+      "source_palette_sha256": "07c17d82ffe2fa8a247f841464c8dfcc19aa5184165e586d616014a524d7d7c0"
+    },
+    {
+      "asset_id": "animelee_nn_2",
+      "symbol": "animelee_nn_2_portrait",
+      "css_frame": 74,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Nn2.png",
+      "image_index": 64,
+      "image_descriptor": 3673056,
+      "image_payload": 1021216,
+      "palette_descriptor": 1047296,
+      "palette_payload": 1046784,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "860c4d8dea6c6f9adc4d43a1da05c108011b4fd24abae0c92827fa85bf5f2eae",
+      "source_index_sha256": "26335c6f634260ecde87034f4bc995e737ed2a2b227849a775bb4501bf3695cc",
+      "source_palette_sha256": "e7b1a69eb63a1be513f638293994a9e6c079e9b6096c62654dfe1c5d57bb5a6e"
+    },
+    {
+      "asset_id": "animelee_nn_3",
+      "symbol": "animelee_nn_3_portrait",
+      "css_frame": 104,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Nn3.png",
+      "image_index": 89,
+      "image_descriptor": 3673656,
+      "image_payload": 2875200,
+      "palette_descriptor": 2901280,
+      "palette_payload": 2900768,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "441ef9fbeed740568140f1f6fb05f696208dbead505e27fe18d2e226713874c3",
+      "source_index_sha256": "097a4120e7e72cac4e9efe5550f13251638c97919939654ba86c71a60a7f2bb3",
+      "source_palette_sha256": "b55f488bf0a0a6218759e67e08e6eb66fe5ad7ce23555976cda87855ae7c8038"
+    },
+    {
+      "asset_id": "animelee_ns_0",
+      "symbol": "animelee_ns_0_portrait",
+      "css_frame": 11,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Ns0.png",
+      "image_index": 11,
+      "image_descriptor": 3671784,
+      "image_payload": 2431296,
+      "palette_descriptor": 2457376,
+      "palette_payload": 2456864,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "03102bf4469371bd9c65d45a1ad6a8e20ea1b94b725df7d63d2a05fdadd90dd4",
+      "source_index_sha256": "dfb5eab686d5b6c319164fd572d756b7f80bbad370e12040074b6a6bfbd10001",
+      "source_palette_sha256": "03310d3eb63c8a1beceea1b87dc565e32b2a989e68a87e8b87770fa6243a87d5"
+    },
+    {
+      "asset_id": "animelee_ns_1",
+      "symbol": "animelee_ns_1_portrait",
+      "css_frame": 41,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Ns1.png",
+      "image_index": 36,
+      "image_descriptor": 3672384,
+      "image_payload": 3501888,
+      "palette_descriptor": 3527968,
+      "palette_payload": 3527456,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "c5873212ff1e6902373dea8f25ac7c83a80667c2260b99be0e08ff7f430acc35",
+      "source_index_sha256": "73ccfef9f94baf1a92530aa468316aa7e0ce8491b4a02771f230658afe67b62f",
+      "source_palette_sha256": "a40c0e4187a2aa9c4e31b60b7a75f45362ed1aaea4fc8931ec4b3617dd6b50bc"
+    },
+    {
+      "asset_id": "animelee_ns_2",
+      "symbol": "animelee_ns_2_portrait",
+      "css_frame": 71,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Ns2.png",
+      "image_index": 61,
+      "image_descriptor": 3672984,
+      "image_payload": 1230112,
+      "palette_descriptor": 1256192,
+      "palette_payload": 1255680,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "267e95cc1dd2a5c597983e6ee92e848adf93597c954da88e2837403737fdbb52",
+      "source_index_sha256": "c978f479218f74030fce60ae42a10e12fdbc9a341e3ec6c706f08cb658f73acc",
+      "source_palette_sha256": "1bcd0a91e6f1ec8fb8d8bbe521a156de299819db64c5e0da69d2bf7c4145dad0"
+    },
+    {
+      "asset_id": "animelee_ns_3",
+      "symbol": "animelee_ns_3_portrait",
+      "css_frame": 101,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Ns3.png",
+      "image_index": 86,
+      "image_descriptor": 3673584,
+      "image_payload": 1987392,
+      "palette_descriptor": 2013472,
+      "palette_payload": 2012960,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "ceb1944dc8ec5aa4d1b764e625f2c4bde98c8fa40922e28a986e963ce1aaae27",
+      "source_index_sha256": "8961f6f91470c8bd559e1e4446598f2b3769724a8bd7bf5a6e24d69338783a40",
+      "source_palette_sha256": "35fb0d2a607ad0118cc456b1b428e9fa0ed6e41e0c3e5e805ff4ee63c0376643"
+    },
+    {
+      "asset_id": "animelee_pc_0",
+      "symbol": "animelee_pc_0_portrait",
+      "css_frame": 23,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Pc0.png",
+      "image_index": 23,
+      "image_descriptor": 3672072,
+      "image_payload": 2509632,
+      "palette_descriptor": 2535712,
+      "palette_payload": 2535200,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "f8b705bcef9b05c6f95298561e746a53a3aa08a8e623c6fd3ddffc1da291b567",
+      "source_index_sha256": "faab0875747887f096a4a22c4b4a9c52536a443c11cf706f374c8e12061b37b9",
+      "source_palette_sha256": "5486c4f2d04b564dab93aed9a225709928909cabcb8520a75cb68cd25037ca7a"
+    },
+    {
+      "asset_id": "animelee_pc_1",
+      "symbol": "animelee_pc_1_portrait",
+      "css_frame": 53,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Pc1.png",
+      "image_index": 48,
+      "image_descriptor": 3672672,
+      "image_payload": 3057984,
+      "palette_descriptor": 3084064,
+      "palette_payload": 3083552,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "738b20275f300b00422d23096ea570434311708bf50c0cc8434221e4ab9172b4",
+      "source_index_sha256": "b034ab8ac94e291d549147705b834987448f99012c7b786bb28962368c36465d",
+      "source_palette_sha256": "d9cc5575eb182032cb84c20bdcfdd7324ec5cf0cc1588172dca67de08b928c2b"
+    },
+    {
+      "asset_id": "animelee_pc_2",
+      "symbol": "animelee_pc_2_portrait",
+      "css_frame": 83,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Pc2.png",
+      "image_index": 73,
+      "image_descriptor": 3673272,
+      "image_payload": 1282336,
+      "palette_descriptor": 1308416,
+      "palette_payload": 1307904,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "c7dfbf61faf263496dd6d2051156ac816b4822a9c6a9a9b4e8dd95d77f6634bb",
+      "source_index_sha256": "ebb3a4dcdb281884996bce9e876f594b0d44d52dc876842824e903e2cb746189",
+      "source_palette_sha256": "5056221f5c2e5a96863f09e59cea8a73520696c878f934726af377c4b35248f6"
+    },
+    {
+      "asset_id": "animelee_pc_3",
+      "symbol": "animelee_pc_3_portrait",
+      "css_frame": 113,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Pc3.png",
+      "image_index": 98,
+      "image_descriptor": 3673872,
+      "image_payload": 2039616,
+      "palette_descriptor": 2065696,
+      "palette_payload": 2065184,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "63fa083f8e934f57ac7d799bf15078b07823df8132ddcd90c8c92ac1e7592595",
+      "source_index_sha256": "3d84b7f96b9047ee3762234dc9487cf8eb6d5773b7801246ade70cabefbd4850",
+      "source_palette_sha256": "6a0fd4867683066327358fbc2985d9c79d985db08084b6b32692e6b630cdc505"
+    },
+    {
+      "asset_id": "animelee_pe_0",
+      "symbol": "animelee_pe_0_portrait",
+      "css_frame": 12,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Pe0.png",
+      "image_index": 12,
+      "image_descriptor": 3671808,
+      "image_payload": 2483520,
+      "palette_descriptor": 2509600,
+      "palette_payload": 2509088,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "50dd5835924932d11feed802765bc00827775b1a8d4ba16db5f5942d31d275b0",
+      "source_index_sha256": "1c84eec4d0c103aae90c284802cd4a192831e8d2a1ff427cbbf35f85bd6d5ed1",
+      "source_palette_sha256": "5ff52518948650c512a170c85b22daea108d9b36e719e03a1ec4c3c1bb5424ad"
+    },
+    {
+      "asset_id": "animelee_pe_1",
+      "symbol": "animelee_pe_1_portrait",
+      "css_frame": 42,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Pe1.png",
+      "image_index": 37,
+      "image_descriptor": 3672408,
+      "image_payload": 1465152,
+      "palette_descriptor": 1491232,
+      "palette_payload": 1490720,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "ae547a2568cf047bfa6ecea38fe9cacfac9bc144a66108e100c55593479608b8",
+      "source_index_sha256": "24be333dde1f6c9009ebccc9b321d3321a6a468a2e70a40644b394439f45c632",
+      "source_palette_sha256": "5518a0deb868b14346a8d2605f3dd80a253917e5afd6d6febad8b27a8e08a565"
+    },
+    {
+      "asset_id": "animelee_pe_2",
+      "symbol": "animelee_pe_2_portrait",
+      "css_frame": 72,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Pe2.png",
+      "image_index": 62,
+      "image_descriptor": 3673008,
+      "image_payload": 3371328,
+      "palette_descriptor": 3397408,
+      "palette_payload": 3396896,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "c9181e7cd5796247cf4821228eb37de5e39b0ad0b895fbf385c4ad529f628e68",
+      "source_index_sha256": "afecd621d67dbc36675a19999a402ac844313375482ffeb352971c5ede58c815",
+      "source_palette_sha256": "00bcc1d3c014185a9329ca263dea895cc5e12c970a3403bc8c9ff55751516811"
+    },
+    {
+      "asset_id": "animelee_pe_3",
+      "symbol": "animelee_pe_3_portrait",
+      "css_frame": 102,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Pe3.png",
+      "image_index": 87,
+      "image_descriptor": 3673608,
+      "image_payload": 1256224,
+      "palette_descriptor": 1282304,
+      "palette_payload": 1281792,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "c64d5418e58c7e22146b55a10a241c5fc34f8c8dabc9aaa040d5b2b646c9504a",
+      "source_index_sha256": "89889f6a8f6df5d0cc9112dcd13507fafad31089f84091d0891850a86a039419",
+      "source_palette_sha256": "8dee02d93f31db3a8ef737ede5ba27c8d20351d792c6ef2fa8e62d7a4a9a3e48"
+    },
+    {
+      "asset_id": "animelee_pe_4",
+      "symbol": "animelee_pe_4_portrait",
+      "css_frame": 132,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Pe4.png",
+      "image_index": 113,
+      "image_descriptor": 3674232,
+      "image_payload": 2013504,
+      "palette_descriptor": 2039584,
+      "palette_payload": 2039072,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "f1f12d883604b8225e858b977fca3156b02b1f62fe48627fba2d92b82198ab1c",
+      "source_index_sha256": "2df25e4bd7c7d14fc37abc117e143c77ce414360ca42124c873ff28e5f30ff24",
+      "source_palette_sha256": "eeb414beef570c247c88961e15b765d7fe51c4e0eba7af9e2fd5a3b2b4f03b6f"
+    },
+    {
+      "asset_id": "animelee_pk_0",
+      "symbol": "animelee_pk_0_portrait",
+      "css_frame": 13,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Pk0.png",
+      "image_index": 13,
+      "image_descriptor": 3671832,
+      "image_payload": 2587968,
+      "palette_descriptor": 2614048,
+      "palette_payload": 2613536,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "6b9932a9179e8d5091a0cd05daaac35b97ab567ff561750b07fa2b617734fd21",
+      "source_index_sha256": "f40edf55b1d2503523d736a8ab8822eba48528f6642839dcff325b2df0a2a4db",
+      "source_palette_sha256": "00ea2d197e9045da362265051d9d38845dcb4d802507fb36fd787d47e1a9bb63"
+    },
+    {
+      "asset_id": "animelee_pk_1",
+      "symbol": "animelee_pk_1_portrait",
+      "css_frame": 43,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Pk1.png",
+      "image_index": 38,
+      "image_descriptor": 3672432,
+      "image_payload": 3084096,
+      "palette_descriptor": 3110176,
+      "palette_payload": 3109664,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "2a8e46953a44cb21f8ac3b7444484ba92d7055b6d0e409d4a650f0d5c0db620c",
+      "source_index_sha256": "2ab33171f1daa28472b277a8457f427b414de7b8d2c23d68c9489398ea9e078c",
+      "source_palette_sha256": "e58906520feaacf0c5a2f43f880c8d88c32922d2a8042e71ff627757eafe3a8b"
+    },
+    {
+      "asset_id": "animelee_pk_2",
+      "symbol": "animelee_pk_2_portrait",
+      "css_frame": 73,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Pk2.png",
+      "image_index": 63,
+      "image_descriptor": 3673032,
+      "image_payload": 1308448,
+      "palette_descriptor": 1334528,
+      "palette_payload": 1334016,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "41c55a3f117044f7e032bac3681dea107dc189b68e9135708bfec9b68b873515",
+      "source_index_sha256": "22e4600298bef6f4436bbd3dd3cf41242c2e120fc0a11bc614895369d73657cf",
+      "source_palette_sha256": "50cfc0078cd206210a8021e853aeb873194a15de45f32452df21f939892198ea"
+    },
+    {
+      "asset_id": "animelee_pk_3",
+      "symbol": "animelee_pk_3_portrait",
+      "css_frame": 103,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Pk3.png",
+      "image_index": 88,
+      "image_descriptor": 3673632,
+      "image_payload": 2065728,
+      "palette_descriptor": 2091808,
+      "palette_payload": 2091296,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "ceb4865ba02e1c595bf671f95d14ecfec80e78d813f7f7535a1dd9fb78fb3222",
+      "source_index_sha256": "55c84aa11e4569a618d9f34792a97c1d45114d68a35a034b6fa3891e83ac4783",
+      "source_palette_sha256": "80ab61ad72188038118d9b2ab08cf468be996bb80b4758e7907e170e837cfd18"
+    },
+    {
+      "asset_id": "animelee_pp_0",
+      "symbol": "animelee_pp_0_portrait",
+      "css_frame": 14,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Pp0.png",
+      "image_index": 14,
+      "image_descriptor": 3671856,
+      "image_payload": 2196288,
+      "palette_descriptor": 2222368,
+      "palette_payload": 2221856,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "39569f1841ff8acb352a65d6a75a882a3197a99d1d1d8d142181f178d91df01a",
+      "source_index_sha256": "1a02771a10acdd25e0ec367f0bc84a5041dd896954f3da5627933d9c4d843663",
+      "source_palette_sha256": "12667f17f3bcdc3abdc54d9d3228ec2987d295663c3850da3882c7228ef384d8"
+    },
+    {
+      "asset_id": "animelee_pp_1",
+      "symbol": "animelee_pp_1_portrait",
+      "css_frame": 44,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Pp1.png",
+      "image_index": 39,
+      "image_descriptor": 3672456,
+      "image_payload": 1856832,
+      "palette_descriptor": 1882912,
+      "palette_payload": 1882400,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "d83b0893f15c4bd27973262299b2622584142ad92fabc682551dd4a333c2f69f",
+      "source_index_sha256": "de00b079ee92bb3dfbaf553247396d292f3dc364c7577a2583fd175128f2d1f7",
+      "source_palette_sha256": "07c17d82ffe2fa8a247f841464c8dfcc19aa5184165e586d616014a524d7d7c0"
+    },
+    {
+      "asset_id": "animelee_pp_2",
+      "symbol": "animelee_pp_2_portrait",
+      "css_frame": 74,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Pp2.png",
+      "image_index": 64,
+      "image_descriptor": 3673056,
+      "image_payload": 1021216,
+      "palette_descriptor": 1047296,
+      "palette_payload": 1046784,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "860c4d8dea6c6f9adc4d43a1da05c108011b4fd24abae0c92827fa85bf5f2eae",
+      "source_index_sha256": "26335c6f634260ecde87034f4bc995e737ed2a2b227849a775bb4501bf3695cc",
+      "source_palette_sha256": "e7b1a69eb63a1be513f638293994a9e6c079e9b6096c62654dfe1c5d57bb5a6e"
+    },
+    {
+      "asset_id": "animelee_pp_3",
+      "symbol": "animelee_pp_3_portrait",
+      "css_frame": 104,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Pp3.png",
+      "image_index": 89,
+      "image_descriptor": 3673656,
+      "image_payload": 2875200,
+      "palette_descriptor": 2901280,
+      "palette_payload": 2900768,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "441ef9fbeed740568140f1f6fb05f696208dbead505e27fe18d2e226713874c3",
+      "source_index_sha256": "097a4120e7e72cac4e9efe5550f13251638c97919939654ba86c71a60a7f2bb3",
+      "source_palette_sha256": "b55f488bf0a0a6218759e67e08e6eb66fe5ad7ce23555976cda87855ae7c8038"
+    },
+    {
+      "asset_id": "animelee_pr_0",
+      "symbol": "animelee_pr_0_portrait",
+      "css_frame": 15,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Pr0.png",
+      "image_index": 15,
+      "image_descriptor": 3671880,
+      "image_payload": 2614080,
+      "palette_descriptor": 2640160,
+      "palette_payload": 2639648,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "40844530c9e91e734e6f6a184698a95fd68df9d307e1c0e88dda7c1dc03992c3",
+      "source_index_sha256": "2b199deee023108e7bfe7b89d48fc8d993e270e9f965f5a2b28bf6aaeb63ea83",
+      "source_palette_sha256": "56fc32449db66cee81035a554f8c9761220e2435ffa3cf4d7348783f3067f6f5"
+    },
+    {
+      "asset_id": "animelee_pr_1",
+      "symbol": "animelee_pr_1_portrait",
+      "css_frame": 45,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Pr1.png",
+      "image_index": 40,
+      "image_descriptor": 3672480,
+      "image_payload": 3110208,
+      "palette_descriptor": 3136288,
+      "palette_payload": 3135776,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "8623255dd4cd326117a748a6c2ec39f00ae00dfc57c8dde5a984308fe83515a7",
+      "source_index_sha256": "cf052a7c5a381cea84701ea64e24f751d1b0b16ab8f301a518e48f782570275a",
+      "source_palette_sha256": "b77ac2f01ca88402acdbf88577dbc5102ab7f69aa22c06d3ae151f32a685f749"
+    },
+    {
+      "asset_id": "animelee_pr_2",
+      "symbol": "animelee_pr_2_portrait",
+      "css_frame": 75,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Pr2.png",
+      "image_index": 65,
+      "image_descriptor": 3673080,
+      "image_payload": 1334560,
+      "palette_descriptor": 1360640,
+      "palette_payload": 1360128,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "31b8f19f25f1c70d34056fcc9019c07ab933fe2cc0c5d4a5cdcd14271018ff59",
+      "source_index_sha256": "22fe2cb0892515c97069f3af88b4ace8e29550f88600cd193d8c257008bc782e",
+      "source_palette_sha256": "c3c6fcbf59e02cd18d65664a5c62a2814d179b56c3188706373634f4ed1bb419"
+    },
+    {
+      "asset_id": "animelee_pr_3",
+      "symbol": "animelee_pr_3_portrait",
+      "css_frame": 105,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Pr3.png",
+      "image_index": 90,
+      "image_descriptor": 3673680,
+      "image_payload": 2091840,
+      "palette_descriptor": 2117920,
+      "palette_payload": 2117408,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "930816bd4a06b53186a6b69f9167ac8c44217ffce2c04f3fe5e9ae345804f169",
+      "source_index_sha256": "49f530746cb00f0269f51f22c74a01e3fa4be44d8dfeb852af28c0b0b39a4cc8",
+      "source_palette_sha256": "ee09e5bf0691c4d06cc527907ddab2b91e389eac38d88f3f2485fb82b45511b9"
+    },
+    {
+      "asset_id": "animelee_pr_4",
+      "symbol": "animelee_pr_4_portrait",
+      "css_frame": 135,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Pr4.png",
+      "image_index": 115,
+      "image_descriptor": 3674280,
+      "image_payload": 3528000,
+      "palette_descriptor": 3554080,
+      "palette_payload": 3553568,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "e13bb9c0c2f03cced0fb0dec7253b0787db9ad2d00929c0ca36e18258d7e78f9",
+      "source_index_sha256": "1077950a46c1073ac7239113b30e51f84b8499539e42dd6de0a7389b087c00b4",
+      "source_palette_sha256": "7914d94d3a5fd18ca5e39e92287bb9b132c59fc7f9a40742b126ffa205c663c5"
+    },
+    {
+      "asset_id": "animelee_sk_0",
+      "symbol": "animelee_sk_0_portrait",
+      "css_frame": 18,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Sk0.png",
+      "image_index": 18,
+      "image_descriptor": 3671952,
+      "image_payload": 3606336,
+      "palette_descriptor": 3632416,
+      "palette_payload": 3631904,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "8f6896bc57c4fb12bd4aeddf0a6d5cd2aa69d77238b38f6e7564a099bbae5549",
+      "source_index_sha256": "8b2bb3add586a16b8dc1f7c5c7f1cfdeec87a349f2e10a340edcfe26ec2880d5",
+      "source_palette_sha256": "93e160c4d0e514bd73bfdb3d22b18da39b55afea945479fd75bf295672313f46"
+    },
+    {
+      "asset_id": "animelee_sk_1",
+      "symbol": "animelee_sk_1_portrait",
+      "css_frame": 48,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Sk1.png",
+      "image_index": 43,
+      "image_descriptor": 3672552,
+      "image_payload": 3162432,
+      "palette_descriptor": 3188512,
+      "palette_payload": 3188000,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "0878b5d3242a48cdcee8892ef425831fc7c946b18f7c7b4362bd757d338e3d48",
+      "source_index_sha256": "4d2f1cbe826fd9ee5c57a3ae05b0d347950f98fee95a933756a68e1be2112da9",
+      "source_palette_sha256": "e2b88c23782e03a6281fc5baf0188ac24c994a8f07ee613ac15e851bd248dc34"
+    },
+    {
+      "asset_id": "animelee_sk_2",
+      "symbol": "animelee_sk_2_portrait",
+      "css_frame": 78,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Sk2.png",
+      "image_index": 68,
+      "image_descriptor": 3673152,
+      "image_payload": 1412896,
+      "palette_descriptor": 1438976,
+      "palette_payload": 1438464,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "c36fc072ecb09c3e476e8ece58c7762329911cf1fa830fdcb99cc4f4e98f44d8",
+      "source_index_sha256": "e4e68836c6a9921400b82f4685d1863f5e62557d111b55ac3b1afb100b145df2",
+      "source_palette_sha256": "ac8a89c58e71bc1b126c0a915d594db71974cb6504af0c1ede15ddf1e6f6829a"
+    },
+    {
+      "asset_id": "animelee_sk_3",
+      "symbol": "animelee_sk_3_portrait",
+      "css_frame": 108,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Sk3.png",
+      "image_index": 93,
+      "image_descriptor": 3673752,
+      "image_payload": 2144064,
+      "palette_descriptor": 2170144,
+      "palette_payload": 2169632,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "8740eac605af8d8866ab48ea12aeaa03854698ff5912c94bae00803c06c10ea9",
+      "source_index_sha256": "18a4e83363fbc89d5cdf6d9875f7f405363e11074105acc4bd4bbe1b9b8488c4",
+      "source_palette_sha256": "b95c220e3e9ee19fe3675c8fff13b8b09e8493086ac77f7e3a60b4e15d092ebd"
+    },
+    {
+      "asset_id": "animelee_sk_4",
+      "symbol": "animelee_sk_4_portrait",
+      "css_frame": 138,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Sk4.png",
+      "image_index": 107,
+      "image_descriptor": 3674088,
+      "image_payload": 3397440,
+      "palette_descriptor": 3423520,
+      "palette_payload": 3423008,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "bb9e15aed84ba546a7f6e6c72de12d1909656ff8b9a55ff78a8fe07720a216cb",
+      "source_index_sha256": "9c9e9909df132937d26de3a4ebf4fcd9a52b3bba552aeb558022d9b8155928d5",
+      "source_palette_sha256": "dccb78301338fcefbe7665baf6276934eae9fcb9c277e37be8223fde3a8b1762"
+    },
+    {
+      "asset_id": "animelee_ss_0",
+      "symbol": "animelee_ss_0_portrait",
+      "css_frame": 16,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Ss0.png",
+      "image_index": 16,
+      "image_descriptor": 3671904,
+      "image_payload": 3188544,
+      "palette_descriptor": 3214624,
+      "palette_payload": 3214112,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "944426965769701a7ca7d5494e1149da9dff4d368a04803de1cccc8311105a66",
+      "source_index_sha256": "943b6f0ae5280e55bf49f4bbe2966d3d2bc9dfa40aa46e5f50ec86f070ffd3ec",
+      "source_palette_sha256": "3625a7ba3465937b1c6764b7166402e03a189458e55407b6adcba33bb0b2bf8e"
+    },
+    {
+      "asset_id": "animelee_ss_1",
+      "symbol": "animelee_ss_1_portrait",
+      "css_frame": 46,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Ss1.png",
+      "image_index": 41,
+      "image_descriptor": 3672504,
+      "image_payload": 2535744,
+      "palette_descriptor": 2561824,
+      "palette_payload": 2561312,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "21f608f146ad11ecb13281960e86a892c409feafc5e1f3674abc681824b009b2",
+      "source_index_sha256": "4b3772c6700ac42ca4519cf8e03b9b8966711fb132b567be14665baf8411989e",
+      "source_palette_sha256": "0f892916e118530c36c71fd61fa81725c155d53b66f8d2e6cc99e2a31d10353d"
+    },
+    {
+      "asset_id": "animelee_ss_2",
+      "symbol": "animelee_ss_2_portrait",
+      "css_frame": 76,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Ss2.png",
+      "image_index": 66,
+      "image_descriptor": 3673104,
+      "image_payload": 812320,
+      "palette_descriptor": 838400,
+      "palette_payload": 837888,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "befa7368cb13e4c699d70bbdce0a28ea0b4f1212d48df26d887bc659d9307bfc",
+      "source_index_sha256": "bc5ee0acfdac227c13ef083a77432e74ffd3cd163d64138ad023c79826c7d7ea",
+      "source_palette_sha256": "db9caf184681c04398bd1c283957e7cdc10ddcbf83e1127669a13e35fa1624d4"
+    },
+    {
+      "asset_id": "animelee_ss_3",
+      "symbol": "animelee_ss_3_portrait",
+      "css_frame": 106,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Ss3.png",
+      "image_index": 91,
+      "image_descriptor": 3673704,
+      "image_payload": 2117952,
+      "palette_descriptor": 2144032,
+      "palette_payload": 2143520,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "a377b4470fd2e55f6a09732bd752091a1e3739ba86ce8435375b5076477acab8",
+      "source_index_sha256": "15e062ba2240d640f8833ec0ba5e8c520db499bf851dabda272c3c235dd47203",
+      "source_palette_sha256": "10318ba23d90462abab312f106c1ede4ecdb78e46d790cc54b212e4da0b657d4"
+    },
+    {
+      "asset_id": "animelee_ss_4",
+      "symbol": "animelee_ss_4_portrait",
+      "css_frame": 136,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Ss4.png",
+      "image_index": 105,
+      "image_descriptor": 3674040,
+      "image_payload": 1360672,
+      "palette_descriptor": 1386752,
+      "palette_payload": 1386240,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "9fa0c7c98a7744ba1288877211467ee575da21d01e25d1d7731546cf153c154a",
+      "source_index_sha256": "38e94740b09ca70885634f7728539b0b4cb1bca91a1abaa9657b41d88df37672",
+      "source_palette_sha256": "e516c93c9c586e8999c733a56fe1c3fdfdc91fddee7c41b4f260ba32e623ad54"
+    },
+    {
+      "asset_id": "animelee_ys_0",
+      "symbol": "animelee_ys_0_portrait",
+      "css_frame": 17,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Ys0.png",
+      "image_index": 17,
+      "image_descriptor": 3671928,
+      "image_payload": 3580224,
+      "palette_descriptor": 3606304,
+      "palette_payload": 3605792,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "d98fb1cc14d2d46fa2e2c30f2f77bb2d53d349ef22a90a7c9750c1325a8a6d13",
+      "source_index_sha256": "2a677a071a78c3b73d7c7cbaa07618116699021b17430bd3258aaa8f9bea1385",
+      "source_palette_sha256": "6aa205df0fb3f8a8d2d3cbf41edcf97ca80cba76ee53448bfc9e7567efef536e"
+    },
+    {
+      "asset_id": "animelee_ys_1",
+      "symbol": "animelee_ys_1_portrait",
+      "css_frame": 47,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Ys1.png",
+      "image_index": 42,
+      "image_descriptor": 3672528,
+      "image_payload": 3136320,
+      "palette_descriptor": 3162400,
+      "palette_payload": 3161888,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "f8e98960c1ffc544ab3c6a341b9ebd00f7f6f58340decefc8e18c3df5bb2f291",
+      "source_index_sha256": "ecf3466ec9472499e36952ffb8e852b71fe04036a2b5f5a49cf35f551be1f88d",
+      "source_palette_sha256": "2e81fa9c6fa63809dcec1cbc4b43962fb5a2c756a34d8635c3a25f3e8f90256d"
+    },
+    {
+      "asset_id": "animelee_ys_2",
+      "symbol": "animelee_ys_2_portrait",
+      "css_frame": 77,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Ys2.png",
+      "image_index": 67,
+      "image_descriptor": 3673128,
+      "image_payload": 1386784,
+      "palette_descriptor": 1412864,
+      "palette_payload": 1412352,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "69e17d10977ef6bc3543b7e41438d53f3c92a4b3802c579d0fac2bfa910db1a0",
+      "source_index_sha256": "71f8becdbb33696309b7693df5e804277b9c327c8eb3d2108009a4aef8211af7",
+      "source_palette_sha256": "a5429da91b689b74248fc482dbb5ec4eb785d50c21dc9c558a70c128c728d9ba"
+    },
+    {
+      "asset_id": "animelee_ys_3",
+      "symbol": "animelee_ys_3_portrait",
+      "css_frame": 107,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Ys3.png",
+      "image_index": 92,
+      "image_descriptor": 3673728,
+      "image_payload": 3554112,
+      "palette_descriptor": 3580192,
+      "palette_payload": 3579680,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "c26660ee1cd66ebb9277c54ad030c672571505bc6a85bab443ef3705c14ea1aa",
+      "source_index_sha256": "9033d78aad3262df2df8582309ddc3c31d8be9d852c99e4f8137e3ff2d57128c",
+      "source_palette_sha256": "c192076bc653c8439039e9d8fa1aaec4242c7975d81f4b6dff9ef5e09b762a52"
+    },
+    {
+      "asset_id": "animelee_ys_4",
+      "symbol": "animelee_ys_4_portrait",
+      "css_frame": 137,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Ys4.png",
+      "image_index": 106,
+      "image_descriptor": 3674064,
+      "image_payload": 2561856,
+      "palette_descriptor": 2587936,
+      "palette_payload": 2587424,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "f71351cc2adce73948aba42b3ad6416a2e49288b0755dea508bde50f2b3f76db",
+      "source_index_sha256": "837cf77aa8889ad78e79e473af36a1e028ac41e0a92c3fa880e60a8e2bcac255",
+      "source_palette_sha256": "8df457f4396a5d9591633c484255b59dc91692311007357bedda102c5ba06cc4"
+    },
+    {
+      "asset_id": "animelee_ys_5",
+      "symbol": "animelee_ys_5_portrait",
+      "css_frame": 167,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Ys5.png",
+      "image_index": 112,
+      "image_descriptor": 3674208,
+      "image_payload": 2248512,
+      "palette_descriptor": 2274592,
+      "palette_payload": 2274080,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "dc83fb64511a9a82ba6439cf336b37edb2743855e1a557084084c33a2d6abad5",
+      "source_index_sha256": "fab08f223564060e3a3d7466b6826532d47a3c49ba90c8d1190cca42e76e7b50",
+      "source_palette_sha256": "24348d03c41443d5602541683db3926ebb9cfe40b21ce78ac5b6456916aefe2c"
+    },
+    {
+      "asset_id": "animelee_zd_0",
+      "symbol": "animelee_zd_0_portrait",
+      "css_frame": 18,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Zd0.png",
+      "image_index": 18,
+      "image_descriptor": 3671952,
+      "image_payload": 3606336,
+      "palette_descriptor": 3632416,
+      "palette_payload": 3631904,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "8f6896bc57c4fb12bd4aeddf0a6d5cd2aa69d77238b38f6e7564a099bbae5549",
+      "source_index_sha256": "8b2bb3add586a16b8dc1f7c5c7f1cfdeec87a349f2e10a340edcfe26ec2880d5",
+      "source_palette_sha256": "93e160c4d0e514bd73bfdb3d22b18da39b55afea945479fd75bf295672313f46"
+    },
+    {
+      "asset_id": "animelee_zd_1",
+      "symbol": "animelee_zd_1_portrait",
+      "css_frame": 48,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Zd1.png",
+      "image_index": 43,
+      "image_descriptor": 3672552,
+      "image_payload": 3162432,
+      "palette_descriptor": 3188512,
+      "palette_payload": 3188000,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "0878b5d3242a48cdcee8892ef425831fc7c946b18f7c7b4362bd757d338e3d48",
+      "source_index_sha256": "4d2f1cbe826fd9ee5c57a3ae05b0d347950f98fee95a933756a68e1be2112da9",
+      "source_palette_sha256": "e2b88c23782e03a6281fc5baf0188ac24c994a8f07ee613ac15e851bd248dc34"
+    },
+    {
+      "asset_id": "animelee_zd_2",
+      "symbol": "animelee_zd_2_portrait",
+      "css_frame": 78,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Zd2.png",
+      "image_index": 68,
+      "image_descriptor": 3673152,
+      "image_payload": 1412896,
+      "palette_descriptor": 1438976,
+      "palette_payload": 1438464,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "c36fc072ecb09c3e476e8ece58c7762329911cf1fa830fdcb99cc4f4e98f44d8",
+      "source_index_sha256": "e4e68836c6a9921400b82f4685d1863f5e62557d111b55ac3b1afb100b145df2",
+      "source_palette_sha256": "ac8a89c58e71bc1b126c0a915d594db71974cb6504af0c1ede15ddf1e6f6829a"
+    },
+    {
+      "asset_id": "animelee_zd_3",
+      "symbol": "animelee_zd_3_portrait",
+      "css_frame": 108,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Zd3.png",
+      "image_index": 93,
+      "image_descriptor": 3673752,
+      "image_payload": 2144064,
+      "palette_descriptor": 2170144,
+      "palette_payload": 2169632,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "8740eac605af8d8866ab48ea12aeaa03854698ff5912c94bae00803c06c10ea9",
+      "source_index_sha256": "18a4e83363fbc89d5cdf6d9875f7f405363e11074105acc4bd4bbe1b9b8488c4",
+      "source_palette_sha256": "b95c220e3e9ee19fe3675c8fff13b8b09e8493086ac77f7e3a60b4e15d092ebd"
+    },
+    {
+      "asset_id": "animelee_zd_4",
+      "symbol": "animelee_zd_4_portrait",
+      "css_frame": 138,
+      "source_path": "stage-editor/character-skins/animelee/portraits/Zd4.png",
+      "image_index": 107,
+      "image_descriptor": 3674088,
+      "image_payload": 3397440,
+      "palette_descriptor": 3423520,
+      "palette_payload": 3423008,
+      "palette_format": 2,
+      "palette_entries": 256,
+      "source_rgba_sha256": "bb9e15aed84ba546a7f6e6c72de12d1909656ff8b9a55ff78a8fe07720a216cb",
+      "source_index_sha256": "9c9e9909df132937d26de3a4ebf4fcd9a52b3bba552aeb558022d9b8155928d5",
+      "source_palette_sha256": "dccb78301338fcefbe7665baf6276934eae9fcb9c277e37be8223fde3a8b1762"
+    }
+  ],
+  "palette_expansion": "RGB5A3 channels use GX/Dolphin bit replication (5\u21928 and 3\u21928), preserving rendered source values exactly.",
+  "archive_root_layout": {
+    "size": 8,
+    "image_descriptor_pointer_offset": 0,
+    "palette_descriptor_pointer_offset": 4,
+    "format": "GX_TF_C8",
+    "palette_format": "GX_TL_RGB5A3",
+    "palette_entries": 256
+  }
+}

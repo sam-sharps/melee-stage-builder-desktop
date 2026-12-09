@@ -1,0 +1,104 @@
+{
+  "schema": "melee.asset-source/v1",
+  "id": "ace_build_1_0_1",
+  "title": "Smash ACE Build",
+  "version": "1.0.1",
+  "dependencies": [
+    "melee_ntsc_1_02"
+  ],
+  "features": [
+    "Arena Ferox playable original; additional stage component references"
+  ],
+  "source_urls": [
+    "https://github.com/Chri222k/ACE-BUILD-PUBLIC-/releases/tag/v1.0.1",
+    "https://github.com/Chri222k/ACE-BUILD-PUBLIC-/releases/download/v1.0.1/ACE.Builder.1.0.1.zip"
+  ],
+  "credits": [
+    "ACE Build team / Chri222k"
+  ],
+  "permission_record": {
+    "status": "not_established",
+    "statement": "No redistribution permission is inferred from availability, attribution, successful download, or inclusion in this private catalog."
+  },
+  "inputs": [
+    {
+      "id": "archive",
+      "filename": "ACE.Builder.1.0.1.zip",
+      "vault_path": "sources/ace_build_1_0_1/ACE.Builder.1.0.1.zip",
+      "size": 976301963,
+      "hashes": {
+        "sha256": "43bc05aa8a002a6f5d7632768bbaf8d8475228b8e29f508b74e4ccbad7ff60cb",
+        "sha1": "7a7cbdb3ad4985150e54b79e320bc1823fd282d8",
+        "md5": "c337258fd21786114b2eacacf60f2250"
+      },
+      "required": true,
+      "kind": "original_input",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://github.com/Chri222k/ACE-BUILD-PUBLIC-/releases/tag/v1.0.1",
+          "https://github.com/Chri222k/ACE-BUILD-PUBLIC-/releases/download/v1.0.1/ACE.Builder.1.0.1.zip"
+        ]
+      },
+      "status": "bytes_verified_2026_10_31"
+    },
+    {
+      "id": "patch",
+      "filename": "patch.xdelta",
+      "vault_path": "sources/ace_build_1_0_1/patch.xdelta",
+      "size": 1047645644,
+      "hashes": {
+        "sha256": "c44275d1f6e6597dedfe60988a85dfd9af458c16203d50643abfeaeb9a0bcc7c",
+        "sha1": "91970c68a2f3e8cea40715be1f42f61c3d4adb94",
+        "md5": "f8a23e66bc599f8107f205a254d71d37"
+      },
+      "required": false,
+      "kind": "extracted_patch",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://github.com/Chri222k/ACE-BUILD-PUBLIC-/releases/tag/v1.0.1"
+        ]
+      },
+      "status": "bytes_verified_2026_10_31",
+      "derived_from_input": "archive",
+      "extraction": {
+        "method": "zip_member",
+        "archive_member": "patch.xdelta",
+        "archive_path": "sources/ace_build_1_0_1/ACE.Builder.1.0.1.zip"
+      }
+    }
+  ],
+  "recipe": "recipes/ace_build_1_0_1.json",
+  "known_gaps": [],
+  "known_derived_identities": {
+    "disc_size": 1459978240,
+    "disc_sha256": "f36eff3aff229270b77ed01dbb97c073d93d8d1ad43de1ac8d057e6d319b7d55",
+    "disc_sha1": "6059b45d3517af379e72fe9001186a2a9080e6ad",
+    "disc_md5": "072f3f07cfaa1602960be31e68d7e800",
+    "decoder": "xdelta3 3.2.0"
+  },
+  "stage_entries": [
+    {
+      "id": "ace_build_scuttle_town",
+      "name": "Scuttle Town",
+      "playable": false
+    },
+    {
+      "id": "ace_build_edo_town",
+      "name": "Edo Town",
+      "playable": false
+    },
+    {
+      "id": "ace_build_gerudo_valley",
+      "name": "Gerudo Valley",
+      "playable": false
+    },
+    {
+      "id": "ace_build_arena_ferox",
+      "name": "Arena Ferox",
+      "playable": true
+    }
+  ],
+  "evidence_date": "2026-10-31"
+}

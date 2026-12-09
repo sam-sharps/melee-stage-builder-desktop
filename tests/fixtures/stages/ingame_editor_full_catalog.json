@@ -1,0 +1,19 @@
+{
+  "id": "ingame_editor_full_catalog",
+  "name": "Full Catalog Editor",
+  "baseStage": "battlefield",
+  "runtimeEditor": {
+    "componentPolicy": "all_gameplay",
+    "palette": "all"
+  },
+  "components": [
+    {"id": "base", "definitionId": "battlefield_base"},
+    {"id": "left", "definitionId": "battlefield_left_platform"},
+    {"id": "right", "definitionId": "battlefield_right_platform"},
+    {"id": "top", "definitionId": "battlefield_top_platform"}
+  ],
+  "spawns": [{"x": -30, "y": 10}, {"x": -10, "y": 10}, {"x": 10, "y": 10}, {"x": 30, "y": 10}],
+  "respawns": [{"x": -30, "y": 70}, {"x": -10, "y": 70}, {"x": 10, "y": 70}, {"x": 30, "y": 70}],
+  "blast_zone": {"left": -224, "right": 224, "top": 200, "bottom": -108.8},
+  "camera_bounds": {"left": -160, "right": 160, "top": 136, "bottom": -47.2}
+}

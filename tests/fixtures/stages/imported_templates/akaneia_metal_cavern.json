@@ -1,0 +1,331 @@
+{
+  "schema": "melee.stage_builder.source_stage_project/v1",
+  "name": "Metal Cavern",
+  "baseStage": "battlefield",
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "battlefield",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native",
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "akaneia_metal_cavern",
+      "sourceDat": "stage-editor/external-stages/akaneia/metal_cavern/GrOMc.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    }
+  },
+  "sourceManifest": {
+    "manifest": "stage-editor/components/manifests/akaneia_metal_cavern_manifest.json",
+    "source": {
+      "project": "Akaneia Build 1.0.1",
+      "projectRevision": "dc1b405",
+      "stage": "Metal Cavern",
+      "stageId": "akaneia_metal_cavern",
+      "file": "/GrOMc.dat",
+      "sourceDat": "stage-editor/external-stages/akaneia/metal_cavern/GrOMc.dat",
+      "size": 290956,
+      "sha1": "05117d42ff39473bfc5095480d838df38ad5292e",
+      "md5": "e5002d27e7485f035033ccd0ee64a20d",
+      "opaqueFallbackId": "akaneia_metal_cavern"
+    },
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_complete",
+      "label": "Static coverage complete",
+      "editableVisualCoverage": 1.0,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "source runtime callbacks are not imported"
+      ]
+    },
+    "warnings": [
+      "The inventory decodes source DObj meshes for constrained component authoring; runtime callbacks are not imported.",
+      "The unchanged opaque source stage remains available and is the parity fallback for source callbacks, hazards, and items.",
+      "Runtime function roots are intentionally not imported into editable components: grFunction"
+    ],
+    "landmarks": {
+      "schema": "melee.stage_builder.source_stage_landmarks/v1",
+      "parser": "map_head_desc0_child_chain",
+      "fields": {
+        "spawnPoints": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "dataOffsets": [
+            "0x46510",
+            "0x46550",
+            "0x46590",
+            "0x465D0"
+          ]
+        },
+        "respawnPoints": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "dataOffsets": [
+            "0x46610",
+            "0x46650",
+            "0x46690",
+            "0x466D0"
+          ]
+        },
+        "blastZone": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            3,
+            4
+          ],
+          "dataOffsets": [
+            "0x46490",
+            "0x464D0"
+          ]
+        },
+        "cameraBounds": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            1,
+            2
+          ],
+          "dataOffsets": [
+            "0x46410",
+            "0x46450"
+          ]
+        }
+      },
+      "fallbacks": [],
+      "warnings": []
+    }
+  },
+  "importedStage": {
+    "assetId": "akaneia_metal_cavern",
+    "sourceDat": "stage-editor/external-stages/akaneia/metal_cavern/GrOMc.dat",
+    "visualInventory": "stage-editor/components/assets/akaneia_metal_cavern_visuals.json",
+    "preserveSourceVisuals": true,
+    "sourceEnvironmentRoots": [
+      "map_plit"
+    ],
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "akaneia_metal_cavern",
+      "sourceDat": "stage-editor/external-stages/akaneia/metal_cavern/GrOMc.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    },
+    "opaqueFallbackId": "akaneia_metal_cavern",
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_complete",
+      "label": "Static coverage complete",
+      "editableVisualCoverage": 1.0,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "source runtime callbacks are not imported"
+      ]
+    },
+    "capabilities": {
+      "locked_visual_collision": true,
+      "static_source_meshes": true,
+      "complete_static_source_mesh_coverage": true,
+      "collision_editing": true,
+      "cross_stage_reuse": false,
+      "source_animations": false,
+      "source_runtime_callbacks": false,
+      "opaque_fallback": true
+    }
+  },
+  "components": [
+    {
+      "id": "akaneia_metal_cavern_surface_01:source",
+      "definitionId": "akaneia_metal_cavern_surface_01",
+      "transform": {
+        "x": -0.1815,
+        "y": 31.284,
+        "width": 40.755,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "akaneia_metal_cavern_surface_02:source",
+      "definitionId": "akaneia_metal_cavern_surface_02",
+      "transform": {
+        "x": 12.568,
+        "y": -12.1935,
+        "width": 124.136,
+        "height": 39.039,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": true
+      }
+    },
+    {
+      "id": "akaneia_metal_cavern_scenery_01:source",
+      "definitionId": "akaneia_metal_cavern_scenery_01",
+      "transform": {
+        "x": -11.2695,
+        "y": 30.723,
+        "width": 115.995,
+        "height": 71.742,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "akaneia_metal_cavern_background_01:source",
+      "definitionId": "akaneia_metal_cavern_background_01",
+      "transform": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1386.0,
+        "height": 1062.625,
+        "rotation": 0.0
+      }
+    }
+  ],
+  "blocks": [],
+  "landmarkProvenance": {
+    "schema": "melee.stage_builder.source_stage_landmarks/v1",
+    "parser": "map_head_desc0_child_chain",
+    "fields": {
+      "spawnPoints": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "dataOffsets": [
+          "0x46510",
+          "0x46550",
+          "0x46590",
+          "0x465D0"
+        ]
+      },
+      "respawnPoints": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "dataOffsets": [
+          "0x46610",
+          "0x46650",
+          "0x46690",
+          "0x466D0"
+        ]
+      },
+      "blastZone": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          3,
+          4
+        ],
+        "dataOffsets": [
+          "0x46490",
+          "0x464D0"
+        ]
+      },
+      "cameraBounds": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          1,
+          2
+        ],
+        "dataOffsets": [
+          "0x46410",
+          "0x46450"
+        ]
+      }
+    },
+    "fallbacks": [],
+    "warnings": []
+  },
+  "spawnPoints": [
+    {
+      "x": -13.0,
+      "y": 60.0
+    },
+    {
+      "x": 12.0,
+      "y": 60.0
+    },
+    {
+      "x": 30.0,
+      "y": 40.0
+    },
+    {
+      "x": -25.0,
+      "y": 20.0
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": 0.0,
+      "y": 20.0
+    },
+    {
+      "x": 4.0,
+      "y": 3.0
+    },
+    {
+      "x": 0.0,
+      "y": 32.0
+    },
+    {
+      "x": 51.0,
+      "y": 13.0
+    }
+  ],
+  "blastZone": {
+    "left": -200.0,
+    "right": 200.0,
+    "top": 190.0,
+    "bottom": -110.0
+  },
+  "cameraBounds": {
+    "left": -145.0,
+    "right": 145.0,
+    "top": 135.0,
+    "bottom": -65.0
+  }
+}

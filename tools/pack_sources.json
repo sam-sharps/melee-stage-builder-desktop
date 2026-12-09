@@ -1,0 +1,78 @@
+{
+  "schema": "melee.pack-acquisition/v1",
+  "inputs": {
+    "ace_build_1_0_1:archive": {
+      "mode": "direct",
+      "urls": [
+        "https://github.com/TeamACEOfficial/ACE-BUILD-PUBLIC-/releases/download/v1.0.1/ACE.Builder.1.0.1.zip"
+      ]
+    },
+    "animelee_namek:namek_stadium_webp": {
+      "mode": "webp",
+      "urls": [
+        "https://web.archive.org/web/20260417032901id_/https://ssbmtextures.com/wp-content/uploads/2022/04/NAMEK-STADIUM-THUMB-68813541.jpg"
+      ],
+      "source_size": 257468,
+      "source_sha256": "acf58b2e36ff22cedadb9a31216370b5d0c76ddd404163ce6eebacec7d516b24",
+      "quality": 85
+    },
+    "mango_2010:grnla_dat": {
+      "mode": "direct",
+      "urls": [
+        "https://assets.textures.gg/packs/Y2PylWwIkPxJsusouSfjf/mods/sKO2s9H4qe1GglYFs70PA/GiygasDes%5D%5BGrNLa.dat"
+      ]
+    },
+    "mango_2010:grst_dat": {
+      "mode": "direct",
+      "urls": [
+        "https://assets.textures.gg/packs/Ou1eUj2ufR55SfgazwgDI/mods/z-6bWWWDN1m1tfkaSFGY1/YoshiStNight%5D%5BGrSt.dat"
+      ]
+    },
+    "mango_2010:giygas_destination_archive_webp": {
+      "mode": "direct",
+      "urls": [
+        "https://assets.textures.gg/packs/Y2PylWwIkPxJsusouSfjf/thumb_full.webp"
+      ]
+    },
+    "mango_2010:neon_yoshis_story_original_png": {
+      "mode": "direct",
+      "urls": [
+        "https://illusorylabyrinth.wordpress.com/wp-content/uploads/2010/03/gale01-46.png"
+      ]
+    },
+    "mango_2010:ffx_battle_theme_square_enix_original_ost_webm": {
+      "mode": "youtube"
+    },
+    "mango_2010:beat_to_wonderland_dj_excellence_bootleg_webm": {
+      "mode": "youtube"
+    },
+    "marth_levi_portrait:portrait_source_png": {
+      "mode": "local",
+      "urls": [],
+      "reason": "Supply the original project-generated portrait. Re-running the prompt produces different bytes."
+    },
+    "marth_levi_portrait:portrait_prompt_txt": {
+      "mode": "local",
+      "urls": [],
+      "project_path": "stage-editor/character-skins/marth_levi/portrait-prompt.txt",
+      "reason": "The matching prompt is included in the Stage Builder source tree."
+    },
+    "marth_rengoku:archive": {
+      "mode": "direct",
+      "urls": [
+        "https://gamebanana.com/dl/1816178",
+        "https://files.gamebanana.com/mods/rengoku_marth.zip"
+      ]
+    },
+    "melee_ntsc_1_02:base_iso": {
+      "mode": "local",
+      "urls": [],
+      "reason": "Supply your own clean NTSC 1.02 Melee disc image."
+    },
+    "terminal_v2:disc": {
+      "mode": "local",
+      "urls": [],
+      "reason": "Supply the verified Stage Builder Terminal V2 stage-only patch with --input-dir or --terminal-patch-url, or supply your matching Terminal V2 disc image."
+    }
+  }
+}

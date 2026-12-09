@@ -1,0 +1,132 @@
+{
+  "name": "Inverse Battlefield",
+  "baseStage": "battlefield",
+  "components": [
+    {
+      "id": "battlefield_base",
+      "definitionId": "battlefield_base",
+      "transform": {
+        "x": 0,
+        "y": -25,
+        "width": 171,
+        "height": 50,
+        "rotation": 0
+      },
+      "surface": {
+        "material": "native",
+        "dropThrough": false,
+        "ledgeGrab": true,
+        "techable": true
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "type": "battlefield_left_platform",
+      "slot": "left",
+      "x": -48.89,
+      "y": 66,
+      "width": 47,
+      "height": 2,
+      "rotation": 0,
+      "dropThrough": true,
+      "ledgeGrab": false,
+      "material": "native",
+      "color": "#7aaa6a",
+      "texture": "battlefield_platform",
+      "id": "battlefield_left_platform:0",
+      "techable": true
+    },
+    {
+      "type": "battlefield_right_platform",
+      "slot": "right",
+      "x": 50.43,
+      "y": 66,
+      "width": 47,
+      "height": 2,
+      "rotation": 0,
+      "dropThrough": true,
+      "ledgeGrab": false,
+      "material": "native",
+      "color": "#7aaa6a",
+      "texture": "battlefield_platform",
+      "id": "battlefield_right_platform:1",
+      "techable": true
+    },
+    {
+      "type": "battlefield_top_platform",
+      "slot": "top",
+      "x": 0.96,
+      "y": 33.07,
+      "width": 47,
+      "height": 2,
+      "rotation": 0,
+      "dropThrough": true,
+      "ledgeGrab": false,
+      "material": "native",
+      "color": "#7aaa6a",
+      "texture": "battlefield_platform",
+      "id": "battlefield_top_platform:2",
+      "techable": true
+    }
+  ],
+  "spawnPoints": [
+    {
+      "x": -30,
+      "y": 10,
+      "player": 1
+    },
+    {
+      "x": -10,
+      "y": 10,
+      "player": 2
+    },
+    {
+      "x": 10,
+      "y": 10,
+      "player": 3
+    },
+    {
+      "x": 30,
+      "y": 10,
+      "player": 4
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": -70,
+      "y": 70
+    },
+    {
+      "x": 50,
+      "y": 70
+    },
+    {
+      "x": -30,
+      "y": 90
+    },
+    {
+      "x": 30,
+      "y": 90
+    }
+  ],
+  "blastZone": {
+    "left": -224,
+    "right": 224,
+    "top": 200,
+    "bottom": -108.8
+  },
+  "cameraBounds": {
+    "left": -160,
+    "right": 160,
+    "top": 136,
+    "bottom": -47.2
+  },
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "battlefield",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native"
+  }
+}

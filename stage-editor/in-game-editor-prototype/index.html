@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A GameCube-controller teaching prototype for the Melee in-game stage builder."
+    />
+    <title>Melee In-Game Stage Builder Prototype</title>
+    <link rel="stylesheet" href="/in-game-editor-prototype/styles.css" />
+  </head>
+  <body>
+    <main class="prototype-shell">
+      <header class="lab-header">
+        <div>
+          <p class="eyebrow">DESIGN LAB · ITERATION 26</p>
+          <h1>In-Game Stage Builder</h1>
+          <p class="lab-summary">
+            Build on the CRT while the complete desktop test sheet stays in view.
+          </p>
+        </div>
+        <div class="lab-actions" aria-label="Prototype options">
+          <div id="gamepad-status" class="gamepad-status" data-state="waiting" role="status" aria-live="polite">
+            <span class="gamepad-status-dot" aria-hidden="true"></span>
+            <span class="gamepad-status-copy">
+              <strong>GAMECUBE CONTROLLER</strong>
+              <small id="gamepad-status-label">Press any controller button</small>
+            </span>
+          </div>
+          <button id="cycle-gamepad-profile" class="lab-button profile-button" type="button" hidden>
+            Mapping: auto
+          </button>
+          <button id="toggle-crt" class="lab-button" type="button" aria-pressed="true">
+            CRT softness: on
+          </button>
+          <button id="reset-prototype" class="reset-button" type="button">Reset prototype</button>
+        </div>
+      </header>
+
+      <section class="prototype-stage" aria-labelledby="prototype-heading">
+        <h2 id="prototype-heading" class="sr-only">Interactive stage editor teaching view</h2>
+        <div class="teaching-layout">
+          <div class="editor-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="panel-kicker">LIVE CRT · CONTROLLER FOCUS</p>
+                <h2>Stage editor</h2>
+              </div>
+              <span>640 × 480 target</span>
+            </div>
+            <div class="crt-bezel">
+              <div
+                id="game-screen"
+                class="game-screen crt-soft"
+                tabindex="0"
+                role="application"
+                aria-label="Melee in-game stage editor prototype. Start with a free cursor and no selection. Move the cursor smoothly with the control stick. Tap A over a piece to select it and expose its four resize handles. Hold A on the piece body to drag it. Hold A on a corner to resize with the opposite corner pinned; while still holding A, hold X and steer the held corner around its visible orbit to rotate around that pin. Release X to resize again and release A to set the edit. Press B to deselect. During a grab, D-pad gives exact steps, full-click L makes them fine, and full-click R makes them fast while leaving the stage unobscured. Full-click L plus B undoes and full-click R plus B redoes. C-stick left and right rotate the selection. C-stick up and down do nothing. Grab a selection corner to change width and height together. Hold Z and press D-pad down for all controls."
+                data-help-visible="false"
+                data-picker-visible="false"
+                data-keyboard-ready="true"
+              >
+                <svg
+                  id="stage-canvas"
+                  class="stage-canvas"
+                  viewBox="0 0 640 480"
+                  role="img"
+                  aria-label="Editable mock stage"
+                >
+                  <defs>
+                    <linearGradient id="sky-gradient" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#142846" />
+                      <stop offset="0.56" stop-color="#25344a" />
+                      <stop offset="1" stop-color="#081018" />
+                    </linearGradient>
+                    <radialGradient id="moon-glow">
+                      <stop offset="0" stop-color="#f8e7a3" stop-opacity="0.92" />
+                      <stop offset="0.18" stop-color="#edcc75" stop-opacity="0.34" />
+                      <stop offset="1" stop-color="#edcc75" stop-opacity="0" />
+                    </radialGradient>
+                    <filter id="selection-glow" x="-40%" y="-80%" width="180%" height="260%">
+                      <feGaussianBlur stdDeviation="4" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                  </defs>
+                  <rect width="640" height="480" fill="url(#sky-gradient)" />
+                  <circle cx="505" cy="108" r="105" fill="url(#moon-glow)" />
+                  <path d="M0 355 C100 310 180 354 270 326 C360 298 470 336 640 288 V480 H0Z" fill="#101d29" />
+                  <path d="M0 397 C140 358 248 406 356 370 C456 338 548 370 640 348 V480 H0Z" fill="#071017" />
+                  <g id="camera-world">
+                    <g id="layout-axis-overlay" class="layout-axis-overlay" hidden aria-hidden="true">
+                      <line id="layout-axis" class="layout-axis" y1="-320" y2="800" hidden />
+                      <circle id="layout-axis-marker" class="layout-axis-marker" cx="320" cy="240" r="6" />
+                    </g>
+                    <rect id="blast-zone" class="blast-zone" x="42" y="42" width="556" height="386" rx="8" />
+                    <g id="blast-zone-handles" class="blast-zone-handles" hidden aria-hidden="true">
+                      <circle data-edge="left" r="8" />
+                      <circle data-edge="top" r="8" />
+                      <circle data-edge="right" r="8" />
+                      <circle data-edge="bottom" r="8" />
+                    </g>
+                    <line id="symmetry-axis" class="symmetry-axis" y1="48" y2="428" hidden />
+                    <g id="stage-pieces"></g>
+                    <g id="group-selection-overlay" class="group-selection-overlay" hidden aria-hidden="true">
+                      <rect id="group-selection-box" rx="8" />
+                      <line id="group-pivot-horizontal" x1="-10" x2="10" y1="0" y2="0" />
+                      <line id="group-pivot-vertical" x1="0" x2="0" y1="-10" y2="10" />
+                      <circle id="group-selection-pivot" r="6" />
+                    </g>
+                    <g
+                      id="corner-transform-overlay"
+                      class="corner-transform-overlay"
+                      hidden
+                      aria-hidden="true"
+                    >
+                      <circle id="corner-rotation-orbit" class="corner-rotation-orbit" hidden />
+                      <g id="corner-handle-nw" class="corner-transform-handle" data-corner="nw">
+                        <g class="corner-transform-handle-glyph">
+                          <circle r="10" />
+                        </g>
+                      </g>
+                      <g id="corner-handle-ne" class="corner-transform-handle" data-corner="ne">
+                        <g class="corner-transform-handle-glyph">
+                          <circle r="10" />
+                        </g>
+                      </g>
+                      <g id="corner-handle-se" class="corner-transform-handle" data-corner="se">
+                        <g class="corner-transform-handle-glyph">
+                          <circle r="10" />
+                        </g>
+                      </g>
+                      <g id="corner-handle-sw" class="corner-transform-handle" data-corner="sw">
+                        <g class="corner-transform-handle-glyph">
+                          <circle r="10" />
+                        </g>
+                      </g>
+                      <g id="pinned-anchor-marker" class="pinned-anchor-marker">
+                        <g class="pinned-anchor-glyph">
+                          <circle class="pinned-anchor-ring" r="11" />
+                        </g>
+                      </g>
+                    </g>
+                    <g id="part-preview"></g>
+                    <rect id="selection-marquee" class="selection-marquee" hidden aria-hidden="true" rx="5" />
+                    <g id="selection-cursor" class="selection-cursor" hidden aria-hidden="true">
+                      <circle r="13" />
+                      <line x1="-22" x2="-7" y1="0" y2="0" />
+                      <line x1="7" x2="22" y1="0" y2="0" />
+                      <line x1="0" x2="0" y1="-22" y2="-7" />
+                      <line x1="0" x2="0" y1="7" y2="22" />
+                      <circle class="cursor-center" r="5" />
+                    </g>
+                  </g>
+                </svg>
+
+                <div class="scanlines" aria-hidden="true"></div>
+
+                <section id="gesture-hud" class="gesture-hud" hidden aria-live="polite">
+                  <span id="corner-resize-hud-button" class="gc-button button-a" aria-hidden="true" hidden></span>
+                  <span id="corner-turn-hud-button" class="gc-button button-x" aria-hidden="true" hidden>X</span>
+                  <strong id="gesture-hud-label">RESIZE</strong>
+                </section>
+
+                <div id="action-toast" class="action-toast" role="status" aria-live="polite"></div>
+
+                <section
+                  id="surface-inspector"
+                  class="surface-inspector"
+                  data-dock="top"
+                  hidden
+                  aria-label="Surface properties"
+                  aria-live="polite"
+                >
+                  <header class="surface-inspector-header">
+                    <div class="surface-inspector-title">
+                      <span class="z-cap" aria-hidden="true">Z</span>
+                      <h2 id="surface-inspector-name">SURFACE</h2>
+                    </div>
+                    <div class="surface-reference-hint" aria-label="Hold Z and press D-pad down for all controls">
+                      <span class="dpad-glyph mini" aria-hidden="true"><i></i></span>
+                      <strong>↓ ALL CONTROLS</strong>
+                    </div>
+                  </header>
+
+                  <div id="surface-inspector-grid" class="surface-inspector-grid">
+                    <div class="surface-inspector-cell surface-inspector-toggle" data-inspector-property="dropThrough">
+                      <span class="gc-button button-a" aria-hidden="true"></span>
+                      <span class="surface-inspector-copy"><small>DROP</small><strong class="surface-inspector-state">OFF</strong></span>
+                    </div>
+                    <div class="surface-inspector-cell surface-inspector-toggle" data-inspector-property="techable">
+                      <span class="gc-button button-b" aria-hidden="true"></span>
+                      <span class="surface-inspector-copy"><small>TECH</small><strong class="surface-inspector-state">ON</strong></span>
+                    </div>
+                    <div class="surface-inspector-cell surface-inspector-value">
+                      <span class="cstick-glyph" aria-hidden="true">C</span>
+                      <span class="surface-inspector-copy"><small>MATERIAL</small><strong id="surface-inspector-material">BASIC</strong></span>
+                    </div>
+                    <div class="surface-inspector-cell surface-inspector-toggle" data-inspector-property="leftLedge">
+                      <span class="gc-button button-x" aria-hidden="true">X</span>
+                      <span class="surface-inspector-copy"><small>L LEDGE</small><strong class="surface-inspector-state">ON</strong></span>
+                    </div>
+                    <div class="surface-inspector-cell surface-inspector-toggle" data-inspector-property="rightLedge">
+                      <span class="gc-button button-y" aria-hidden="true">Y</span>
+                      <span class="surface-inspector-copy"><small>R LEDGE</small><strong class="surface-inspector-state">ON</strong></span>
+                    </div>
+                    <div class="surface-inspector-cell surface-inspector-value traction-cell">
+                      <span class="cstick-glyph" aria-hidden="true">C</span>
+                      <span class="surface-inspector-copy traction-copy">
+                        <small>TRACTION</small>
+                        <span class="traction-value-row">
+                          <strong id="surface-inspector-traction">1.00×</strong>
+                          <span
+                            id="surface-inspector-traction-meter"
+                            class="surface-inspector-traction-meter"
+                            role="meter"
+                            aria-label="Traction"
+                            aria-valuemin="0.05"
+                            aria-valuemax="1.75"
+                            aria-valuenow="1"
+                            aria-valuetext="1.00 times"
+                          ><i></i></span>
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div id="layout-compass" class="layout-compass" aria-label="D-pad alignment shortcuts">
+                    <em aria-hidden="true">CENTER</em>
+                    <span><b>←</b><strong>STAGE</strong></span>
+                    <span><b>↑</b><strong>BLAST</strong></span>
+                    <span><b>→</b><strong>BASE</strong></span>
+                    <span><b>↓</b><strong>ALL</strong></span>
+                  </div>
+
+                  <div id="surface-inspector-empty" class="surface-inspector-empty" hidden>
+                    <strong id="surface-inspector-empty-title">NO SURFACE</strong>
+                    <span id="surface-inspector-empty-copy">NO COLLISION DATA</span>
+                  </div>
+                </section>
+
+                <section
+                  id="crt-controls-reference"
+                  class="crt-controls-reference"
+                  data-context="canvas"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-labelledby="crt-controls-reference-title"
+                  hidden
+                >
+                  <header class="crt-reference-header">
+                    <div>
+                      <p><span class="z-cap" aria-hidden="true">Z</span> + ↓</p>
+                      <h2 id="crt-controls-reference-title">BUILD</h2>
+                    </div>
+                    <div class="crt-reference-close">
+                      <span class="gc-button button-b" aria-hidden="true"></span>
+                      <strong>CLOSE</strong>
+                    </div>
+                  </header>
+                  <div id="crt-controls-reference-grid" class="crt-reference-grid"></div>
+                </section>
+
+                <section id="part-picker" class="part-picker" data-phase="catalog" hidden aria-label="Piece picker">
+                  <div id="catalog-view" class="catalog-view">
+                    <div id="catalog-toolbar" class="catalog-toolbar">
+                      <div class="catalog-category-control" aria-label="L and R change category">
+                        <span class="trigger-cap" aria-hidden="true">L</span>
+                        <strong id="catalog-category">ALL</strong>
+                        <span class="trigger-cap" aria-hidden="true">R</span>
+                      </div>
+                      <strong id="catalog-page" aria-label="Catalog page">1 / 1</strong>
+                    </div>
+                    <div id="picker-items" class="picker-items catalog-grid"></div>
+                    <div class="catalog-selection">
+                      <strong id="catalog-selection-name">Choose a piece</strong>
+                      <div id="catalog-selection-badges" class="catalog-selection-badges"></div>
+                    </div>
+                    <div class="picker-controls catalog-controls">
+                      <div><span class="stick-glyph" aria-hidden="true"><span></span></span><span class="dpad-glyph mini" aria-hidden="true"><i></i></span> Browse</div>
+                      <div><span class="trigger-cap">L / R</span> Category</div>
+                      <div><span class="gc-button button-x" aria-hidden="true">X</span> Favorite</div>
+                      <div><span class="gc-button button-a" aria-hidden="true"></span> Preview</div>
+                      <div><span class="gc-button button-b" aria-hidden="true"></span> Close</div>
+                      <div><span class="z-cap" aria-hidden="true">Z</span><span class="dpad-glyph mini" aria-hidden="true"><i></i></span> All</div>
+                    </div>
+                  </div>
+
+                  <div id="placement-view" class="placement-view" hidden>
+                    <div class="picker-heading">
+                      <p class="overlay-kicker">PLACE PIECE</p>
+                      <h2 id="placement-name">Piece preview</h2>
+                      <span id="placement-source">Source stage</span>
+                    </div>
+                    <div id="placement-properties" class="placement-properties">
+                      <div data-placement-property="dropThrough"><span class="gc-button button-a" aria-hidden="true"></span><strong>Drop</strong><span>OFF</span></div>
+                      <div data-placement-property="techable"><span class="gc-button button-b" aria-hidden="true"></span><strong>Tech</strong><span>ON</span></div>
+                      <div data-placement-property="leftLedge"><span class="gc-button button-x" aria-hidden="true">X</span><strong>L ledge</strong><span>ON</span></div>
+                      <div data-placement-property="rightLedge"><span class="gc-button button-y" aria-hidden="true">Y</span><strong>R ledge</strong><span>ON</span></div>
+                      <div class="placement-material"><span class="cstick-glyph" aria-hidden="true">C</span><strong id="placement-material">NATIVE</strong><span id="placement-traction">1.0×</span></div>
+                    </div>
+                    <div class="picker-controls placement-controls">
+                      <div
+                        class="placement-position-controls"
+                        aria-label="Main stick moves continuously. D-pad nudges one game unit. Full L plus D-pad micro-adjusts by 0.25 unit. Full R plus D-pad advances to five-unit positions."
+                      >
+                        <span class="placement-position-main">
+                          <span class="stick-glyph" aria-hidden="true"><span></span></span> Move
+                          <i aria-hidden="true">·</i>
+                          <span class="dpad-glyph mini" aria-hidden="true"><i></i></span> Nudge 1
+                        </span>
+                        <small>
+                          <span class="trigger-cap">L</span> Micro .25
+                          <i aria-hidden="true">·</i>
+                          <span class="trigger-cap">R</span> Fast 5
+                        </small>
+                      </div>
+                      <div><span class="cstick-glyph" aria-hidden="true">C</span> <span>←/→ rotate</span></div>
+                      <div><span class="gc-button button-x" aria-hidden="true">X</span> + Stick <span>Resize</span></div>
+                      <div><span class="z-cap" aria-hidden="true">Z</span> Surface</div>
+                      <div><span class="gc-button button-a" aria-hidden="true"></span> Place</div>
+                      <div><span class="gc-button button-b" aria-hidden="true"></span> Library</div>
+                    </div>
+                  </div>
+                </section>
+
+                <div id="play-flash" class="play-flash" hidden>
+                  <span class="start-cap">START</span>
+                  <strong>PLAY</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="controls-panel" aria-labelledby="controls-panel-heading">
+            <div class="panel-heading desktop-panel-heading">
+              <div>
+                <p class="panel-kicker">DESKTOP TEST ATLAS · ALL COMMANDS</p>
+                <h2 id="controls-panel-heading">Controller test sheet</h2>
+              </div>
+              <span id="teaching-context">Canvas</span>
+            </div>
+
+            <section id="controls-overlay" class="controls-overlay desktop-control-sheet" aria-label="Complete controller test sheet">
+              <div class="desktop-keyboard-map" aria-label="Keyboard mapping">
+                <strong>KEYS</strong>
+                <span>Face <kbd>A</kbd><kbd>B</kbd><kbd>X</kbd><kbd>Y</kbd></span>
+                <span>Main <kbd>Arrows</kbd></span>
+                <span>C <kbd>J</kbd><kbd>I</kbd><kbd>K</kbd><kbd>L</kbd></span>
+                <span>D-pad <kbd>F</kbd><kbd>T</kbd><kbd>G</kbd><kbd>H</kbd></span>
+                <span>L <kbd>Q</kbd> · R <kbd>E</kbd> · Z <kbd>Z</kbd> · Start <kbd>Enter</kbd></span>
+                <em>L / R require a full click</em>
+              </div>
+
+              <div class="desktop-control-grid">
+                <div class="desktop-control-column">
+                  <section class="desktop-control-group" data-control-contexts="canvas body-drag">
+                    <header><h3>Cursor + selection</h3><span>Canvas</span></header>
+                    <ul>
+                      <li data-control-action="cursor-move"><span class="atlas-chord"><b>STICK</b></span><span>Move cursor</span></li>
+                      <li data-control-action="select-cursor-piece"><span class="atlas-chord"><b class="face-a">A</b></span><span>Select cursor piece</span></li>
+                      <li data-control-action="drag-selection"><span class="atlas-chord"><b class="face-a">A</b>+<b>STICK</b></span><span>Hold body · drag selection</span></li>
+                      <li data-control-action="box-select"><span class="atlas-chord"><b class="face-a">A</b>+<b>STICK</b></span><span>Hold empty · box-select</span></li>
+                      <li data-control-action="clear-from-empty"><span class="atlas-chord"><b class="face-a">A</b></span><span>Tap empty · clear selection</span></li>
+                      <li data-control-action="deselect"><span class="atlas-chord"><b class="face-b">B</b></span><span>Deselect all</span></li>
+                    </ul>
+                  </section>
+
+                  <section class="desktop-control-group" data-control-contexts="canvas body-drag">
+                    <header><h3>Edit + history</h3><span>Selection</span></header>
+                    <ul>
+                      <li data-control-action="duplicate"><span class="atlas-chord"><b class="face-x">X</b></span><span>Duplicate selection</span></li>
+                      <li data-control-action="mirror-copy"><span class="atlas-chord"><b>R</b>+<b class="face-x">X</b></span><span>Mirror copy across base</span></li>
+                      <li data-control-action="delete"><span class="atlas-chord"><b class="face-y">Y</b></span><span>Delete selection</span></li>
+                      <li data-control-action="undo"><span class="atlas-chord"><b>L</b>+<b class="face-b">B</b></span><span>Undo</span></li>
+                      <li data-control-action="redo"><span class="atlas-chord"><b>R</b>+<b class="face-b">B</b></span><span>Redo</span></li>
+                      <li data-control-action="open-library"><span class="atlas-chord"><b>R</b>+<b class="face-a">A</b></span><span>Open piece library</span></li>
+                      <li data-control-action="open-bounds"><span class="atlas-chord"><b>L</b>+<b class="face-a">A</b></span><span>Open blast-zone tool</span></li>
+                    </ul>
+                  </section>
+                </div>
+
+                <div class="desktop-control-column">
+                  <section class="desktop-control-group" data-control-contexts="canvas body-drag">
+                    <header><h3>Move + rotate</h3><span>Selection</span></header>
+                    <ul>
+                      <li data-control-action="grab-nudge"><span class="atlas-chord"><b class="face-a">A</b>+<b>D-PAD</b></span><span>Nudge held piece 1 unit</span></li>
+                      <li data-control-action="grab-micro"><span class="atlas-chord"><b class="face-a">A</b>+<b>L</b>+<b>D</b></span><span>Nudge held piece 0.25</span></li>
+                      <li data-control-action="grab-grid"><span class="atlas-chord"><b class="face-a">A</b>+<b>R</b>+<b>D</b></span><span>Next 5-unit grid line</span></li>
+                      <li data-control-action="commit-move"><span class="atlas-chord"><b>RELEASE A</b></span><span>Set move</span></li>
+                      <li data-control-action="rotate-selection"><span class="atlas-chord"><b>C ←→</b></span><span>Rotate selection</span></li>
+                      <li data-control-action="fine-transform"><span class="atlas-chord"><b>L</b>+<b>C</b></span><span>Exact 1° turn</span></li>
+                      <li data-control-action="fast-transform"><span class="atlas-chord"><b>R</b>+<b>C</b></span><span>Exact 15° turn</span></li>
+                      <li data-control-action="level"><span class="atlas-chord"><b>Z</b>+<b>L</b></span><span>Level to 0°</span></li>
+                    </ul>
+                  </section>
+
+                  <section class="desktop-control-group" data-control-contexts="corner-resize pinned-turn">
+                    <header><h3>Corner edit</h3><span>A held</span></header>
+                    <ul>
+                      <li data-control-action="corner-resize"><span class="atlas-chord"><b class="face-a">A</b>+<b>STICK</b></span><span>Resize piece / group · opposite pin</span></li>
+                      <li data-control-action="corner-nudge"><span class="atlas-chord"><b class="face-a">A</b>+<b>D-PAD</b></span><span>Resize 1 unit</span></li>
+                      <li data-control-action="corner-micro"><span class="atlas-chord"><b class="face-a">A</b>+<b>L</b>+<b>D</b></span><span>Resize 0.25 unit</span></li>
+                      <li data-control-action="corner-grid"><span class="atlas-chord"><b class="face-a">A</b>+<b>R</b>+<b>D</b></span><span>Resize to next 5</span></li>
+                      <li data-control-action="corner-orbit-turn"><span class="atlas-chord"><b class="face-a">A</b>+<b class="face-x">X</b>+<b>STICK</b></span><span>Orbit cursor · rotate at pin</span></li>
+                      <li data-control-action="corner-turn-5"><span class="atlas-chord"><b class="face-x">X</b>+<b>D ←→</b></span><span>Rotate exact 5°</span></li>
+                      <li data-control-action="corner-turn-1"><span class="atlas-chord"><b class="face-x">X</b>+<b>L</b>+<b>D</b></span><span>Rotate exact 1°</span></li>
+                      <li data-control-action="corner-turn-15"><span class="atlas-chord"><b class="face-x">X</b>+<b>R</b>+<b>D</b></span><span>Rotate exact 15°</span></li>
+                      <li data-control-action="corner-resume-resize"><span class="atlas-chord"><b>RELEASE X</b></span><span>Return to resize</span></li>
+                      <li data-control-action="corner-commit"><span class="atlas-chord"><b>RELEASE A</b></span><span>Set corner edit</span></li>
+                      <li data-control-action="corner-cstick-inactive"><span class="atlas-chord"><b>C</b></span><span>No action during corner hold</span></li>
+                    </ul>
+                  </section>
+                </div>
+
+                <div class="desktop-control-column">
+                  <section class="desktop-control-group surface-group" data-control-contexts="surface-layer">
+                    <header><h3>Surface + align</h3><span>Z held</span></header>
+                    <ul>
+                      <li data-control-action="surface-layer"><span class="atlas-chord"><b>Z</b></span><span>Show selected surface values</span></li>
+                      <li class="property-row" data-control-action="toggle-drop-through" data-property="dropThrough"><span class="atlas-chord"><b>Z</b>+<b class="face-a">A</b></span><span>Drop-through</span><span class="property-state">OFF</span></li>
+                      <li class="property-row" data-control-action="toggle-techable" data-property="techable"><span class="atlas-chord"><b>Z</b>+<b class="face-b">B</b></span><span>Techable</span><span class="property-state">ON</span></li>
+                      <li class="property-row" data-control-action="toggle-left-ledge" data-property="leftLedge"><span class="atlas-chord"><b>Z</b>+<b class="face-x">X</b></span><span>Left ledge</span><span class="property-state">ON</span></li>
+                      <li class="property-row" data-control-action="toggle-right-ledge" data-property="rightLedge"><span class="atlas-chord"><b>Z</b>+<b class="face-y">Y</b></span><span>Right ledge</span><span class="property-state">ON</span></li>
+                      <li data-control-action="cycle-material"><span class="atlas-chord"><b>Z</b>+<b>C ←→</b></span><span>Previous / next material</span></li>
+                      <li data-control-action="adjust-traction"><span class="atlas-chord"><b>Z</b>+<b>C ↑↓</b></span><span>Traction up / down</span></li>
+                      <li class="surface-value-row" data-control-action="surface-live-values"><span class="atlas-chord"><b>LIVE</b></span><span id="material-readout">WOOD</span><span id="traction-readout">1.0×</span></li>
+                      <li data-control-action="center-stage"><span class="atlas-chord"><b>Z</b>+<b>D ←</b></span><span>Center on stage axis</span></li>
+                      <li data-control-action="center-blast"><span class="atlas-chord"><b>Z</b>+<b>D ↑</b></span><span>Center in blast zone</span></li>
+                      <li data-control-action="center-base"><span class="atlas-chord"><b>Z</b>+<b>D →</b></span><span>Center on owning base</span></li>
+                      <li data-control-action="toggle-crt-reference"><span class="atlas-chord"><b>Z</b>+<b>D ↓</b></span><span>Toggle CRT control reference</span></li>
+                    </ul>
+                  </section>
+
+                  <section class="desktop-control-group" data-control-contexts="piece-picker">
+                    <header><h3>Piece library</h3><span>Picker</span></header>
+                    <ul>
+                      <li data-control-action="library-browse"><span class="atlas-chord"><b>STICK / D</b></span><span>Browse grid</span></li>
+                      <li data-control-action="library-category"><span class="atlas-chord"><b>L / R</b></span><span>Previous / next category</span></li>
+                      <li data-control-action="library-favorite"><span class="atlas-chord"><b class="face-x">X</b></span><span>Favorite / unfavorite</span></li>
+                      <li data-control-action="library-preview"><span class="atlas-chord"><b class="face-a">A</b></span><span>Preview piece</span></li>
+                      <li data-control-action="library-close"><span class="atlas-chord"><b class="face-b">B</b></span><span>Close library</span></li>
+                    </ul>
+                  </section>
+                </div>
+
+                <div class="desktop-control-column">
+                  <section class="desktop-control-group" data-control-contexts="placement">
+                    <header><h3>Place a piece</h3><span>Draft</span></header>
+                    <ul>
+                      <li data-control-action="placement-move"><span class="atlas-chord"><b>STICK</b></span><span>Move draft · L slow / R fast</span></li>
+                      <li data-control-action="placement-nudge"><span class="atlas-chord"><b>D-PAD</b></span><span>Nudge draft 1 unit</span></li>
+                      <li data-control-action="placement-micro"><span class="atlas-chord"><b>L</b>+<b>D</b></span><span>Nudge draft 0.25</span></li>
+                      <li data-control-action="placement-grid"><span class="atlas-chord"><b>R</b>+<b>D</b></span><span>Next 5-unit grid line</span></li>
+                      <li data-control-action="placement-rotate"><span class="atlas-chord"><b>C ←→</b></span><span>Rotate · L 1° / R 15°</span></li>
+                      <li data-control-action="placement-resize"><span class="atlas-chord"><b class="face-x">X</b>+<b>STICK</b></span><span>Hold · width ↔ / height ↕</span></li>
+                      <li data-control-action="placement-surface"><span class="atlas-chord"><b>Z</b></span><span>Edit draft surface / align</span></li>
+                      <li data-control-action="placement-place"><span class="atlas-chord"><b class="face-a">A</b></span><span>Place piece</span></li>
+                      <li data-control-action="placement-back"><span class="atlas-chord"><b class="face-b">B</b></span><span>Back to library</span></li>
+                    </ul>
+                  </section>
+
+                  <section class="desktop-control-group" data-control-contexts="bounds-tool">
+                    <header><h3>Blast-zone tool</h3><span>Bounds</span></header>
+                    <ul>
+                      <li data-control-action="bounds-move"><span class="atlas-chord"><b>STICK</b></span><span>Move whole zone</span></li>
+                      <li data-control-action="bounds-width"><span class="atlas-chord"><b>C ←→</b></span><span>Change width</span></li>
+                      <li data-control-action="bounds-height"><span class="atlas-chord"><b>C ↑↓</b></span><span>Change height</span></li>
+                      <li data-control-action="bounds-speed"><span class="atlas-chord"><b>L / R</b></span><span>Fine / fast adjustment</span></li>
+                      <li data-control-action="bounds-reset"><span class="atlas-chord"><b class="face-x">X</b></span><span>Reset bounds</span></li>
+                      <li data-control-action="bounds-done"><span class="atlas-chord"><b class="face-a">A</b></span><span>Done</span></li>
+                      <li data-control-action="bounds-back"><span class="atlas-chord"><b class="face-b">B</b></span><span>Back</span></li>
+                      <li data-control-action="bounds-history"><span class="atlas-chord"><b>L/R</b>+<b class="face-b">B</b></span><span>Undo / redo bounds</span></li>
+                    </ul>
+                  </section>
+
+                  <section class="desktop-control-group" data-control-contexts="camera">
+                    <header><h3>Camera</h3><span>No selection</span></header>
+                    <ul>
+                      <li data-control-action="camera-pan"><span class="atlas-chord"><b>L</b>+<b>R</b>+<b>STICK</b></span><span>Pan camera</span></li>
+                      <li data-control-action="camera-zoom"><span class="atlas-chord"><b>L</b>+<b>R</b>+<b>C ↑↓</b></span><span>Zoom camera</span></li>
+                      <li data-control-action="camera-reset"><span class="atlas-chord"><b>L</b>+<b>R</b>+<b class="face-x">X</b></span><span>Reset camera</span></li>
+                    </ul>
+                  </section>
+
+                  <section class="desktop-control-group always-active" data-control-contexts="*">
+                    <header><h3>Global</h3><span>Always</span></header>
+                    <ul>
+                      <li data-control-action="save-play"><span class="atlas-chord"><b>START</b></span><span>Save and play</span></li>
+                      <li data-control-action="close-crt-reference"><span class="atlas-chord"><b class="face-b">B</b></span><span>Close CRT reference</span></li>
+                    </ul>
+                  </section>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+
+    <script src="/in-game-editor-prototype/app.js"></script>
+  </body>
+</html>

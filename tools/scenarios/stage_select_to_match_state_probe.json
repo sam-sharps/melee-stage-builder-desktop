@@ -1,0 +1,88 @@
+{
+  "timeout_seconds": 20,
+  "description": "Load ./.runtime/artifacts/title_to_training_sss_stage_select_ready_probe.sav, hover Fourside, and attempt match.state validation. This is an older loaded-SSS match-entry attempt and is expected to remain incomplete until the match-entry fix is authoritative.",
+  "actions": [
+    {
+      "id": "nudge_to_fourside",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "savestate.loaded",
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.5,
+          "sy": 1.0
+        },
+        {
+          "frame": 6,
+          "sx": 0.5,
+          "sy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "confirm_fourside_hover",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "training_sss",
+          "slot_index": 15,
+          "slot_kind": "stage",
+          "stage_select_load_id": 18,
+          "internal_stage_id": 21,
+          "ready": true
+        },
+        "after_frames": 8
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 4,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "training_match_state_shot",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "match_local_frame": 0,
+          "stage_select_load_id": 18,
+          "internal_stage_id": 21,
+          "stage_key": "fourside",
+          "stage_identity_latched": true
+        }
+      },
+      "path": "./.runtime/artifacts/stage_select_to_match_state_probe.png"
+    },
+    {
+      "id": "training_match_state_stop",
+      "type": "stop",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "match_local_frame": 0,
+          "stage_select_load_id": 18,
+          "internal_stage_id": 21,
+          "stage_key": "fourside",
+          "stage_identity_latched": true
+        },
+        "after_frames": 10
+      }
+    }
+  ]
+}

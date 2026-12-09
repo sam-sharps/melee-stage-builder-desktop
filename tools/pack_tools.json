@@ -1,0 +1,163 @@
+{
+  "schema": "melee.stage-builder.pack-tools/v1",
+  "platforms": {
+    "macos-arm64": {
+      "xdelta3": {
+        "url": "https://github.com/jmacd/xdelta/releases/download/v3.2.2/xdelta3-3.2.2-macos-arm64.tar.gz",
+        "size": 201279,
+        "sha256": "27dcf763beb075ed28061ef136613f4bc6ea3999cb424f23a7d59f18ca2d7c8b",
+        "kind": "tar-member",
+        "path": "xdelta3",
+        "member": "xdelta3-3.2.2-macos-arm64/xdelta3"
+      },
+      "7zip": {
+        "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-mac.tar.xz",
+        "size": 965712,
+        "sha256": "b6f17920b4240940461dac8ef4009891881ac44d2a5ead625ede2ec8472185dd",
+        "kind": "tar-member",
+        "path": "7zz",
+        "member": "7zz"
+      },
+      "yt-dlp": {
+        "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp_macos",
+        "size": 37478576,
+        "sha256": "57654854886d0398a798895aadf5173e2749fbb5e249b9f3728022ab376e11fb",
+        "kind": "file",
+        "path": "yt-dlp"
+      },
+      "ffmpeg": {
+        "url": "https://github.com/binmgr/ffmpeg/releases/download/v8.1.1/ffmpeg-darwin-arm64",
+        "size": 22011648,
+        "sha256": "834eb0dfa80fa44753163c520cad98835aa1d226438750a7b271820fbd395879",
+        "kind": "file",
+        "path": "ffmpeg"
+      },
+      "vgaudio": {
+        "url": "https://github.com/Thealexbarney/VGAudio/releases/download/v2.2.1/VGAudioCli.zip",
+        "size": 787763,
+        "sha256": "b59f9a422098a7571208adbd2213ac89fd8ac9be80ae1b0a665535116c9083dc",
+        "kind": "zip-tree",
+        "path": "VGAudioCli.dll",
+        "strip": "netcoreapp2.0/"
+      },
+      "dotnet": {
+        "url": "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.15/dotnet-runtime-10.0.15-osx-arm64.tar.gz",
+        "sha256": "3211be3138d83af7a389649b50443c3d9015972ef8e228e2612230a3bd1d715d",
+        "size": 33272741,
+        "kind": "tar-tree",
+        "path": "dotnet"
+      },
+      "chromium": {
+        "url": "https://storage.googleapis.com/chrome-for-testing-public/148.0.7778.96/mac-arm64/chrome-headless-shell-mac-arm64.zip",
+        "size": 96882796,
+        "sha256": "d9014195871a583b0978001a23000aa2cff22e3bb951a92919b7c7775cd14e01",
+        "kind": "zip-tree",
+        "path": "chrome-headless-shell",
+        "strip": "chrome-headless-shell-mac-arm64/"
+      }
+    },
+    "macos-x86_64": {
+      "xdelta3": {
+        "url": "https://github.com/jmacd/xdelta/releases/download/v3.2.2/xdelta3-3.2.2-macos-x86_64.tar.gz",
+        "size": 228367,
+        "sha256": "e217f4d0f92357ee890f9d8b5571f7eb836a86ff87e8834bed0b9d9b38630f86",
+        "kind": "tar-member",
+        "path": "xdelta3",
+        "member": "xdelta3-3.2.2-macos-x86_64/xdelta3"
+      },
+      "7zip": {
+        "url": "https://github.com/ip7z/7zip/releases/download/26.06/7z2606-mac-x64.tar.xz",
+        "size": 1025228,
+        "sha256": "3af68b124052da7fc2a246c96b0bea6a68bfee389baa788f4cead1a133445586",
+        "kind": "tar-member",
+        "path": "7zz",
+        "member": "7zz"
+      },
+      "yt-dlp": {
+        "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp_macos",
+        "size": 37478576,
+        "sha256": "57654854886d0398a798895aadf5173e2749fbb5e249b9f3728022ab376e11fb",
+        "kind": "file",
+        "path": "yt-dlp"
+      },
+      "ffmpeg": {
+        "url": "https://github.com/binmgr/ffmpeg/releases/download/v8.1.1/ffmpeg-darwin-amd64",
+        "size": 26645264,
+        "sha256": "6e97618021d70ef59d493fee5ec15d956813266782f168ec292dec964dddde52",
+        "kind": "file",
+        "path": "ffmpeg"
+      },
+      "vgaudio": {
+        "url": "https://github.com/Thealexbarney/VGAudio/releases/download/v2.2.1/VGAudioCli.zip",
+        "size": 787763,
+        "sha256": "b59f9a422098a7571208adbd2213ac89fd8ac9be80ae1b0a665535116c9083dc",
+        "kind": "zip-tree",
+        "path": "VGAudioCli.dll",
+        "strip": "netcoreapp2.0/"
+      },
+      "dotnet": {
+        "url": "https://builds.dotnet.microsoft.com/dotnet/Runtime/10.0.15/dotnet-runtime-10.0.15-osx-x64.tar.gz",
+        "sha256": "c89c0fc6b95b3c42394eb726ae333f15ac41d65553e16ef6290e5a5ea30e9e85",
+        "size": 35612931,
+        "kind": "tar-tree",
+        "path": "dotnet"
+      },
+      "chromium": {
+        "url": "https://storage.googleapis.com/chrome-for-testing-public/148.0.7778.96/mac-x64/chrome-headless-shell-mac-x64.zip",
+        "size": 102221401,
+        "sha256": "1dabfd7b4ecc5759d3fe90dd3e782ae41659f5dc7c756cf403db104e93c918f0",
+        "kind": "zip-tree",
+        "path": "chrome-headless-shell",
+        "strip": "chrome-headless-shell-mac-x64/"
+      }
+    },
+    "windows-x86_64": {
+      "xdelta3": {
+        "url": "https://github.com/jmacd/xdelta/releases/download/v3.2.2/xdelta3-3.2.2-windows-x86_64.zip",
+        "size": 188145,
+        "sha256": "d48f7651d86b78fdca397057b46601f89131f37219675df736db70af44ec3379",
+        "kind": "zip-member",
+        "path": "xdelta3.exe",
+        "member": "xdelta3-3.2.2-windows-x86_64/xdelta3.exe"
+      },
+      "7zip": {
+        "url": "https://github.com/ip7z/7zip/releases/download/26.06/7zr.exe",
+        "size": 600064,
+        "sha256": "e80db2dad715a6c5adabe292d31ed54e11f4e9b99ca349827b50573b175891bc",
+        "kind": "file",
+        "path": "7za.exe"
+      },
+      "yt-dlp": {
+        "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.11.23/yt-dlp.exe",
+        "size": 23627865,
+        "sha256": "622ed48023cac1daa52a3bf3a6ac38f03514de214b5f0fa069389fd0f6d17e5c",
+        "kind": "file",
+        "path": "yt-dlp.exe"
+      },
+      "ffmpeg": {
+        "url": "https://github.com/GyanD/codexffmpeg/releases/download/8.1.1/ffmpeg-8.1.1-essentials_build.zip",
+        "size": 109282242,
+        "sha256": "6f58ce889f59c311410f7d2b18895b33c03456463486f3b1ebc93d97a0f54541",
+        "kind": "zip-member",
+        "path": "ffmpeg.exe",
+        "member": "ffmpeg-8.1.1-essentials_build/bin/ffmpeg.exe"
+      },
+      "vgaudio": {
+        "url": "https://github.com/Thealexbarney/VGAudio/releases/download/v2.2.1/VGAudioCli.zip",
+        "size": 787763,
+        "sha256": "b59f9a422098a7571208adbd2213ac89fd8ac9be80ae1b0a665535116c9083dc",
+        "kind": "zip-member",
+        "path": "VGAudioCli.exe",
+        "member": "net451_standalone/VGAudioCli.exe"
+      },
+      "chromium": {
+        "url": "https://storage.googleapis.com/chrome-for-testing-public/148.0.7778.96/win64/chrome-headless-shell-win64.zip",
+        "size": 117889502,
+        "sha256": "492367a1cd439403ccb82adeb47b02b17965e3dcd5fbaf2d8fa3eca34941496a",
+        "kind": "zip-tree",
+        "path": "chrome-headless-shell.exe",
+        "strip": "chrome-headless-shell-win64/"
+      }
+    }
+  }
+}

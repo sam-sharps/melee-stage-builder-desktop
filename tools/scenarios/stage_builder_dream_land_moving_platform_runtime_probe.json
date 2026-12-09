@@ -1,0 +1,187 @@
+{
+  "timeout_seconds": 90,
+  "description": "Boot the Dream Land Motion Lab stage, drop P1 onto the live authored Dream Land moving platform, capture screenshots, and fail if the run does not prove the expected Dream Land DAT, custom SSS slot, moving collision line, and carried-player telemetry.",
+  "assertions": [
+    {
+      "id": "dream_land_moving_platform_runtime",
+      "type": "moving_platform_runtime",
+      "min_rows": 8,
+      "min_span": 35,
+      "max_y_spread": 1,
+      "motion_index": 0,
+      "stage_key": "dream_land",
+      "internal_stage_id": 28,
+      "custom_stage_sss_slot": 26,
+      "custom_stage_dat_path": "/GrCs28.dat",
+      "require_player_contact": true,
+      "require_bidirectional_axis": "x"
+    }
+  ],
+  "actions": [
+    {
+      "id": "dream_land_moving_platform_title_to_training_sss_prefix",
+      "type": "script",
+      "pad": 1,
+      "at": { "frame": 0 },
+      "entries": [
+        { "frame": 300, "buttons": ["START"] },
+        { "frame": 304, "buttons": [] },
+        { "frame": 400, "buttons": ["START"] },
+        { "frame": 404, "buttons": [] },
+        { "frame": 700, "buttons": ["A"] },
+        { "frame": 704, "buttons": [] },
+        { "frame": 750, "sx": 0.5, "sy": 1.0 },
+        { "frame": 760, "sx": 0.5, "sy": 0.5 },
+        { "frame": 770, "buttons": ["A"] },
+        { "frame": 774, "buttons": [] },
+        { "frame": 950, "sx": 0.0, "sy": 1.0 },
+        { "frame": 990, "sx": 0.5, "sy": 0.5 },
+        { "frame": 1000, "sx": 1.0, "sy": 0.5 },
+        { "frame": 1007, "sx": 0.5, "sy": 0.5 },
+        { "frame": 1008, "sx": 0.5, "sy": 0.0 },
+        { "frame": 1011, "sx": 0.5, "sy": 0.5 },
+        { "frame": 1015, "buttons": ["A"] },
+        { "frame": 1019, "buttons": [] },
+        { "frame": 1100, "buttons": ["START"] },
+        { "frame": 1104, "buttons": [] }
+      ]
+    },
+    {
+      "id": "dream_land_moving_platform_video_start",
+      "type": "video_start",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "stage_identity_latched": true,
+          "stage_key": "dream_land",
+          "internal_stage_id": 28,
+          "stage_select_load_id": 28,
+          "custom_stage_sss_slot": 26,
+          "custom_stage_dat_path": "/GrCs28.dat"
+        }
+      },
+      "path": "./.runtime/artifacts/dream_land_moving_platform_runtime_probe.avi",
+      "format": "avi",
+      "mode": "ffmpeg"
+    },
+    {
+      "id": "dream_land_moving_platform_drop_p1",
+      "type": "fighter_teleport",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "stage_identity_latched": true,
+          "stage_key": "dream_land",
+          "internal_stage_id": 28,
+          "stage_select_load_id": 28,
+          "custom_stage_sss_slot": 26,
+          "custom_stage_dat_path": "/GrCs28.dat"
+        },
+        "after_frames": 220
+      },
+      "port": 1,
+      "x": 56,
+      "y": 52,
+      "platform_motion_index": 0,
+      "platform_x_offset": 0,
+      "platform_y_offset": 18,
+      "set_air": true,
+      "clear_velocity": true
+    },
+    {
+      "id": "dream_land_moving_platform_screenshot_100",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "stage_identity_latched": true,
+          "stage_key": "dream_land",
+          "internal_stage_id": 28,
+          "stage_select_load_id": 28,
+          "custom_stage_sss_slot": 26,
+          "custom_stage_dat_path": "/GrCs28.dat"
+        },
+        "after_frames": 100
+      },
+      "path": "./.runtime/artifacts/dream_land_moving_platform_runtime_100.png"
+    },
+    {
+      "id": "dream_land_moving_platform_screenshot_180",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "stage_identity_latched": true,
+          "stage_key": "dream_land",
+          "internal_stage_id": 28,
+          "stage_select_load_id": 28,
+          "custom_stage_sss_slot": 26,
+          "custom_stage_dat_path": "/GrCs28.dat"
+        },
+        "after_frames": 180
+      },
+      "path": "./.runtime/artifacts/dream_land_moving_platform_runtime_180.png"
+    },
+    {
+      "id": "dream_land_moving_platform_screenshot_300",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "stage_identity_latched": true,
+          "stage_key": "dream_land",
+          "internal_stage_id": 28,
+          "stage_select_load_id": 28,
+          "custom_stage_sss_slot": 26,
+          "custom_stage_dat_path": "/GrCs28.dat"
+        },
+        "after_frames": 300
+      },
+      "path": "./.runtime/artifacts/dream_land_moving_platform_runtime_300.png"
+    },
+    {
+      "id": "dream_land_moving_platform_video_stop",
+      "type": "video_stop",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "stage_identity_latched": true,
+          "stage_key": "dream_land",
+          "internal_stage_id": 28,
+          "stage_select_load_id": 28,
+          "custom_stage_sss_slot": 26,
+          "custom_stage_dat_path": "/GrCs28.dat"
+        },
+        "after_frames": 460
+      }
+    },
+    {
+      "id": "dream_land_moving_platform_stop",
+      "type": "stop",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "stage_identity_latched": true,
+          "stage_key": "dream_land",
+          "internal_stage_id": 28,
+          "stage_select_load_id": 28,
+          "custom_stage_sss_slot": 26,
+          "custom_stage_dat_path": "/GrCs28.dat"
+        },
+        "after_frames": 500
+      }
+    },
+    {
+      "id": "dream_land_moving_platform_timeout_stop",
+      "type": "stop",
+      "at": { "frame": 5200 }
+    }
+  ]
+}

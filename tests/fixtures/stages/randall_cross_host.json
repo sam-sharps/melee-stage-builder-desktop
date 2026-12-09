@@ -1,0 +1,29 @@
+{
+  "id": "randall_cross_host",
+  "name": "Randall on Battlefield",
+  "baseStage": "battlefield",
+  "runtimeEditor": {"componentPolicy": "all_gameplay", "palette": ["yoshis_story_randall"]},
+  "components": [
+    {"id": "base", "definitionId": "battlefield_base"},
+    {
+      "id": "randall", "definitionId": "yoshis_story_randall",
+      "transform": {"x": -50, "y": 35},
+      "motion": {
+        "type": "path", "period": 600, "phase": 0,
+        "points": [
+          {"x": -50, "y": 35}, {"x": 50, "y": 35},
+          {"x": 50, "y": 65}, {"x": -50, "y": 65}
+        ]
+      }
+    }
+  ],
+  "spawnPoints": [
+    {"player": 1, "x": -45, "y": 45},
+    {"player": 2, "x": 35, "y": 10},
+    {"player": 3, "x": 0, "y": 10},
+    {"player": 4, "x": 55, "y": 10}
+  ],
+  "respawnPoints": [{"x": -30, "y": 90}, {"x": 30, "y": 90}, {"x": -50, "y": 90}, {"x": 50, "y": 90}],
+  "cameraBounds": {"left": -150, "right": 150, "top": 120, "bottom": -70},
+  "blastZone": {"left": -230, "right": 230, "top": 200, "bottom": -130}
+}

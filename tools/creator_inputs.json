@@ -1,0 +1,494 @@
+{
+  "schema": "melee.creator-inputs/v1",
+  "review": "These project creations include depictions of game and costume artwork. Review rights before public distribution. The file list establishes identity and provenance.",
+  "provenance": {
+    "editor_diagram": "The Stage Builder desktop editor rendered this historical library thumbnail from a stage layout using its Pillow thumbnail renderer.",
+    "project_rs_capture": "The project review of project//RS 1.0 captured the paused donor match. The archived wide-view capture is byte-identical to this PNG.",
+    "terminal_capture": "The Terminal V2 project review captured the paused donor match. The archived wide-view capture is byte-identical to this PNG.",
+    "arena_ferox_capture": "The Stage Builder Arena Ferox left lower deck contact test produced this screenshot. The archived test capture is byte-identical to this PNG.",
+    "levi_portrait": "The project generated this original character-select artwork for the Levi costume. TriWing created the separately acquired costume.",
+    "falco_portrait": "The project rendered the installed pink jacket costume in its captured Falco pose. The costume itself is from 20XX. This is the recorded source render.",
+    "original_import_capture": "The July Stage Builder import copied the middle frames from run 1 of the emulated community-stage match tests. Smashville used the dedicated lifecycle test.",
+    "captured_pose": "The project recorded joint matrices and visibility during a local game session for portrait rendering. This input contains only the verified numeric geometry and visibility used by the renderer."
+  },
+  "files": [
+    {
+      "path": "stage-editor/character-skins/dbz/portraits/generated/pose-1.json",
+      "size": 18756,
+      "sha256": "38b90c1968293cde9bc8b90bc60d458b618eb9640499ac9f239743e35fe097f2",
+      "provenance": "captured_pose",
+      "source_size": 37474,
+      "source_sha256": "457560e6f962107979002f52cadcce9fd8c2014a96a3a8e90120aafee81f3097"
+    },
+    {
+      "path": "stage-editor/character-skins/dbz/portraits/generated/pose-15.json",
+      "size": 12213,
+      "sha256": "412741cd32781b7eb8b82308a8d59af3c4e719833a32a2c6053073954c2c34b7",
+      "provenance": "captured_pose",
+      "source_size": 25380,
+      "source_sha256": "20fb589efbaadb520a3768441d11f8dde8832b4ec373e607993b2a28b5e6e1d9"
+    },
+    {
+      "path": "stage-editor/character-skins/dbz/portraits/generated/pose-18.json",
+      "size": 22994,
+      "sha256": "107330cffffc3d6ba0aa14a8245a204c6aff7dddb75932a50cc94ab97874ae18",
+      "provenance": "captured_pose",
+      "source_size": 45532,
+      "source_sha256": "826347dd610b8f124a68c097f1fdc36397f429187d97699a630650f3859676a8"
+    },
+    {
+      "path": "stage-editor/character-skins/dbz/portraits/generated/pose-2.json",
+      "size": 16198,
+      "sha256": "9da42a7452fd0f37f57989cc4d4b25f750a2da06a7bc55eac51d3fd0758144ca",
+      "provenance": "captured_pose",
+      "source_size": 32703,
+      "source_sha256": "3dc85876a04d14b766448b3e1fae63185f9947c6a88a9fa4d5830c16671b78f4"
+    },
+    {
+      "path": "stage-editor/character-skins/dbz/portraits/generated/pose-22.json",
+      "size": 17032,
+      "sha256": "21f205b02da34bce944028329bda2a80444b45912347f11f02adbb08b0d87a62",
+      "provenance": "captured_pose",
+      "source_size": 34270,
+      "source_sha256": "d9c5672f8046bc2b82c3ab4c2e7eec3d797a2a2550677d0e3f1714fa1e8bee75"
+    },
+    {
+      "path": "stage-editor/character-skins/dbz/portraits/generated/pose-25.json",
+      "size": 21850,
+      "sha256": "956fb0ddd96fbebcca3a459dc0d6945cad87234ae7cd5aae08a09174ff45fdd0",
+      "provenance": "captured_pose",
+      "source_size": 43209,
+      "source_sha256": "41425d96e32a2274263a09471739704402c50251c14aec5b84ec02e23ff4be46"
+    },
+    {
+      "path": "stage-editor/character-skins/dbz/portraits/generated/pose-7.json",
+      "size": 15006,
+      "sha256": "a06edf616358f9e0d2b9063eeeed43df8933f6a07592b6c70ad42eae5773ef86",
+      "provenance": "captured_pose",
+      "source_size": 30335,
+      "source_sha256": "8f607faaafa9ce105a67c55282fefd11d02c941de38a7b08dd76bb0c6230ba30"
+    },
+    {
+      "path": "stage-editor/character-skins/dbz/portraits/generated/pose-8.json",
+      "size": 15803,
+      "sha256": "62db344fed73d34305178e6ee2285e024283dad159ffc9b1a557898e0e9c6905",
+      "provenance": "captured_pose",
+      "source_size": 32342,
+      "source_sha256": "55714c2da001c5769d5aaea5f927cbbbcf644838bdc538c0f43364e108f3217d"
+    },
+    {
+      "path": "stage-editor/character-skins/falco_pink_jacket/portrait-source.png",
+      "size": 299584,
+      "sha256": "95d36f77af092c2ca7839c2bb82ae458e3743cce4810072710f6c816723a6483",
+      "provenance": "falco_portrait"
+    },
+    {
+      "path": "stage-editor/character-skins/marth_levi/portrait-source.png",
+      "size": 1581594,
+      "sha256": "5a853cd4e63cd35b3b0c0207ab8cf02193435cd776a3866daad8bf88526a3708",
+      "provenance": "levi_portrait"
+    },
+    {
+      "path": "stage-editor/external-stages/ace_build_1_0_1/icons/arena_ferox.png",
+      "size": 509328,
+      "sha256": "17abb759106e281f38327deea0b4f83c0fb6e7469f69c730acbab19cc51a7338",
+      "provenance": "arena_ferox_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/beyond_melee_1_1_1/icons/baby_bowsers_castle.png",
+      "size": 377955,
+      "sha256": "7601e7021d3fac3f27ec03e5089e75124a23daf214aed5f5dbb94499ee87ed64",
+      "provenance": "original_import_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/beyond_melee_1_1_1/icons/bmfd.png",
+      "size": 239325,
+      "sha256": "8e2604d50fcb8e4b15e4c2f1fc3f54826eb1f02f055788415a2c2f0591db9b63",
+      "provenance": "original_import_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/beyond_melee_1_1_1/icons/diet_ps.png",
+      "size": 169339,
+      "sha256": "8a4f352d5a4e2286a29b2ea9b8932a81d99131f5b34e3aae88c2b29ceb317ba6",
+      "provenance": "original_import_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/beyond_melee_1_1_1/icons/dual_zone.png",
+      "size": 322395,
+      "sha256": "afa6949ca8182b69f68c15651ffcfa9c508af03a31c62aa3f4481f94fe2f82b6",
+      "provenance": "original_import_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/beyond_melee_1_1_1/icons/kongo_falls.png",
+      "size": 582150,
+      "sha256": "d128dcafdb9b6304603be3e777cebf8650b8596c2266dae734575bf1a42c453e",
+      "provenance": "original_import_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/beyond_melee_1_1_1/icons/kongo_jungle_64.png",
+      "size": 287105,
+      "sha256": "cc7fde76094fd449f06aab840e07cfa67a14a488ac067a2d239387de5546bc76",
+      "provenance": "original_import_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/beyond_melee_1_1_1/icons/poke_float_stadium_2.png",
+      "size": 378631,
+      "sha256": "1e52640add0ae23e9e001a90546d9550105c36073a73ceca7515e7a1d53e02b2",
+      "provenance": "original_import_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/beyond_melee_1_1_1/icons/smashville.png",
+      "size": 463018,
+      "sha256": "dc861db63ef2adc10753c336cd7e3e4baf144fc39f8d24d8a19ee0ffa9096d92",
+      "provenance": "original_import_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/beyond_melee_1_1_1/icons/sprout_tower.png",
+      "size": 271605,
+      "sha256": "9cedef2c82bbe73972ac842f85c8aa95d541cdac9d0a2d51c7716b1426a603b2",
+      "provenance": "original_import_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/beyond_melee_1_1_1/icons/vapor_story.png",
+      "size": 328858,
+      "sha256": "5ba1856adc4670921a1d47bf54431a6642992c650324abf513f4626ae54843fd",
+      "provenance": "original_import_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/beyond_melee_1_1_1/icons/wasteland.png",
+      "size": 320412,
+      "sha256": "c2d70ff267f8a5a6a52c2e8e008d240f74e6e53a0a7c7e50943031b117002df5",
+      "provenance": "original_import_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/beyond_melee_1_1_1/icons/yoshi_island_zone.png",
+      "size": 553442,
+      "sha256": "aae69d72c414ae4d122f1906813141bde5210c32c81d4b47091b5b1fdb9b67cd",
+      "provenance": "original_import_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/project_rs_1_0/icons/arena_ferox.png",
+      "size": 1582816,
+      "sha256": "656aa97f00e7fe0bb7b2359abfadba149b6f540a6871afc8a8ea90b98631e97d",
+      "provenance": "project_rs_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/project_rs_1_0/icons/brinstar_lab.png",
+      "size": 1090328,
+      "sha256": "00ca7bacd4bd0fa68177542feb74d9b1b442607d06aced149e3666ece1a3c60b",
+      "provenance": "project_rs_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/project_rs_1_0/icons/cookie_land.png",
+      "size": 517755,
+      "sha256": "3cb365b2ebdd7dacd4564d63986439e753876a44663e3a79b845bb6be832a63e",
+      "provenance": "original_import_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/project_rs_1_0/icons/infinite_glacier.png",
+      "size": 1851976,
+      "sha256": "75dfe870d2b59074bb58acb29cf781b68a5e7bbc7e239e154757c5c15b8e2a61",
+      "provenance": "project_rs_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/project_rs_1_0/icons/kalos.png",
+      "size": 1443542,
+      "sha256": "b7a14de0ec4f15b7a19f6898b7d2fdefaf42f5340b190a18c34a3ed453be7841",
+      "provenance": "project_rs_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/project_rs_1_0/icons/kongo_falls.png",
+      "size": 1711683,
+      "sha256": "aa541896c1c3184bf74a616a665a35be4ceb65a8c43a5462fea6b75f0287a691",
+      "provenance": "project_rs_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/project_rs_1_0/icons/kongo_jungle_64.png",
+      "size": 597471,
+      "sha256": "86ef594bd075f2bd6dbef5f5b871d27ed25349d718889c256bddc3b80bbab9c2",
+      "provenance": "project_rs_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/project_rs_1_0/icons/metal_cavern.png",
+      "size": 1546827,
+      "sha256": "b7821d302200c31039e2dc5f06d75511b234095280da32ff5793c473963c7f95",
+      "provenance": "project_rs_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/project_rs_1_0/icons/mushroom_panic.png",
+      "size": 1662409,
+      "sha256": "a2af09979cbb080abe44121b69f29407b0112fafde37f49a36ca27171527d62e",
+      "provenance": "project_rs_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/project_rs_1_0/icons/mute.png",
+      "size": 1586152,
+      "sha256": "85a2c1c1d2feab7007e900f83ca0bb23a76a2776c132f1dc23e370d108a9097a",
+      "provenance": "project_rs_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/project_rs_1_0/icons/onett_ville.png",
+      "size": 1987614,
+      "sha256": "a7beaacea6993a99cc318ac04e30920cef50710f1bbca810b45987a65a1e8912",
+      "provenance": "project_rs_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/project_rs_1_0/icons/poke_float_stadium_2.png",
+      "size": 740322,
+      "sha256": "88fd932a9ec5fe8e057e70327dd5cd5800a75cd72d3e389ffc3def60b2a04116",
+      "provenance": "project_rs_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/project_rs_1_0/icons/rainbow_ride.png",
+      "size": 2046992,
+      "sha256": "0a852db3c61af5f0017f25a094d98f6c7bed1c599ad1b99370fb741f7ce28cfc",
+      "provenance": "project_rs_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/project_rs_1_0/icons/termina_secret.png",
+      "size": 1895464,
+      "sha256": "51ed7f8fdd822e27e44f24e38b19e7269783ffc480f1072de5782e88f3a7b7be",
+      "provenance": "project_rs_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/project_rs_1_0/icons/town_greens.png",
+      "size": 995632,
+      "sha256": "97cebae19078f409694210d00f3e31e758fe0f575ce32f3462b2d0b8a506b24d",
+      "provenance": "project_rs_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/project_rs_1_0/icons/tree_house.png",
+      "size": 1070008,
+      "sha256": "07f8b6569a562f4e70468ae17f07b5ff6c2f9231e07184978d57d6575994eb8a",
+      "provenance": "project_rs_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/project_rs_1_0/icons/wario_race.png",
+      "size": 208392,
+      "sha256": "a8ec54238902102a725d34ec3b4ef2ebefaa44f644e0c6a4801671f2dba16b1e",
+      "provenance": "project_rs_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/project_rs_1_0/icons/yoshi_island_zone.png",
+      "size": 1751147,
+      "sha256": "644e0a7758d113caa7488637126c7479b551cf8df3fe7e1a313c2d1857a84861",
+      "provenance": "project_rs_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/terminal_v2/icons/battlefield.png",
+      "size": 993489,
+      "sha256": "e50cd805833552a93785f15334d17f34c177fdb9c26af348a6fdb748621bc5c3",
+      "provenance": "terminal_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/terminal_v2/icons/gerudo_valley.png",
+      "size": 1157667,
+      "sha256": "c1f9944d22a1b30a6cb449c970eb2464691b34fca9ab07be92b54279a2ac7967",
+      "provenance": "terminal_capture"
+    },
+    {
+      "path": "stage-editor/external-stages/terminal_v2/icons/vaporwave.png",
+      "size": 389580,
+      "sha256": "6e003bb0bb8b125bb62208554709f98d6cdf10d9bfbc0e0df070da9ec3a369ae",
+      "provenance": "terminal_capture"
+    },
+    {
+      "path": "stage-editor/thumbnails/dream_land_battlefield_tilt.png",
+      "size": 3193,
+      "sha256": "798bf6479528c05ce2572f85b923a3d14733cf77a008ad38a83effbb50cf8546",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/dream_land_moving_platform_demo.png",
+      "size": 2906,
+      "sha256": "0083c9b1193e7f7edfd7177a60cdedb337ef00fd75706a87f87fe80392b00278",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/dream_land_path_platform_demo.png",
+      "size": 2727,
+      "sha256": "bb70d4632866ba44c0f96cb346d2ca32823fcd67f83672174da02189821c3264",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/final_destination_rotary.png",
+      "size": 3481,
+      "sha256": "97f13d5215f5448627f2db64af18004b098578c1a6b03fcee9b42659a2171a4e",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/fountain_ramparts.png",
+      "size": 3072,
+      "sha256": "737fc390be7997cfbe9a78c6b3320c6a86076ad1a0fcba2e1c7e9b7262d153f1",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/meta_stage_test_suite__00_battlefield_removed_top_platform.png",
+      "size": 3692,
+      "sha256": "f19dea2dd46de35144f1e4dccf6cadae659f0bb0d4bab9d382eb31e58956b30e",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/meta_stage_test_suite__01_battlefield_modified_top_platform.png",
+      "size": 3383,
+      "sha256": "4e6b3f08299dff23e67d777a3db06c1d3090f759443932647f46b09e5e0ca4a9",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/meta_stage_test_suite__02_battlefield_added_dream_land_platform.png",
+      "size": 3441,
+      "sha256": "e84234f39cda9c76023232823e33a1563e1a15d5378b76df60d903db406a26b0",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/meta_stage_test_suite__03_dream_land_removed_top_platform.png",
+      "size": 3378,
+      "sha256": "884b4015dfa260dd0004adbc11f41a5eff8c487b6d3c60a77275d3da6e20dee4",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/meta_stage_test_suite__04_dream_land_modified_right_platform.png",
+      "size": 3214,
+      "sha256": "ca56e065147ebef3d7943f7db3269e22df81d2cc58e4ae8ed4189cb625c65a99",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/meta_stage_test_suite__05_dream_land_added_battlefield_platform.png",
+      "size": 2837,
+      "sha256": "0c06ce7727f6d9f85bfb773cc12f6ed55af80b99cebaa71bebe31766f2caa3a9",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/meta_stage_test_suite__06_yoshis_story_removed_top_platform.png",
+      "size": 3128,
+      "sha256": "6c58b2a9330017b780afd981ff633ea8d2566929f6e075c9d3425f3d016b1c50",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/meta_stage_test_suite__07_yoshis_story_modified_left_platform.png",
+      "size": 2632,
+      "sha256": "e7a6d4de6144b7aff294069375192fad84b8f57f6937f7f814020056f500947a",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/meta_stage_test_suite__08_yoshis_story_added_dream_land_platform.png",
+      "size": 3152,
+      "sha256": "dd20128e20cb61346cc703e94599a9de7a0fe1792f96f897347c800c631318d8",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/meta_stage_test_suite__09_fountain_of_dreams_removed_left_platform.png",
+      "size": 3063,
+      "sha256": "10a086dfd5f34b52a0325be71d2a9aed7363dbbf567a2381254da1980d6869e1",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/meta_stage_test_suite__10_fountain_of_dreams_modified_right_platform.png",
+      "size": 3039,
+      "sha256": "2dc2d4f20b91921bf0aa9e91f893fa5df3220c916ff2ef274459cdea1632b9cb",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/meta_stage_test_suite__11_fountain_of_dreams_added_battlefield_platform.png",
+      "size": 2876,
+      "sha256": "7709f74877dc91878d43a2b5cd01ae623973c1f7c2b6f16a8a22705491b8719d",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/meta_stage_test_suite__12_final_destination_added_dream_land_platform.png",
+      "size": 3076,
+      "sha256": "b8829873f54e02092f244d9b4f5897d73a293b5f438f969104e12114dbdd04ab",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/meta_stage_test_suite__13_battlefield_original.png",
+      "size": 3499,
+      "sha256": "e328fe02ffde41d5a399734205115f9bb1eaf839ee34aa2a85317268af36f490",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/meta_stage_test_suite__14_final_destination_original.png",
+      "size": 3569,
+      "sha256": "c791f4c1cc81d74b86c4edc9a55a6dc6bc50d071daa9ec60ac0a38544299d124",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/meta_stage_test_suite__15_dream_land_original.png",
+      "size": 3472,
+      "sha256": "c3d41d5a35110fd55a65ebd7f8f20b769fb3978f3424724762e814994e24b125",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/meta_stage_test_suite__16_yoshis_story_original.png",
+      "size": 3285,
+      "sha256": "3d09104adc1e7add0c43595c469db4d6de89d594e616e06640df440e431d5b7f",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/meta_stage_test_suite__17_fountain_of_dreams_original.png",
+      "size": 3474,
+      "sha256": "2f0ee185658c2a62a21b977b5379179f89366772a679e6cc7c7fe9edf73d7b5e",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/meta_stage_test_suite__18_hyrule_castle_64_original.png",
+      "size": 3614,
+      "sha256": "48b4247a3a6d0285cfdcb0dcd4c146e7c42789aac49a45de4b86c1adbb55fa4e",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/meta_stage_test_suite__19_hyrule_castle_64_rotated_platform.png",
+      "size": 3808,
+      "sha256": "2a90db335d409d1d8c4d6a35311309752a980ec60121ce5cb17f2bce4efccbf7",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/moving_platform_demo.png",
+      "size": 2416,
+      "sha256": "59891805e8e66c82c02e581eaf5edeb9ea292f1d21485cd2242270cff8f8fa47",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/path_platform_demo.png",
+      "size": 2573,
+      "sha256": "e639db94d813639e62e0b3314a65ada35fa7f18be8d53f9b1eeeefa5272b8202",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/rainbow_randall_mix.png",
+      "size": 3001,
+      "sha256": "3ad46c73d3dc4603410f6b1cffaa0c673fb962803916607cef8f19aa8e2ecc31",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/randle_cloud.png",
+      "size": 1364,
+      "sha256": "750e477af3c245e02e5271ce91b2603315df3d5cc7143ac286e2485855cc3363",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/sam_test__05_luigi_s_story.png",
+      "size": 2837,
+      "sha256": "a289c0ed1039c2dddb755d7e8f848821e8eacc2ae2e074930a1409dd5fa9fd94",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/sam_test__06_dream_land_64.png",
+      "size": 4044,
+      "sha256": "69c313551bcf44d60545cd19302196d75ecafcd221dd5a9e10e80aa8ae661d5b",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/stage_builder_demo.png",
+      "size": 3081,
+      "sha256": "cf8eadce74234817bbd5f36a975082783d0f7b89861f36109020394720578f36",
+      "provenance": "editor_diagram"
+    },
+    {
+      "path": "stage-editor/thumbnails/story_cloudline.png",
+      "size": 3244,
+      "sha256": "9964e7c93ed5710a44e179dd409d845d675909febfc83c622c319f5cdb1fb9e5",
+      "provenance": "editor_diagram"
+    }
+  ]
+}

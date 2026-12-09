@@ -1,0 +1,335 @@
+{
+  "schema": "melee.stage_builder.source_stage_project/v1",
+  "name": "Yoshi's Island Zone",
+  "baseStage": "battlefield",
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "battlefield",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native",
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "beyond_melee_yoshi_island_zone",
+      "sourceDat": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrYHz.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    }
+  },
+  "sourceManifest": {
+    "manifest": "stage-editor/components/manifests/beyond_melee_yoshi_island_zone_manifest.json",
+    "source": {
+      "project": "Beyond Melee 1.1.1",
+      "projectRevision": "v0.2.0-offline",
+      "stage": "Yoshi's Island Zone",
+      "stageId": "beyond_melee_yoshi_island_zone",
+      "file": "/GrYHz.dat",
+      "sourceDat": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrYHz.dat",
+      "size": 736263,
+      "sha1": "47804b911a00db9d5a9172bc7bc9c38b3356b5d9",
+      "md5": "3d93d7d45b8daa829f1b7963266f7c5a",
+      "opaqueFallbackId": "beyond_melee_yoshi_island_zone"
+    },
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_complete",
+      "label": "Static coverage complete",
+      "editableVisualCoverage": 1.0,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "source animation is represented by bind-pose meshes only",
+        "source runtime callbacks are not imported"
+      ]
+    },
+    "warnings": [
+      "The inventory decodes source DObj meshes for constrained component authoring; runtime callbacks are not imported.",
+      "Source model descriptors contain animation data; static mesh components preserve their bind-pose visuals only.",
+      "The unchanged opaque source stage remains available and is the parity fallback for source callbacks, hazards, and items.",
+      "External runtime callback sources are intentionally not imported into editable components: MxDt.dat stage descriptor callbacks",
+      "This is a high-complexity decomposition; inspect component boundaries before treating it as gameplay-parity evidence."
+    ],
+    "landmarks": {
+      "schema": "melee.stage_builder.source_stage_landmarks/v1",
+      "parser": "map_head_desc0_child_chain",
+      "fields": {
+        "spawnPoints": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "dataOffsets": [
+            "0xA7064",
+            "0xA70A4",
+            "0xA7C1C",
+            "0xA7C5C"
+          ]
+        },
+        "respawnPoints": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "dataOffsets": [
+            "0xA7C9C",
+            "0xA7CDC",
+            "0xA7D1C",
+            "0xA7D5C"
+          ]
+        },
+        "blastZone": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            3,
+            4
+          ],
+          "dataOffsets": [
+            "0xA6FE4",
+            "0xA7024"
+          ]
+        },
+        "cameraBounds": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            1,
+            2
+          ],
+          "dataOffsets": [
+            "0xA6F64",
+            "0xA6FA4"
+          ]
+        }
+      },
+      "fallbacks": [],
+      "warnings": []
+    }
+  },
+  "importedStage": {
+    "assetId": "beyond_melee_yoshi_island_zone",
+    "sourceDat": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrYHz.dat",
+    "visualInventory": "stage-editor/components/assets/beyond_melee_yoshi_island_zone_visuals.json",
+    "preserveSourceVisuals": true,
+    "sourceEnvironmentRoots": [
+      "map_plit"
+    ],
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "beyond_melee_yoshi_island_zone",
+      "sourceDat": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrYHz.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    },
+    "opaqueFallbackId": "beyond_melee_yoshi_island_zone",
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_complete",
+      "label": "Static coverage complete",
+      "editableVisualCoverage": 1.0,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "source animation is represented by bind-pose meshes only",
+        "source runtime callbacks are not imported"
+      ]
+    },
+    "capabilities": {
+      "locked_visual_collision": true,
+      "static_source_meshes": true,
+      "complete_static_source_mesh_coverage": true,
+      "collision_editing": true,
+      "cross_stage_reuse": false,
+      "source_animations": false,
+      "source_runtime_callbacks": false,
+      "opaque_fallback": true
+    }
+  },
+  "components": [
+    {
+      "id": "beyond_melee_yoshi_island_zone_surface_01:source",
+      "definitionId": "beyond_melee_yoshi_island_zone_surface_01",
+      "transform": {
+        "x": 0.0,
+        "y": 3.0,
+        "width": 30.0,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "beyond_melee_yoshi_island_zone_surface_02:source",
+      "definitionId": "beyond_melee_yoshi_island_zone_surface_02",
+      "transform": {
+        "x": -0.95,
+        "y": -100.0,
+        "width": 142.3,
+        "height": 200.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": true
+      }
+    },
+    {
+      "id": "beyond_melee_yoshi_island_zone_scenery_01:source",
+      "definitionId": "beyond_melee_yoshi_island_zone_scenery_01",
+      "transform": {
+        "x": 102.9375,
+        "y": 150.125,
+        "width": 1725.875,
+        "height": 1000.25,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "beyond_melee_yoshi_island_zone_scenery_02:source",
+      "definitionId": "beyond_melee_yoshi_island_zone_scenery_02",
+      "transform": {
+        "x": 63.1953,
+        "y": -758.0078,
+        "width": 410.1094,
+        "height": 1688.9844,
+        "rotation": 0.0
+      }
+    }
+  ],
+  "blocks": [],
+  "landmarkProvenance": {
+    "schema": "melee.stage_builder.source_stage_landmarks/v1",
+    "parser": "map_head_desc0_child_chain",
+    "fields": {
+      "spawnPoints": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "dataOffsets": [
+          "0xA7064",
+          "0xA70A4",
+          "0xA7C1C",
+          "0xA7C5C"
+        ]
+      },
+      "respawnPoints": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "dataOffsets": [
+          "0xA7C9C",
+          "0xA7CDC",
+          "0xA7D1C",
+          "0xA7D5C"
+        ]
+      },
+      "blastZone": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          3,
+          4
+        ],
+        "dataOffsets": [
+          "0xA6FE4",
+          "0xA7024"
+        ]
+      },
+      "cameraBounds": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          1,
+          2
+        ],
+        "dataOffsets": [
+          "0xA6F64",
+          "0xA6FA4"
+        ]
+      }
+    },
+    "fallbacks": [],
+    "warnings": []
+  },
+  "spawnPoints": [
+    {
+      "x": -35.0,
+      "y": 40.0
+    },
+    {
+      "x": -2.0,
+      "y": 80.0
+    },
+    {
+      "x": 35.0,
+      "y": 40.0
+    },
+    {
+      "x": -2.0,
+      "y": 12.0
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": -50.0,
+      "y": 10.0
+    },
+    {
+      "x": 0.0,
+      "y": 50.0
+    },
+    {
+      "x": 50.0,
+      "y": 10.0
+    },
+    {
+      "x": 35.0,
+      "y": 50.0
+    }
+  ],
+  "blastZone": {
+    "left": -215.0,
+    "right": 215.0,
+    "top": 170.0,
+    "bottom": -120.0
+  },
+  "cameraBounds": {
+    "left": -170.0,
+    "right": 170.0,
+    "top": 120.0,
+    "bottom": -55.0
+  }
+}

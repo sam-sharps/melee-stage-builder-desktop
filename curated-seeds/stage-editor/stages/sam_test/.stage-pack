@@ -1,0 +1,58 @@
+{
+  "schema": "melee.stage_pack/v1",
+  "name": "Sam Test",
+  "package_options": {
+    "ucf": true,
+    "unlock_all_characters": true,
+    "boot_to_vs_css": true,
+    "disable_items": true,
+    "disable_rumble": true,
+    "play_with_sound": true,
+    "autostart_single_stage_preview": false,
+    "include_original_tournament_stages": true,
+    "external_stage_ids": [
+      "akaneia_hyrule_castle_64",
+      "akaneia_village",
+      "akaneia_peachs_castle_64",
+      "akaneia_metal_cavern",
+      "akaneia_delfino_plaza",
+      "akaneia_planet_zebes_64",
+      "akaneia_gamecube",
+      "akaneia_sector_z",
+      "project_rs_cookie_land",
+      "ace_build_arena_ferox",
+      "beyond_melee_diet_ps",
+      "beyond_melee_bmfd",
+      "beyond_melee_yoshi_island_zone",
+      "beyond_melee_kongo_falls",
+      "beyond_melee_sprout_tower",
+      "akaneia_fichina",
+      "beyond_melee_smashville",
+      "beyond_melee_wasteland",
+      "beyond_melee_baby_bowsers_castle",
+      "beyond_melee_dual_zone",
+      "beyond_melee_vapor_story",
+      "beyond_melee_kongo_jungle_64"
+    ],
+    "external_stage_music": {},
+    "tournament_stocks": 4,
+    "tournament_timer_minutes": 8
+  },
+  "stage_order": [
+    "sam_test/05_luigi_s_story",
+    "sam_test/06_dream_land_64",
+    "sam_test/08_inverse_battlefield_2",
+    "sam_test/09_levels",
+    "sam_test/10_ultimate_destination",
+    "sam_test/11_battlefield_new"
+  ],
+  "selected_stage_slugs": [
+    "sam_test/05_luigi_s_story",
+    "sam_test/06_dream_land_64",
+    "sam_test/08_inverse_battlefield_2",
+    "sam_test/09_levels",
+    "sam_test/10_ultimate_destination",
+    "sam_test/11_battlefield_new"
+  ],
+  "launch_stage_slug": "sam_test/05_luigi_s_story"
+}

@@ -1,0 +1,187 @@
+{
+  "name": "Hyrule Castle 64 Rotated Platform",
+  "thumbnailPath": "/thumbnails/meta_stage_test_suite__19_hyrule_castle_64_rotated_platform.png",
+  "baseStage": "battlefield",
+  "sourceManifest": {
+    "schema": "melee.stage_builder.stage_source_manifest/v1",
+    "source": "Akaneia Build Hyrule Castle 64",
+    "sourceStageId": 72,
+    "sourceFile": "/GrOHy.dat",
+    "manifest": "stage-editor/components/manifests/akaneia_hyrule64_manifest.json",
+    "conversion": "model-backed-component-import"
+  },
+  "importedStage": {
+    "assetId": "akaneia_hyrule64",
+    "sourceFile": "/GrOHy.dat",
+    "sourceDat": "stage-editor/components/assets/akaneia_hyrule64/GrOHy.dat",
+    "visualInventory": "stage-editor/components/assets/akaneia_hyrule64_visuals.json",
+    "preserveSourceVisuals": true
+  },
+  "components": [
+    {
+      "id": "main-floor",
+      "definitionId": "akaneia_hyrule64_main_floor",
+      "transform": {
+        "x": 13.17,
+        "y": -1.6,
+        "width": 120.98,
+        "height": 4,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "left-slope",
+      "definitionId": "akaneia_hyrule64_left_slope",
+      "transform": {
+        "x": -69.63,
+        "y": -17.38,
+        "width": 46.2,
+        "height": 4,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "tower-lip",
+      "definitionId": "akaneia_hyrule64_tower_lip",
+      "transform": {
+        "x": -94.08,
+        "y": -23.68,
+        "width": 5,
+        "height": 4,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "left-boundary-wall",
+      "definitionId": "akaneia_hyrule64_left_boundary_wall",
+      "transform": {
+        "x": -95.75,
+        "y": -129.865,
+        "width": 2,
+        "height": 211.23,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "lower-platform",
+      "definitionId": "akaneia_hyrule64_lower_platform",
+      "transform": {
+        "x": 28.2,
+        "y": 22.6,
+        "width": 18,
+        "height": 3,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "mid-platform",
+      "definitionId": "akaneia_hyrule64_mid_platform",
+      "transform": {
+        "x": 46.2,
+        "y": 47,
+        "width": 18,
+        "height": 3,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "top-platform",
+      "definitionId": "akaneia_hyrule64_top_platform",
+      "transform": {
+        "x": 28.2,
+        "y": 86,
+        "width": 18,
+        "height": 3,
+        "rotation": 8
+      }
+    },
+    {
+      "id": "tent-roof",
+      "definitionId": "akaneia_hyrule64_tent_roof",
+      "transform": {
+        "x": 121.3,
+        "y": 7.2,
+        "width": 20,
+        "height": 32,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "right-walkway",
+      "definitionId": "akaneia_hyrule64_right_walkway",
+      "transform": {
+        "x": 111.81,
+        "y": -29.11,
+        "width": 76.72,
+        "height": 4,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "castle-backdrop",
+      "definitionId": "akaneia_hyrule64_castle_backdrop",
+      "transform": {
+        "x": 0,
+        "y": 40,
+        "width": 220,
+        "height": 70,
+        "rotation": 0
+      }
+    }
+  ],
+  "blocks": [],
+  "spawnPoints": [
+    {
+      "x": -45,
+      "y": -16,
+      "player": 1
+    },
+    {
+      "x": -5,
+      "y": -16,
+      "player": 2
+    },
+    {
+      "x": 35,
+      "y": -16,
+      "player": 3
+    },
+    {
+      "x": 82,
+      "y": -16,
+      "player": 4
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": -90,
+      "y": 88
+    },
+    {
+      "x": -15,
+      "y": 105
+    },
+    {
+      "x": 55,
+      "y": 88
+    },
+    {
+      "x": 120,
+      "y": 70
+    }
+  ],
+  "blastZone": {
+    "left": -286,
+    "right": 286,
+    "top": 260,
+    "bottom": -150
+  },
+  "cameraBounds": {
+    "left": -205,
+    "right": 205,
+    "top": 160,
+    "bottom": -88
+  },
+  "id": "hyrule_castle_64_rotated_platform",
+  "description": "Hyrule Castle 64 with the top platform rotated 8 degrees for visual and collision regression coverage."
+}

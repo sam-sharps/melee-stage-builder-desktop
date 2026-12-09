@@ -1,0 +1,179 @@
+{
+  "timeout_seconds": 45,
+  "description": "Boot normally, reach the settled Training SSS no-hover state using the known-good timed title-to-Training prefix, then pulse START directly from that stable no-hover state to test whether Training stage select enters match without an explicit hover step.",
+  "calibration_sources": [
+    "stage-editor/preview_stage.py:title_scene_to_training_sss_inputs",
+    "../../project-archive/OLD-melee-custom-stages/mod/go_to_training.py"
+  ],
+  "actions": [
+    {
+      "id": "title_to_training_sss_prefix",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "frame": 0
+      },
+      "entries": [
+        {
+          "frame": 300,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 304,
+          "buttons": []
+        },
+        {
+          "frame": 400,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 404,
+          "buttons": []
+        },
+        {
+          "frame": 700,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 704,
+          "buttons": []
+        },
+        {
+          "frame": 750,
+          "sx": 0.5,
+          "sy": 1.0
+        },
+        {
+          "frame": 760,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 770,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 774,
+          "buttons": []
+        },
+        {
+          "frame": 950,
+          "sx": 0.0,
+          "sy": 1.0
+        },
+        {
+          "frame": 990,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 1000,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 1007,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 1008,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 1011,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 1015,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1019,
+          "buttons": []
+        },
+        {
+          "frame": 1100,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 1104,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "start_from_live_training_sss_no_hover",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "training_sss",
+          "ready": true,
+          "slot_index": 30,
+          "slot_kind": "none",
+          "selection_state": "no_hover"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 4,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "live_training_match_from_no_hover_start_shot",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "stage_identity_latched": true
+        }
+      },
+      "path": "./.runtime/artifacts/title_to_training_sss_no_hover_start_match_probe.png"
+    },
+    {
+      "id": "live_training_match_from_no_hover_start_stop",
+      "type": "stop",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "stage_identity_latched": true
+        },
+        "after_frames": 10
+      }
+    },
+    {
+      "id": "title_to_training_sss_no_hover_start_match_timeout_stop",
+      "type": "stop",
+      "at": {
+        "frame": 2200
+      }
+    }
+  ]
+}

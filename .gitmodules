@@ -1,0 +1,136 @@
+[submodule "Externals/Qt"]
+	path = dolphin-emu/Externals/Qt
+	url = https://github.com/dolphin-emu/ext-win-qt.git
+	shallow = true
+[submodule "Externals/mGBA/mgba"]
+	path = dolphin-emu/Externals/mGBA/mgba
+	url = https://github.com/mgba-emu/mgba.git
+	shallow = true
+[submodule "Externals/FFmpeg-bin"]
+	path = dolphin-emu/Externals/FFmpeg-bin
+	url = https://github.com/dolphin-emu/ext-win-ffmpeg.git
+	shallow = true
+[submodule "libusb"]
+	path = dolphin-emu/Externals/libusb/libusb
+	url = https://github.com/libusb/libusb.git
+	shallow = true
+[submodule "Externals/spirv_cross/SPIRV-Cross"]
+	path = dolphin-emu/Externals/spirv_cross/SPIRV-Cross
+	url = https://github.com/KhronosGroup/SPIRV-Cross.git
+	shallow = true
+[submodule "SDL"]
+	path = dolphin-emu/Externals/SDL/SDL
+	url = https://github.com/libsdl-org/SDL.git
+	shallow = true
+[submodule "Externals/zlib-ng/zlib-ng"]
+	path = dolphin-emu/Externals/zlib-ng/zlib-ng
+	url = https://github.com/zlib-ng/zlib-ng.git
+	shallow = true
+[submodule "Externals/libspng/libspng"]
+	path = dolphin-emu/Externals/libspng/libspng
+	url = https://github.com/randy408/libspng.git
+	shallow = true
+[submodule "Externals/VulkanMemoryAllocator"]
+	path = dolphin-emu/Externals/VulkanMemoryAllocator
+	url = https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator.git
+	shallow = true
+[submodule "Externals/cubeb/cubeb"]
+	path = dolphin-emu/Externals/cubeb/cubeb
+	url = https://github.com/mozilla/cubeb.git
+	shallow = true
+[submodule "Externals/implot/implot"]
+	path = dolphin-emu/Externals/implot/implot
+	url = https://github.com/epezent/implot.git
+	shallow = true
+[submodule "Externals/gtest"]
+	path = dolphin-emu/Externals/gtest
+	url = https://github.com/google/googletest.git
+	shallow = true
+[submodule "Externals/rcheevos/rcheevos"]
+	path = dolphin-emu/Externals/rcheevos/rcheevos
+	url = https://github.com/RetroAchievements/rcheevos.git
+	shallow = true
+[submodule "Externals/libadrenotools"]
+	path = dolphin-emu/Externals/libadrenotools
+	url = https://github.com/bylaws/libadrenotools.git
+	shallow = true
+[submodule "Externals/curl/curl"]
+	path = dolphin-emu/Externals/curl/curl
+	url = https://github.com/curl/curl.git
+	shallow = true
+[submodule "Externals/fmt/fmt"]
+	path = dolphin-emu/Externals/fmt/fmt
+	url = https://github.com/fmtlib/fmt.git
+	shallow = true
+[submodule "Externals/lz4/lz4"]
+	path = dolphin-emu/Externals/lz4/lz4
+	url = https://github.com/lz4/lz4.git
+	shallow = true
+[submodule "Externals/xxhash/xxHash"]
+	path = dolphin-emu/Externals/xxhash/xxHash
+	url = https://github.com/Cyan4973/xxHash.git
+	shallow = true
+[submodule "Externals/enet/enet"]
+	path = dolphin-emu/Externals/enet/enet
+	url = https://github.com/lsalzman/enet.git
+	shallow = true
+[submodule "hidapi-src"]
+	path = dolphin-emu/Externals/hidapi/hidapi-src
+	url = https://github.com/libusb/hidapi.git
+	shallow = true
+[submodule "Externals/tinygltf/tinygltf"]
+	path = dolphin-emu/Externals/tinygltf/tinygltf
+	url = https://github.com/syoyo/tinygltf.git
+	shallow = true
+[submodule "Externals/minizip-ng/minizip-ng"]
+	path = dolphin-emu/Externals/minizip-ng/minizip-ng
+	url = https://github.com/zlib-ng/minizip-ng.git
+	shallow = true
+[submodule "Externals/Vulkan-Headers"]
+	path = dolphin-emu/Externals/Vulkan-Headers
+	url = https://github.com/KhronosGroup/Vulkan-Headers.git
+	shallow = true
+[submodule "Externals/watcher/watcher"]
+	path = dolphin-emu/Externals/watcher/watcher
+	url = https://github.com/e-dant/watcher.git
+	shallow = true
+[submodule "Externals/SFML/SFML"]
+	path = dolphin-emu/Externals/SFML/SFML
+	url = https://github.com/SFML/SFML.git
+	shallow = true
+[submodule "Externals/zstd/zstd"]
+	path = dolphin-emu/Externals/zstd/zstd
+	url = https://github.com/facebook/zstd.git
+	shallow = true
+[submodule "Externals/miniupnpc/miniupnp"]
+	path = dolphin-emu/Externals/miniupnpc/miniupnp
+	url = https://github.com/miniupnp/miniupnp.git
+	shallow = true
+[submodule "Externals/glslang/glslang"]
+	path = dolphin-emu/Externals/glslang/glslang
+	url = https://github.com/KhronosGroup/glslang.git
+	shallow = true
+[submodule "Externals/pugixml/pugixml"]
+	path = dolphin-emu/Externals/pugixml/pugixml
+	url = https://github.com/zeux/pugixml.git
+	shallow = true
+[submodule "Externals/cpp-ipc/cpp-ipc"]
+	path = dolphin-emu/Externals/cpp-ipc/cpp-ipc
+	url = https://github.com/mutouyun/cpp-ipc.git
+	shallow = true
+[submodule "Externals/cpp-optparse/cpp-optparse"]
+	path = dolphin-emu/Externals/cpp-optparse/cpp-optparse
+	url = https://github.com/weisslj/cpp-optparse.git
+	shallow = true
+[submodule "Externals/bzip2/bzip2"]
+	path = dolphin-emu/Externals/bzip2/bzip2
+	url = https://gitlab.com/bzip2/bzip2.git
+	shallow = true
+[submodule "Externals/imgui/imgui"]
+	path = dolphin-emu/Externals/imgui/imgui
+	url = https://github.com/ocornut/imgui.git
+	shallow = true
+[submodule "Externals/wil"]
+	path = dolphin-emu/Externals/wil
+	url = https://github.com/microsoft/wil.git
+	shallow = true

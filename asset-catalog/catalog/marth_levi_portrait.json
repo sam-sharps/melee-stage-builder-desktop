@@ -1,0 +1,75 @@
+{
+  "schema": "melee.asset-source/v1",
+  "id": "marth_levi_portrait",
+  "title": "Levi selected-player portrait",
+  "version": "Generated 2026-10-20",
+  "dependencies": [
+    "marth_levi"
+  ],
+  "features": [
+    "Project-generated portrait; exact source PNG and prompt preserved"
+  ],
+  "source_urls": [],
+  "credits": [
+    "Project-generated with OpenAI imagegen; TriWing authored the separate costume, not this portrait"
+  ],
+  "permission_record": {
+    "status": "project_generated_derivative",
+    "statement": "Generated for this project; underlying character rights are not adjudicated by this record. This is not an upstream TriWing CSP."
+  },
+  "inputs": [
+    {
+      "id": "portrait_source_png",
+      "filename": "portrait-source.png",
+      "vault_path": "sources/project-levi-portrait/2026-10-20/portrait-source.png",
+      "size": 1581594,
+      "hashes": {
+        "sha256": "5a853cd4e63cd35b3b0c0207ab8cf02193435cd776a3866daad8bf88526a3708"
+      },
+      "required": true,
+      "kind": "project_generated_source",
+      "acquisition": {
+        "mode": "preserved_project_art",
+        "urls": []
+      },
+      "status": "bytes_verified_2026_10_31"
+    },
+    {
+      "id": "portrait_png",
+      "filename": "portrait.png",
+      "vault_path": "sources/project-levi-portrait/2026-10-20/portrait.png",
+      "size": 42485,
+      "hashes": {
+        "sha256": "7d234fc88f0f32d1b681dc65b2300741ec7e1b5784d45ec53121d6bb23d5242f"
+      },
+      "required": false,
+      "kind": "reproducible_derivative",
+      "acquisition": {
+        "mode": "preserved_project_art",
+        "urls": []
+      },
+      "status": "bytes_verified_2026_10_31"
+    },
+    {
+      "id": "portrait_prompt_txt",
+      "filename": "portrait-prompt.txt",
+      "vault_path": "sources/project-levi-portrait/2026-10-20/portrait-prompt.txt",
+      "size": 1180,
+      "hashes": {
+        "sha256": "423280f02c1e9089e37c77d971db81e7d64bb555684ae90ee28a7bfb4c7c4c6c"
+      },
+      "required": true,
+      "kind": "project_generated_source",
+      "acquisition": {
+        "mode": "preserved_project_art",
+        "urls": []
+      },
+      "status": "bytes_verified_2026_10_31"
+    }
+  ],
+  "recipe": "recipes/marth_levi_portrait.json",
+  "known_gaps": [
+    "Image generation is not deterministic. The prompt cannot recreate the pinned source PNG; preserve that PNG as an original input."
+  ],
+  "evidence_date": "2026-10-31"
+}

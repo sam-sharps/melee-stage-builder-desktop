@@ -1,0 +1,202 @@
+{
+  "timeout_seconds": 80,
+  "description": "Fixture producer for the current six-stage custom package ISO. Boots from title through Training CSS, reaches the custom Training stage-select screen, waits for the stable screenshot to be saved, then saves ./.runtime/artifacts/custom_sss_stage_select_stable.sav. Run with --iso ./.runtime/artifacts/stage_builder_package_6_stage_select.iso.",
+  "assertions": [
+    {
+      "id": "custom_package_sss_visual",
+      "type": "custom_sss_visual",
+      "screenshot": "./.runtime/artifacts/custom_sss_stage_select_stable.png",
+      "package_summary": "./.runtime/artifacts/stage_builder_package_6_stage_select.summary.json",
+      "selected_slot": 0,
+      "require_telemetry": true,
+      "require_metadata_telemetry": true,
+      "allow_hidden_slots": true,
+      "debug_overlay": "./.runtime/artifacts/custom_sss_stage_select_stable.overlay.png"
+    }
+  ],
+  "actions": [
+    {
+      "id": "title_to_training_css",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "frame": 0
+      },
+      "entries": [
+        {
+          "frame": 300,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 304,
+          "buttons": []
+        },
+        {
+          "frame": 400,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 404,
+          "buttons": []
+        },
+        {
+          "frame": 1005,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1009,
+          "buttons": []
+        },
+        {
+          "frame": 1350,
+          "sx": 0.5,
+          "sy": 1.0
+        },
+        {
+          "frame": 1362,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 1450,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1454,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "css_prepare_start",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "training_css",
+          "ready": true
+        },
+        "after_frames": 12
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.0,
+          "sy": 1.0
+        },
+        {
+          "frame": 40,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 50,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 57,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 58,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 61,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 65,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 69,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "css_start",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "training_css",
+          "start_actionable": true
+        },
+        "after_frames": 8
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 5,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "custom_package_sss_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "training_sss",
+          "ready": true,
+          "slot_index": 0,
+          "custom_stage_visibility_override_enabled": true,
+          "custom_stage_visible_slot_count": 6
+        },
+        "after_frames": 24
+      },
+      "path": "./.runtime/artifacts/custom_sss_stage_select_stable.png"
+    },
+    {
+      "id": "custom_package_sss_save",
+      "type": "savestate",
+      "at": {
+        "kind": "screenshot.saved",
+        "after_frames": 12
+      },
+      "path": "./.runtime/artifacts/custom_sss_stage_select_stable.sav"
+    },
+    {
+      "id": "custom_package_sss_stop",
+      "type": "stop",
+      "at": {
+        "kind": "savestate.saved",
+        "where": {
+          "action_id": "custom_package_sss_save"
+        },
+        "after_frames": 12
+      }
+    },
+    {
+      "id": "custom_package_sss_timeout_stop",
+      "type": "stop",
+      "at": {
+        "frame": 4200
+      }
+    }
+  ]
+}

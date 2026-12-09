@@ -1,0 +1,68 @@
+{
+  "id": "final_destination_original",
+  "name": "Final Destination Original",
+  "baseStage": "final_destination",
+  "blocks": [
+    {
+      "type": "final_destination_base",
+      "x": 0.0,
+      "y": -27.6941,
+      "width": 171.1314,
+      "height": 55.3882,
+      "rotation": 0.0,
+      "dropThrough": false,
+      "ledgeGrab": true,
+      "material": "native"
+    }
+  ],
+  "spawns": [
+    {
+      "x": -30,
+      "y": 10
+    },
+    {
+      "x": -10,
+      "y": 10
+    },
+    {
+      "x": 10,
+      "y": 10
+    },
+    {
+      "x": 30,
+      "y": 10
+    }
+  ],
+  "respawns": [
+    {
+      "x": -50,
+      "y": 70
+    },
+    {
+      "x": 50,
+      "y": 70
+    },
+    {
+      "x": -25,
+      "y": 45
+    },
+    {
+      "x": 25,
+      "y": 45
+    }
+  ],
+  "blast_zone": {
+    "left": -246,
+    "right": 246,
+    "top": 188,
+    "bottom": -140
+  },
+  "camera_bounds": {
+    "left": -170,
+    "right": 170,
+    "top": 114,
+    "bottom": -80
+  },
+  "metaStageTemplate": "final_destination",
+  "description": "Static editable meta-stage original used for UI/runtime parity testing."
+}

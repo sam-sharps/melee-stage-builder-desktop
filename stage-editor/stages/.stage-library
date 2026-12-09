@@ -1,0 +1,22 @@
+{
+  "schema": "melee.stage_library/v1",
+  "folders": {
+    "imported_ace_build": {
+      "purpose": "reference",
+      "description": "Editable Arena Ferox source retained for import validation and component/template reuse."
+    },
+    "imported_beyond_melee": {
+      "purpose": "reference",
+      "description": "Imported Beyond Melee source stages retained for import validation and component/template reuse."
+    },
+    "imported_project_rs": {
+      "purpose": "reference",
+      "description": "Editable Cookie Land source retained for import validation and component/template reuse."
+    },
+    "imported_terminal": {
+      "purpose": "reference",
+      "description": "Curated Terminal V2 editable scene sources retained for template generation and import validation."
+    }
+  },
+  "stages": {}
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "melee.asset-recipe/v1",
+  "source_id": "project_rs_1_0",
+  "execution": "documentation_only; acquisition CLI never executes these steps",
+  "tools_in_code_repository": [
+    "tools/extract_gamecube_iso_file.py",
+    "tools/extract_project_rs_assets.py"
+  ],
+  "steps": [
+    {
+      "operation": "verify_original_inputs"
+    },
+    {
+      "operation": "extract_pinned_patch_as_data",
+      "input": "archive",
+      "output_input": "patch",
+      "method": "zip_member",
+      "archive_member": "projectRS 1.0 Beta/patch.xdelta",
+      "archive_path": "sources/project_rs_1_0/projectRS_1.0_Beta.zip",
+      "expected_size": 23240367,
+      "expected_sha256": "cc21ebce81339e0da512bf48a1d21ff48ae584bf8d6c9aaecf761b98fad6b330"
+    },
+    {
+      "operation": "xdelta3_decode",
+      "base_source": "melee_ntsc_1_02",
+      "verify_patched_disc": {
+        "project_revision": "0bfc74402976183ed8f98b2e8b9e5cd4b0ed56d4",
+        "disc_md5": "01d065f6f48d5b4fe83ab0ae508714bc",
+        "disc_sha1": "353274c59286eb0a767517b5be5a1d86e742b8e4"
+      },
+      "verified_output": {
+        "disc_size": 1463077880,
+        "disc_sha256": "d9419b7e1d76c1cec88d969d2da0c77aa94b85006272a62d730f9394e9741cac",
+        "disc_sha1": "353274c59286eb0a767517b5be5a1d86e742b8e4",
+        "disc_md5": "01d065f6f48d5b4fe83ab0ae508714bc",
+        "decoder": "xdelta3 3.2.0"
+      }
+    },
+    {
+      "operation": "extract_pinned_rs_assets",
+      "tool": "tools/extract_project_rs_assets.py",
+      "arguments": [
+        "--iso",
+        "<verified-decoded-iso>"
+      ]
+    }
+  ],
+  "validation": "Every prepared byte must match the selected profile before packaging. Input hashes alone do not qualify gameplay.",
+  "notes": [
+    "Prepared thumbnails and geometry exports are separately preserved, hashed inputs to the exact build profile. They are not assumed to regenerate bit-for-bit from a screenshot."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema": "melee.asset-recipe/v1",
+  "source_id": "mango_2010",
+  "execution": "documentation_only; acquisition CLI never executes these steps",
+  "tools_in_code_repository": [
+    "stage-editor/external-stages/mango_2010/audio/rebuild_audio.py",
+    "tools/extract_gamecube_iso_file.py",
+    "tools/build_stage_iso.py"
+  ],
+  "steps": [
+    {
+      "operation": "install_two_unchanged_skin_archives",
+      "mapping": {
+        "giygas_destination": "source-dats/GrNLa.dat",
+        "neon_yoshis_story": "source-dats/GrSt.dat"
+      }
+    },
+    {
+      "operation": "extract_retail_stadium",
+      "source": "melee_ntsc_1_02",
+      "fst_name": "GrPs.usd",
+      "sha256": "aa740cfbbeced294f058449caca8ac0380532521dde06ca4a6dcc03080cf6a6d"
+    },
+    {
+      "operation": "rebuild_audio",
+      "tool": "stage-editor/external-stages/mango_2010/audio/rebuild_audio.py",
+      "parameters": "recipes/mango_audio_conversion.json",
+      "tool_versions": {
+        "ffmpeg": "8.1.1",
+        "VGAudio CLI": "2.2.1"
+      },
+      "verify": "Source, prepared PCM and output HPS SHA256 values in conversion recipe"
+    },
+    {
+      "operation": "preserve_reference_thumbnails",
+      "scope": "Original creator images; Stadium icon decoded from retail MnSlMap.usd."
+    }
+  ],
+  "validation": "Every prepared byte must match the selected profile before packaging. Input hashes alone do not qualify gameplay.",
+  "notes": []
+}

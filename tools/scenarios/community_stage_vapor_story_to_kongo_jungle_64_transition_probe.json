@@ -1,0 +1,253 @@
+{
+  "timeout_seconds": 150,
+  "description": "Select Vapor Story, leave through LRA+START, then select Kongo Jungle 64 in the same process and require both external-stage matches to remain free of invalid memory access.",
+  "manifest_stage_targets": {
+    "vapor_story": {
+      "manifest": ".runtime/artifacts/meta_stage_decomp_main_dol.iso.manifest.json",
+      "selector": {
+        "external_stage_id": "beyond_melee_vapor_story"
+      }
+    },
+    "kongo_jungle_64": {
+      "manifest": ".runtime/artifacts/meta_stage_decomp_main_dol.iso.manifest.json",
+      "selector": {
+        "external_stage_id": "beyond_melee_kongo_jungle_64"
+      }
+    }
+  },
+  "assertions": [
+    {
+      "id": "kongo_jungle_64_second_match_survives",
+      "type": "match_survival",
+      "scene_key": "vs_match",
+      "manifest_stage": "kongo_jungle_64",
+      "require_stage_identity_latched": true,
+      "min_match_rows": 300,
+      "min_player_rows": 10,
+      "required_player_ports": [
+        1,
+        2
+      ],
+      "max_abs_position": 5000
+    }
+  ],
+  "actions": [
+    {
+      "id": "select_vs_css_p1_fox",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 107, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "select_vs_css_p2_falco",
+      "type": "script",
+      "pad": 2,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 102, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "transition_open_first_stage_select",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "vs_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 16
+      },
+      "entries": [
+        {"frame": 0, "buttons": ["START"]},
+        {"frame": 8, "buttons": []}
+      ]
+    },
+    {
+      "id": "transition_select_vapor_story",
+      "type": "guest_write",
+      "manifest_stage_select": "vapor_story",
+      "at": {
+        "kind": "scene.changed",
+        "where": {
+          "scene_key": "vs_sss"
+        },
+        "after_frames": 90,
+        "occurrence": 1
+      }
+    },
+    {
+      "id": "transition_pause_vapor",
+      "type": "script",
+      "manifest_stage": "vapor_story",
+      "pad": 1,
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "vs_match",
+          "stage_identity_latched": true
+        },
+        "after_frames": 1800
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "transition_leave_vapor_with_lra_start",
+      "type": "script",
+      "manifest_stage": "vapor_story",
+      "pad": 1,
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "vs_match",
+          "stage_identity_latched": true
+        },
+        "after_frames": 1920
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "lt": 1.0,
+          "rt": 1.0,
+          "buttons": [
+            "L",
+            "R",
+            "A"
+          ]
+        },
+        {
+          "frame": 8,
+          "lt": 1.0,
+          "rt": 1.0,
+          "buttons": [
+            "L",
+            "R",
+            "A",
+            "START"
+          ]
+        },
+        {
+          "frame": 24,
+          "lt": 0.0,
+          "rt": 0.0,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "transition_open_second_stage_select",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "vs_css",
+          "start_actionable": true
+        },
+        "after_frames": 30,
+        "occurrence": 2
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "transition_select_kongo_jungle_64",
+      "type": "guest_write",
+      "manifest_stage_select": "kongo_jungle_64",
+      "at": {
+        "kind": "scene.changed",
+        "where": {
+          "scene_key": "vs_sss"
+        },
+        "after_frames": 90,
+        "occurrence": 2
+      }
+    },
+    {
+      "id": "transition_kongo_match_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "vs_match",
+          "stage_identity_latched": true,
+          "custom_stage_dat_path": "/GrCp33.dat"
+        },
+        "after_frames": 600
+      },
+      "path": "./.runtime/artifacts/community-stage-vapor-to-kongo/kongo-second-match.png"
+    },
+    {
+      "id": "transition_stop_after_kongo",
+      "type": "stop",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "vs_match",
+          "stage_identity_latched": true,
+          "custom_stage_dat_path": "/GrCp33.dat"
+        },
+        "after_frames": 900
+      }
+    },
+    {
+      "id": "transition_timeout_stop",
+      "type": "stop",
+      "at": {
+        "frame": 12000
+      }
+    }
+  ]
+}

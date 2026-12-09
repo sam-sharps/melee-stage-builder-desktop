@@ -1,0 +1,1542 @@
+{
+  "schema": "melee.asset-source/v1",
+  "id": "animelee_dbz_costumes",
+  "title": "Animelee Dragon Ball Z costumes",
+  "version": "CE DBZ v1.0 + pinned standalone releases",
+  "dependencies": [
+    "melee_ntsc_1_02"
+  ],
+  "features": [
+    "74 installed costume colors in 17 appearance packs; portraits and Kid Goku article visuals"
+  ],
+  "source_urls": [
+    "https://www.animelee.xyz/dbz",
+    "https://www.mediafire.com/file/pr8in3kum9kkvg4/ANIMELEE_-_CE_-_DRAGON_BALL_Z_v1.0.zip/file"
+  ],
+  "credits": [
+    "Vancity_Primal"
+  ],
+  "permission_record": {
+    "status": "not_established",
+    "statement": "No redistribution permission is inferred from availability, attribution, successful download, or inclusion in this private catalog."
+  },
+  "inputs": [
+    {
+      "id": "archive",
+      "filename": "ANIMELEE - CE - DRAGON BALL Z v1.0.zip",
+      "vault_path": "sources/animelee-dbz/1.0/ANIMELEE - CE - DRAGON BALL Z v1.0.zip",
+      "size": 31109499,
+      "hashes": {
+        "sha256": "8c5d7c091b3ba261dbd6cc9ebc46f8a6ce3d9ed4add25c3f5b35d9f26765b41c"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://www.mediafire.com/file/pr8in3kum9kkvg4/ANIMELEE_-_CE_-_DRAGON_BALL_Z_v1.0.zip/file"
+        ],
+        "source_page": "https://www.mediafire.com/file/pr8in3kum9kkvg4/ANIMELEE_-_CE_-_DRAGON_BALL_Z_v1.0.zip/file"
+      },
+      "status": "bytes_verified_2026_10_31"
+    },
+    {
+      "id": "patch",
+      "filename": "ANIMELEE - CE - DRAGON BALL Z.xdelta",
+      "vault_path": "sources/animelee-dbz/1.0/ANIMELEE - CE - DRAGON BALL Z.xdelta",
+      "size": 13432818,
+      "hashes": {
+        "sha256": "18a63bd7d46eb516ffd7415b26e46abc31df6ad0e8dbf2c07d6c979a76a54d78"
+      },
+      "required": false,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://www.mediafire.com/file/pr8in3kum9kkvg4/ANIMELEE_-_CE_-_DRAGON_BALL_Z_v1.0.zip/file"
+        ],
+        "source_page": "https://www.mediafire.com/file/pr8in3kum9kkvg4/ANIMELEE_-_CE_-_DRAGON_BALL_Z_v1.0.zip/file"
+      },
+      "status": "bytes_verified_2026_10_31"
+    },
+    {
+      "id": "plskwh_a18_sheik_dat",
+      "filename": "PlSkWh-A18-SHEIK.dat",
+      "vault_path": "sources/dbz-pack-android-18-26004/2026-10-21/PlSkWh-A18-SHEIK.dat",
+      "size": 544864,
+      "hashes": {
+        "sha256": "ebabfb6b727f9f3357c8dfe747838ce29404ca82a83f0ecbe198860c80ac3e67"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/02hAp7JinORHAdFyCLjI8/mods/PmXs-cOB3iyPdABk99gdr/PlSkWh-A18-SHEIK.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-android-18-26004"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-android-18-26004"
+    },
+    {
+      "id": "plskre_a18_sheik_dat",
+      "filename": "PlSkRe-A18-SHEIK.dat",
+      "vault_path": "sources/dbz-pack-android-18-26004/2026-10-21/PlSkRe-A18-SHEIK.dat",
+      "size": 544864,
+      "hashes": {
+        "sha256": "5c0a0a43c046b5afc26e9edd990e404f6e80a49e507840278b86db385421147d"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/02hAp7JinORHAdFyCLjI8/mods/FG1Yj2oQ6Lp-HWaSezOga/PlSkRe-A18-SHEIK.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-android-18-26004"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-android-18-26004"
+    },
+    {
+      "id": "plsknr_a18_sheik_dat",
+      "filename": "PlSkNr-A18-SHEIK.dat",
+      "vault_path": "sources/dbz-pack-android-18-26004/2026-10-21/PlSkNr-A18-SHEIK.dat",
+      "size": 544860,
+      "hashes": {
+        "sha256": "d82eb39dcbfde9f6e70f67277f1019c64b6d56655868b73dc582aa3e5aaaf8af"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/02hAp7JinORHAdFyCLjI8/mods/JqgG14v9KfStT7d8dTyMD/PlSkNr-A18-SHEIK.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-android-18-26004"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-android-18-26004"
+    },
+    {
+      "id": "plskgr_a18_sheik_dat",
+      "filename": "PlSkGr-A18-SHEIK.dat",
+      "vault_path": "sources/dbz-pack-android-18-26004/2026-10-21/PlSkGr-A18-SHEIK.dat",
+      "size": 544864,
+      "hashes": {
+        "sha256": "03d886877b81ccc623041c67a29992770536f84cf8b4b818535b508cbc0a4681"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/02hAp7JinORHAdFyCLjI8/mods/OuuSETQv4SBWxZMl62RNF/PlSkGr-A18-SHEIK.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-android-18-26004"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-android-18-26004"
+    },
+    {
+      "id": "plskbu_a18_sheik_dat",
+      "filename": "PlSkBu-A18-SHEIK.dat",
+      "vault_path": "sources/dbz-pack-android-18-26004/2026-10-21/PlSkBu-A18-SHEIK.dat",
+      "size": 544864,
+      "hashes": {
+        "sha256": "19a04c91bfd4bae8fba1407a8911c821bdc2d16dab1ff2ff1efad52f3793e3a5"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/02hAp7JinORHAdFyCLjI8/mods/06ZZueUaIoQZcbsK1WIBF/PlSkBu-A18-SHEIK.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-android-18-26004"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-android-18-26004"
+    },
+    {
+      "id": "plcawh_drip_goku_falcon_dat",
+      "filename": "PlCaWh-DRIP-GOKU-FALCON.dat",
+      "vault_path": "sources/dbz-pack-drip-goku-25992/2026-10-21/PlCaWh-DRIP-GOKU-FALCON.dat",
+      "size": 455379,
+      "hashes": {
+        "sha256": "1f79646890e5f898e72ed9b07a0600f10660e6c493d4554cc01b967b72446656"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/k40Q7oiIdPMNfHGlUkV4z/mods/5YpLtlcD3XUxsZaOj1LSa/PlCaWh-DRIP-GOKU-FALCON.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-drip-goku-25992"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-drip-goku-25992"
+    },
+    {
+      "id": "plcare_drip_goku_falcon_dat",
+      "filename": "PlCaRe-DRIP-GOKU-FALCON.dat",
+      "vault_path": "sources/dbz-pack-drip-goku-25992/2026-10-21/PlCaRe-DRIP-GOKU-FALCON.dat",
+      "size": 455379,
+      "hashes": {
+        "sha256": "41c6abd7528b738687cbbd5323cad72ad035ae1a825e1c86633802dd90db6418"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/k40Q7oiIdPMNfHGlUkV4z/mods/ThYqZzkHwR-y9TA2tOAnT/PlCaRe-DRIP-GOKU-FALCON.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-drip-goku-25992"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-drip-goku-25992"
+    },
+    {
+      "id": "plcanr_drip_goku_falcon_dat",
+      "filename": "PlCaNr-DRIP-GOKU-FALCON.dat",
+      "vault_path": "sources/dbz-pack-drip-goku-25992/2026-10-21/PlCaNr-DRIP-GOKU-FALCON.dat",
+      "size": 455377,
+      "hashes": {
+        "sha256": "461c3fd110ba9b12320593988b8eebd530cd5f978d452724677af4679d96f9d9"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/k40Q7oiIdPMNfHGlUkV4z/mods/nbe-cjnDetfLRllYoUVXC/PlCaNr-DRIP-GOKU-FALCON.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-drip-goku-25992"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-drip-goku-25992"
+    },
+    {
+      "id": "plcagy_drip_goku_falcon_dat",
+      "filename": "PlCaGy-DRIP-GOKU-FALCON.dat",
+      "vault_path": "sources/dbz-pack-drip-goku-25992/2026-10-21/PlCaGy-DRIP-GOKU-FALCON.dat",
+      "size": 455379,
+      "hashes": {
+        "sha256": "206183fc87d742bb6434ef0e7d38b9006dd05ba2177027af255611698de8eae9"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/k40Q7oiIdPMNfHGlUkV4z/mods/ttee9K36chvKDY-_lQasX/PlCaGy-DRIP-GOKU-FALCON.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-drip-goku-25992"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-drip-goku-25992"
+    },
+    {
+      "id": "plcagr_drip_goku_falcon_dat",
+      "filename": "PlCaGr-DRIP-GOKU-FALCON.dat",
+      "vault_path": "sources/dbz-pack-drip-goku-25992/2026-10-21/PlCaGr-DRIP-GOKU-FALCON.dat",
+      "size": 455379,
+      "hashes": {
+        "sha256": "b98e0ce433dfd7980eaad5b186e6ce9b39f355ec1613322b43c2fcbb7c3f05fb"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/k40Q7oiIdPMNfHGlUkV4z/mods/nPlzaiQsuOIs4oliQ32gn/PlCaGr-DRIP-GOKU-FALCON.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-drip-goku-25992"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-drip-goku-25992"
+    },
+    {
+      "id": "plcabu_drip_goku_falcon_dat",
+      "filename": "PlCaBu-DRIP-GOKU-FALCON.dat",
+      "vault_path": "sources/dbz-pack-drip-goku-25992/2026-10-21/PlCaBu-DRIP-GOKU-FALCON.dat",
+      "size": 455379,
+      "hashes": {
+        "sha256": "01703ab20e3e7bd2471f8315f0069dacbca7c2658c40ec91df8b67523eda35cc"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/k40Q7oiIdPMNfHGlUkV4z/mods/IuqosllEzdJNXJXgmu22B/PlCaBu-DRIP-GOKU-FALCON.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-drip-goku-25992"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-drip-goku-25992"
+    },
+    {
+      "id": "plmswh_future_trunks_marth_dat",
+      "filename": "PlMsWh-FUTURE-TRUNKS-MARTH.dat",
+      "vault_path": "sources/dbz-pack-future-trunks-26000/2026-10-21/PlMsWh-FUTURE-TRUNKS-MARTH.dat",
+      "size": 815640,
+      "hashes": {
+        "sha256": "a6161618b603bdbac90927d137ce1a370d48ff6f39b06b2f43779b7f87652213"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/eoqa2qZWJ2MT643_j31N0/mods/jEgMEZoW5TH_pLpP8hWiQ/PlMsWh-FUTURE-TRUNKS-MARTH.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-future-trunks-26000"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-future-trunks-26000"
+    },
+    {
+      "id": "plmsre_future_trunks_marth_dat",
+      "filename": "PlMsRe-FUTURE-TRUNKS-MARTH.dat",
+      "vault_path": "sources/dbz-pack-future-trunks-26000/2026-10-21/PlMsRe-FUTURE-TRUNKS-MARTH.dat",
+      "size": 816152,
+      "hashes": {
+        "sha256": "e330809f23b9497ad8bf104eff5e6fa5a31e83c372ba6cb15f7884a1cd481086"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/eoqa2qZWJ2MT643_j31N0/mods/85Io4PvycOLXISLpkNUBB/PlMsRe-FUTURE-TRUNKS-MARTH.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-future-trunks-26000"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-future-trunks-26000"
+    },
+    {
+      "id": "plmsnr_future_trunks_marth_dat",
+      "filename": "PlMsNr-FUTURE-TRUNKS-MARTH.dat",
+      "vault_path": "sources/dbz-pack-future-trunks-26000/2026-10-21/PlMsNr-FUTURE-TRUNKS-MARTH.dat",
+      "size": 806844,
+      "hashes": {
+        "sha256": "dc57bd64fcb920924eacc8fe50a598c854a5e3ccac65d607c1f1181621293ab1"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/eoqa2qZWJ2MT643_j31N0/mods/5u2LB7HNQnP0do0N_xhHF/PlMsNr-FUTURE-TRUNKS-MARTH.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-future-trunks-26000"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-future-trunks-26000"
+    },
+    {
+      "id": "plmsgr_future_trunks_marth_dat",
+      "filename": "PlMsGr-FUTURE-TRUNKS-MARTH.dat",
+      "vault_path": "sources/dbz-pack-future-trunks-26000/2026-10-21/PlMsGr-FUTURE-TRUNKS-MARTH.dat",
+      "size": 816152,
+      "hashes": {
+        "sha256": "711c7e3207920715357eb9fd57048612a2011171a61f1191014284e8b978e5d2"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/eoqa2qZWJ2MT643_j31N0/mods/D3EzkeSkHaazGx_yygpl9/PlMsGr-FUTURE-TRUNKS-MARTH.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-future-trunks-26000"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-future-trunks-26000"
+    },
+    {
+      "id": "plmsbk_future_trunks_marth_dat",
+      "filename": "PlMsBk-FUTURE-TRUNKS-MARTH.dat",
+      "vault_path": "sources/dbz-pack-future-trunks-26000/2026-10-21/PlMsBk-FUTURE-TRUNKS-MARTH.dat",
+      "size": 816152,
+      "hashes": {
+        "sha256": "a4aab4a803d8acf7cb8a8afae4d8a3052326a1cab0a3d2d2398bf4ae2899f792"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/eoqa2qZWJ2MT643_j31N0/mods/p0wAMZB5g-zPow4iK2zlM/PlMsBk-FUTURE-TRUNKS-MARTH.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-future-trunks-26000"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-future-trunks-26000"
+    },
+    {
+      "id": "plcawh_goku_falcon_halo_dat",
+      "filename": "PlCaWh-GOKU-FALCON-HALO.dat",
+      "vault_path": "sources/dbz-pack-goku-25996/2026-10-21/PlCaWh-GOKU-FALCON-HALO.dat",
+      "size": 324031,
+      "hashes": {
+        "sha256": "967ae5cbcdf07d9592280f55bfae9d376782720de58c9d9e7366256377b77da9"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/dquudYuTptBTI02X9B39p/mods/dCrs-fi5PNeFXp996E3WF/PlCaWh-GOKU-FALCON-HALO.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-25996"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-25996"
+    },
+    {
+      "id": "plcawh_goku_falcon_dat",
+      "filename": "PlCaWh-GOKU-FALCON.dat",
+      "vault_path": "sources/dbz-pack-goku-25996/2026-10-21/PlCaWh-GOKU-FALCON.dat",
+      "size": 319287,
+      "hashes": {
+        "sha256": "c5d5b6fdfe3c35418b4295395cd7cbb834cb1451554da28e4a660f4abf18b39d"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/dquudYuTptBTI02X9B39p/mods/AAS8OOyH3bapnMa0Xi5EZ/PlCaWh-GOKU-FALCON.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-25996"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-25996"
+    },
+    {
+      "id": "plcare_goku_falcon_halo_dat",
+      "filename": "PlCaRe-GOKU-FALCON-HALO.dat",
+      "vault_path": "sources/dbz-pack-goku-25996/2026-10-21/PlCaRe-GOKU-FALCON-HALO.dat",
+      "size": 324031,
+      "hashes": {
+        "sha256": "f7eecf83b19414330a3c83006e2e2971bec3426238c716fd319af4375158537a"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/dquudYuTptBTI02X9B39p/mods/sMiJSZMv3CpGr3vKtoOjk/PlCaRe-GOKU-FALCON-HALO.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-25996"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-25996"
+    },
+    {
+      "id": "plcare_goku_falcon_dat",
+      "filename": "PlCaRe-GOKU-FALCON.dat",
+      "vault_path": "sources/dbz-pack-goku-25996/2026-10-21/PlCaRe-GOKU-FALCON.dat",
+      "size": 319287,
+      "hashes": {
+        "sha256": "0818e71e5189f40905954a00f4645f60385b763710949fb335384608f2d8bf68"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/dquudYuTptBTI02X9B39p/mods/5yMgHSkmBdPuXktnM52Zx/PlCaRe-GOKU-FALCON.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-25996"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-25996"
+    },
+    {
+      "id": "plcanr_goku_falcon_halo_dat",
+      "filename": "PlCaNr-GOKU-FALCON-HALO.dat",
+      "vault_path": "sources/dbz-pack-goku-25996/2026-10-21/PlCaNr-GOKU-FALCON-HALO.dat",
+      "size": 324029,
+      "hashes": {
+        "sha256": "58a70bfeba9e7d8b0cc7962f3142c6de8bbd51456e0e2a221efdfc0fd89ea522"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/dquudYuTptBTI02X9B39p/mods/_Zb5S6G0f886wNn1iEeRG/PlCaNr-GOKU-FALCON-HALO.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-25996"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-25996"
+    },
+    {
+      "id": "plcanr_goku_falcon_dat",
+      "filename": "PlCaNr-GOKU-FALCON.dat",
+      "vault_path": "sources/dbz-pack-goku-25996/2026-10-21/PlCaNr-GOKU-FALCON.dat",
+      "size": 319285,
+      "hashes": {
+        "sha256": "d91bd043a8c133595b4657dba6b80875335392f0515e11276031f96768438933"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/dquudYuTptBTI02X9B39p/mods/JvTlX3cSecuWD4HiVUfdq/PlCaNr-GOKU-FALCON.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-25996"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-25996"
+    },
+    {
+      "id": "plcagy_goku_falcon_halo_dat",
+      "filename": "PlCaGy-GOKU-FALCON-HALO.dat",
+      "vault_path": "sources/dbz-pack-goku-25996/2026-10-21/PlCaGy-GOKU-FALCON-HALO.dat",
+      "size": 324031,
+      "hashes": {
+        "sha256": "10906e70be3fc7268c4b3e84461b7aed5b1894c93c828580b96ad12166c4ed41"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/dquudYuTptBTI02X9B39p/mods/O3t8HqWtifCpe_XR70iq3/PlCaGy-GOKU-FALCON-HALO.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-25996"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-25996"
+    },
+    {
+      "id": "plcagy_goku_falcon_dat",
+      "filename": "PlCaGy-GOKU-FALCON.dat",
+      "vault_path": "sources/dbz-pack-goku-25996/2026-10-21/PlCaGy-GOKU-FALCON.dat",
+      "size": 319287,
+      "hashes": {
+        "sha256": "bf880e05e793ddae3fd061044f99e1cf212028e6bc0359fb57cab61d6d0792a6"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/dquudYuTptBTI02X9B39p/mods/KJTcsEF3gd3oE9kDpynoi/PlCaGy-GOKU-FALCON.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-25996"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-25996"
+    },
+    {
+      "id": "plcagr_goku_falcon_halo_dat",
+      "filename": "PlCaGr-GOKU-FALCON-HALO.dat",
+      "vault_path": "sources/dbz-pack-goku-25996/2026-10-21/PlCaGr-GOKU-FALCON-HALO.dat",
+      "size": 324031,
+      "hashes": {
+        "sha256": "c5806228b0919e10ddd65d2fb04af767fe72e18216b3814f0df46f7ffa31e644"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/dquudYuTptBTI02X9B39p/mods/3ZS6wWoYqT8bTFcqPfBsb/PlCaGr-GOKU-FALCON-HALO.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-25996"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-25996"
+    },
+    {
+      "id": "plcagr_goku_falcon_dat",
+      "filename": "PlCaGr-GOKU-FALCON.dat",
+      "vault_path": "sources/dbz-pack-goku-25996/2026-10-21/PlCaGr-GOKU-FALCON.dat",
+      "size": 319287,
+      "hashes": {
+        "sha256": "066ddd8b9194cf13849912a5b3b0dc6f3d42f75f8211c42b4567554cae0b7c9c"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/dquudYuTptBTI02X9B39p/mods/Ipk78Ok9cINrno6Wz7-wZ/PlCaGr-GOKU-FALCON.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-25996"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-25996"
+    },
+    {
+      "id": "plcabu_goku_falcon_halo_dat",
+      "filename": "PlCaBu-GOKU-FALCON-HALO.dat",
+      "vault_path": "sources/dbz-pack-goku-25996/2026-10-21/PlCaBu-GOKU-FALCON-HALO.dat",
+      "size": 324031,
+      "hashes": {
+        "sha256": "058067f94f5205a6fc1f6b0d15d3b29ba0b402a79c3509228511f4f9101e2c38"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/dquudYuTptBTI02X9B39p/mods/LDpmTqRJ9xXszV4qeBN85/PlCaBu-GOKU-FALCON-HALO.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-25996"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-25996"
+    },
+    {
+      "id": "plcabu_goku_falcon_dat",
+      "filename": "PlCaBu-GOKU-FALCON.dat",
+      "vault_path": "sources/dbz-pack-goku-25996/2026-10-21/PlCaBu-GOKU-FALCON.dat",
+      "size": 319287,
+      "hashes": {
+        "sha256": "f3370439ff01c77c5fce40a6be732aa0a1ab9894ef043501700d372a7c7adf73"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/dquudYuTptBTI02X9B39p/mods/4fbjGr-7z_wsmOOHPZIpF/PlCaBu-GOKU-FALCON.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-25996"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-25996"
+    },
+    {
+      "id": "plfxor_dark_goku_fox_halo_dat",
+      "filename": "PlFxOr-DARK-GOKU-FOX-HALO.dat",
+      "vault_path": "sources/dbz-pack-goku-black-25970/2026-10-21/PlFxOr-DARK-GOKU-FOX-HALO.dat",
+      "size": 454970,
+      "hashes": {
+        "sha256": "9b88a8f6776260b2c0058beabdcdfa43752bf0211a3a653d0490821081381c40"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/adRAmLTSzrXIB9QGXE6aE/mods/SkdGD4fasWiRAIuqVIJmC/PlFxOr-DARK-GOKU-FOX-HALO.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-black-25970"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-black-25970"
+    },
+    {
+      "id": "plfxor_dark_goku_fox_dat",
+      "filename": "PlFxOr-DARK-GOKU-FOX.dat",
+      "vault_path": "sources/dbz-pack-goku-black-25970/2026-10-21/PlFxOr-DARK-GOKU-FOX.dat",
+      "size": 453358,
+      "hashes": {
+        "sha256": "affd9ee8cb6041e1dc2dc24a776b40624f935dceaa538c45e8deba2d1f5044d1"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/adRAmLTSzrXIB9QGXE6aE/mods/E6LALYOJG8USA9oGr1JlI/PlFxOr-DARK-GOKU-FOX.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-black-25970"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-black-25970"
+    },
+    {
+      "id": "plfxnr_dark_goku_fox_halo_dat",
+      "filename": "PlFxNr-DARK-GOKU-FOX-HALO.dat",
+      "vault_path": "sources/dbz-pack-goku-black-25970/2026-10-21/PlFxNr-DARK-GOKU-FOX-HALO.dat",
+      "size": 454966,
+      "hashes": {
+        "sha256": "9741d92108dba67103fadc760a279133ddef673912f1365a761ec8dbdf7c0545"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/adRAmLTSzrXIB9QGXE6aE/mods/bYIpiDwErP83KQ0qy9vHn/PlFxNr-DARK-GOKU-FOX-HALO.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-black-25970"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-black-25970"
+    },
+    {
+      "id": "plfxnr_dark_goku_fox_dat",
+      "filename": "PlFxNr-DARK-GOKU-FOX.dat",
+      "vault_path": "sources/dbz-pack-goku-black-25970/2026-10-21/PlFxNr-DARK-GOKU-FOX.dat",
+      "size": 453354,
+      "hashes": {
+        "sha256": "50fb9223564611bea55deeb3dd4a487a3ad399db1cafebb41d320515da0a7131"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/adRAmLTSzrXIB9QGXE6aE/mods/oMF1gFqQRTmh1sDgbwhcM/PlFxNr-DARK-GOKU-FOX.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-black-25970"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-black-25970"
+    },
+    {
+      "id": "plfxla_dark_goku_fox_halo_dat",
+      "filename": "PlFxLa-DARK-GOKU-FOX-HALO.dat",
+      "vault_path": "sources/dbz-pack-goku-black-25970/2026-10-21/PlFxLa-DARK-GOKU-FOX-HALO.dat",
+      "size": 456354,
+      "hashes": {
+        "sha256": "47b5e322287e38a970aef1c30afddbce5dc201c1c4e9c31380b43986de270add"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/adRAmLTSzrXIB9QGXE6aE/mods/h5wpFqbl9115nH1Fb1q8o/PlFxLa-DARK-GOKU-FOX-HALO.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-black-25970"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-black-25970"
+    },
+    {
+      "id": "plfxla_dark_goku_fox_dat",
+      "filename": "PlFxLa-DARK-GOKU-FOX.dat",
+      "vault_path": "sources/dbz-pack-goku-black-25970/2026-10-21/PlFxLa-DARK-GOKU-FOX.dat",
+      "size": 453358,
+      "hashes": {
+        "sha256": "7add6d5b23cdca8526ed39e389617b448cc70742f041f839e60b8143d5ecc16a"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/adRAmLTSzrXIB9QGXE6aE/mods/JdStJwT_VkQf40Pk0knOA/PlFxLa-DARK-GOKU-FOX.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-black-25970"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-black-25970"
+    },
+    {
+      "id": "plfxgr_dark_goku_fox_halo_dat",
+      "filename": "PlFxGr-DARK-GOKU-FOX-HALO.dat",
+      "vault_path": "sources/dbz-pack-goku-black-25970/2026-10-21/PlFxGr-DARK-GOKU-FOX-HALO.dat",
+      "size": 454970,
+      "hashes": {
+        "sha256": "5054c2f6de9e5258823bcee7111e565bd9f33f688960f70a907632b7b809ee67"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/adRAmLTSzrXIB9QGXE6aE/mods/Bh3qexxTxs62sHIFUi949/PlFxGr-DARK-GOKU-FOX-HALO.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-black-25970"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-black-25970"
+    },
+    {
+      "id": "plfxgr_dark_goku_fox_dat",
+      "filename": "PlFxGr-DARK-GOKU-FOX.dat",
+      "vault_path": "sources/dbz-pack-goku-black-25970/2026-10-21/PlFxGr-DARK-GOKU-FOX.dat",
+      "size": 453358,
+      "hashes": {
+        "sha256": "59efb7a42d8fa68d99bbc889edcb1f30379786e341b86677e84e896ff83b0deb"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/adRAmLTSzrXIB9QGXE6aE/mods/xtzj6Dhx2huwmSBQiiM1f/PlFxGr-DARK-GOKU-FOX.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-black-25970"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-black-25970"
+    },
+    {
+      "id": "plfxor_goku_fox_halo_dat",
+      "filename": "PlFxOr-GOKU-FOX-HALO.dat",
+      "vault_path": "sources/dbz-pack-goku-fox-26011/2026-10-21/PlFxOr-GOKU-FOX-HALO.dat",
+      "size": 447374,
+      "hashes": {
+        "sha256": "3d08391b803998f0a4e7d1faf3e87846e2caf967e77bc9390d5530e0f228ce1e"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/KMZBtawtDjSnQKTJvaTcy/mods/QhtRaildHJzyE-rE37m2U/PlFxOr-GOKU-FOX-HALO.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-fox-26011"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-fox-26011"
+    },
+    {
+      "id": "plfxor_goku_fox_dat",
+      "filename": "PlFxOr-GOKU-FOX.dat",
+      "vault_path": "sources/dbz-pack-goku-fox-26011/2026-10-21/PlFxOr-GOKU-FOX.dat",
+      "size": 445762,
+      "hashes": {
+        "sha256": "695a3d870358b1117f84bc11521a161fc75f052b8edd63e4215f9f3df6534d68"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/KMZBtawtDjSnQKTJvaTcy/mods/W5dZg7mnvFhnbycuSFA2Y/PlFxOr-GOKU-FOX.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-fox-26011"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-fox-26011"
+    },
+    {
+      "id": "plfxnr_goku_fox_halo_dat",
+      "filename": "PlFxNr-GOKU-FOX-HALO.dat",
+      "vault_path": "sources/dbz-pack-goku-fox-26011/2026-10-21/PlFxNr-GOKU-FOX-HALO.dat",
+      "size": 447370,
+      "hashes": {
+        "sha256": "7609bdb2dee164f7cb3b48526a3b4ab6722d658e1f5cbe7454f3b585d252b6bd"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/KMZBtawtDjSnQKTJvaTcy/mods/yyJXG6h96zmHrbsIcW3g-/PlFxNr-GOKU-FOX-HALO.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-fox-26011"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-fox-26011"
+    },
+    {
+      "id": "plfxnr_goku_fox_dat",
+      "filename": "PlFxNr-GOKU-FOX.dat",
+      "vault_path": "sources/dbz-pack-goku-fox-26011/2026-10-21/PlFxNr-GOKU-FOX.dat",
+      "size": 445758,
+      "hashes": {
+        "sha256": "4cf4c01c95e5eb9ecdca09036712e0931e07c401509930c487fc3862f68a28af"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/KMZBtawtDjSnQKTJvaTcy/mods/TL2yi_ALFdBX-p_j5U_dI/PlFxNr-GOKU-FOX.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-fox-26011"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-fox-26011"
+    },
+    {
+      "id": "plfxla_goku_fox_halo_dat",
+      "filename": "PlFxLa-GOKU-FOX-HALO.dat",
+      "vault_path": "sources/dbz-pack-goku-fox-26011/2026-10-21/PlFxLa-GOKU-FOX-HALO.dat",
+      "size": 447374,
+      "hashes": {
+        "sha256": "24e028ee179c68219a09dcbf3afab4cf48dd3c04ded515fb78df8b1ec59ce5ff"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/KMZBtawtDjSnQKTJvaTcy/mods/WdjBlWKxB8yUQ0oPktHUE/PlFxLa-GOKU-FOX-HALO.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-fox-26011"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-fox-26011"
+    },
+    {
+      "id": "plfxla_goku_fox_dat",
+      "filename": "PlFxLa-GOKU-FOX.dat",
+      "vault_path": "sources/dbz-pack-goku-fox-26011/2026-10-21/PlFxLa-GOKU-FOX.dat",
+      "size": 445762,
+      "hashes": {
+        "sha256": "fc1281889c25e8d0be74c8fe5e8b5049b3887d2ef60d4bd10b7372019f569db0"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/KMZBtawtDjSnQKTJvaTcy/mods/2ip3ZKuhogt7v1n97RmxQ/PlFxLa-GOKU-FOX.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-fox-26011"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-fox-26011"
+    },
+    {
+      "id": "plfxgr_goku_fox_halo_dat",
+      "filename": "PlFxGr-GOKU-FOX-HALO.dat",
+      "vault_path": "sources/dbz-pack-goku-fox-26011/2026-10-21/PlFxGr-GOKU-FOX-HALO.dat",
+      "size": 447374,
+      "hashes": {
+        "sha256": "23ccbb4b214835c0c6148328c3e1eebe4da7b41066293d58089d564f5617d44b"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/KMZBtawtDjSnQKTJvaTcy/mods/BK-HMCrsZ69aC2utfJa80/PlFxGr-GOKU-FOX-HALO.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-fox-26011"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-fox-26011"
+    },
+    {
+      "id": "plfxgr_goku_fox_dat",
+      "filename": "PlFxGr-GOKU-FOX.dat",
+      "vault_path": "sources/dbz-pack-goku-fox-26011/2026-10-21/PlFxGr-GOKU-FOX.dat",
+      "size": 445762,
+      "hashes": {
+        "sha256": "66051bebcdcac5085aa46c23c8c1cdbce40bd7f295b2b5de7af3f345609a7b96"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/KMZBtawtDjSnQKTJvaTcy/mods/EEMz_8tT2LFOPx5Zujlxn/PlFxGr-GOKU-FOX.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-fox-26011"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-goku-fox-26011"
+    },
+    {
+      "id": "plnsye_kid_goku_ness_dat",
+      "filename": "PlNsYe-KID-GOKU-NESS.dat",
+      "vault_path": "sources/dbz-pack-kid-goku-25966/2026-10-21/PlNsYe-KID-GOKU-NESS.dat",
+      "size": 235544,
+      "hashes": {
+        "sha256": "45934c59ffdfce993cae222f278bf5cfd794eb7c1e3db8ffe9d4a447ac1f08d7"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/BGoiGSzR8QmK-vX6YKnpv/mods/Q0lLtjjLkkcRuh3NT_SYS/PlNsYe-KID-GOKU-NESS.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-kid-goku-25966"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-kid-goku-25966"
+    },
+    {
+      "id": "plnsnr_kid_goku_ness_dat",
+      "filename": "PlNsNr-KID-GOKU-NESS.dat",
+      "vault_path": "sources/dbz-pack-kid-goku-25966/2026-10-21/PlNsNr-KID-GOKU-NESS.dat",
+      "size": 238944,
+      "hashes": {
+        "sha256": "a520661629320c0d82a914d8e462f8c22ca3ba8bb776d05e243ad0301d6c7890"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/BGoiGSzR8QmK-vX6YKnpv/mods/UC2rXWdNVc-2kjgpWmmxq/PlNsNr-KID-GOKU-NESS.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-kid-goku-25966"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-kid-goku-25966"
+    },
+    {
+      "id": "plns_kid_goku_articles_dat",
+      "filename": "PlNs-KID-GOKU-ARTICLES.dat",
+      "vault_path": "sources/dbz-pack-kid-goku-25966/2026-10-21/PlNs-KID-GOKU-ARTICLES.dat",
+      "size": 383923,
+      "hashes": {
+        "sha256": "a1d590f1d9af9ce193d4ccc331f4b7e670d766d23370209812b75e6e889c033f"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/BGoiGSzR8QmK-vX6YKnpv/mods/LYRjMY1PEAl_edIp3gOKg/PlNs-KID-GOKU-ARTICLES.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-kid-goku-25966"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-kid-goku-25966"
+    },
+    {
+      "id": "plnsgr_kid_goku_ness_dat",
+      "filename": "PlNsGr-KID-GOKU-NESS.dat",
+      "vault_path": "sources/dbz-pack-kid-goku-25966/2026-10-21/PlNsGr-KID-GOKU-NESS.dat",
+      "size": 234520,
+      "hashes": {
+        "sha256": "6a4e999a7951d38f42df55f2a6789b1901a7c18e03d5918a9fc49bfeef64b0ce"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/BGoiGSzR8QmK-vX6YKnpv/mods/Cqy8w8B31ort7eDAMc2TK/PlNsGr-KID-GOKU-NESS.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-kid-goku-25966"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-kid-goku-25966"
+    },
+    {
+      "id": "plnsbu_kid_goku_ness_dat",
+      "filename": "PlNsBu-KID-GOKU-NESS.dat",
+      "vault_path": "sources/dbz-pack-kid-goku-25966/2026-10-21/PlNsBu-KID-GOKU-NESS.dat",
+      "size": 250904,
+      "hashes": {
+        "sha256": "7842905f391db2f40516b410b34c217c6c07c8238542643444001be471ad68ff"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/BGoiGSzR8QmK-vX6YKnpv/mods/K8b7Y_ZD98iZaLb7AbHUS/PlNsBu-KID-GOKU-NESS.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-kid-goku-25966"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-kid-goku-25966"
+    },
+    {
+      "id": "plgnre_piccolo_ganon_dat",
+      "filename": "PlGnRe-PICCOLO-GANON.dat",
+      "vault_path": "sources/dbz-pack-piccolo-25988/2026-10-21/PlGnRe-PICCOLO-GANON.dat",
+      "size": 420181,
+      "hashes": {
+        "sha256": "5090dc56a53624adfe1b6fb095b04af160bd945104058af079d2d16b9f258e68"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/P_SiTUwSXLRoLB5J-3Gt5/mods/KjfmCDwkPMztfSKyereiU/PlGnRe-PICCOLO-GANON.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-piccolo-25988"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-piccolo-25988"
+    },
+    {
+      "id": "plgnnr_piccolo_ganon_dat",
+      "filename": "PlGnNr-PICCOLO-GANON.dat",
+      "vault_path": "sources/dbz-pack-piccolo-25988/2026-10-21/PlGnNr-PICCOLO-GANON.dat",
+      "size": 420179,
+      "hashes": {
+        "sha256": "024bf761c90bd1ff926b588e39c26e56d3739afc4057e52a7e8dff674c814188"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/P_SiTUwSXLRoLB5J-3Gt5/mods/s2o1-FMUDALTeewTndmKQ/PlGnNr-PICCOLO-GANON.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-piccolo-25988"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-piccolo-25988"
+    },
+    {
+      "id": "plgnla_postboy_ganon_dat",
+      "filename": "PlGnLa-POSTBOY-GANON.dat",
+      "vault_path": "sources/dbz-pack-piccolo-25988/2026-10-21/PlGnLa-POSTBOY-GANON.dat",
+      "size": 423669,
+      "hashes": {
+        "sha256": "d21c3c7101d1d18e1fab3d52d18392ff8af099879e51abfb3fc4c2318fb03e4c"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/P_SiTUwSXLRoLB5J-3Gt5/mods/7KtA6OIp9sSMi-3ZGBt4a/PlGnLa-POSTBOY-GANON.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-piccolo-25988"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-piccolo-25988"
+    },
+    {
+      "id": "plgngr_piccolo_ganon_dat",
+      "filename": "PlGnGr-PICCOLO-GANON.dat",
+      "vault_path": "sources/dbz-pack-piccolo-25988/2026-10-21/PlGnGr-PICCOLO-GANON.dat",
+      "size": 420181,
+      "hashes": {
+        "sha256": "5be8eab6a61aaca5f029d7e41df0a38c7e51ddfb2c144241fccdce4ec6b0e06e"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/P_SiTUwSXLRoLB5J-3Gt5/mods/PTuiL68_ajtH0c6QyvsG2/PlGnGr-PICCOLO-GANON.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-piccolo-25988"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-piccolo-25988"
+    },
+    {
+      "id": "plgnbu_piccolo_ganon_dat",
+      "filename": "PlGnBu-PICCOLO-GANON.dat",
+      "vault_path": "sources/dbz-pack-piccolo-25988/2026-10-21/PlGnBu-PICCOLO-GANON.dat",
+      "size": 420181,
+      "hashes": {
+        "sha256": "046675466e1f91fe8b14a26cb7589306cd6a08e00e127666afb3263affd27493"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/P_SiTUwSXLRoLB5J-3Gt5/mods/LS9Fo4M95SG2hgFMIuhNE/PlGnBu-PICCOLO-GANON.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-piccolo-25988"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-piccolo-25988"
+    },
+    {
+      "id": "plfcre_vegeta_falco_scanner_dat",
+      "filename": "PlFcRe-VEGETA-FALCO-SCANNER.dat",
+      "vault_path": "sources/dbz-pack-vegeta-falco-26008/2026-10-21/PlFcRe-VEGETA-FALCO-SCANNER.dat",
+      "size": 560042,
+      "hashes": {
+        "sha256": "757985e7bf2f6207380c832b1b672e35d580239241dd8f272cf6d36facd9f028"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/04m2ILjYgRmxGqWz8EVQ3/mods/BMPCUJyoUj4PkKuPWXenk/PlFcRe-VEGETA-FALCO-SCANNER.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-vegeta-falco-26008"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-vegeta-falco-26008"
+    },
+    {
+      "id": "plfcre_vegeta_falco_dat",
+      "filename": "PlFcRe-VEGETA-FALCO.dat",
+      "vault_path": "sources/dbz-pack-vegeta-falco-26008/2026-10-21/PlFcRe-VEGETA-FALCO.dat",
+      "size": 554022,
+      "hashes": {
+        "sha256": "845f506ed9f3f8a58191a71672cdf7e690ac30d3e5f6376eb51827b39c03ca29"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/04m2ILjYgRmxGqWz8EVQ3/mods/khb7dlAmt33862JFL_yKU/PlFcRe-VEGETA-FALCO.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-vegeta-falco-26008"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-vegeta-falco-26008"
+    },
+    {
+      "id": "plfcnr_vegeta_falco_scanner_dat",
+      "filename": "PlFcNr-VEGETA-FALCO-SCANNER.dat",
+      "vault_path": "sources/dbz-pack-vegeta-falco-26008/2026-10-21/PlFcNr-VEGETA-FALCO-SCANNER.dat",
+      "size": 560038,
+      "hashes": {
+        "sha256": "d6b8af3ad57f36fd7b381f9517073f3f4127e0dca395b594bfdfbf0ca3509bd9"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/04m2ILjYgRmxGqWz8EVQ3/mods/xExHQ-djYy9auWITNZzvQ/PlFcNr-VEGETA-FALCO-SCANNER.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-vegeta-falco-26008"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-vegeta-falco-26008"
+    },
+    {
+      "id": "plfcnr_vegeta_falco_dat",
+      "filename": "PlFcNr-VEGETA-FALCO.dat",
+      "vault_path": "sources/dbz-pack-vegeta-falco-26008/2026-10-21/PlFcNr-VEGETA-FALCO.dat",
+      "size": 554018,
+      "hashes": {
+        "sha256": "ba8a559b653c965c56c34d2c93a60a37c21c0f9a397a1084fbed1a7d8c33b4e6"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/04m2ILjYgRmxGqWz8EVQ3/mods/aNcxP7sOQYkJkvjAiL4uY/PlFcNr-VEGETA-FALCO.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-vegeta-falco-26008"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-vegeta-falco-26008"
+    },
+    {
+      "id": "plfcgr_vegeta_falco_scanner_dat",
+      "filename": "PlFcGr-VEGETA-FALCO-SCANNER.dat",
+      "vault_path": "sources/dbz-pack-vegeta-falco-26008/2026-10-21/PlFcGr-VEGETA-FALCO-SCANNER.dat",
+      "size": 560042,
+      "hashes": {
+        "sha256": "2328ecfb2ddc4cbe24e73a283fae8c8af5cc1d94028c795e962f5a81d44145c6"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/04m2ILjYgRmxGqWz8EVQ3/mods/nUcHn0uXIgVuYV2JDWcZ5/PlFcGr-VEGETA-FALCO-SCANNER.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-vegeta-falco-26008"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-vegeta-falco-26008"
+    },
+    {
+      "id": "plfcgr_vegeta_falco_dat",
+      "filename": "PlFcGr-VEGETA-FALCO.dat",
+      "vault_path": "sources/dbz-pack-vegeta-falco-26008/2026-10-21/PlFcGr-VEGETA-FALCO.dat",
+      "size": 554022,
+      "hashes": {
+        "sha256": "bd081230bea9eedac81ebfa6101d2d7145d6a5fba98d361c55db0ee1d987636c"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/04m2ILjYgRmxGqWz8EVQ3/mods/7zEZZ8KiTDWRFP9lw7kKg/PlFcGr-VEGETA-FALCO.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-vegeta-falco-26008"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-vegeta-falco-26008"
+    },
+    {
+      "id": "plfcbu_vegeta_falco_scanner_dat",
+      "filename": "PlFcBu-VEGETA-FALCO-SCANNER.dat",
+      "vault_path": "sources/dbz-pack-vegeta-falco-26008/2026-10-21/PlFcBu-VEGETA-FALCO-SCANNER.dat",
+      "size": 560042,
+      "hashes": {
+        "sha256": "729b6cca374531070c58103e42678890683ab4922ea08d23f53ad491b5835e50"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/04m2ILjYgRmxGqWz8EVQ3/mods/EVjrO8NxhrYsX1GBOMhij/PlFcBu-VEGETA-FALCO-SCANNER.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-vegeta-falco-26008"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-vegeta-falco-26008"
+    },
+    {
+      "id": "plfcbu_vegeta_falco_dat",
+      "filename": "PlFcBu-VEGETA-FALCO.dat",
+      "vault_path": "sources/dbz-pack-vegeta-falco-26008/2026-10-21/PlFcBu-VEGETA-FALCO.dat",
+      "size": 554022,
+      "hashes": {
+        "sha256": "5a886e39910286c08bd5956e69d647c24e43ab7f6d7294ac751548599534fd8f"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/04m2ILjYgRmxGqWz8EVQ3/mods/wWJ4HII_zBkPmwe2rXNNR/PlFcBu-VEGETA-FALCO.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-vegeta-falco-26008"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-vegeta-falco-26008"
+    },
+    {
+      "id": "plfxor_vegito_fox_halo_dat",
+      "filename": "PlFxOr-VEGITO-FOX-HALO.dat",
+      "vault_path": "sources/dbz-pack-vegito-25976/2026-10-21/PlFxOr-VEGITO-FOX-HALO.dat",
+      "size": 361950,
+      "hashes": {
+        "sha256": "8de0c0ad3c5ac109e700118aa3f572c73205671e95a5631bcbb8222ce7124b03"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/2zNoG1m5yOt2_gyLnVPPA/mods/IPJnfOwN6ho4V__6mFQoJ/PlFxOr-VEGITO-FOX-HALO.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-vegito-25976"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-vegito-25976"
+    },
+    {
+      "id": "plfxor_vegito_fox_dat",
+      "filename": "PlFxOr-VEGITO-FOX.dat",
+      "vault_path": "sources/dbz-pack-vegito-25976/2026-10-21/PlFxOr-VEGITO-FOX.dat",
+      "size": 360282,
+      "hashes": {
+        "sha256": "b222f7bb66f079df6abd9d8bb5b9bdc6eb70603e94e20e773cac03e38c9564a1"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/2zNoG1m5yOt2_gyLnVPPA/mods/fQYuWokikh4pTCLH_2xgG/PlFxOr-VEGITO-FOX.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-vegito-25976"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-vegito-25976"
+    },
+    {
+      "id": "plfxnr_vegito_fox_halo_dat",
+      "filename": "PlFxNr-VEGITO-FOX-HALO.dat",
+      "vault_path": "sources/dbz-pack-vegito-25976/2026-10-21/PlFxNr-VEGITO-FOX-HALO.dat",
+      "size": 361946,
+      "hashes": {
+        "sha256": "45a3e2633777fe4bdd76270ef18753a02a1997b56a529c973f4a8fa2d227d360"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/2zNoG1m5yOt2_gyLnVPPA/mods/cO-As7ZgoW-tXtiu-SfJt/PlFxNr-VEGITO-FOX-HALO.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-vegito-25976"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-vegito-25976"
+    },
+    {
+      "id": "plfxnr_vegito_fox_dat",
+      "filename": "PlFxNr-VEGITO-FOX.dat",
+      "vault_path": "sources/dbz-pack-vegito-25976/2026-10-21/PlFxNr-VEGITO-FOX.dat",
+      "size": 360278,
+      "hashes": {
+        "sha256": "291cee2da6bb5a892c50be31e9d04053cb519b5c9f817e1fa4973cc19b31e17d"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/2zNoG1m5yOt2_gyLnVPPA/mods/tqc7yIgHxyBJZNZjGhqB4/PlFxNr-VEGITO-FOX.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-vegito-25976"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-vegito-25976"
+    },
+    {
+      "id": "plfxla_vegito_fox_halo_dat",
+      "filename": "PlFxLa-VEGITO-FOX-HALO.dat",
+      "vault_path": "sources/dbz-pack-vegito-25976/2026-10-21/PlFxLa-VEGITO-FOX-HALO.dat",
+      "size": 361950,
+      "hashes": {
+        "sha256": "c5b1161d0b3e36659702db998002aa28875252fae20478aa785b617496bfb15a"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/2zNoG1m5yOt2_gyLnVPPA/mods/KyG4WaGrEQy5AYDtn8TYi/PlFxLa-VEGITO-FOX-HALO.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-vegito-25976"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-vegito-25976"
+    },
+    {
+      "id": "plfxla_vegito_fox_dat",
+      "filename": "PlFxLa-VEGITO-FOX.dat",
+      "vault_path": "sources/dbz-pack-vegito-25976/2026-10-21/PlFxLa-VEGITO-FOX.dat",
+      "size": 360282,
+      "hashes": {
+        "sha256": "2772ec849b7bb7fd6581e55459e51b4e852472d036919aa44bb9be6310b8fc42"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/2zNoG1m5yOt2_gyLnVPPA/mods/Hv5t8DgLHiGBm6K5degdT/PlFxLa-VEGITO-FOX.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-vegito-25976"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-vegito-25976"
+    },
+    {
+      "id": "plfxgr_vegito_fox_halo_dat",
+      "filename": "PlFxGr-VEGITO-FOX-HALO.dat",
+      "vault_path": "sources/dbz-pack-vegito-25976/2026-10-21/PlFxGr-VEGITO-FOX-HALO.dat",
+      "size": 361950,
+      "hashes": {
+        "sha256": "71d340585e03e08cd05d06a2baf4d0ff0a15dafa4d73b93e13779e94c1456de4"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/2zNoG1m5yOt2_gyLnVPPA/mods/ikNiPnMq4tgooXiOw5Vjm/PlFxGr-VEGITO-FOX-HALO.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-vegito-25976"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-vegito-25976"
+    },
+    {
+      "id": "plfxgr_vegito_fox_dat",
+      "filename": "PlFxGr-VEGITO-FOX.dat",
+      "vault_path": "sources/dbz-pack-vegito-25976/2026-10-21/PlFxGr-VEGITO-FOX.dat",
+      "size": 360282,
+      "hashes": {
+        "sha256": "781e5df33a626126b94fd1bb5bf285840b977a50c86b1d083d28f4945cf098bc"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/2zNoG1m5yOt2_gyLnVPPA/mods/6bWfz5gxJHm-TztW2W3cb/PlFxGr-VEGITO-FOX.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-vegito-25976"
+      },
+      "status": "bytes_verified_2026_10_31",
+      "family": "dbz-pack-vegito-25976"
+    }
+  ],
+  "recipe": "recipes/animelee_dbz_costumes.json",
+  "known_gaps": [],
+  "acquisition_families": [
+    {
+      "id": "dbz-pack-android-18-26004",
+      "title": "DBZ Pack | Android 18",
+      "source_page": "https://textures.gg/games/melee/packs/dbz-pack-android-18-26004",
+      "metadata_url": "https://api.textures.gg/api/games/melee/packs/dbz-pack-android-18-26004",
+      "credit": "Vancity_Primal-60399461"
+    },
+    {
+      "id": "dbz-pack-drip-goku-25992",
+      "title": "DBZ Pack | Drip Goku",
+      "source_page": "https://textures.gg/games/melee/packs/dbz-pack-drip-goku-25992",
+      "metadata_url": "https://api.textures.gg/api/games/melee/packs/dbz-pack-drip-goku-25992",
+      "credit": "Vancity_Primal-60399461"
+    },
+    {
+      "id": "dbz-pack-future-trunks-26000",
+      "title": "DBZ Pack | Future Trunks",
+      "source_page": "https://textures.gg/games/melee/packs/dbz-pack-future-trunks-26000",
+      "metadata_url": "https://api.textures.gg/api/games/melee/packs/dbz-pack-future-trunks-26000",
+      "credit": "Vancity_Primal-60399461"
+    },
+    {
+      "id": "dbz-pack-goku-25996",
+      "title": "DBZ Pack | Goku",
+      "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-25996",
+      "metadata_url": "https://api.textures.gg/api/games/melee/packs/dbz-pack-goku-25996",
+      "credit": "Vancity_Primal-60399461"
+    },
+    {
+      "id": "dbz-pack-goku-black-25970",
+      "title": "DBZ Pack | Goku Black",
+      "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-black-25970",
+      "metadata_url": "https://api.textures.gg/api/games/melee/packs/dbz-pack-goku-black-25970",
+      "credit": "Vancity_Primal-60399461"
+    },
+    {
+      "id": "dbz-pack-goku-fox-26011",
+      "title": "DBZ Pack | Goku Fox",
+      "source_page": "https://textures.gg/games/melee/packs/dbz-pack-goku-fox-26011",
+      "metadata_url": "https://api.textures.gg/api/games/melee/packs/dbz-pack-goku-fox-26011",
+      "credit": "Vancity_Primal-60399461"
+    },
+    {
+      "id": "dbz-pack-kid-goku-25966",
+      "title": "DBZ Pack | Kid Goku",
+      "source_page": "https://textures.gg/games/melee/packs/dbz-pack-kid-goku-25966",
+      "metadata_url": "https://api.textures.gg/api/games/melee/packs/dbz-pack-kid-goku-25966",
+      "credit": "Vancity_Primal-60399461"
+    },
+    {
+      "id": "dbz-pack-piccolo-25988",
+      "title": "DBZ Pack | Piccolo",
+      "source_page": "https://textures.gg/games/melee/packs/dbz-pack-piccolo-25988",
+      "metadata_url": "https://api.textures.gg/api/games/melee/packs/dbz-pack-piccolo-25988",
+      "credit": "Vancity_Primal-60399461"
+    },
+    {
+      "id": "dbz-pack-vegeta-falco-26008",
+      "title": "DBZ Pack | Vegeta Falco",
+      "source_page": "https://textures.gg/games/melee/packs/dbz-pack-vegeta-falco-26008",
+      "metadata_url": "https://api.textures.gg/api/games/melee/packs/dbz-pack-vegeta-falco-26008",
+      "credit": "Vancity_Primal-60399461"
+    },
+    {
+      "id": "dbz-pack-vegito-25976",
+      "title": "DBZ Pack | Vegito",
+      "source_page": "https://textures.gg/games/melee/packs/dbz-pack-vegito-25976",
+      "metadata_url": "https://api.textures.gg/api/games/melee/packs/dbz-pack-vegito-25976",
+      "credit": "Vancity_Primal-60399461"
+    }
+  ],
+  "known_derived_identities": {
+    "patched_disc_md5": "eb54487e0c8b6c161fc664371b040755",
+    "patch_sha256": "18a63bd7d46eb516ffd7415b26e46abc31df6ad0e8dbf2c07d6c979a76a54d78"
+  },
+  "evidence_date": "2026-10-31"
+}

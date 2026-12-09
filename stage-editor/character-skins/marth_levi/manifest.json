@@ -1,0 +1,37 @@
+{
+  "schema": "melee.character_skin_assets/v1",
+  "family": "independent",
+  "source": "Levi Ackerman (Attack on Titan) by TriWing",
+  "source_page": "https://textures.gg/games/melee/packs/levi-ackerman-attack-on-titan-9558",
+  "assets": [
+    {
+      "id": "marth_levi",
+      "pack_id": "marth_levi",
+      "pack_name": "Levi",
+      "fighter": 18,
+      "fighter_code": "Ms",
+      "character": "Marth",
+      "costume": 6,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "PlMsLv.dat",
+      "sha256": "648b2d8c8830a0bfcea1253a80adfd4e876b795f7fac82f165a7e2ca4b0449ba",
+      "size": 1551248,
+      "source_path": "stage-editor/character-skins/marth_levi/PlMsLv.dat",
+      "source_file": "PlMsLv.dat",
+      "retail_file": "PlMsNr.dat",
+      "theme": null,
+      "joint_root": "PlyMars5K_Share_joint",
+      "matanim_root": "PlyMars5K_Share_matanim_joint",
+      "archive_roots": [
+        "PlyMars5K_Share_joint",
+        "PlyMars5K_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "marth_levi_portrait",
+        "filename": "MnSkins.dat"
+      }
+    }
+  ],
+  "portrait_archives": []
+}

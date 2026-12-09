@@ -1,0 +1,1799 @@
+{
+  "schema": "melee.mex_stage_catalog/v1",
+  "source": {
+    "path": "stage-editor/external-stages/project_rs_1_0/MxDt.dat",
+    "size": 163812,
+    "sha1": "3b0de8ec083f072d1bd5f73af6437812c2cbe2b3",
+    "md5": "eb55b2a2d398a541bc2814ec604b842b"
+  },
+  "mex": {
+    "versionMajor": 1,
+    "versionMinor": 0,
+    "flags": 0,
+    "internalStageCount": 89,
+    "externalStageCount": 306,
+    "firstCustomInternalId": 71
+  },
+  "stages": [
+    {
+      "internalId": 0,
+      "declaredInternalId": 0,
+      "name": "",
+      "fileName": "",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149318568,
+        "onUnknown1": 2149318572,
+        "onStageLoad": 2149318568,
+        "onStageGo": 2149318568,
+        "onUnknown2": 0,
+        "onUnknown3": 0,
+        "onUnknown4": 0
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 0,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 1,
+      "declaredInternalId": 1,
+      "name": "",
+      "fileName": "/GrTe.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149609008,
+        "onUnknown1": 2149609004,
+        "onStageLoad": 2149609492,
+        "onStageGo": 2149609496,
+        "onUnknown2": 2149609532,
+        "onUnknown3": 2149610508,
+        "onUnknown4": 2149610516
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 30980,
+      "movingCollisionPointer": 30900,
+      "movingCollisionPointCount": 13
+    },
+    {
+      "internalId": 2,
+      "declaredInternalId": 2,
+      "name": "Princess Peach's Castle",
+      "fileName": "/GrCs.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149372796,
+        "onUnknown1": 2149372728,
+        "onStageLoad": 2149373088,
+        "onStageGo": 2149373092,
+        "onUnknown2": 2149373128,
+        "onUnknown3": 2149387012,
+        "onUnknown4": 2149387020
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 30480,
+      "movingCollisionPointer": 126960,
+      "movingCollisionPointCount": 2
+    },
+    {
+      "internalId": 3,
+      "declaredInternalId": 3,
+      "name": "Rainbow Cruise",
+      "fileName": "/GrRc.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149577064,
+        "onUnknown1": 2149577060,
+        "onStageLoad": 2149577368,
+        "onStageGo": 2149577372,
+        "onUnknown2": 2149577408,
+        "onUnknown3": 2149588048,
+        "onUnknown4": 2149588056
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 30340,
+      "movingCollisionPointer": 30200,
+      "movingCollisionPointCount": 23
+    },
+    {
+      "internalId": 4,
+      "declaredInternalId": 4,
+      "name": "Kongo Jungle",
+      "fileName": "/GrKg.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149405244,
+        "onUnknown1": 2149405240,
+        "onStageLoad": 2149405432,
+        "onStageGo": 2149405436,
+        "onUnknown2": 2149405496,
+        "onUnknown3": 2149418052,
+        "onUnknown4": 2149418060
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 29960,
+      "movingCollisionPointer": 127100,
+      "movingCollisionPointCount": 6
+    },
+    {
+      "internalId": 5,
+      "declaredInternalId": 5,
+      "name": "Jungle Japes",
+      "fileName": "/GrGd.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149591920,
+        "onUnknown1": 2149591916,
+        "onStageLoad": 2149592100,
+        "onStageGo": 2149592140,
+        "onUnknown2": 2149592176,
+        "onUnknown3": 2149594568,
+        "onUnknown4": 2149594576
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 29820,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 6,
+      "declaredInternalId": 6,
+      "name": "Great Bay",
+      "fileName": "/GrGb.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149532224,
+        "onUnknown1": 2149532220,
+        "onStageLoad": 2149532368,
+        "onStageGo": 2149532372,
+        "onUnknown2": 2149532408,
+        "onUnknown3": 2149541900,
+        "onUnknown4": 2149541908
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 29600,
+      "movingCollisionPointer": 127264,
+      "movingCollisionPointCount": 6
+    },
+    {
+      "internalId": 7,
+      "declaredInternalId": 7,
+      "name": "Temple",
+      "fileName": "/GrSh.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149588068,
+        "onUnknown1": 2149588064,
+        "onStageLoad": 2149588208,
+        "onStageGo": 2149588212,
+        "onUnknown2": 2149588248,
+        "onUnknown3": 2149588804,
+        "onUnknown4": 2149588812
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 127352,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 8,
+      "declaredInternalId": 8,
+      "name": "Brinstar",
+      "fileName": "/GrZe.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149418148,
+        "onUnknown1": 2149418144,
+        "onStageLoad": 2149418280,
+        "onStageGo": 2149418284,
+        "onUnknown2": 2149418320,
+        "onUnknown3": 2149436600,
+        "onUnknown4": 2149436608
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 29360,
+      "movingCollisionPointer": 127488,
+      "movingCollisionPointCount": 5
+    },
+    {
+      "internalId": 9,
+      "declaredInternalId": 9,
+      "name": "Brinstar Depths",
+      "fileName": "/GrKr.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149572604,
+        "onUnknown1": 2149572600,
+        "onStageLoad": 2149572756,
+        "onStageGo": 2149572760,
+        "onUnknown2": 2149572796,
+        "onUnknown3": 2149577044,
+        "onUnknown4": 2149577052
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 29260,
+      "movingCollisionPointer": 127584,
+      "movingCollisionPointCount": 6
+    },
+    {
+      "internalId": 10,
+      "declaredInternalId": 10,
+      "name": "Yoshi's Story",
+      "fileName": "/GrSt.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149462064,
+        "onUnknown1": 2149462060,
+        "onStageLoad": 2149462184,
+        "onStageGo": 2149462188,
+        "onUnknown2": 2149462224,
+        "onUnknown3": 2149463760,
+        "onUnknown4": 2149463768
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 29180,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 11,
+      "declaredInternalId": 11,
+      "name": "Yoshi's Island",
+      "fileName": "/GrYt.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149588900,
+        "onUnknown1": 2149588896,
+        "onStageLoad": 2149589004,
+        "onStageGo": 2149589008,
+        "onUnknown2": 2149589044,
+        "onUnknown3": 2149591900,
+        "onUnknown4": 2149591908
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 127736,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 12,
+      "declaredInternalId": 12,
+      "name": "Fountain of Dreams",
+      "fileName": "/GrIz.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149366664,
+        "onUnknown1": 2149366660,
+        "onStageLoad": 2149366796,
+        "onStageGo": 2149366972,
+        "onUnknown2": 2149367008,
+        "onUnknown3": 2149372536,
+        "onUnknown4": 2149372544
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 28960,
+      "movingCollisionPointer": 127852,
+      "movingCollisionPointCount": 3
+    },
+    {
+      "internalId": 13,
+      "declaredInternalId": 13,
+      "name": "Green Greens",
+      "fileName": "/GrGr.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149659748,
+        "onUnknown1": 2149659736,
+        "onStageLoad": 2149659892,
+        "onStageGo": 2149659896,
+        "onUnknown2": 2149659932,
+        "onUnknown3": 2149674596,
+        "onUnknown4": 2149674604
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 28820,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 14,
+      "declaredInternalId": 14,
+      "name": "Corneria",
+      "fileName": "/GrCn",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149438288,
+        "onUnknown1": 2149438144,
+        "onStageLoad": 2149438584,
+        "onStageGo": 2149438728,
+        "onUnknown2": 2149438764,
+        "onUnknown3": 2149461732,
+        "onUnknown4": 2149461740
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 28400,
+      "movingCollisionPointer": 127996,
+      "movingCollisionPointCount": 8
+    },
+    {
+      "internalId": 15,
+      "declaredInternalId": 15,
+      "name": "Venom",
+      "fileName": "/GrVe",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149595928,
+        "onUnknown1": 2149595924,
+        "onStageLoad": 2149596624,
+        "onStageGo": 2149596800,
+        "onUnknown2": 2149596836,
+        "onUnknown3": 2149608820,
+        "onUnknown4": 2149608828
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 28040,
+      "movingCollisionPointer": 128104,
+      "movingCollisionPointCount": 5
+    },
+    {
+      "internalId": 16,
+      "declaredInternalId": 16,
+      "name": "Pokemon Stadium",
+      "fileName": "/GrPs",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149388316,
+        "onUnknown1": 2149388312,
+        "onStageLoad": 2149388488,
+        "onStageGo": 2149388492,
+        "onUnknown2": 2149388528,
+        "onUnknown3": 2149404856,
+        "onUnknown4": 2149404864
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 27840,
+      "movingCollisionPointer": 128196,
+      "movingCollisionPointCount": 6
+    },
+    {
+      "internalId": 17,
+      "declaredInternalId": 17,
+      "name": "Poke Floats",
+      "fileName": "/GrPu.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149653760,
+        "onUnknown1": 2149653756,
+        "onStageLoad": 2149653976,
+        "onStageGo": 2149653980,
+        "onUnknown2": 2149654016,
+        "onUnknown3": 2149658816,
+        "onUnknown4": 2149658824
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 27280,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 18,
+      "declaredInternalId": 18,
+      "name": "Mute City",
+      "fileName": "/GrMc.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149514348,
+        "onUnknown1": 2149514344,
+        "onStageLoad": 2149514460,
+        "onStageGo": 2149514464,
+        "onUnknown2": 2149514500,
+        "onUnknown3": 2149526460,
+        "onUnknown4": 2149526544
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 26500,
+      "movingCollisionPointer": 128360,
+      "movingCollisionPointCount": 3
+    },
+    {
+      "internalId": 19,
+      "declaredInternalId": 19,
+      "name": "Big Blue",
+      "fileName": "/GrBb.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149472192,
+        "onUnknown1": 2149472188,
+        "onStageLoad": 2149472712,
+        "onStageGo": 2149472716,
+        "onUnknown2": 2149472752,
+        "onUnknown3": 2149514252,
+        "onUnknown4": 2149514260
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 25680,
+      "movingCollisionPointer": 25512,
+      "movingCollisionPointCount": 28
+    },
+    {
+      "internalId": 20,
+      "declaredInternalId": 20,
+      "name": "Onett",
+      "fileName": "/GrOt",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149463864,
+        "onUnknown1": 2149463860,
+        "onStageLoad": 2149464004,
+        "onStageGo": 2149464008,
+        "onUnknown2": 2149464044,
+        "onUnknown3": 2149472096,
+        "onUnknown4": 2149472104
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 25392,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 21,
+      "declaredInternalId": 21,
+      "name": "Fourside",
+      "fileName": "/GrFs.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149526800,
+        "onUnknown1": 2149526796,
+        "onStageLoad": 2149526944,
+        "onStageGo": 2149526948,
+        "onUnknown2": 2149526984,
+        "onUnknown3": 2149532128,
+        "onUnknown4": 2149532136
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 25252,
+      "movingCollisionPointer": 128568,
+      "movingCollisionPointCount": 3
+    },
+    {
+      "internalId": 22,
+      "declaredInternalId": 22,
+      "name": "Icicle Mountain",
+      "fileName": "/GrIm.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149541996,
+        "onUnknown1": 2149541992,
+        "onStageLoad": 2149544064,
+        "onStageGo": 2149544412,
+        "onUnknown2": 2149544416,
+        "onUnknown3": 2149558520,
+        "onUnknown4": 2149558528
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 25032,
+      "movingCollisionPointer": 23860,
+      "movingCollisionPointCount": 195
+    },
+    {
+      "internalId": 23,
+      "declaredInternalId": 23,
+      "name": "",
+      "fileName": "",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 0,
+        "onUnknown1": 0,
+        "onStageLoad": 0,
+        "onStageGo": 0,
+        "onUnknown2": 0,
+        "onUnknown3": 0,
+        "onUnknown4": 0
+      },
+      "hasExecutableCallbacks": false,
+      "mapGobjFunctions": 0,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 24,
+      "declaredInternalId": 24,
+      "name": "Mushroom Kingdom",
+      "fileName": "/GrI1.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149558540,
+        "onUnknown1": 2149558536,
+        "onStageLoad": 2149558660,
+        "onStageGo": 2149558664,
+        "onUnknown2": 2149558700,
+        "onUnknown3": 2149567408,
+        "onUnknown4": 2149567416
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 23780,
+      "movingCollisionPointer": 128768,
+      "movingCollisionPointCount": 7
+    },
+    {
+      "internalId": 25,
+      "declaredInternalId": 25,
+      "name": "Mushroom Kingdom II",
+      "fileName": "/GrI2.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149567428,
+        "onUnknown1": 2149567424,
+        "onStageLoad": 2149567660,
+        "onStageGo": 2149567664,
+        "onUnknown2": 2149567700,
+        "onUnknown3": 2149572584,
+        "onUnknown4": 2149572592
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 23460,
+      "movingCollisionPointer": 23376,
+      "movingCollisionPointCount": 14
+    },
+    {
+      "internalId": 26,
+      "declaredInternalId": 26,
+      "name": "",
+      "fileName": "",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 0,
+        "onUnknown1": 0,
+        "onStageLoad": 0,
+        "onStageGo": 0,
+        "onUnknown2": 0,
+        "onUnknown3": 0,
+        "onUnknown4": 0
+      },
+      "hasExecutableCallbacks": false,
+      "mapGobjFunctions": 0,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 27,
+      "declaredInternalId": 27,
+      "name": "Flat Zone",
+      "fileName": "/GrFz.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149674616,
+        "onUnknown1": 2149674612,
+        "onStageLoad": 2149674808,
+        "onStageGo": 2149674812,
+        "onUnknown2": 2149674816,
+        "onUnknown3": 2149679796,
+        "onUnknown4": 2149679804
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 23196,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 28,
+      "declaredInternalId": 28,
+      "name": "Dream Land N64",
+      "fileName": "/GrOp.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149648352,
+        "onUnknown1": 2149648348,
+        "onStageLoad": 2149648516,
+        "onStageGo": 2149648520,
+        "onUnknown2": 2149648556,
+        "onUnknown3": 2149653664,
+        "onUnknown4": 2149653672
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 23076,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 29,
+      "declaredInternalId": 29,
+      "name": "Yoshi's Island N64",
+      "fileName": "/GrOy.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149640092,
+        "onUnknown1": 2149640088,
+        "onStageLoad": 2149640228,
+        "onStageGo": 2149640232,
+        "onUnknown2": 2149640268,
+        "onUnknown3": 2149643268,
+        "onUnknown4": 2149643276
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 22956,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 30,
+      "declaredInternalId": 30,
+      "name": "Kongo Jungle N64",
+      "fileName": "/GrOk.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149643372,
+        "onUnknown1": 2149643368,
+        "onStageLoad": 2149643492,
+        "onStageGo": 2149643496,
+        "onUnknown2": 2149643556,
+        "onUnknown3": 2149648256,
+        "onUnknown4": 2149648264
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 22876,
+      "movingCollisionPointer": 129184,
+      "movingCollisionPointCount": 2
+    },
+    {
+      "internalId": 31,
+      "declaredInternalId": 31,
+      "name": "",
+      "fileName": "/GrNKr.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149610528,
+        "onUnknown1": 2149610524,
+        "onStageLoad": 2149610640,
+        "onStageGo": 2149610712,
+        "onUnknown2": 2149610820,
+        "onUnknown3": 2149615444,
+        "onUnknown4": 2149615452
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 22796,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 32,
+      "declaredInternalId": 32,
+      "name": "",
+      "fileName": "/GrNSr.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149615548,
+        "onUnknown1": 2149615544,
+        "onStageLoad": 2149615660,
+        "onStageGo": 2149615696,
+        "onUnknown2": 2149615800,
+        "onUnknown3": 2149626116,
+        "onUnknown4": 2149626124
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 22656,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 33,
+      "declaredInternalId": 33,
+      "name": "",
+      "fileName": "/GrNZr.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149626212,
+        "onUnknown1": 2149626208,
+        "onStageLoad": 2149626324,
+        "onStageGo": 2149626356,
+        "onUnknown2": 2149626456,
+        "onUnknown3": 2149627988,
+        "onUnknown4": 2149627996
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 22576,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 34,
+      "declaredInternalId": 34,
+      "name": "",
+      "fileName": "/GrNBr.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149628060,
+        "onUnknown1": 2149628004,
+        "onStageLoad": 2149628192,
+        "onStageGo": 2149628252,
+        "onUnknown2": 2149628364,
+        "onUnknown3": 2149638008,
+        "onUnknown4": 2149638016
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 21816,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 35,
+      "declaredInternalId": 35,
+      "name": "",
+      "fileName": "/GrTe.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149609008,
+        "onUnknown1": 2149609004,
+        "onStageLoad": 2149609492,
+        "onStageGo": 2149609496,
+        "onUnknown2": 2149609532,
+        "onUnknown3": 2149610508,
+        "onUnknown4": 2149610516
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 21736,
+      "movingCollisionPointer": 21656,
+      "movingCollisionPointCount": 13
+    },
+    {
+      "internalId": 36,
+      "declaredInternalId": 36,
+      "name": "Battlefield",
+      "fileName": "/GrNBa.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149686436,
+        "onUnknown1": 2149686424,
+        "onStageLoad": 2149686612,
+        "onStageGo": 2149686616,
+        "onUnknown2": 2149686652,
+        "onUnknown3": 2149688848,
+        "onUnknown4": 2149688856
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 21516,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 37,
+      "declaredInternalId": 37,
+      "name": "Final Destination",
+      "fileName": "/GrNLa.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149689152,
+        "onUnknown1": 2149688864,
+        "onStageLoad": 2149689284,
+        "onStageGo": 2149689288,
+        "onUnknown2": 2149689324,
+        "onUnknown3": 2149697344,
+        "onUnknown4": 2149697352
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 21316,
+      "movingCollisionPointer": 129644,
+      "movingCollisionPointCount": 1
+    },
+    {
+      "internalId": 38,
+      "declaredInternalId": 38,
+      "name": "",
+      "fileName": "/GrNFg.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149684532,
+        "onUnknown1": 2149684528,
+        "onStageLoad": 2149684636,
+        "onStageGo": 2149684640,
+        "onUnknown2": 2149684676,
+        "onUnknown3": 2149686408,
+        "onUnknown4": 2149686416
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 129704,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 39,
+      "declaredInternalId": 39,
+      "name": "",
+      "fileName": "/GrNPo.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149679816,
+        "onUnknown1": 2149679812,
+        "onStageLoad": 2149679920,
+        "onStageGo": 2149679992,
+        "onUnknown2": 2149680092,
+        "onUnknown3": 2149684312,
+        "onUnknown4": 2149684520
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 129808,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 40,
+      "declaredInternalId": 40,
+      "name": "",
+      "fileName": "/GrTMr.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149709892,
+        "onUnknown1": 2149709888,
+        "onStageLoad": 2149710004,
+        "onStageGo": 2149710008,
+        "onUnknown2": 2149710044,
+        "onUnknown3": 2149710928,
+        "onUnknown4": 2149710936
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 21236,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 41,
+      "declaredInternalId": 41,
+      "name": "",
+      "fileName": "/GrTCa.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149710948,
+        "onUnknown1": 2149710944,
+        "onStageLoad": 2149711060,
+        "onStageGo": 2149711064,
+        "onUnknown2": 2149711100,
+        "onUnknown3": 2149711668,
+        "onUnknown4": 2149711676
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 21156,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 42,
+      "declaredInternalId": 42,
+      "name": "",
+      "fileName": "/GrTCl.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149711688,
+        "onUnknown1": 2149711684,
+        "onStageLoad": 2149711800,
+        "onStageGo": 2149711804,
+        "onUnknown2": 2149711840,
+        "onUnknown3": 2149712408,
+        "onUnknown4": 2149712416
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 21076,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 43,
+      "declaredInternalId": 43,
+      "name": "",
+      "fileName": "/GrTDk.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149712428,
+        "onUnknown1": 2149712424,
+        "onStageLoad": 2149712540,
+        "onStageGo": 2149712544,
+        "onUnknown2": 2149712580,
+        "onUnknown3": 2149713148,
+        "onUnknown4": 2149713156
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 20996,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 44,
+      "declaredInternalId": 44,
+      "name": "",
+      "fileName": "/GrTDr.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149713168,
+        "onUnknown1": 2149713164,
+        "onStageLoad": 2149713280,
+        "onStageGo": 2149713284,
+        "onUnknown2": 2149713320,
+        "onUnknown3": 2149713888,
+        "onUnknown4": 2149713896
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 20916,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 45,
+      "declaredInternalId": 45,
+      "name": "",
+      "fileName": "/GrTFc.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149713908,
+        "onUnknown1": 2149713904,
+        "onStageLoad": 2149714028,
+        "onStageGo": 2149714032,
+        "onUnknown2": 2149714068,
+        "onUnknown3": 2149714636,
+        "onUnknown4": 2149714808
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 20836,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 46,
+      "declaredInternalId": 46,
+      "name": "",
+      "fileName": "/GrTFx.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149714820,
+        "onUnknown1": 2149714816,
+        "onStageLoad": 2149714940,
+        "onStageGo": 2149714944,
+        "onUnknown2": 2149714980,
+        "onUnknown3": 2149715548,
+        "onUnknown4": 2149715720
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 20756,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 47,
+      "declaredInternalId": 47,
+      "name": "",
+      "fileName": "/GrTIc.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149715732,
+        "onUnknown1": 2149715728,
+        "onStageLoad": 2149715844,
+        "onStageGo": 2149715848,
+        "onUnknown2": 2149715884,
+        "onUnknown3": 2149716820,
+        "onUnknown4": 2149716828
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 20676,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 48,
+      "declaredInternalId": 48,
+      "name": "",
+      "fileName": "/GrTKb.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149716840,
+        "onUnknown1": 2149716836,
+        "onStageLoad": 2149716952,
+        "onStageGo": 2149716956,
+        "onUnknown2": 2149716992,
+        "onUnknown3": 2149717560,
+        "onUnknown4": 2149717568
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 20596,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 49,
+      "declaredInternalId": 49,
+      "name": "",
+      "fileName": "/GrTKp.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149717580,
+        "onUnknown1": 2149717576,
+        "onStageLoad": 2149717692,
+        "onStageGo": 2149717696,
+        "onUnknown2": 2149717732,
+        "onUnknown3": 2149718300,
+        "onUnknown4": 2149718308
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 20516,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 50,
+      "declaredInternalId": 50,
+      "name": "",
+      "fileName": "/GrTLk.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149718320,
+        "onUnknown1": 2149718316,
+        "onStageLoad": 2149718432,
+        "onStageGo": 2149718436,
+        "onUnknown2": 2149718472,
+        "onUnknown3": 2149719040,
+        "onUnknown4": 2149719048
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 20436,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 51,
+      "declaredInternalId": 51,
+      "name": "",
+      "fileName": "/GrTLg.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149719060,
+        "onUnknown1": 2149719056,
+        "onStageLoad": 2149719172,
+        "onStageGo": 2149719176,
+        "onUnknown2": 2149719212,
+        "onUnknown3": 2149719780,
+        "onUnknown4": 2149719788
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 20356,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 52,
+      "declaredInternalId": 52,
+      "name": "",
+      "fileName": "/GrTMs.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149719800,
+        "onUnknown1": 2149719796,
+        "onStageLoad": 2149719912,
+        "onStageGo": 2149719916,
+        "onUnknown2": 2149719952,
+        "onUnknown3": 2149720520,
+        "onUnknown4": 2149720528
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 20276,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 53,
+      "declaredInternalId": 53,
+      "name": "",
+      "fileName": "/GrTMt.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149720540,
+        "onUnknown1": 2149720536,
+        "onStageLoad": 2149720660,
+        "onStageGo": 2149720664,
+        "onUnknown2": 2149720700,
+        "onUnknown3": 2149721268,
+        "onUnknown4": 2149721544
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 20196,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 54,
+      "declaredInternalId": 54,
+      "name": "",
+      "fileName": "/GrTNs.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149721556,
+        "onUnknown1": 2149721552,
+        "onStageLoad": 2149721668,
+        "onStageGo": 2149721672,
+        "onUnknown2": 2149721708,
+        "onUnknown3": 2149722276,
+        "onUnknown4": 2149722284
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 20116,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 55,
+      "declaredInternalId": 55,
+      "name": "",
+      "fileName": "/GrTPe.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149722296,
+        "onUnknown1": 2149722292,
+        "onStageLoad": 2149722408,
+        "onStageGo": 2149722412,
+        "onUnknown2": 2149722448,
+        "onUnknown3": 2149723016,
+        "onUnknown4": 2149723024
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 20036,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 56,
+      "declaredInternalId": 56,
+      "name": "",
+      "fileName": "/GrTPc.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149723036,
+        "onUnknown1": 2149723032,
+        "onStageLoad": 2149723148,
+        "onStageGo": 2149723152,
+        "onUnknown2": 2149723188,
+        "onUnknown3": 2149723756,
+        "onUnknown4": 2149723764
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 19956,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 57,
+      "declaredInternalId": 57,
+      "name": "",
+      "fileName": "/GrTPk.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149723776,
+        "onUnknown1": 2149723772,
+        "onStageLoad": 2149723888,
+        "onStageGo": 2149723892,
+        "onUnknown2": 2149723928,
+        "onUnknown3": 2149724496,
+        "onUnknown4": 2149724504
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 19876,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 58,
+      "declaredInternalId": 58,
+      "name": "",
+      "fileName": "/GrTPr.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149724516,
+        "onUnknown1": 2149724512,
+        "onStageLoad": 2149724636,
+        "onStageGo": 2149724640,
+        "onUnknown2": 2149724676,
+        "onUnknown3": 2149725432,
+        "onUnknown4": 2149725560
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 19796,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 59,
+      "declaredInternalId": 59,
+      "name": "",
+      "fileName": "/GrTSs.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149725572,
+        "onUnknown1": 2149725568,
+        "onStageLoad": 2149725684,
+        "onStageGo": 2149725688,
+        "onUnknown2": 2149725724,
+        "onUnknown3": 2149726292,
+        "onUnknown4": 2149726300
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 19716,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 60,
+      "declaredInternalId": 60,
+      "name": "",
+      "fileName": "/GrTSk.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149726312,
+        "onUnknown1": 2149726308,
+        "onStageLoad": 2149726424,
+        "onStageGo": 2149726428,
+        "onUnknown2": 2149726464,
+        "onUnknown3": 2149727032,
+        "onUnknown4": 2149727040
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 19636,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 61,
+      "declaredInternalId": 61,
+      "name": "",
+      "fileName": "/GrTYs.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149727052,
+        "onUnknown1": 2149727048,
+        "onStageLoad": 2149727164,
+        "onStageGo": 2149727168,
+        "onUnknown2": 2149727204,
+        "onUnknown3": 2149727772,
+        "onUnknown4": 2149727780
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 19556,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 62,
+      "declaredInternalId": 62,
+      "name": "",
+      "fileName": "/GrTZd.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149727792,
+        "onUnknown1": 2149727788,
+        "onStageLoad": 2149727904,
+        "onStageGo": 2149727908,
+        "onUnknown2": 2149727944,
+        "onUnknown3": 2149728512,
+        "onUnknown4": 2149728520
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 19476,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 63,
+      "declaredInternalId": 63,
+      "name": "",
+      "fileName": "/GrTGw.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149728532,
+        "onUnknown1": 2149728528,
+        "onStageLoad": 2149728644,
+        "onStageGo": 2149728648,
+        "onUnknown2": 2149728684,
+        "onUnknown3": 2149729252,
+        "onUnknown4": 2149729260
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 19396,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 64,
+      "declaredInternalId": 64,
+      "name": "",
+      "fileName": "/GrTFe.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149729272,
+        "onUnknown1": 2149729268,
+        "onStageLoad": 2149729384,
+        "onStageGo": 2149729388,
+        "onUnknown2": 2149729424,
+        "onUnknown3": 2149729992,
+        "onUnknown4": 2149730000
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 19316,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 65,
+      "declaredInternalId": 65,
+      "name": "",
+      "fileName": "/GrTGn.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149730012,
+        "onUnknown1": 2149730008,
+        "onStageLoad": 2149730132,
+        "onStageGo": 2149730136,
+        "onUnknown2": 2149730172,
+        "onUnknown3": 2149730740,
+        "onUnknown4": 2149730892
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 19236,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 66,
+      "declaredInternalId": 66,
+      "name": "",
+      "fileName": "/GrHe.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149707580,
+        "onUnknown1": 2149707576,
+        "onStageLoad": 2149707708,
+        "onStageGo": 2149707712,
+        "onUnknown2": 2149707748,
+        "onUnknown3": 2149709872,
+        "onUnknown4": 2149709880
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 19136,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 67,
+      "declaredInternalId": 67,
+      "name": "",
+      "fileName": "/GrHr",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149697364,
+        "onUnknown1": 2149697360,
+        "onStageLoad": 2149697532,
+        "onStageGo": 2149697536,
+        "onUnknown2": 2149697572,
+        "onUnknown3": 2149707444,
+        "onUnknown4": 2149707452
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 18916,
+      "movingCollisionPointer": 131668,
+      "movingCollisionPointCount": 1
+    },
+    {
+      "internalId": 68,
+      "declaredInternalId": 68,
+      "name": "",
+      "fileName": "/GrEF1.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149638112,
+        "onUnknown1": 2149638108,
+        "onStageLoad": 2149638224,
+        "onStageGo": 2149638228,
+        "onUnknown2": 2149638264,
+        "onUnknown3": 2149638752,
+        "onUnknown4": 2149638760
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 131728,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 69,
+      "declaredInternalId": 69,
+      "name": "",
+      "fileName": "/GrEF2.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149638772,
+        "onUnknown1": 2149638768,
+        "onStageLoad": 2149638884,
+        "onStageGo": 2149638888,
+        "onUnknown2": 2149638924,
+        "onUnknown3": 2149639412,
+        "onUnknown4": 2149639420
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 131852,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 70,
+      "declaredInternalId": 70,
+      "name": "",
+      "fileName": "/GrEF3.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149639432,
+        "onUnknown1": 2149639428,
+        "onStageLoad": 2149639544,
+        "onStageGo": 2149639548,
+        "onUnknown2": 2149639584,
+        "onUnknown3": 2149640072,
+        "onUnknown4": 2149640080
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 131976,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 71,
+      "declaredInternalId": 71,
+      "name": "Town Greens",
+      "fileName": "/GrTgC.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149659748,
+        "onUnknown1": 2149659736,
+        "onStageLoad": 2149659892,
+        "onStageGo": 2149659896,
+        "onUnknown2": 2149659932,
+        "onUnknown3": 2149674596,
+        "onUnknown4": 2149674604
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 18776,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 72,
+      "declaredInternalId": 72,
+      "name": "Tree House",
+      "fileName": "/GrJJ.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149686436,
+        "onUnknown1": 2149686424,
+        "onStageLoad": 2149686612,
+        "onStageGo": 2149686616,
+        "onUnknown2": 2149686652,
+        "onUnknown3": 2149688848,
+        "onUnknown4": 2149688856
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 18636,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 73,
+      "declaredInternalId": 73,
+      "name": "Kalos",
+      "fileName": "/GrKal.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149689152,
+        "onUnknown1": 2149688864,
+        "onStageLoad": 2149689284,
+        "onStageGo": 2149689288,
+        "onUnknown2": 2149689324,
+        "onUnknown3": 2149697344,
+        "onUnknown4": 2149697352
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 18436,
+      "movingCollisionPointer": 132240,
+      "movingCollisionPointCount": 1
+    },
+    {
+      "internalId": 74,
+      "declaredInternalId": 74,
+      "name": "Arena Ferox",
+      "fileName": "/GrNCs.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149686436,
+        "onUnknown1": 2149686424,
+        "onStageLoad": 2149686612,
+        "onStageGo": 2149686616,
+        "onUnknown2": 2149686652,
+        "onUnknown3": 2149688848,
+        "onUnknown4": 2149688856
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 18296,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 75,
+      "declaredInternalId": 75,
+      "name": "Wario Race",
+      "fileName": "/GrWr.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149640092,
+        "onUnknown1": 2149640088,
+        "onStageLoad": 2149640228,
+        "onStageGo": 2149640232,
+        "onUnknown2": 2149640268,
+        "onUnknown3": 2149643268,
+        "onUnknown4": 2149643276
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 18176,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 76,
+      "declaredInternalId": 76,
+      "name": "Metal Cavern",
+      "fileName": "/GrCav.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149710948,
+        "onUnknown1": 2149710944,
+        "onStageLoad": 2149711060,
+        "onStageGo": 2149711064,
+        "onUnknown2": 2149711100,
+        "onUnknown3": 2149711668,
+        "onUnknown4": 2149711676
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 18096,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 77,
+      "declaredInternalId": 77,
+      "name": "Yoshi's Island Zone",
+      "fileName": "/GrYHz.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149710948,
+        "onUnknown1": 2149710944,
+        "onStageLoad": 2149711060,
+        "onStageGo": 2149711064,
+        "onUnknown2": 2149711100,
+        "onUnknown3": 2149711668,
+        "onUnknown4": 2149711676
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 18016,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 78,
+      "declaredInternalId": 78,
+      "name": "Mushroom Panic",
+      "fileName": "/GrMPI.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149558540,
+        "onUnknown1": 2149558536,
+        "onStageLoad": 2149558660,
+        "onStageGo": 2149558664,
+        "onUnknown2": 2149558700,
+        "onUnknown3": 2149567408,
+        "onUnknown4": 2149463768
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 17936,
+      "movingCollisionPointer": 132568,
+      "movingCollisionPointCount": 7
+    },
+    {
+      "internalId": 79,
+      "declaredInternalId": 79,
+      "name": "Rainbow Ride",
+      "fileName": "/GrNRc.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149710948,
+        "onUnknown1": 2149710944,
+        "onStageLoad": 2149711060,
+        "onStageGo": 2149711064,
+        "onUnknown2": 2149711100,
+        "onUnknown3": 2149711668,
+        "onUnknown4": 2149711676
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 17856,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 80,
+      "declaredInternalId": 80,
+      "name": "Termina Secret",
+      "fileName": "/GrTBp.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149710948,
+        "onUnknown1": 2149710944,
+        "onStageLoad": 2149711060,
+        "onStageGo": 2149711064,
+        "onUnknown2": 2149711100,
+        "onUnknown3": 2149711668,
+        "onUnknown4": 2149711676
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 17776,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 81,
+      "declaredInternalId": 81,
+      "name": "Infinite Glacier",
+      "fileName": "/GrIGr.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149710948,
+        "onUnknown1": 2149710944,
+        "onStageLoad": 2149711060,
+        "onStageGo": 2149711064,
+        "onUnknown2": 2149711100,
+        "onUnknown3": 2149711668,
+        "onUnknown4": 2149711676
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 17696,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 82,
+      "declaredInternalId": 82,
+      "name": "Kongo Jungle 64",
+      "fileName": "/GrKSf.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149710948,
+        "onUnknown1": 2149710944,
+        "onStageLoad": 2149711060,
+        "onStageGo": 2149711064,
+        "onUnknown2": 2149711100,
+        "onUnknown3": 2149711668,
+        "onUnknown4": 2149711676
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 17616,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 83,
+      "declaredInternalId": 83,
+      "name": "Kongo Falls",
+      "fileName": "/GrKon.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149710948,
+        "onUnknown1": 2149710944,
+        "onStageLoad": 2149711060,
+        "onStageGo": 2149711064,
+        "onUnknown2": 2149711100,
+        "onUnknown3": 2149711668,
+        "onUnknown4": 2149711676
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 17536,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 84,
+      "declaredInternalId": 84,
+      "name": "Onett-Ville",
+      "fileName": "/GrOtv.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149710948,
+        "onUnknown1": 2149710944,
+        "onStageLoad": 2149711060,
+        "onStageGo": 2149711064,
+        "onUnknown2": 2149711100,
+        "onUnknown3": 2149711668,
+        "onUnknown4": 2149711676
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 17456,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 85,
+      "declaredInternalId": 85,
+      "name": "Poké Float Stadium 2",
+      "fileName": "/GrPFs.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149726312,
+        "onUnknown1": 2149726308,
+        "onStageLoad": 2149726424,
+        "onStageGo": 2149726428,
+        "onUnknown2": 2149726464,
+        "onUnknown3": 2149727032,
+        "onUnknown4": 2149727040
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 17376,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 86,
+      "declaredInternalId": 86,
+      "name": "Mute",
+      "fileName": "/GrMcTt.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149710948,
+        "onUnknown1": 2149710944,
+        "onStageLoad": 2149711060,
+        "onStageGo": 2149711064,
+        "onUnknown2": 2149711100,
+        "onUnknown3": 2149711668,
+        "onUnknown4": 2149711676
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 17296,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 87,
+      "declaredInternalId": 87,
+      "name": "Cookie Land",
+      "fileName": "/GrCl.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149726312,
+        "onUnknown1": 2149726308,
+        "onStageLoad": 2149726424,
+        "onStageGo": 2149726428,
+        "onUnknown2": 2149726464,
+        "onUnknown3": 2149727032,
+        "onUnknown4": 2149727040
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 17216,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    },
+    {
+      "internalId": 88,
+      "declaredInternalId": 88,
+      "name": "Brinstar Lab",
+      "fileName": "/GrNfLb.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149710948,
+        "onUnknown1": 2149710944,
+        "onStageLoad": 2149711060,
+        "onStageGo": 2149711064,
+        "onUnknown2": 2149711100,
+        "onUnknown3": 2149711668,
+        "onUnknown4": 2149711676
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 17136,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0
+    }
+  ]
+}

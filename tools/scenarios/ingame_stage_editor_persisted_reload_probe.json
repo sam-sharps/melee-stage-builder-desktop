@@ -1,0 +1,423 @@
+{
+  "timeout_seconds": 120,
+  "description": "Start a fresh Dolphin process with the same repo-local slot-A card, normally launch the editable Luigi's Story package with START, require both saved semantic editor records to be reapplied, prove P1 falls through the deleted original platform location to the stage base, then drop P1 onto the moved transformed clone and prove sustained contact with its semantic collision line and persisted surface state.",
+  "manifest_stage_targets": {
+    "editor_target": {
+      "manifest": ".runtime/artifacts/meta_stage_decomp_main_dol.iso.manifest.json",
+      "selector": {
+        "stage_slug": "sam_test/05_luigi_s_story"
+      }
+    }
+  },
+  "assertions": [
+    {
+      "id": "editor_reload_deleted_original_does_not_support_p1",
+      "type": "player_state_window",
+      "manifest_stage": "editor_target",
+      "scene_key": "vs_match",
+      "require_stage_identity_latched": true,
+      "require_match_identity_stable": true,
+      "port": 1,
+      "start_after_match_frames": 560,
+      "frame_window": 110,
+      "ground_or_air_key": "ground",
+      "floor_index": 1,
+      "floor_component_index": 0,
+      "floor_package_line_index": 1,
+      "floor_joint_index": 0,
+      "min_rows": 3,
+      "min_consecutive_rows": 3,
+      "min_matched_span_frames": 30,
+      "max_frame_gap": 20,
+      "max_abs_position": 2000
+    },
+    {
+      "id": "editor_reload_clone_supports_p1",
+      "type": "player_state_window",
+      "manifest_stage": "editor_target",
+      "scene_key": "vs_match",
+      "require_stage_identity_latched": true,
+      "require_match_identity_stable": true,
+      "port": 1,
+      "start_after_match_frames": 450,
+      "frame_window": 650,
+      "ground_or_air_key": "ground",
+      "floor_component_index": 3,
+      "floor_package_line_index": 5,
+      "require_floor_clone": true,
+      "min_abs_floor_normal_x": 0.2,
+      "min_rows": 5,
+      "min_consecutive_rows": 5,
+      "min_matched_span_frames": 45,
+      "max_frame_gap": 20,
+      "max_abs_position": 2000
+    }
+  ],
+  "actions": [
+    {
+      "id": "select_vs_css_p1_fox",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 107, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "select_vs_css_p2_falco",
+      "type": "script",
+      "pad": 2,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 102, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "editor_reload_force_vs_stage_select",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "vs_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 16
+      },
+      "entries": [
+        {"frame": 0, "buttons": ["START"]},
+        {"frame": 8, "buttons": []}
+      ]
+    },
+    {
+      "id": "editor_reload_snap_cursor_to_custom_slot",
+      "type": "guest_write",
+      "manifest_stage_cursor_snap": "editor_target",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_sss"
+        },
+        "after_frames": 60
+      }
+    },
+    {
+      "id": "editor_reload_submit_normal_launch",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "custom_stage_visibility_override_enabled": true,
+          "cursor_snap_applied": 1,
+          "selection_state": "stage_hover"
+        },
+        "after_frames": 90
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "editor_reload_playing_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 5,
+          "item_count": 5,
+          "entry_failure": 0,
+          "normal_overrides_applied": 1,
+          "loaded_record_count": 2,
+          "selected_item": 0,
+          "workspace_active": 1,
+          "session_retained": 1,
+          "clone_wrapper_live_count": 1,
+          "hud_live": 0,
+          "music_pause_owned": 0,
+          "camera_owned": 0,
+          "camera_control_active": 0,
+          "overlay_create_count": 0
+        },
+        "after_frames": 180
+      },
+      "path": "./.runtime/artifacts/ingame_stage_editor_reloaded.png"
+    },
+    {
+      "id": "editor_reload_drop_p1_through_deleted_original",
+      "type": "fighter_teleport",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 5,
+          "item_count": 5,
+          "entry_failure": 0,
+          "normal_overrides_applied": 1,
+          "loaded_record_count": 2,
+          "selected_item": 0,
+          "workspace_active": 1,
+          "session_retained": 1,
+          "clone_wrapper_live_count": 1,
+          "hud_live": 0,
+          "music_pause_owned": 0,
+          "camera_owned": 0,
+          "camera_control_active": 0,
+          "overlay_create_count": 0
+        },
+        "after_frames": 240
+      },
+      "port": 1,
+      "x": -16.0,
+      "y": 150,
+      "set_air": true,
+      "clear_velocity": true
+    },
+    {
+      "id": "editor_reload_deleted_original_fallthrough_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "fighter.teleported",
+        "where": {
+          "action_id": "editor_reload_drop_p1_through_deleted_original",
+          "port": 1
+        },
+        "after_frames": 75
+      },
+      "path": "./.runtime/artifacts/ingame_stage_editor_deleted_original_fallthrough.png"
+    },
+    {
+      "id": "editor_reload_hold_down_through_deleted_space",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 5,
+          "item_count": 5,
+          "entry_failure": 0,
+          "normal_overrides_applied": 1,
+          "loaded_record_count": 2,
+          "selected_item": 0,
+          "workspace_active": 1,
+          "session_retained": 1,
+          "clone_wrapper_live_count": 1,
+          "hud_live": 0,
+          "overlay_create_count": 0
+        },
+        "after_frames": 230
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sy": 0.0
+        },
+        {
+          "frame": 100,
+          "sy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "editor_reload_drop_p1_on_surviving_clone",
+      "type": "fighter_teleport",
+      "at": {
+        "kind": "fighter.teleported",
+        "where": {
+          "action_id": "editor_reload_drop_p1_through_deleted_original",
+          "port": 1
+        },
+        "after_frames": 150
+      },
+      "port": 1,
+      "x": 10.0,
+      "y": 160,
+      "set_air": true,
+      "clear_velocity": true
+    },
+    {
+      "id": "editor_reload_turn_p1_downhill_on_clone",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "player.state",
+        "where": {
+          "port": 1,
+          "ground_or_air_key": "ground",
+          "floor_component_index": 3,
+          "floor_package_line_index": 5,
+          "floor_effective_surface": {
+            "material": 12,
+            "traction_code": 6,
+            "drop_through": true,
+            "left_ledge": true,
+            "right_ledge": false,
+            "techable": false,
+            "ledge_endpoints": 1
+          }
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 10,
+          "sx": 0.5,
+          "sy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "editor_reload_clone_contact_screenshot_touchdown",
+      "type": "screenshot",
+      "at": {
+        "kind": "player.state",
+        "where": {
+          "port": 1,
+          "ground_or_air_key": "ground",
+          "floor_component_index": 3,
+          "floor_package_line_index": 5
+        },
+        "after_frames": 0
+      },
+      "path": "./.runtime/artifacts/ingame_stage_editor_clone_contact_touchdown.png"
+    },
+    {
+      "id": "editor_reload_clone_contact_screenshot_settle",
+      "type": "screenshot",
+      "at": {
+        "kind": "player.state",
+        "where": {
+          "port": 1,
+          "ground_or_air_key": "ground",
+          "floor_component_index": 3,
+          "floor_package_line_index": 5
+        },
+        "after_frames": 5
+      },
+      "path": "./.runtime/artifacts/ingame_stage_editor_clone_contact_settle.png"
+    },
+    {
+      "id": "editor_reload_clone_contact_screenshot_early",
+      "type": "screenshot",
+      "at": {
+        "kind": "player.state",
+        "where": {
+          "port": 1,
+          "ground_or_air_key": "ground",
+          "floor_component_index": 3,
+          "floor_package_line_index": 5
+        },
+        "after_frames": 15
+      },
+      "path": "./.runtime/artifacts/ingame_stage_editor_clone_contact_early.png"
+    },
+    {
+      "id": "editor_reload_clone_contact_screenshot_mid",
+      "type": "screenshot",
+      "at": {
+        "kind": "player.state",
+        "where": {
+          "port": 1,
+          "ground_or_air_key": "ground",
+          "floor_component_index": 3,
+          "floor_package_line_index": 5
+        },
+        "after_frames": 30
+      },
+      "path": "./.runtime/artifacts/ingame_stage_editor_clone_contact_mid.png"
+    },
+    {
+      "id": "editor_reload_clone_contact_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "player.state",
+        "where": {
+          "port": 1,
+          "ground_or_air_key": "ground",
+          "floor_component_index": 3,
+          "floor_package_line_index": 5
+        },
+        "after_frames": 45
+      },
+      "path": "./.runtime/artifacts/ingame_stage_editor_clone_contact.png"
+    },
+    {
+      "id": "editor_reload_clone_contact_screenshot_late",
+      "type": "screenshot",
+      "at": {
+        "kind": "player.state",
+        "where": {
+          "port": 1,
+          "ground_or_air_key": "ground",
+          "floor_component_index": 3,
+          "floor_package_line_index": 5
+        },
+        "after_frames": 75
+      },
+      "path": "./.runtime/artifacts/ingame_stage_editor_clone_contact_late.png"
+    },
+    {
+      "id": "editor_reload_stop",
+      "type": "stop",
+      "at": {
+        "kind": "player.state",
+        "where": {
+          "port": 1,
+          "ground_or_air_key": "ground",
+          "floor_component_index": 3,
+          "floor_package_line_index": 5
+        },
+        "after_frames": 120
+      }
+    },
+    {
+      "id": "editor_reload_stop_fail_safe",
+      "type": "stop",
+      "at": {
+        "frame": 2200
+      }
+    }
+  ]
+}

@@ -1,0 +1,1096 @@
+{
+  "timeout_seconds": 120,
+  "description": "Boot the current beast pack's editable Luigi's Story stage, enter its in-game editor from the custom SSS with Y, prove bounded editor-entry latency with no timer, fighter, or meta-motion advancement before the pause, select the original top platform, change independent surface properties, move/rotate/scale it to a clearly visible lower slope, duplicate it, move the clone right, delete the original, save the two semantic edit records to the repo-local slot-A card, resume play while retaining the workspace, then press START during gameplay, capture stock pause, release and press Y+B to prove the same retained editor session reopens.",
+  "manifest_stage_targets": {
+    "editor_target": {
+      "manifest": ".runtime/artifacts/meta_stage_decomp_main_dol.iso.manifest.json",
+      "selector": {
+        "stage_slug": "sam_test/05_luigi_s_story"
+      }
+    }
+  },
+  "assertions": [
+    {
+      "id": "editor_save_y_entry_immediate_freeze",
+      "type": "ingame_editor_freeze",
+      "max_request_frames_before_freeze": 180,
+      "min_observed_frames": 2,
+      "require_final_event": true
+    },
+    {
+      "id": "editor_save_start_reentry_preserves_runtime",
+      "type": "ingame_editor_reentry",
+      "minimum_reentry_count": 1
+    }
+  ],
+  "actions": [
+    {
+      "id": "select_vs_css_p1_fox",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 107, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "select_vs_css_p2_falco",
+      "type": "script",
+      "pad": 2,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 102, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "editor_save_force_vs_stage_select",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "vs_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 16
+      },
+      "entries": [
+        {"frame": 0, "buttons": ["START"]},
+        {"frame": 8, "buttons": []}
+      ]
+    },
+    {
+      "id": "editor_save_snap_cursor_to_custom_slot",
+      "type": "guest_write",
+      "manifest_stage_cursor_snap": "editor_target",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_sss"
+        },
+        "after_frames": 60
+      }
+    },
+    {
+      "id": "editor_save_stage_select_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "custom_stage_visibility_override_enabled": true,
+          "cursor_snap_applied": 1,
+          "selection_state": "stage_hover"
+        },
+        "after_frames": 210
+      },
+      "path": "./.runtime/artifacts/ingame_stage_editor_sss.png"
+    },
+    {
+      "id": "editor_save_video_start",
+      "type": "video_start",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "custom_stage_visibility_override_enabled": true,
+          "cursor_snap_applied": 1,
+          "selection_state": "stage_hover"
+        },
+        "after_frames": 45
+      },
+      "path": "./.runtime/artifacts/ingame_stage_editor_save_play.avi",
+      "format": "avi",
+      "mode": "ffmpeg"
+    },
+    {
+      "id": "editor_save_enter_with_y",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "custom_stage_visibility_override_enabled": true,
+          "cursor_snap_applied": 1,
+          "selection_state": "stage_hover"
+        },
+        "after_frames": 240
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Y"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "editor_save_pending_entry_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 1,
+          "entry_source": 1,
+          "pause_owned": 0
+        },
+        "after_frames": 115
+      },
+      "path": "./.runtime/artifacts/ingame_stage_editor_pending_entry.png"
+    },
+    {
+      "id": "editor_save_initial_overlay_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 4,
+          "entry_failure": 0,
+          "selected_is_clone": 0,
+          "workspace_active": 1,
+          "hud_live": 1,
+          "music_pause_owned": 1,
+          "camera_owned": 1,
+          "camera_control_active": 0,
+          "overlay_create_count": 1
+        },
+        "after_frames": 30
+      },
+      "path": "./.runtime/artifacts/ingame_stage_editor_open.png"
+    },
+    {
+      "id": "editor_camera_pan_and_zoom_out",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "camera_owned": 1,
+          "camera_control_active": 0,
+          "item_count": 4,
+          "entry_failure": 0,
+          "selected_item": 0,
+          "last_action": 0
+        },
+        "after_frames": 45
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [],
+          "sx": 0.75,
+          "sy": 0.65,
+          "cy": 0.0,
+          "lt": 0.7,
+          "rt": 0.7
+        },
+        {
+          "frame": 36,
+          "buttons": [],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cy": 0.5,
+          "lt": 0.7,
+          "rt": 0.7
+        },
+        {
+          "frame": 44,
+          "buttons": [],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cy": 0.5,
+          "lt": 0.0,
+          "rt": 0.0
+        }
+      ]
+    },
+    {
+      "id": "editor_camera_active_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "camera_owned": 1,
+          "camera_control_active": 1,
+          "last_action": 15
+        },
+        "after_frames": 8
+      },
+      "path": "./.runtime/artifacts/ingame_stage_editor_camera_active.png"
+    },
+    {
+      "id": "editor_camera_zoomed_out_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "camera_owned": 1,
+          "camera_control_active": 0,
+          "last_action": 15
+        },
+        "after_frames": 8
+      },
+      "path": "./.runtime/artifacts/ingame_stage_editor_camera_zoomed_out.png"
+    },
+    {
+      "id": "editor_camera_reset",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "camera_owned": 1,
+          "camera_control_active": 0,
+          "last_action": 15
+        },
+        "after_frames": 16
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "X"
+          ],
+          "lt": 0.7,
+          "rt": 0.7
+        },
+        {
+          "frame": 8,
+          "buttons": [],
+          "lt": 0.0,
+          "rt": 0.0
+        }
+      ]
+    },
+    {
+      "id": "editor_save_select_top_platform",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 4,
+          "entry_failure": 0,
+          "selected_item": 0,
+          "selected_is_clone": 0,
+          "last_action": 16,
+          "camera_owned": 1,
+          "camera_control_active": 0,
+          "camera_reset_count": 1
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "D_RIGHT"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        },
+        {
+          "frame": 16,
+          "buttons": [
+            "D_RIGHT"
+          ]
+        },
+        {
+          "frame": 24,
+          "buttons": []
+        },
+        {
+          "frame": 32,
+          "buttons": [
+            "D_RIGHT"
+          ]
+        },
+        {
+          "frame": 40,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "editor_save_enter_surface_mode",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 4,
+          "selected_item": 3,
+          "selected_is_clone": 0,
+          "last_action": 1,
+          "edit_mode": 0,
+          "selected_drop_through": 1,
+          "selected_left_ledge": 0,
+          "selected_right_ledge": 0,
+          "selected_techable": 1,
+          "selected_traction_code": 5
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "editor_save_select_left_ledge_property",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 4,
+          "selected_item": 3,
+          "edit_mode": 1,
+          "surface_property": 0,
+          "last_action": 12
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "editor_save_enable_left_ledge",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 4,
+          "selected_item": 3,
+          "edit_mode": 1,
+          "surface_property": 1,
+          "last_action": 1,
+          "selected_left_ledge": 0
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "D_RIGHT"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "editor_save_select_techable_property",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 4,
+          "selected_item": 3,
+          "edit_mode": 1,
+          "surface_property": 1,
+          "last_action": 13,
+          "selected_left_ledge": 1
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        },
+        {
+          "frame": 16,
+          "buttons": [
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 24,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "editor_save_disable_teching",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 4,
+          "selected_item": 3,
+          "edit_mode": 1,
+          "surface_property": 3,
+          "last_action": 1,
+          "selected_techable": 1
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "D_RIGHT"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "editor_save_select_traction_property",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 4,
+          "selected_item": 3,
+          "edit_mode": 1,
+          "surface_property": 3,
+          "last_action": 13,
+          "selected_techable": 0
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        },
+        {
+          "frame": 16,
+          "buttons": [
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 24,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "editor_save_increase_traction",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 4,
+          "selected_item": 3,
+          "edit_mode": 1,
+          "surface_property": 5,
+          "last_action": 1,
+          "selected_traction_code": 5
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "D_RIGHT"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "editor_save_return_transform_mode",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 4,
+          "selected_item": 3,
+          "edit_mode": 1,
+          "surface_property": 5,
+          "last_action": 13,
+          "selected_left_ledge": 1,
+          "selected_right_ledge": 0,
+          "selected_techable": 0,
+          "selected_traction_code": 6
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "editor_save_move_component",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 4,
+          "entry_failure": 0,
+          "selected_item": 3,
+          "edit_mode": 0,
+          "last_action": 12
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.65,
+          "sy": 0.35
+        },
+        {
+          "frame": 60,
+          "sx": 0.5,
+          "sy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "editor_save_rotate_component",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 4,
+          "entry_failure": 0,
+          "selected_item": 3,
+          "last_action": 2
+        },
+        "after_frames": 50
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "cx": 1.0,
+          "cy": 0.5
+        },
+        {
+          "frame": 10,
+          "cx": 0.5,
+          "cy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "editor_save_scale_component",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 4,
+          "entry_failure": 0,
+          "selected_item": 3,
+          "last_action": 3
+        },
+        "after_frames": 35
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "cx": 0.5,
+          "cy": 1.0
+        },
+        {
+          "frame": 12,
+          "cx": 0.5,
+          "cy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "editor_save_duplicate_transformed_component",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 4,
+          "entry_failure": 0,
+          "selected_item": 3,
+          "last_action": 4
+        },
+        "after_frames": 35
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "X"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "editor_save_move_clone_right",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 5,
+          "entry_failure": 0,
+          "last_action": 7,
+          "selected_item": 4,
+          "selected_is_clone": 1,
+          "workspace_active": 1,
+          "hud_live": 1,
+          "overlay_create_count": 1
+        },
+        "after_frames": 35
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.7,
+          "sy": 0.5
+        },
+        {
+          "frame": 40,
+          "sx": 0.5,
+          "sy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "editor_save_select_original_for_delete",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 5,
+          "entry_failure": 0,
+          "last_action": 2,
+          "selected_item": 4,
+          "selected_is_clone": 1,
+          "workspace_active": 1,
+          "hud_live": 1,
+          "overlay_create_count": 1
+        },
+        "after_frames": 50
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "D_LEFT"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "editor_save_delete_original",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 5,
+          "entry_failure": 0,
+          "last_action": 1,
+          "selected_item": 3,
+          "selected_is_clone": 0,
+          "selected_deleted": 0,
+          "workspace_active": 1,
+          "hud_live": 1,
+          "overlay_create_count": 1
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Y"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "editor_save_edited_overlay_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 5,
+          "entry_failure": 0,
+          "last_action": 6,
+          "selected_item": 3,
+          "selected_is_clone": 0,
+          "selected_deleted": 1,
+          "selected_left_ledge": 1,
+          "selected_right_ledge": 0,
+          "selected_techable": 0,
+          "selected_traction_code": 6,
+          "workspace_active": 1,
+          "hud_live": 1,
+          "overlay_create_count": 1
+        },
+        "after_frames": 60
+      },
+      "path": "./.runtime/artifacts/ingame_stage_editor_edited.png"
+    },
+    {
+      "id": "editor_save_submit_card_write",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 5,
+          "entry_failure": 0,
+          "last_action": 6,
+          "selected_item": 3,
+          "selected_is_clone": 0,
+          "selected_deleted": 1
+        },
+        "after_frames": 100
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "editor_save_card_progress_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 4,
+          "item_count": 5,
+          "entry_failure": 0,
+          "last_action": 8,
+          "card_operation": 2,
+          "card_mount_active": 1,
+          "workspace_active": 1,
+          "hud_live": 1,
+          "music_pause_owned": 1,
+          "camera_owned": 1,
+          "camera_control_active": 0,
+          "overlay_create_count": 1
+        },
+        "after_frames": 10
+      },
+      "path": "./.runtime/artifacts/ingame_stage_editor_saving.png"
+    },
+    {
+      "id": "editor_save_playing_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 5,
+          "item_count": 5,
+          "entry_failure": 0,
+          "last_action": 8,
+          "card_result": 0,
+          "card_state": 0,
+          "card_operation": 0,
+          "card_mount_active": 0,
+          "card_shutdown_requested": 0,
+          "workspace_active": 1,
+          "session_retained": 1,
+          "clone_wrapper_live_count": 1,
+          "hud_live": 0,
+          "music_pause_owned": 0,
+          "camera_owned": 0,
+          "camera_control_active": 0,
+          "overlay_create_count": 1
+        },
+        "after_frames": 180
+      },
+      "path": "./.runtime/artifacts/ingame_stage_editor_playing.png"
+    },
+    {
+      "id": "editor_save_reenter_from_gameplay_start",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 5,
+          "item_count": 5,
+          "entry_failure": 0,
+          "last_action": 8,
+          "card_result": 0,
+          "workspace_active": 1,
+          "session_retained": 1,
+          "clone_wrapper_live_count": 1,
+          "hud_live": 0
+        },
+        "after_frames": 240
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "editor_save_stock_pause_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 5,
+          "workspace_active": 1,
+          "session_retained": 1,
+          "pause_owned": 0,
+          "hud_live": 0,
+          "reentry_count": 0,
+          "start_intercept_count": 0,
+          "stock_start_pass_through_count": 1,
+          "stock_pause_probe_ready": true,
+          "stock_pauser": 0
+        },
+        "after_frames": 15
+      },
+      "path": "./.runtime/artifacts/ingame_stage_editor_stock_pause.png"
+    },
+    {
+      "id": "editor_save_paused_editor_chord",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": "./.runtime/artifacts/ingame_stage_editor_stock_pause.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Y",
+            "B"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "editor_save_reentry_overlay_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 5,
+          "entry_failure": 0,
+          "last_action": 14,
+          "workspace_active": 1,
+          "session_retained": 1,
+          "hud_live": 1,
+          "pause_owned": 1,
+          "music_pause_owned": 1,
+          "camera_owned": 1,
+          "camera_control_active": 0,
+          "overlay_create_count": 2,
+          "reentry_count": 1,
+          "reentry_preserved": 1,
+          "start_intercept_count": 1,
+          "last_start_trigger_after_consume": "0x00000000",
+          "clone_wrapper_live_count": 1,
+          "clone_wrapper_destroy_count": 0,
+          "clone_slot_release_count": 0
+        },
+        "after_frames": 60
+      },
+      "path": "./.runtime/artifacts/ingame_stage_editor_reentry.png"
+    },
+    {
+      "id": "editor_save_video_stop",
+      "type": "video_stop",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 5,
+          "entry_failure": 0,
+          "last_action": 14,
+          "workspace_active": 1,
+          "session_retained": 1,
+          "hud_live": 1,
+          "reentry_count": 1,
+          "reentry_preserved": 1,
+          "clone_wrapper_live_count": 1
+        },
+        "after_frames": 120
+      }
+    },
+    {
+      "id": "editor_save_stop",
+      "type": "stop",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 5,
+          "entry_failure": 0,
+          "last_action": 14,
+          "workspace_active": 1,
+          "session_retained": 1,
+          "hud_live": 1,
+          "reentry_count": 1,
+          "reentry_preserved": 1,
+          "clone_wrapper_live_count": 1
+        },
+        "after_frames": 150
+      }
+    },
+    {
+      "id": "editor_save_stop_fail_safe",
+      "type": "stop",
+      "at": {
+        "frame": 2430
+      }
+    }
+  ]
+}

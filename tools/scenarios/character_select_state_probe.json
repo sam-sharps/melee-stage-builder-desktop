@@ -1,0 +1,29 @@
+{
+  "timeout_seconds": 20,
+  "description": "Validate character_select.state from a known CSS savestate. Run with --load-state pointing at a vs_css or training_css savestate.",
+  "actions": [
+    {
+      "id": "character_select_ready_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "ready": true
+        },
+        "after_frames": 2
+      },
+      "path": "./.runtime/artifacts/character_select_state_probe.png"
+    },
+    {
+      "id": "character_select_ready_stop",
+      "type": "stop",
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "ready": true
+        },
+        "after_frames": 30
+      }
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "timeout_seconds": 90,
+  "description": "Stage the compiled golden GRCB meta-stage bundle into the decomp runtime before match entry, enter the custom stage path, and verify active meta-stage runtime telemetry for the generated sandbox stage. Build prerequisites: ./tools/build_meta_stage.py --manifest tests/fixtures/meta_stage/golden_meta_stage_build.json --output-dir ./.runtime/artifacts/meta-stages --summary ./.runtime/artifacts/meta-stages/meta_stage_build.summary.json, then run with a custom-stage-mod ISO and offsets sidecar.",
+  "assertions": [
+    {
+      "id": "meta_stage_runtime",
+      "type": "meta_stage_runtime",
+      "build_summary": "./.runtime/artifacts/meta-stages/meta_stage_build.summary.json",
+      "stage_id": "meta_sandbox",
+      "stage_index": 0,
+      "expected_component_count": 2,
+      "expected_line_count": 7,
+      "expected_motion_count": 1,
+      "expected_spawn_count": 4,
+      "expected_respawn_count": 4,
+      "min_rows": 1,
+      "require_active": true,
+      "require_package_header_valid": true,
+      "require_binding_sample": true,
+      "require_metadata_application": true,
+      "require_motion_binding": true,
+      "min_binding_sample_count": 2
+    }
+  ],
+  "actions": [
+    {
+      "id": "load_meta_stage_bundle",
+      "type": "meta_stage_bundle",
+      "bundle": "./.runtime/artifacts/meta-stages/meta_stage_bundle.grcb",
+      "stage_index": 0,
+      "at": {
+        "kind": "scene.changed",
+        "where": {
+          "scene_key": "title"
+        },
+        "after_frames": 1
+      }
+    },
+    {
+      "id": "meta_stage_title_to_training_sss_prefix",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "frame": 0
+      },
+      "entries": [
+        {
+          "frame": 300,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 304,
+          "buttons": []
+        },
+        {
+          "frame": 400,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 404,
+          "buttons": []
+        },
+        {
+          "frame": 700,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 704,
+          "buttons": []
+        },
+        {
+          "frame": 750,
+          "sx": 0.5,
+          "sy": 1.0
+        },
+        {
+          "frame": 760,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 770,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 774,
+          "buttons": []
+        },
+        {
+          "frame": 950,
+          "sx": 0.0,
+          "sy": 1.0
+        },
+        {
+          "frame": 990,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 1000,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 1007,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 1008,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 1011,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 1015,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1019,
+          "buttons": []
+        },
+        {
+          "frame": 1100,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 1104,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "meta_stage_start_training_sss_match",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "training_sss",
+          "ready": true,
+          "slot_index": 30,
+          "slot_kind": "none",
+          "selection_state": "no_hover"
+        },
+        "after_frames": 8
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 5,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "meta_stage_normalize_lbcard_interlock",
+      "type": "guest_write",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "training_sss",
+          "confirm": 2,
+          "start": 0
+        }
+      },
+      "writes": [
+        {
+          "symbol": "lb_80433318",
+          "offset": 0,
+          "size": 4,
+          "value": 1
+        },
+        {
+          "symbol": "lb_80433318",
+          "offset": 4,
+          "size": 4,
+          "value": 0
+        },
+        {
+          "symbol": "lb_80433318",
+          "offset": 8,
+          "size": 4,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "meta_stage_runtime_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "meta_stage.runtime",
+        "where": {
+          "active": true,
+          "selected_stage_index": 0,
+          "package_header_valid": true
+        },
+        "after_frames": 60
+      },
+      "path": "./.runtime/artifacts/meta_stage_runtime_probe.png"
+    },
+    {
+      "id": "meta_stage_runtime_stop",
+      "type": "stop",
+      "at": {
+        "kind": "meta_stage.runtime",
+        "where": {
+          "active": true,
+          "selected_stage_index": 0,
+          "package_header_valid": true
+        },
+        "after_frames": 180
+      }
+    },
+    {
+      "id": "meta_stage_runtime_timeout_stop",
+      "type": "stop",
+      "at": {
+        "frame": 5200
+      }
+    }
+  ]
+}

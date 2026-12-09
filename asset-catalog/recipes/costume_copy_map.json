@@ -1,0 +1,1312 @@
+{
+  "schema": "melee.asset-copy-map/v1",
+  "animelee_ce": [
+    {
+      "source_file": "PlMrNr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnMrNr.dat",
+      "filename": "AnMrNr.dat",
+      "size": 332254,
+      "sha256": "5495510af1a4b78dbb9d4b9acc8a01ac8367011ba6cf88e7b0b9e524ab39ebc5"
+    },
+    {
+      "source_file": "PlMrYe.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnMrYe.dat",
+      "filename": "AnMrYe.dat",
+      "size": 332258,
+      "sha256": "fd0ba09fbbc4f2efeff608712c970d61d7e5717407971654316613ce150e108e"
+    },
+    {
+      "source_file": "PlMrBk.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnMrBk.dat",
+      "filename": "AnMrBk.dat",
+      "size": 332258,
+      "sha256": "2aba2a4045fe55a2f16050abed5ed8c7b5a0b67c7d6519341083edaaf1c3c8de"
+    },
+    {
+      "source_file": "PlMrBu.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnMrBu.dat",
+      "filename": "AnMrBu.dat",
+      "size": 332258,
+      "sha256": "d84ac5a8658c1139d9ed03f31c20a26d74bc1909bde15a01a026b34e1ce20df3"
+    },
+    {
+      "source_file": "PlMrGr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnMrGr.dat",
+      "filename": "AnMrGr.dat",
+      "size": 332258,
+      "sha256": "42da266ea4d915455e8f8d9a3031c3a2e8157db93b4f09c0ee68230cd41d6291"
+    },
+    {
+      "source_file": "PlFxNr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnFxNr.dat",
+      "filename": "AnFxNr.dat",
+      "size": 553130,
+      "sha256": "6da4998782d48cb00211575962683bf1ff7b1d37a71aacfc481a0f73bb62ca52"
+    },
+    {
+      "source_file": "PlFxOr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnFxOr.dat",
+      "filename": "AnFxOr.dat",
+      "size": 553134,
+      "sha256": "0ca79ce4afb062b6871ce56a36cabc8f0e627603e9ad597e6c87574c32aed8ec"
+    },
+    {
+      "source_file": "PlFxLa.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnFxLa.dat",
+      "filename": "AnFxLa.dat",
+      "size": 553134,
+      "sha256": "84602e41c98d076188abf46f46adf80bc52645474ca64f00064603a3054a41ab"
+    },
+    {
+      "source_file": "PlFxGr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnFxGr.dat",
+      "filename": "AnFxGr.dat",
+      "size": 553206,
+      "sha256": "42d94c985ccd772a5c3631ad1962bb73fafe7ceba7d3002ab25732324a148dea"
+    },
+    {
+      "source_file": "PlCaNr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnCaNr.dat",
+      "filename": "AnCaNr.dat",
+      "size": 352785,
+      "sha256": "484b307d686756d53a1410d368569b266803d12118da502252a33598464ae32b"
+    },
+    {
+      "source_file": "PlCaGy.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnCaGy.dat",
+      "filename": "AnCaGy.dat",
+      "size": 352787,
+      "sha256": "45d6151a743e970f713aaed3a421477541daae27b4011b5181c59f291351fea7"
+    },
+    {
+      "source_file": "PlCaRe.usd",
+      "source_path": "stage-editor/character-skins/animelee/AnCaRe.dat",
+      "filename": "AnCaRe.dat",
+      "size": 352787,
+      "sha256": "66ca154a7282dafa383e8b12ae1fc7050ab93649be0cc241754a671c78489d94"
+    },
+    {
+      "source_file": "PlCaWh.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnCaWh.dat",
+      "filename": "AnCaWh.dat",
+      "size": 352787,
+      "sha256": "52d088fb8d2bba3aba03333974ffd64adc7138e7797e63b46c79e626f024108f"
+    },
+    {
+      "source_file": "PlCaGr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnCaGr.dat",
+      "filename": "AnCaGr.dat",
+      "size": 352787,
+      "sha256": "8a5ab9c27d6d83865d7e61428a8bfed1fa5dc99b8eb69522df9e285ea9ae1725"
+    },
+    {
+      "source_file": "PlCaBu.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnCaBu.dat",
+      "filename": "AnCaBu.dat",
+      "size": 352883,
+      "sha256": "669fc4b1afaa6de5d69cd405ea8ea6cbb59c634945995cdc893edcc8e529020a"
+    },
+    {
+      "source_file": "PlDkNr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnDkNr.dat",
+      "filename": "AnDkNr.dat",
+      "size": 389660,
+      "sha256": "7ac4e6bc301aea51b412e950335ea1427a5953fbc29cd7a04424625d8ddb84ac"
+    },
+    {
+      "source_file": "PlDkBk.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnDkBk.dat",
+      "filename": "AnDkBk.dat",
+      "size": 389664,
+      "sha256": "f8376e7077625dd4979d5d33decea36e5738a6778f66191fe4a3a62f09bfc4d8"
+    },
+    {
+      "source_file": "PlDkRe.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnDkRe.dat",
+      "filename": "AnDkRe.dat",
+      "size": 389664,
+      "sha256": "b1e3028ebccedb8c3357ce8d04fa5f49cd5128d0f0b8c6254762a387d3d30bb7"
+    },
+    {
+      "source_file": "PlDkBu.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnDkBu.dat",
+      "filename": "AnDkBu.dat",
+      "size": 389664,
+      "sha256": "d279927ba7b0193aa0a17a96b7284a4439225679c943d53eed383580ce24b23f"
+    },
+    {
+      "source_file": "PlDkGr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnDkGr.dat",
+      "filename": "AnDkGr.dat",
+      "size": 389664,
+      "sha256": "3eb16161c7a1a72fcc53eb9aad35b679598abe72d040c9746442f2a70c6181f9"
+    },
+    {
+      "source_file": "PlKbNr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnKbNr.dat",
+      "filename": "AnKbNr.dat",
+      "size": 424166,
+      "sha256": "492f8e5f76ec339e2cb34f2372ceff3736c5abb604ab2f2a931234d35102bdb6"
+    },
+    {
+      "source_file": "PlKbYe.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnKbYe.dat",
+      "filename": "AnKbYe.dat",
+      "size": 424170,
+      "sha256": "b9c70ab82aaf0ad63bb328d0b5d988ffc3a723cbd61778814c30f0e550cb249c"
+    },
+    {
+      "source_file": "PlKbBu.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnKbBu.dat",
+      "filename": "AnKbBu.dat",
+      "size": 424170,
+      "sha256": "6fb90ef673c68b62f2cdda35cb8d783f7b02b7aff11c9d17af7d2483b13e54c3"
+    },
+    {
+      "source_file": "PlKbRe.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnKbRe.dat",
+      "filename": "AnKbRe.dat",
+      "size": 424170,
+      "sha256": "a99b6470abe9ec0f1ad2cc2d9da0892d24b014c4fb458c093410d838702869d2"
+    },
+    {
+      "source_file": "PlKbGr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnKbGr.dat",
+      "filename": "AnKbGr.dat",
+      "size": 424170,
+      "sha256": "9e2f29ca987836376e9bcd30e84e063fef335417145b371627b9c25c5d177103"
+    },
+    {
+      "source_file": "PlKbWh.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnKbWh.dat",
+      "filename": "AnKbWh.dat",
+      "size": 424170,
+      "sha256": "6c5963d69d29de23a9f0ae32293072ed4ce9b1c992c946a75f3c651a554f24f0"
+    },
+    {
+      "source_file": "PlKpNr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnKpNr.dat",
+      "filename": "AnKpNr.dat",
+      "size": 769526,
+      "sha256": "813e304134f2a3bb99b4c1c91d7f7837bcf7fd133de388d33358c8d32d60df01"
+    },
+    {
+      "source_file": "PlKpRe.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnKpRe.dat",
+      "filename": "AnKpRe.dat",
+      "size": 769530,
+      "sha256": "08821a248a93bf5e93ccad74f7d7fbbf0a1b47c20a7d70a144d4f386fb2b3bcc"
+    },
+    {
+      "source_file": "PlKpBu.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnKpBu.dat",
+      "filename": "AnKpBu.dat",
+      "size": 769530,
+      "sha256": "783d83afa3e36f5d983e27adf88ea95eb2f137746e43c62addee22b72de69d5c"
+    },
+    {
+      "source_file": "PlKpBk.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnKpBk.dat",
+      "filename": "AnKpBk.dat",
+      "size": 769530,
+      "sha256": "fb55c7677ab9d7ee02e0c5364205db939cfe01748689c37feb9d7543e6c9d212"
+    },
+    {
+      "source_file": "PlLkNr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnLkNr.dat",
+      "filename": "AnLkNr.dat",
+      "size": 512156,
+      "sha256": "a07a6c9d6dded564f75b1ab7d9031be6a64b60dcb3a67ba0d58f2309a676f950"
+    },
+    {
+      "source_file": "PlLkRe.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnLkRe.dat",
+      "filename": "AnLkRe.dat",
+      "size": 512160,
+      "sha256": "8cf64174c48d11ecc8a3ad462c6415aa1ca51be8618864848b0bdd6dedcbf073"
+    },
+    {
+      "source_file": "PlLkBu.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnLkBu.dat",
+      "filename": "AnLkBu.dat",
+      "size": 512160,
+      "sha256": "4961e4ab65bff556435edb22ea608945b3aa97492aed8659082492b3b69ec68b"
+    },
+    {
+      "source_file": "PlLkBk.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnLkBk.dat",
+      "filename": "AnLkBk.dat",
+      "size": 512160,
+      "sha256": "45a0ab1a6e9f667d2b1a22a4b6a876cc6b20397d4d55ac5acce40be1badcadf5"
+    },
+    {
+      "source_file": "PlLkWh.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnLkWh.dat",
+      "filename": "AnLkWh.dat",
+      "size": 512160,
+      "sha256": "77ced3aa5c5be6ba0bbf1f44c17358423ffe2a59a376650272b43da5a82f7e3a"
+    },
+    {
+      "source_file": "PlSkNr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnSkNr.dat",
+      "filename": "AnSkNr.dat",
+      "size": 512436,
+      "sha256": "97cacba774478876cbbf79efe00d228a575467f6336486417f24a68e29ba82b2"
+    },
+    {
+      "source_file": "PlSkRe.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnSkRe.dat",
+      "filename": "AnSkRe.dat",
+      "size": 512440,
+      "sha256": "0ec87e0a6bc72beaa34ec29f0285a1f07787831163a7d10fc32a88ede1495e93"
+    },
+    {
+      "source_file": "PlSkBu.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnSkBu.dat",
+      "filename": "AnSkBu.dat",
+      "size": 512440,
+      "sha256": "7cad6a81affa4cc47bcb7c267ec7679cc9f89c57fbbeb8f5eec3d65f82aeb1a4"
+    },
+    {
+      "source_file": "PlSkGr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnSkGr.dat",
+      "filename": "AnSkGr.dat",
+      "size": 512440,
+      "sha256": "507f2f3e517578b8b265279bcab431f0574ab7adea1837b5d2aa8d17c8c032ce"
+    },
+    {
+      "source_file": "PlSkWh.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnSkWh.dat",
+      "filename": "AnSkWh.dat",
+      "size": 512440,
+      "sha256": "0a2a89c549d6321251251f734279bc705e8936cdb543d23c63b04e0184f96881"
+    },
+    {
+      "source_file": "PlNsNr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnNsNr.dat",
+      "filename": "AnNsNr.dat",
+      "size": 361876,
+      "sha256": "c66043a0a0b834ee43027df16f621f2767e170ff4957f4c10af41ddfbf98ca7c"
+    },
+    {
+      "source_file": "PlNsYe.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnNsYe.dat",
+      "filename": "AnNsYe.dat",
+      "size": 361880,
+      "sha256": "c0d8acc06ec993aa5acab36052c150bbacab8c3bc479270e22b8afd30177f579"
+    },
+    {
+      "source_file": "PlNsBu.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnNsBu.dat",
+      "filename": "AnNsBu.dat",
+      "size": 361880,
+      "sha256": "bc856e97db468aeb808abc2a6fa721ed07a9a475baae2915b567f780c47df6a2"
+    },
+    {
+      "source_file": "PlNsGr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnNsGr.dat",
+      "filename": "AnNsGr.dat",
+      "size": 361880,
+      "sha256": "bd3bd510c6b72ffa29a53e9697c29c0e2e42079c8bbb0965ada27cdac8e4db59"
+    },
+    {
+      "source_file": "PlPeNr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnPeNr.dat",
+      "filename": "AnPeNr.dat",
+      "size": 557730,
+      "sha256": "8ec761603b9509c07dad16c0bb746660b52cc1b3b344ad43a6c07868deea9bfc"
+    },
+    {
+      "source_file": "PlPeYe.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnPeYe.dat",
+      "filename": "AnPeYe.dat",
+      "size": 529122,
+      "sha256": "c78692ca1bc72c4c3cd79c12aedf14cfe2eddccd2738e02534b5f046eb9de14e"
+    },
+    {
+      "source_file": "PlPeWh.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnPeWh.dat",
+      "filename": "AnPeWh.dat",
+      "size": 557734,
+      "sha256": "056556cfdef4f00ebba075fa122b13396f1457e638d0afaf0ebf21046559899a"
+    },
+    {
+      "source_file": "PlPeBu.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnPeBu.dat",
+      "filename": "AnPeBu.dat",
+      "size": 557734,
+      "sha256": "1eb776efc725673c0fe729489ce59155ae5fa4d1e4fb30bbefa2dacf1450ef7e"
+    },
+    {
+      "source_file": "PlPeGr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnPeGr.dat",
+      "filename": "AnPeGr.dat",
+      "size": 557734,
+      "sha256": "88e1be398198811bf537d39f175ece59776684971fcb2f4b89576b286cd87993"
+    },
+    {
+      "source_file": "PlPpNr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnPpNr.dat",
+      "filename": "AnPpNr.dat",
+      "size": 211756,
+      "sha256": "d7801273d02a34029f43a213a67428ca997a6f27f84d5a9ccaaf4c035ed356c0"
+    },
+    {
+      "source_file": "PlPpGr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnPpGr.dat",
+      "filename": "AnPpGr.dat",
+      "size": 211760,
+      "sha256": "36e93c20d6a52a5527a9f2924b41a10f2f1df73fb444b2ffc64022bee59672c3"
+    },
+    {
+      "source_file": "PlPpOr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnPpOr.dat",
+      "filename": "AnPpOr.dat",
+      "size": 211760,
+      "sha256": "da9d26a8fb4c543a0d0262ff63acafd84c3a36e4aa0b26fdfc137d057a3fa3e0"
+    },
+    {
+      "source_file": "PlPpRe.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnPpRe.dat",
+      "filename": "AnPpRe.dat",
+      "size": 211760,
+      "sha256": "55ec517ff88b84844c805fca3d01b068b5220583043b37cc8780bb8a90ce3f06"
+    },
+    {
+      "source_file": "PlNnNr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnNnNr.dat",
+      "filename": "AnNnNr.dat",
+      "size": 211756,
+      "sha256": "e418515b714535ea3a01f3c329fad7d14a2e640608e37d5013b754c6e5cef1c1"
+    },
+    {
+      "source_file": "PlNnYe.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnNnYe.dat",
+      "filename": "AnNnYe.dat",
+      "size": 211760,
+      "sha256": "b6c39ce300fe857404c028e5224577ac945a5cfa96ab07e2913f3fd5d65bcffa"
+    },
+    {
+      "source_file": "PlNnAq.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnNnAq.dat",
+      "filename": "AnNnAq.dat",
+      "size": 211760,
+      "sha256": "9dddc3f87cfb3cedd126cd3137142756b43acf8e8a94e4bf3d1f6b7e22243f83"
+    },
+    {
+      "source_file": "PlNnWh.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnNnWh.dat",
+      "filename": "AnNnWh.dat",
+      "size": 211760,
+      "sha256": "f04d202b6894861ffd66f8eb2229a8f1ff2823abb9f42cf849ccfa9c994f406b"
+    },
+    {
+      "source_file": "PlPkNr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnPkNr.dat",
+      "filename": "AnPkNr.dat",
+      "size": 393046,
+      "sha256": "d92de6023f720c41ca258022d37390d8155105ee72d43b7c67f8a5588e6b9586"
+    },
+    {
+      "source_file": "PlPkRe.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnPkRe.dat",
+      "filename": "AnPkRe.dat",
+      "size": 409654,
+      "sha256": "27b1ee1208a411545e2e6f2dbb39ada036be3db022a0d40628fa504fb63ef1e7"
+    },
+    {
+      "source_file": "PlPkBu.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnPkBu.dat",
+      "filename": "AnPkBu.dat",
+      "size": 441834,
+      "sha256": "708487fc599d3f82b9e2910af2b0ff4f7296bf1dd7d8d2275b2647516487024d"
+    },
+    {
+      "source_file": "PlPkGr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnPkGr.dat",
+      "filename": "AnPkGr.dat",
+      "size": 410802,
+      "sha256": "600f55c11f125ff5a52e5dacabb4522c1aa00f971762243db09312450fc23fb7"
+    },
+    {
+      "source_file": "PlSsNr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnSsNr.dat",
+      "filename": "AnSsNr.dat",
+      "size": 576507,
+      "sha256": "5f55d29cb07eb4280014cb4e7e9838d19b5395a8b8409b542282e554fca4d879"
+    },
+    {
+      "source_file": "PlSsPi.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnSsPi.dat",
+      "filename": "AnSsPi.dat",
+      "size": 576509,
+      "sha256": "84d4e68fe044fc4970760eb6abef4ad429db57f928066a304297b67bea26745a"
+    },
+    {
+      "source_file": "PlSsBk.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnSsBk.dat",
+      "filename": "AnSsBk.dat",
+      "size": 576509,
+      "sha256": "99dd2b47a60fba06c7641c66beee50e2a77e1277ca33901757ef10c15665045b"
+    },
+    {
+      "source_file": "PlSsGr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnSsGr.dat",
+      "filename": "AnSsGr.dat",
+      "size": 576509,
+      "sha256": "6af9e6126a3a16800e4d8f37069e1fdc01266ee98a4a10e161a9100dea7c2d7b"
+    },
+    {
+      "source_file": "PlSsLa.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnSsLa.dat",
+      "filename": "AnSsLa.dat",
+      "size": 576509,
+      "sha256": "a2139438be4e4ebde40db016793973e0b14ad9f48b126f61ed03379b9a99e444"
+    },
+    {
+      "source_file": "PlYsNr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnYsNr.dat",
+      "filename": "AnYsNr.dat",
+      "size": 413366,
+      "sha256": "a390e516ffebfb8e94b96a6af204dc634eaad3bd563b5e05d94c17a66d4684da"
+    },
+    {
+      "source_file": "PlYsRe.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnYsRe.dat",
+      "filename": "AnYsRe.dat",
+      "size": 413370,
+      "sha256": "25ee23e15cee5111170d6574449d8b44ca69f6bff313bfcac24be00c6b5e209c"
+    },
+    {
+      "source_file": "PlYsBu.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnYsBu.dat",
+      "filename": "AnYsBu.dat",
+      "size": 413370,
+      "sha256": "e6836ba684d6c9b1314a264c42ebb6f918b63b1b1d22e5cfb3d1b88dbddc9b09"
+    },
+    {
+      "source_file": "PlYsYe.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnYsYe.dat",
+      "filename": "AnYsYe.dat",
+      "size": 413370,
+      "sha256": "5459e8e7dd1299a67f457cee270527da92be094e54002600561f7936d57fa85c"
+    },
+    {
+      "source_file": "PlYsPi.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnYsPi.dat",
+      "filename": "AnYsPi.dat",
+      "size": 413370,
+      "sha256": "4c4e0f8e5d1deb5e420553bc1e131d396739ca300679979f51a802266d252515"
+    },
+    {
+      "source_file": "PlYsAq.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnYsAq.dat",
+      "filename": "AnYsAq.dat",
+      "size": 413370,
+      "sha256": "c466c543cf4874116aa361929e0c567791e32ba589d768d59b85e99f03473955"
+    },
+    {
+      "source_file": "PlPrNr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnPrNr.dat",
+      "filename": "AnPrNr.dat",
+      "size": 251218,
+      "sha256": "b3047741448755e2ffc79f3ee3af35c50632c6d035d97ec28e78d155e307f8a6"
+    },
+    {
+      "source_file": "PlPrRe.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnPrRe.dat",
+      "filename": "AnPrRe.dat",
+      "size": 275847,
+      "sha256": "c229cdc9ddf1d96e8bbb46c6c7165e1e8c062ee2f72e1b8874ba8a4c5e26ec90"
+    },
+    {
+      "source_file": "PlPrBu.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnPrBu.dat",
+      "filename": "AnPrBu.dat",
+      "size": 270923,
+      "sha256": "557751c3e78be1991971fb44eb127ddc8db6a8a354d3a1077c9a34f9c1d9a069"
+    },
+    {
+      "source_file": "PlPrGr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnPrGr.dat",
+      "filename": "AnPrGr.dat",
+      "size": 281175,
+      "sha256": "bbd6c4578603929d4283c776bd8e1859e80171f3d671f8fe286ef47bb127fd79"
+    },
+    {
+      "source_file": "PlPrYe.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnPrYe.dat",
+      "filename": "AnPrYe.dat",
+      "size": 259891,
+      "sha256": "778c52848da78649d9eb5fee4dd203cdc4e6e0d84e7a14243c6f996b5fc57f89"
+    },
+    {
+      "source_file": "PlMtNr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnMtNr.dat",
+      "filename": "AnMtNr.dat",
+      "size": 300224,
+      "sha256": "52e9f25a1d4310bca5fc5644ffe31591d86ccc5b29525ec77b52dd0540b244a7"
+    },
+    {
+      "source_file": "PlMtRe.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnMtRe.dat",
+      "filename": "AnMtRe.dat",
+      "size": 300228,
+      "sha256": "6e0245eac3093ef278c5e46808e43e39b17a7b6c6fa65c8818de6dbfa5279eaa"
+    },
+    {
+      "source_file": "PlMtBu.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnMtBu.dat",
+      "filename": "AnMtBu.dat",
+      "size": 300228,
+      "sha256": "a2646ffbbdeda43a64a5d7356a66b672da09b2684812cb4bd6d17b1fe4a514cf"
+    },
+    {
+      "source_file": "PlMtGr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnMtGr.dat",
+      "filename": "AnMtGr.dat",
+      "size": 300228,
+      "sha256": "962a960aee4aadccb6d4cb9211ec4cd915f0c337b6adb749ba04965419d24d9d"
+    },
+    {
+      "source_file": "PlLgNr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnLgNr.dat",
+      "filename": "AnLgNr.dat",
+      "size": 277766,
+      "sha256": "39c7ff0b8d68dc217c963c01024680b3bb8ffd5702775c001edbeb4a1b4f4427"
+    },
+    {
+      "source_file": "PlLgWh.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnLgWh.dat",
+      "filename": "AnLgWh.dat",
+      "size": 277770,
+      "sha256": "eab9c05a46afc016b2da4316189d4ec70efb9a77be3a411816a7ea616e403d79"
+    },
+    {
+      "source_file": "PlLgAq.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnLgAq.dat",
+      "filename": "AnLgAq.dat",
+      "size": 277890,
+      "sha256": "3c2a064f085685d3767d30a7bba3a3ef6b772ee7693b287f6b02cd1b0ebe812a"
+    },
+    {
+      "source_file": "PlLgPi.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnLgPi.dat",
+      "filename": "AnLgPi.dat",
+      "size": 277770,
+      "sha256": "43e238f95f14a80557d7f3d669f57c162da988e821157288863a6111fe09c368"
+    },
+    {
+      "source_file": "PlMsNr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnMsNr.dat",
+      "filename": "AnMsNr.dat",
+      "size": 471788,
+      "sha256": "8a585574615544e59c7b7ae50f871b8efb3d2d67c4118dea5e42b15129287ad2"
+    },
+    {
+      "source_file": "PlMsRe.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnMsRe.dat",
+      "filename": "AnMsRe.dat",
+      "size": 471792,
+      "sha256": "aff837b92099aeef19537d959d2b05e8a3b1638357772eb59bc48fed359500b6"
+    },
+    {
+      "source_file": "PlMsGr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnMsGr.dat",
+      "filename": "AnMsGr.dat",
+      "size": 471792,
+      "sha256": "2372f66f21411974461d98a1f2bd8eb9a9c3ba7a754f075a8eff29acfe1514f3"
+    },
+    {
+      "source_file": "PlMsBk.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnMsBk.dat",
+      "filename": "AnMsBk.dat",
+      "size": 471792,
+      "sha256": "529701a6ff40a47d9ad98dc442e70ce7c3f51c6302e87d0abf67717a3ffc59c8"
+    },
+    {
+      "source_file": "PlMsWh.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnMsWh.dat",
+      "filename": "AnMsWh.dat",
+      "size": 471792,
+      "sha256": "c346a24e2de9ea999477d74b3aec8a63cfc9e1638cc8a680ccd42a2fe23dd1b0"
+    },
+    {
+      "source_file": "PlZdNr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnZdNr.dat",
+      "filename": "AnZdNr.dat",
+      "size": 424034,
+      "sha256": "93336c9a113d8778f8a9b637d2b464714c2ede9f9b749d09dbf8d7f9035b2f2d"
+    },
+    {
+      "source_file": "PlZdRe.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnZdRe.dat",
+      "filename": "AnZdRe.dat",
+      "size": 424038,
+      "sha256": "1efc895723996ef8c5180b892573607a04e3761225d77490447e60b79fff9571"
+    },
+    {
+      "source_file": "PlZdBu.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnZdBu.dat",
+      "filename": "AnZdBu.dat",
+      "size": 424038,
+      "sha256": "865c3bec105dc1eeb0b6576a70671b6d9d5488423009c2a67bc693eacdce038f"
+    },
+    {
+      "source_file": "PlZdGr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnZdGr.dat",
+      "filename": "AnZdGr.dat",
+      "size": 424038,
+      "sha256": "7dc4d6b3837538a429280fc66e9fbcad58dbc4e21e7f9f2ed76410aa91869c42"
+    },
+    {
+      "source_file": "PlZdWh.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnZdWh.dat",
+      "filename": "AnZdWh.dat",
+      "size": 424038,
+      "sha256": "acd8550bf23be9c2ef8e3aaf7ed752afb99f7207a07c1ea336600785c1b361b1"
+    },
+    {
+      "source_file": "PlClNr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnClNr.dat",
+      "filename": "AnClNr.dat",
+      "size": 506918,
+      "sha256": "034e94df15736783f37d6b15e5dd5cad9d6d424f8212d00f1a1f6f4f38d9b968"
+    },
+    {
+      "source_file": "PlClRe.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnClRe.dat",
+      "filename": "AnClRe.dat",
+      "size": 506922,
+      "sha256": "3282e7e758f446f077b53c52fffa9668ae3bc46a2824ec086aba9efa94e87b94"
+    },
+    {
+      "source_file": "PlClBu.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnClBu.dat",
+      "filename": "AnClBu.dat",
+      "size": 506922,
+      "sha256": "ed59f9677d63934cc2347ba924d441927da55b8eacaeeb21aaffae60f246e165"
+    },
+    {
+      "source_file": "PlClWh.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnClWh.dat",
+      "filename": "AnClWh.dat",
+      "size": 506922,
+      "sha256": "88d1a66bf1f684dc7453eaf5ab9d6ea94c35e647a771f58de07ec4a021f3337b"
+    },
+    {
+      "source_file": "PlClBk.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnClBk.dat",
+      "filename": "AnClBk.dat",
+      "size": 506922,
+      "sha256": "1664e835140d7e211b70e3c260dcb421483f40469c7c04258ad7e5d346d687fa"
+    },
+    {
+      "source_file": "PlDrNr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnDrNr.dat",
+      "filename": "AnDrNr.dat",
+      "size": 354438,
+      "sha256": "18ed4c7e8f5fd670e4af65246852d1490365ef41cac2177dd248fa5545402a52"
+    },
+    {
+      "source_file": "PlDrRe.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnDrRe.dat",
+      "filename": "AnDrRe.dat",
+      "size": 354442,
+      "sha256": "3d5db90da0fec46bd8375d4687176ec840b16a8e1e8064f6462844547b6220ff"
+    },
+    {
+      "source_file": "PlDrBu.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnDrBu.dat",
+      "filename": "AnDrBu.dat",
+      "size": 354442,
+      "sha256": "abda2f3fac5d94307aed0d8f412d1bdfa664bc21a7ef45d578ee07340291530c"
+    },
+    {
+      "source_file": "PlDrGr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnDrGr.dat",
+      "filename": "AnDrGr.dat",
+      "size": 354442,
+      "sha256": "e3a680086f8dca90e8ceb46281a3120973d9f40926fb69287e1955873180cbea"
+    },
+    {
+      "source_file": "PlDrBk.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnDrBk.dat",
+      "filename": "AnDrBk.dat",
+      "size": 354442,
+      "sha256": "3b24bedb06797130af99fd836ba2bfa0ca5334a582d374d00a9f04d4fce2d024"
+    },
+    {
+      "source_file": "PlFcNr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnFcNr.dat",
+      "filename": "AnFcNr.dat",
+      "size": 289066,
+      "sha256": "e90dc24d3c5b0c49317e6290eb6aa41d147eac66694b6c407d19fb5694039b08"
+    },
+    {
+      "source_file": "PlFcRe.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnFcRe.dat",
+      "filename": "AnFcRe.dat",
+      "size": 289070,
+      "sha256": "818e99a7e40bc613799a8453356632e9cad1dc5ad688e3e9906ace1327098c97"
+    },
+    {
+      "source_file": "PlFcBu.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnFcBu.dat",
+      "filename": "AnFcBu.dat",
+      "size": 289070,
+      "sha256": "288fa71883ca659df151bd09ea610e6fcc496a06ab1b505b69001b095dfec58f"
+    },
+    {
+      "source_file": "PlFcGr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnFcGr.dat",
+      "filename": "AnFcGr.dat",
+      "size": 289070,
+      "sha256": "cab5ea9820f52dba8827c561b5785de95330c1a4894c7ac358ef7b7f2c2614a4"
+    },
+    {
+      "source_file": "PlPcNr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnPcNr.dat",
+      "filename": "AnPcNr.dat",
+      "size": 226682,
+      "sha256": "6bcd92ca129ebeedc2eb65705158eb6e78419ab8136b63ca283e970063a0ef0d"
+    },
+    {
+      "source_file": "PlPcRe.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnPcRe.dat",
+      "filename": "AnPcRe.dat",
+      "size": 265810,
+      "sha256": "977d0712eb8c5e30c5deea91485eb0fd35c8769c07bd5b966394c19fb3cda034"
+    },
+    {
+      "source_file": "PlPcBu.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnPcBu.dat",
+      "filename": "AnPcBu.dat",
+      "size": 280746,
+      "sha256": "51a5900840e3188de5aa14de0ca1364a36d1c8122234b75805aaf7c7e9267deb"
+    },
+    {
+      "source_file": "PlPcGr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnPcGr.dat",
+      "filename": "AnPcGr.dat",
+      "size": 277190,
+      "sha256": "b269ca0e3629c506dfd4458a4547a5f4d639abad9e990851faa3f68342b61af8"
+    },
+    {
+      "source_file": "PlGnNr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnGnNr.dat",
+      "filename": "AnGnNr.dat",
+      "size": 450755,
+      "sha256": "f70a2476ab88e95ee37d919cde849b8646ea93cb401f769ff26970c92da4e0cb"
+    },
+    {
+      "source_file": "PlGnRe.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnGnRe.dat",
+      "filename": "AnGnRe.dat",
+      "size": 450757,
+      "sha256": "5b29bf7bc10200680f2bde94b2e985abae1ffc3de5300f3831c5b72f306263b1"
+    },
+    {
+      "source_file": "PlGnBu.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnGnBu.dat",
+      "filename": "AnGnBu.dat",
+      "size": 450913,
+      "sha256": "c8ece3ae6103ad0ce2e3569268eaf6463bd8ad657df819f25d7642cce942c5a0"
+    },
+    {
+      "source_file": "PlGnGr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnGnGr.dat",
+      "filename": "AnGnGr.dat",
+      "size": 450757,
+      "sha256": "d5635be315be46af46e3ba6127ee0358501f0f18ec29fe8fae2478dda331f1f2"
+    },
+    {
+      "source_file": "PlGnLa.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnGnLa.dat",
+      "filename": "AnGnLa.dat",
+      "size": 450757,
+      "sha256": "b1a89a50190b574e3c9c9c60567bbc88813a5033a1bc82bb828d66b7b2ee62e6"
+    },
+    {
+      "source_file": "PlFeNr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnFeNr.dat",
+      "filename": "AnFeNr.dat",
+      "size": 474532,
+      "sha256": "eeb41642bf34b8a166cee31fc3fd67197baff634e33cd1a99a70d2d240c534ee"
+    },
+    {
+      "source_file": "PlFeRe.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnFeRe.dat",
+      "filename": "AnFeRe.dat",
+      "size": 474536,
+      "sha256": "a551a4c13caa17def48323bdaa142384e99094af3385dce469600b9c017ec37b"
+    },
+    {
+      "source_file": "PlFeBu.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnFeBu.dat",
+      "filename": "AnFeBu.dat",
+      "size": 474536,
+      "sha256": "39d7e6744ca3f0e13da5162850ef93d14c8e8017ee7ff4d6e9fc7e76fcb2e76d"
+    },
+    {
+      "source_file": "PlFeGr.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnFeGr.dat",
+      "filename": "AnFeGr.dat",
+      "size": 474536,
+      "sha256": "88d9d733c9d637c5dd0128d055f3f1e76e7591dbb7c84ce48a015e8ecc94f327"
+    },
+    {
+      "source_file": "PlFeYe.dat",
+      "source_path": "stage-editor/character-skins/animelee/AnFeYe.dat",
+      "filename": "AnFeYe.dat",
+      "size": 474536,
+      "sha256": "2bf3a1078d0b5809d25ee1a9c0d86f5bfd5a5c35817a21f8a6be12e75634a90e"
+    }
+  ],
+  "animelee_dbz_costumes": [
+    {
+      "source_file": "PlFxNr-GOKU-FOX.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFxGkNr.dat",
+      "filename": "DzFxGkNr.dat",
+      "sha256": "4cf4c01c95e5eb9ecdca09036712e0931e07c401509930c487fc3862f68a28af"
+    },
+    {
+      "source_file": "PlFxOr-GOKU-FOX.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFxGkOr.dat",
+      "filename": "DzFxGkOr.dat",
+      "sha256": "695a3d870358b1117f84bc11521a161fc75f052b8edd63e4215f9f3df6534d68"
+    },
+    {
+      "source_file": "PlFxLa-GOKU-FOX.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFxGkLa.dat",
+      "filename": "DzFxGkLa.dat",
+      "sha256": "fc1281889c25e8d0be74c8fe5e8b5049b3887d2ef60d4bd10b7372019f569db0"
+    },
+    {
+      "source_file": "PlFxGr-GOKU-FOX.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFxGkGr.dat",
+      "filename": "DzFxGkGr.dat",
+      "sha256": "66051bebcdcac5085aa46c23c8c1cdbce40bd7f295b2b5de7af3f345609a7b96"
+    },
+    {
+      "source_file": "PlFxNr-GOKU-FOX-HALO.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFxGhNr.dat",
+      "filename": "DzFxGhNr.dat",
+      "sha256": "7609bdb2dee164f7cb3b48526a3b4ab6722d658e1f5cbe7454f3b585d252b6bd"
+    },
+    {
+      "source_file": "PlFxOr-GOKU-FOX-HALO.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFxGhOr.dat",
+      "filename": "DzFxGhOr.dat",
+      "sha256": "3d08391b803998f0a4e7d1faf3e87846e2caf967e77bc9390d5530e0f228ce1e"
+    },
+    {
+      "source_file": "PlFxLa-GOKU-FOX-HALO.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFxGhLa.dat",
+      "filename": "DzFxGhLa.dat",
+      "sha256": "24e028ee179c68219a09dcbf3afab4cf48dd3c04ded515fb78df8b1ec59ce5ff"
+    },
+    {
+      "source_file": "PlFxGr-GOKU-FOX-HALO.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFxGhGr.dat",
+      "filename": "DzFxGhGr.dat",
+      "sha256": "23ccbb4b214835c0c6148328c3e1eebe4da7b41066293d58089d564f5617d44b"
+    },
+    {
+      "source_file": "PlFxNr-VEGITO-FOX.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFxVgNr.dat",
+      "filename": "DzFxVgNr.dat",
+      "sha256": "291cee2da6bb5a892c50be31e9d04053cb519b5c9f817e1fa4973cc19b31e17d"
+    },
+    {
+      "source_file": "PlFxOr-VEGITO-FOX.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFxVgOr.dat",
+      "filename": "DzFxVgOr.dat",
+      "sha256": "b222f7bb66f079df6abd9d8bb5b9bdc6eb70603e94e20e773cac03e38c9564a1"
+    },
+    {
+      "source_file": "PlFxLa-VEGITO-FOX.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFxVgLa.dat",
+      "filename": "DzFxVgLa.dat",
+      "sha256": "2772ec849b7bb7fd6581e55459e51b4e852472d036919aa44bb9be6310b8fc42"
+    },
+    {
+      "source_file": "PlFxGr-VEGITO-FOX.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFxVgGr.dat",
+      "filename": "DzFxVgGr.dat",
+      "sha256": "781e5df33a626126b94fd1bb5bf285840b977a50c86b1d083d28f4945cf098bc"
+    },
+    {
+      "source_file": "PlFxNr-VEGITO-FOX-HALO.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFxVhNr.dat",
+      "filename": "DzFxVhNr.dat",
+      "sha256": "45a3e2633777fe4bdd76270ef18753a02a1997b56a529c973f4a8fa2d227d360"
+    },
+    {
+      "source_file": "PlFxOr-VEGITO-FOX-HALO.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFxVhOr.dat",
+      "filename": "DzFxVhOr.dat",
+      "sha256": "8de0c0ad3c5ac109e700118aa3f572c73205671e95a5631bcbb8222ce7124b03"
+    },
+    {
+      "source_file": "PlFxLa-VEGITO-FOX-HALO.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFxVhLa.dat",
+      "filename": "DzFxVhLa.dat",
+      "sha256": "c5b1161d0b3e36659702db998002aa28875252fae20478aa785b617496bfb15a"
+    },
+    {
+      "source_file": "PlFxGr-VEGITO-FOX-HALO.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFxVhGr.dat",
+      "filename": "DzFxVhGr.dat",
+      "sha256": "71d340585e03e08cd05d06a2baf4d0ff0a15dafa4d73b93e13779e94c1456de4"
+    },
+    {
+      "source_file": "PlFxNr-DARK-GOKU-FOX.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFxBkNr.dat",
+      "filename": "DzFxBkNr.dat",
+      "sha256": "50fb9223564611bea55deeb3dd4a487a3ad399db1cafebb41d320515da0a7131"
+    },
+    {
+      "source_file": "PlFxOr-DARK-GOKU-FOX.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFxBkOr.dat",
+      "filename": "DzFxBkOr.dat",
+      "sha256": "affd9ee8cb6041e1dc2dc24a776b40624f935dceaa538c45e8deba2d1f5044d1"
+    },
+    {
+      "source_file": "PlFxLa-DARK-GOKU-FOX.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFxBkLa.dat",
+      "filename": "DzFxBkLa.dat",
+      "sha256": "7add6d5b23cdca8526ed39e389617b448cc70742f041f839e60b8143d5ecc16a"
+    },
+    {
+      "source_file": "PlFxGr-DARK-GOKU-FOX.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFxBkGr.dat",
+      "filename": "DzFxBkGr.dat",
+      "sha256": "59efb7a42d8fa68d99bbc889edcb1f30379786e341b86677e84e896ff83b0deb"
+    },
+    {
+      "source_file": "PlFxNr-DARK-GOKU-FOX-HALO.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFxBhNr.dat",
+      "filename": "DzFxBhNr.dat",
+      "sha256": "9741d92108dba67103fadc760a279133ddef673912f1365a761ec8dbdf7c0545"
+    },
+    {
+      "source_file": "PlFxOr-DARK-GOKU-FOX-HALO.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFxBhOr.dat",
+      "filename": "DzFxBhOr.dat",
+      "sha256": "9b88a8f6776260b2c0058beabdcdfa43752bf0211a3a653d0490821081381c40"
+    },
+    {
+      "source_file": "PlFxLa-DARK-GOKU-FOX-HALO.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFxBhLa.dat",
+      "filename": "DzFxBhLa.dat",
+      "sha256": "47b5e322287e38a970aef1c30afddbce5dc201c1c4e9c31380b43986de270add"
+    },
+    {
+      "source_file": "PlFxGr-DARK-GOKU-FOX-HALO.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFxBhGr.dat",
+      "filename": "DzFxBhGr.dat",
+      "sha256": "5054c2f6de9e5258823bcee7111e565bd9f33f688960f70a907632b7b809ee67"
+    },
+    {
+      "source_file": "PlFcNr-VEGETA-FALCO.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFcVgNr.dat",
+      "filename": "DzFcVgNr.dat",
+      "sha256": "ba8a559b653c965c56c34d2c93a60a37c21c0f9a397a1084fbed1a7d8c33b4e6"
+    },
+    {
+      "source_file": "PlFcRe-VEGETA-FALCO.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFcVgRe.dat",
+      "filename": "DzFcVgRe.dat",
+      "sha256": "845f506ed9f3f8a58191a71672cdf7e690ac30d3e5f6376eb51827b39c03ca29"
+    },
+    {
+      "source_file": "PlFcBu-VEGETA-FALCO.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFcVgBu.dat",
+      "filename": "DzFcVgBu.dat",
+      "sha256": "5a886e39910286c08bd5956e69d647c24e43ab7f6d7294ac751548599534fd8f"
+    },
+    {
+      "source_file": "PlFcGr-VEGETA-FALCO.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFcVgGr.dat",
+      "filename": "DzFcVgGr.dat",
+      "sha256": "bd081230bea9eedac81ebfa6101d2d7145d6a5fba98d361c55db0ee1d987636c"
+    },
+    {
+      "source_file": "PlFcNr-VEGETA-FALCO-SCANNER.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFcScNr.dat",
+      "filename": "DzFcScNr.dat",
+      "sha256": "d6b8af3ad57f36fd7b381f9517073f3f4127e0dca395b594bfdfbf0ca3509bd9"
+    },
+    {
+      "source_file": "PlFcRe-VEGETA-FALCO-SCANNER.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFcScRe.dat",
+      "filename": "DzFcScRe.dat",
+      "sha256": "757985e7bf2f6207380c832b1b672e35d580239241dd8f272cf6d36facd9f028"
+    },
+    {
+      "source_file": "PlFcBu-VEGETA-FALCO-SCANNER.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFcScBu.dat",
+      "filename": "DzFcScBu.dat",
+      "sha256": "729b6cca374531070c58103e42678890683ab4922ea08d23f53ad491b5835e50"
+    },
+    {
+      "source_file": "PlFcGr-VEGETA-FALCO-SCANNER.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzFcScGr.dat",
+      "filename": "DzFcScGr.dat",
+      "sha256": "2328ecfb2ddc4cbe24e73a283fae8c8af5cc1d94028c795e962f5a81d44145c6"
+    },
+    {
+      "source_file": "PlMsNr-FUTURE-TRUNKS-MARTH.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzMsTrNr.dat",
+      "filename": "DzMsTrNr.dat",
+      "sha256": "dc57bd64fcb920924eacc8fe50a598c854a5e3ccac65d607c1f1181621293ab1"
+    },
+    {
+      "source_file": "PlMsRe-FUTURE-TRUNKS-MARTH.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzMsTrRe.dat",
+      "filename": "DzMsTrRe.dat",
+      "sha256": "e330809f23b9497ad8bf104eff5e6fa5a31e83c372ba6cb15f7884a1cd481086"
+    },
+    {
+      "source_file": "PlMsGr-FUTURE-TRUNKS-MARTH.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzMsTrGr.dat",
+      "filename": "DzMsTrGr.dat",
+      "sha256": "711c7e3207920715357eb9fd57048612a2011171a61f1191014284e8b978e5d2"
+    },
+    {
+      "source_file": "PlMsBk-FUTURE-TRUNKS-MARTH.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzMsTrBk.dat",
+      "filename": "DzMsTrBk.dat",
+      "sha256": "a4aab4a803d8acf7cb8a8afae4d8a3052326a1cab0a3d2d2398bf4ae2899f792"
+    },
+    {
+      "source_file": "PlMsWh-FUTURE-TRUNKS-MARTH.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzMsTrWh.dat",
+      "filename": "DzMsTrWh.dat",
+      "sha256": "a6161618b603bdbac90927d137ce1a370d48ff6f39b06b2f43779b7f87652213"
+    },
+    {
+      "source_file": "PlSkNr-A18-SHEIK.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzSk18Nr.dat",
+      "filename": "DzSk18Nr.dat",
+      "sha256": "d82eb39dcbfde9f6e70f67277f1019c64b6d56655868b73dc582aa3e5aaaf8af"
+    },
+    {
+      "source_file": "PlSkRe-A18-SHEIK.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzSk18Re.dat",
+      "filename": "DzSk18Re.dat",
+      "sha256": "5c0a0a43c046b5afc26e9edd990e404f6e80a49e507840278b86db385421147d"
+    },
+    {
+      "source_file": "PlSkBu-A18-SHEIK.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzSk18Bu.dat",
+      "filename": "DzSk18Bu.dat",
+      "sha256": "19a04c91bfd4bae8fba1407a8911c821bdc2d16dab1ff2ff1efad52f3793e3a5"
+    },
+    {
+      "source_file": "PlSkGr-A18-SHEIK.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzSk18Gr.dat",
+      "filename": "DzSk18Gr.dat",
+      "sha256": "03d886877b81ccc623041c67a29992770536f84cf8b4b818535b508cbc0a4681"
+    },
+    {
+      "source_file": "PlSkWh-A18-SHEIK.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzSk18Wh.dat",
+      "filename": "DzSk18Wh.dat",
+      "sha256": "ebabfb6b727f9f3357c8dfe747838ce29404ca82a83f0ecbe198860c80ac3e67"
+    },
+    {
+      "source_file": "PlCaNr-GOKU-FALCON.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzCaGkNr.dat",
+      "filename": "DzCaGkNr.dat",
+      "sha256": "d91bd043a8c133595b4657dba6b80875335392f0515e11276031f96768438933"
+    },
+    {
+      "source_file": "PlCaGy-GOKU-FALCON.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzCaGkGy.dat",
+      "filename": "DzCaGkGy.dat",
+      "sha256": "bf880e05e793ddae3fd061044f99e1cf212028e6bc0359fb57cab61d6d0792a6"
+    },
+    {
+      "source_file": "PlCaRe-GOKU-FALCON.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzCaGkRe.dat",
+      "filename": "DzCaGkRe.dat",
+      "sha256": "0818e71e5189f40905954a00f4645f60385b763710949fb335384608f2d8bf68"
+    },
+    {
+      "source_file": "PlCaWh-GOKU-FALCON.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzCaGkWh.dat",
+      "filename": "DzCaGkWh.dat",
+      "sha256": "c5d5b6fdfe3c35418b4295395cd7cbb834cb1451554da28e4a660f4abf18b39d"
+    },
+    {
+      "source_file": "PlCaGr-GOKU-FALCON.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzCaGkGr.dat",
+      "filename": "DzCaGkGr.dat",
+      "sha256": "066ddd8b9194cf13849912a5b3b0dc6f3d42f75f8211c42b4567554cae0b7c9c"
+    },
+    {
+      "source_file": "PlCaBu-GOKU-FALCON.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzCaGkBu.dat",
+      "filename": "DzCaGkBu.dat",
+      "sha256": "f3370439ff01c77c5fce40a6be732aa0a1ab9894ef043501700d372a7c7adf73"
+    },
+    {
+      "source_file": "PlCaNr-DRIP-GOKU-FALCON.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzCaDrNr.dat",
+      "filename": "DzCaDrNr.dat",
+      "sha256": "461c3fd110ba9b12320593988b8eebd530cd5f978d452724677af4679d96f9d9"
+    },
+    {
+      "source_file": "PlCaGy-DRIP-GOKU-FALCON.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzCaDrGy.dat",
+      "filename": "DzCaDrGy.dat",
+      "sha256": "206183fc87d742bb6434ef0e7d38b9006dd05ba2177027af255611698de8eae9"
+    },
+    {
+      "source_file": "PlCaRe-DRIP-GOKU-FALCON.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzCaDrRe.dat",
+      "filename": "DzCaDrRe.dat",
+      "sha256": "41c6abd7528b738687cbbd5323cad72ad035ae1a825e1c86633802dd90db6418"
+    },
+    {
+      "source_file": "PlCaWh-DRIP-GOKU-FALCON.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzCaDrWh.dat",
+      "filename": "DzCaDrWh.dat",
+      "sha256": "1f79646890e5f898e72ed9b07a0600f10660e6c493d4554cc01b967b72446656"
+    },
+    {
+      "source_file": "PlCaGr-DRIP-GOKU-FALCON.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzCaDrGr.dat",
+      "filename": "DzCaDrGr.dat",
+      "sha256": "b98e0ce433dfd7980eaad5b186e6ce9b39f355ec1613322b43c2fcbb7c3f05fb"
+    },
+    {
+      "source_file": "PlCaBu-DRIP-GOKU-FALCON.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzCaDrBu.dat",
+      "filename": "DzCaDrBu.dat",
+      "sha256": "01703ab20e3e7bd2471f8315f0069dacbca7c2658c40ec91df8b67523eda35cc"
+    },
+    {
+      "source_file": "PlCaNr-GOKU-FALCON-HALO.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzCaGhNr.dat",
+      "filename": "DzCaGhNr.dat",
+      "sha256": "58a70bfeba9e7d8b0cc7962f3142c6de8bbd51456e0e2a221efdfc0fd89ea522"
+    },
+    {
+      "source_file": "PlCaGy-GOKU-FALCON-HALO.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzCaGhGy.dat",
+      "filename": "DzCaGhGy.dat",
+      "sha256": "10906e70be3fc7268c4b3e84461b7aed5b1894c93c828580b96ad12166c4ed41"
+    },
+    {
+      "source_file": "PlCaRe-GOKU-FALCON-HALO.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzCaGhRe.dat",
+      "filename": "DzCaGhRe.dat",
+      "sha256": "f7eecf83b19414330a3c83006e2e2971bec3426238c716fd319af4375158537a"
+    },
+    {
+      "source_file": "PlCaWh-GOKU-FALCON-HALO.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzCaGhWh.dat",
+      "filename": "DzCaGhWh.dat",
+      "sha256": "967ae5cbcdf07d9592280f55bfae9d376782720de58c9d9e7366256377b77da9"
+    },
+    {
+      "source_file": "PlCaGr-GOKU-FALCON-HALO.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzCaGhGr.dat",
+      "filename": "DzCaGhGr.dat",
+      "sha256": "c5806228b0919e10ddd65d2fb04af767fe72e18216b3814f0df46f7ffa31e644"
+    },
+    {
+      "source_file": "PlCaBu-GOKU-FALCON-HALO.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzCaGhBu.dat",
+      "filename": "DzCaGhBu.dat",
+      "sha256": "058067f94f5205a6fc1f6b0d15d3b29ba0b402a79c3509228511f4f9101e2c38"
+    },
+    {
+      "source_file": "PlGnNr-PICCOLO-GANON.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzGnPcNr.dat",
+      "filename": "DzGnPcNr.dat",
+      "sha256": "024bf761c90bd1ff926b588e39c26e56d3739afc4057e52a7e8dff674c814188"
+    },
+    {
+      "source_file": "PlGnRe-PICCOLO-GANON.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzGnPcRe.dat",
+      "filename": "DzGnPcRe.dat",
+      "sha256": "5090dc56a53624adfe1b6fb095b04af160bd945104058af079d2d16b9f258e68"
+    },
+    {
+      "source_file": "PlGnBu-PICCOLO-GANON.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzGnPcBu.dat",
+      "filename": "DzGnPcBu.dat",
+      "sha256": "046675466e1f91fe8b14a26cb7589306cd6a08e00e127666afb3263affd27493"
+    },
+    {
+      "source_file": "PlGnGr-PICCOLO-GANON.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzGnPcGr.dat",
+      "filename": "DzGnPcGr.dat",
+      "sha256": "5be8eab6a61aaca5f029d7e41df0a38c7e51ddfb2c144241fccdce4ec6b0e06e"
+    },
+    {
+      "source_file": "PlGnLa-POSTBOY-GANON.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzGnPbLa.dat",
+      "filename": "DzGnPbLa.dat",
+      "sha256": "d21c3c7101d1d18e1fab3d52d18392ff8af099879e51abfb3fc4c2318fb03e4c"
+    },
+    {
+      "source_file": "dbz-PlPrNr.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzPrBuNr.dat",
+      "filename": "DzPrBuNr.dat",
+      "sha256": "cce0c25b6df132b7f4e204ee36df8ea8cccb1c9edbedc67969f0f9b3fcbce53a"
+    },
+    {
+      "source_file": "dbz-PlPrRe.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzPrBuRe.dat",
+      "filename": "DzPrBuRe.dat",
+      "sha256": "3956ecd863fe771a0b3d334acc9c6393e8548704fc2b4c36536af53c81ef4a49"
+    },
+    {
+      "source_file": "dbz-PlPrBu.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzPrBuBu.dat",
+      "filename": "DzPrBuBu.dat",
+      "sha256": "f099389f77099a8f51fefa46b3706dc06f0afe39681d3c06a7da6c13229321e5"
+    },
+    {
+      "source_file": "dbz-PlPrGr.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzPrBuGr.dat",
+      "filename": "DzPrBuGr.dat",
+      "sha256": "e240d614b79bc688fbe5e7553534a93c4747bae9d79920415dbdd614d9a308e3"
+    },
+    {
+      "source_file": "dbz-PlPrYe.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzPrBuYe.dat",
+      "filename": "DzPrBuYe.dat",
+      "sha256": "f5152a10c254d80685924347bbdab5ca50641219fb0720efefb6d92e8c242069"
+    },
+    {
+      "source_file": "PlNsNr-KID-GOKU-NESS.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzNsKgNr.dat",
+      "filename": "DzNsKgNr.dat",
+      "sha256": "a520661629320c0d82a914d8e462f8c22ca3ba8bb776d05e243ad0301d6c7890"
+    },
+    {
+      "source_file": "PlNsYe-KID-GOKU-NESS.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzNsKgYe.dat",
+      "filename": "DzNsKgYe.dat",
+      "sha256": "45934c59ffdfce993cae222f278bf5cfd794eb7c1e3db8ffe9d4a447ac1f08d7"
+    },
+    {
+      "source_file": "PlNsBu-KID-GOKU-NESS.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzNsKgBu.dat",
+      "filename": "DzNsKgBu.dat",
+      "sha256": "7842905f391db2f40516b410b34c217c6c07c8238542643444001be471ad68ff"
+    },
+    {
+      "source_file": "PlNsGr-KID-GOKU-NESS.dat",
+      "source_path": "stage-editor/character-skins/dbz/DzNsKgGr.dat",
+      "filename": "DzNsKgGr.dat",
+      "sha256": "6a4e999a7951d38f42df55f2a6789b1901a7c18e03d5918a9fc49bfeef64b0ce"
+    }
+  ]
+}

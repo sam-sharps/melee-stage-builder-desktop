@@ -1,0 +1,63 @@
+{
+  "name": "Dream Land Motion Lab",
+  "baseStage": "dream_land",
+  "blocks": [
+    {
+      "type": "dream_land_base",
+      "x": 0,
+      "y": -20,
+      "width": 154.54,
+      "height": 40,
+      "dropThrough": false,
+      "ledgeGrab": true,
+      "material": "grass",
+      "texture": "dreamland_platform",
+      "color": "#6a7a5a"
+    },
+    {
+      "type": "dream_land_left_platform",
+      "x": -46.56,
+      "y": 29.14,
+      "width": 29.67,
+      "height": 2,
+      "dropThrough": true,
+      "ledgeGrab": false,
+      "material": "wood",
+      "texture": "dreamland_platform",
+      "color": "#8a9a7a"
+    },
+    {
+      "type": "dream_land_right_platform",
+      "x": 28,
+      "y": 33,
+      "width": 31.37,
+      "height": 2,
+      "dropThrough": true,
+      "ledgeGrab": false,
+      "material": "wood",
+      "texture": "dreamland_platform",
+      "color": "#8a9a7a",
+      "motion": {
+        "type": "linear",
+        "dx": 42,
+        "dy": 0,
+        "period": 240,
+        "phase": 30
+      }
+    }
+  ],
+  "spawnPoints": [
+    { "x": 52, "y": 48, "player": 1 },
+    { "x": -28, "y": 12, "player": 2 },
+    { "x": 0, "y": 12, "player": 3 },
+    { "x": 28, "y": 12, "player": 4 }
+  ],
+  "respawnPoints": [
+    { "x": -56, "y": 72 },
+    { "x": 56, "y": 72 },
+    { "x": -20, "y": 90 },
+    { "x": 30, "y": 94 }
+  ],
+  "blastZone": { "left": -255, "right": 255, "top": 250, "bottom": -123 },
+  "cameraBounds": { "left": -170, "right": 175, "top": 190, "bottom": -82 }
+}

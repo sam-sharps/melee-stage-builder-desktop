@@ -1,0 +1,193 @@
+<rml>
+<head><title>Melee Stage Builder</title><link type="text/rcss" href="launcher.rcss" /></head>
+<!-- The body's classes are set by src/pc/launcher.cpp: the platform
+     (mobile) hides what that platform has no use
+     for, and theme-* colours the frame after the focused main-menu plate. -->
+<body class="theme-play">
+  <div id="frame">
+    <div id="titlebar">
+      <span id="title">Melee Stage Builder</span><span id="title-sub">/ Settings</span>
+      <span class="stripes"><span></span><span></span><span></span><span></span><span></span></span>
+      <span id="edition">NTSC-U 1.02</span>
+    </div>
+    <div id="home">
+      <div id="plates">
+        <div id="setup-intro"><h2 id="setup-heading">Set up your stage pack</h2><p>Open a complete asset pack or download the assets. You’ll also need your US 1.02 Melee ISO.</p></div>
+        <button id="setup-first" class="plate" data-desc="Finds your Slippi ISO or asks you to choose one. Setup uses about 8 GB."><span>Get assets</span></button>
+        <button id="library" class="plate" data-desc="Edit your stage inside the game. Press F2 to save and play, or return to editing."><span>Stage builder</span></button>
+        <button id="play" class="plate" data-desc="Play on this computer with the active stage pack."><span>Play locally</span></button>
+        <button id="connect" class="plate" data-desc="Host a private game or join a friend with the same pack."><span class="online-ready-label">Play online</span><span class="online-setup-label">Online setup</span></button>
+        <div class="home-secondary"><button id="open-pack" class="mini" data-desc="Use a complete .msbpack file with your Melee ISO. Works offline.">Open asset pack</button><button id="show-pack" class="mini primary" data-desc="Select your complete asset file in its folder so you can copy it.">Show asset pack</button><button id="pick-stage" class="mini" data-desc="Choose a stage or create an editable copy in the in-game catalog.">Choose stage</button><button id="pack-library" class="mini" data-desc="Manage your stage packs or export a console ISO.">Stage packs &amp; console ISO</button><button id="settings" class="mini" data-desc="Display, sound and controls.">Settings</button><button id="quit" class="mini" data-desc="Close Native Melee.">Quit</button></div>
+        <div id="ready-panel"><span id="status">Checking game files…</span><div id="home-transfer"><div id="home-transfer-item"></div><div id="home-track"><div id="home-fill"></div></div><div id="home-measure"></div></div><button id="asset-details" class="mini" data-desc="View setup progress or review which assets need attention.">Setup details</button><p id="shader-status"></p><button id="repair-files" class="mini">Check game files</button></div>
+      </div>
+      <div id="asset-panel">
+        <h2 id="asset-phase"></h2>
+        <div id="asset-item"></div>
+        <div id="asset-track"><div id="asset-fill"></div></div>
+        <div id="asset-measure"></div>
+        <div id="asset-issues"><p id="asset-issue"></p></div>
+        <div id="asset-actions"><button id="asset-retry" class="mini primary" data-desc="Try again using the files already verified.">Retry setup</button><button id="asset-next" class="mini" data-desc="Show the next setup issue.">Next issue</button><button id="asset-back" class="mini" data-desc="Return to the main menu.">Back to Home</button></div>
+      </div>
+      <div id="side">
+        <div id="controller-panel">
+          <div class="controller-heading"><span class="side-label">CONTROLLER</span><span id="controller-connected">Not connected</span><button id="controller-done" data-desc="Return to Home. Press Esc to close the input test." class="mini primary">Done · Esc</button></div>
+          <div id="controller-ports"><button id="controller-port-0" data-desc="Show inputs from player 1." class="mini selected">P1</button><button id="controller-port-1" data-desc="Show inputs from player 2." class="mini">P2</button><button id="controller-port-2" data-desc="Show inputs from player 3." class="mini">P3</button><button id="controller-port-3" data-desc="Show inputs from player 4." class="mini">P4</button></div>
+          <h2 id="controller-name">Connect a controller</h2>
+          <p id="controller-help">Plug in a gamepad or GameCube adapter. Keyboard play is also available.</p>
+          <div class="controller-sticks">
+            <div class="stick-reading">
+              <div class="stick-well"><span class="stick-axis-x"></span><span class="stick-axis-y"></span><span id="controller-main-dot" class="stick-dot"></span></div>
+              <span class="axis-label">Main stick <span id="controller-main-value">0, 0</span></span>
+            </div>
+            <div class="stick-reading">
+              <div class="stick-well c-stick"><span class="stick-axis-x"></span><span class="stick-axis-y"></span><span id="controller-c-dot" class="stick-dot"></span></div>
+              <span class="axis-label">C-stick <span id="controller-c-value">0, 0</span></span>
+            </div>
+          </div>
+          <div id="controller-buttons"><span id="controller-a">A</span><span id="controller-b">B</span><span id="controller-x">X</span><span id="controller-y">Y</span><span id="controller-z">Z</span><span id="controller-start">Start</span><span id="controller-l">L</span><span id="controller-r">R</span></div>
+          <div class="controller-detail"><div class="controller-triggers"><span>L <span id="controller-l-value">0</span></span><div class="trigger-track"><div id="controller-l-fill"></div></div><span>R <span id="controller-r-value">0</span></span><div class="trigger-track"><div id="controller-r-fill"></div></div></div><p id="controller-dpad">D-pad: —</p></div>
+          <button id="controller-test" class="mini primary" data-desc="Test every input without activating menu buttons. Press Escape or click Done to close.">Test inputs</button>
+          <div id="controller-test-footer"><p>Press buttons and move both sticks.<br/>Controller navigation is paused while testing.</p></div>
+        </div>
+      </div>
+    </div>
+    <div id="preferences">
+      <div id="categories">
+        <button id="tab-graphics" class="plate small" data-desc="How the game looks."><span>Display</span></button>
+        <button id="tab-audio" class="plate small" data-desc="Volume and reverb."><span>Sound</span></button>
+        <button id="tab-cheats" class="plate small advanced-category" data-desc="Unlocks, stage hazards and controller fixes."><span>Gameplay</span></button>
+        <button id="tab-controls" class="plate small" data-desc="The keyboard layout and controller setup."><span>Controls</span></button>
+        <button id="tab-online" class="plate small online-category" data-desc="Host or join a private direct-IP game."><span>Connect</span></button>
+        <button id="tab-debug" class="plate small advanced-category" data-desc="Fixed input delay, live latency simulation and rollback statistics."><span>Debug</span></button>
+        <button id="tab-launcher" class="plate small" data-desc="The size of these menus."><span>Advanced</span></button>
+        <button id="back" class="plate small back" data-desc="Back to the main menu."><span>Back</span></button>
+      </div>
+      <div id="settings-content">
+        <div id="page-graphics" class="page">
+          <h3 class="settings-heading">Display</h3>
+          <div class="row no-mobile" data-desc="Windowed or fullscreen."><span class="name">Display mode</span><button id="display" class="value">Display</button></div>
+          <div class="row" data-desc="Synchronise presentation with your display."><span class="name">Vertical sync</span><button id="sync" class="value">VSync</button></div>
+          <div class="row" data-desc="How sharp the game renders. Auto follows the window size."><span class="name">Internal resolution</span>
+            <div class="slider-control"><input type="range" class="range" id="resolution" min="0" max="10" step="1" value="0" /><span id="resolution-val" class="slider-value">Auto</span></div></div>
+          <button id="display-more" class="mini" data-desc="Additional rendering and HUD options. These are optional for everyday play.">More display options</button>
+          <div id="display-extra">
+          <div class="row" data-desc="Applies to fights. Menus and cutscenes keep the original aspect."><span class="name">Aspect ratio</span><button id="aspect" class="value">Original (73:60)</button></div>
+          <div class="row" data-desc="Classic keeps 4:3 safe margins; Wide anchors damage and stocks to the 16:9 edges."><span class="name">HUD layout</span><button id="hud-mode" class="value">Classic (4:3)</button></div>
+          <div class="row" data-desc="Smooth polygon edges with multisampling. Applies after a restart."><span class="name">Anti-aliasing <span class="badge">RESTART</span></span><button id="aa" class="value">Anti-aliasing</button></div>
+          <div class="row" data-desc="Sharper textures seen at an angle, where the texture allows it. Applies after a restart."><span class="name">Anisotropic filtering <span class="badge">RESTART</span></span><button id="filter" class="value">Filtering</button></div>
+          <div class="row" data-desc="A filter over the finished frame. Off presents it as rendered."><span class="name">Post-processing</span><button id="filter-mode" class="value">Off</button></div>
+          <div class="row" data-desc="Show the frame rate at the top left of the screen."><span class="name">FPS counter</span><button id="fps" class="value">FPS counter</button></div>
+          <div class="row" data-desc="Load replacement textures from the textures folder."><span class="name">Custom HD textures</span><button id="custom-textures" class="value">Enabled</button></div>
+          <div class="row" data-desc="Auto, or a specific graphics API this platform provides. Applies after a restart."><span class="name">Graphics backend <span class="badge">RESTART</span></span><button id="backend" class="value">Auto</button></div>
+          <div class="row" data-desc="For slow devices: 1x internal resolution, no anti-aliasing, 1x filtering and reverb off."><span class="name">Performance preset</span><button id="performance" class="value action">Apply</button></div>
+          </div>
+        </div>
+        <div id="page-audio" class="page">
+          <h3 class="settings-heading">Sound</h3>
+          <div class="row" data-desc="Everything the game plays. Left and right adjust it."><span class="name">Master volume</span>
+            <div class="slider-control"><input type="range" class="range" id="volume" min="0" max="100" step="5" value="100" /><span id="volume-val" class="slider-value">100%</span></div></div>
+          <div class="row" data-desc="Background music."><span class="name">Music volume</span>
+            <div class="slider-control"><input type="range" class="range" id="music-volume" min="0" max="100" step="5" value="100" /><span id="music-volume-val" class="slider-value">100%</span></div></div>
+          <div class="row" data-desc="Sound effects, voices and combat audio."><span class="name">SFX volume</span>
+            <div class="slider-control"><input type="range" class="range" id="sfx-volume" min="0" max="100" step="5" value="100" /><span id="sfx-volume-val" class="slider-value">100%</span></div></div>
+          <div class="row" data-desc="Silence the game without changing the volumes."><span class="name">Mute</span><button id="mute" class="value">Mute</button></div>
+          <div class="row" data-desc="Stage reverb and echo. Off saves audio CPU on slow devices."><span class="name">Reverb</span><button id="reverb" class="value">On</button></div>
+        </div>
+        <div id="page-cheats" class="page">
+          <h3 class="settings-heading">Gameplay</h3>
+          <div class="row" data-desc="Unlock all 26 characters, the 11 secret stages and All-Star mode."><span class="name">Unlock everything</span><button id="unlock-all" class="value">Off</button></div>
+          <div class="row" data-desc="Keep Pokémon Stadium in its neutral form, with no transformations."><span class="name">Hazardless stages</span><button id="frozen-stadium" class="value">Off</button></div>
+          <div class="row" data-desc="Free the pause camera's rotation and zoom."><span class="name">Free camera</span><button id="free-camera" class="value">Normal</button></div>
+          <div class="row" data-desc="UCF 0.8x dashback and shield-drop consistency on any controller. MELEE_UCF overrides."><span class="name">Universal Controller Fix</span><button id="ucf" class="value">Off</button></div>
+        </div>
+        <div id="page-controls" class="page">
+          <h3 class="settings-heading">Controls</h3>
+          <div class="info no-mobile">
+            <h3>Keyboard</h3>
+            <div class="binding-list">
+              <p><span>Move</span><strong>WASD / arrows</strong></p><p><span>Attack</span><strong>X</strong></p>
+              <p><span>Special</span><strong>Z</strong></p><p><span>Jump</span><strong>C / V</strong></p>
+              <p><span>Shield</span><strong>Q / E</strong></p><p><span>Grab</span><strong>Tab</strong></p>
+              <p><span>Start</span><strong>Enter</strong></p><p><span>C-stick</span><strong>IJKL</strong></p>
+            </div>
+          </div>
+          <div class="info">
+            <h3>Controller</h3>
+            <p id="gc-adapter-status" class="connection-status">GameCube adapter status</p>
+            <p>During play, press Back on your controller or F1 on your keyboard to open Controls and remap buttons.</p>
+          </div>
+        </div>
+        <div id="page-online" class="page">
+          <div class="online-header"><h2>Play with a friend</h2><button id="online-back" class="mini" data-desc="Return to the main menu.">Back</button></div>
+
+          <div class="online-tabs"><button id="online-host" data-desc="Invite a friend to play on this computer." class="mini selected">Host</button><button id="online-join" data-desc="Connect to a game your friend is hosting." class="mini">Join</button></div>
+          <div id="online-host-pane">
+            <h3>Host a game</h3><p class="network-help">Start hosting, then copy your address and send it to your friend.</p>
+            <div id="host-mapping" class="host-mapping"><p id="host-mapping-state" class="host-mapping-state"></p><p id="host-mapping-message" class="host-mapping-message"></p><div class="host-address-row"><span id="host-public-address"></span><button id="host-copy-address" data-desc="Copy the address to send to your friend." class="mini">Copy address</button></div><p id="host-mapping-help" class="host-mapping-message"></p></div>
+            <button id="direct-host-game" class="plate small" data-desc="Host as Player 1. Your router's automatic port opening is attempted when the game starts."><span>Start hosting</span></button>
+          </div>
+          <div id="online-join-pane">
+            <h3>Join a friend</h3><p class="network-help">Paste the address your friend shared.</p>
+            <div class="row"><span class="name">Friend’s address</span><input type="text" id="direct-host" data-desc="Enter the address your friend shared." maxlength="259" value="" /></div>
+            <p class="network-help">For example: 203.0.113.10:41000</p>
+            <button id="direct-join-game" class="plate small" data-desc="Join as Player 2 using your friend's address."><span>Join game</span></button>
+          </div>
+          <button id="online-port-toggle" class="mini" data-desc="Change this computer's UDP port or the default port used for an address without a port.">Port options</button>
+          <div id="online-ports"><div class="row"><span class="name">This computer’s port</span><input type="text" id="direct-local-port" data-desc="Choose the UDP port on this computer." maxlength="5" value="41000" /></div><div class="row"><span class="name">Default friend’s port</span><input type="text" id="direct-remote-port" data-desc="Choose the port to use when an address omits it." maxlength="5" value="41000" /></div><p class="network-help">Host tries to open this UDP port automatically. Manual port forwarding may be needed if your router does not support it.</p></div>
+          <p id="online-setup-hint" class="network-help">Hosting and joining unlock when your stage pack is ready.</p><p id="net-status" class="connection-status">Offline</p>
+          <p id="net-peer" class="network-help">No peer connected</p>
+          <p id="custom-stage" class="network-help">Stages: Original Melee.</p>
+        </div>
+        <div id="page-debug" class="page">
+          <h3>Connection diagnostics</h3>
+          <p id="health-state" class="network-help">Start a match to record its health.</p>
+          <div class="health-columns">
+            <div class="health-player"><h3>You</h3><p id="health-local-pauses">Pauses —</p><p id="health-local-rollbacks">Rollbacks —</p><p id="health-local-images">Late frames —</p><p id="health-local-work">Game work —</p><p id="health-local-input">Input history —</p><p id="health-local-probe">Internet latency —</p><p id="health-local-probe-loss">Probe results —</p></div>
+            <div class="health-player"><h3>Friend</h3><p id="health-peer-pauses">Awaiting player</p><p id="health-peer-rollbacks">—</p><p id="health-peer-images">—</p><p id="health-peer-work">—</p><p id="health-peer-input">—</p><p id="health-peer-probe">—</p><p id="health-peer-probe-loss">—</p></div>
+          </div>
+          <p id="health-peer-age" class="network-help">Other-player statistics appear after connecting.</p>
+          <div class="row" data-desc="Show separate computer, peer connection and Internet check ratings. Historical spikes remain visible for the selected time window."><span class="name">Connection quality overlay</span><button id="connection-quality-hud" class="value">Off</button></div>
+          <div class="row" data-desc="Choose a match or recent time window. Browse individual completed matches in the connection quality overlay."><span class="name">Quality history window</span><button id="quality-window" class="value">Current match</button></div>
+          <p id="quality-sample-coverage" class="network-help">Waiting for observations.</p>
+          <p id="quality-history-summary" class="network-help">No observations in this window yet.</p>
+          <p id="quality-pause-association" class="network-help">Pause associations appear when timing evidence is available.</p>
+          <div class="row" data-desc="Keep each player's pause, rollback and late-image counts visible while playing."><span class="name">Compact match counters</span><button id="match-health-hud" class="value">Off</button></div>
+          <div class="row" data-desc="Send a small public DNS query to Google 8.8.8.8 once a second while Native Melee is running. No gameplay or controller data is sent. "><span class="name">Internet check<span class="detail">Once per second</span></span><button id="google-probe" class="value">On</button></div>
+          <p class="network-help">Pauses stop the game timeline. Late frames are presentation gaps above 17.7 ms; skipped 60 Hz slots are estimates. CPU overruns measure game-thread CPU work above 16.7 ms. Slow work may also include OS or resource waits.</p>
+          <p class="network-help">Match summaries are saved with recordings. Open a section in the connection quality overlay for metric details.</p>
+
+          <div class="row" data-desc="Keep recent frame, shader and network timings for diagnosing stutters. Saved locally; nothing is uploaded."><span class="name">Flight recorder<span class="detail">Recent performance history · saved locally</span></span><button id="flight-recorder" class="value">On</button></div>
+          <div class="network-actions"><button id="mark-hitch" class="mini" data-desc="Mark this moment so it is easy to find in the recent performance history.">Mark hitch</button><button id="open-recordings" class="mini" data-desc="Open saved match reports and recent performance recordings.">Open diagnostics folder</button></div>
+          <p id="recorder-status" class="network-help">Preparing recorder…</p>
+
+          <p class="network-help">Rollback stays enabled. Menus wait for both players; fights use the host's fixed delay.</p>
+          <div class="row" data-desc="Host chooses the fight delay for the next connection. Joining uses the host's value; this does not change an active session."><span class="name">Next connection delay<span class="detail">Host setting · applies next connection</span></span><button id="net-delay" class="value">2 frames</button></div>
+          <div class="row" data-desc="Additional outgoing one-way delay on this computer. Changes apply live. Both computers' added delays sum to extra round-trip delay."><span class="name">Added one-way latency<span class="detail">Outgoing packets · changes live</span></span><div class="slider-control"><input type="range" class="range" id="net-latency" min="0" max="250" step="5" value="0" /><span id="net-latency-val" class="slider-value">0 ms</span></div></div>
+          <div class="row" data-desc="Random variation added to outgoing packet timing. Changes apply live."><span class="name">Jitter<span class="detail">Outgoing packets · changes live</span></span><div class="slider-control"><input type="range" class="range" id="net-jitter" min="0" max="100" step="5" value="0" /><span id="net-jitter-val" class="slider-value">0 ms</span></div></div>
+          <div class="network-actions"><button id="latency-off" class="mini" data-desc="Remove added delay and jitter on this computer.">Off</button><button id="latency-50" class="mini" data-desc="Add 50 ms one-way on this computer, with no jitter.">50 ms</button><button id="latency-100" class="mini" data-desc="Add 100 ms one-way on this computer, with no jitter.">100 ms</button></div>
+          <p class="network-help">Extra round-trip delay is the sum on both computers: 50 ms each adds 100 ms RTT.</p>
+          <p id="debug-status" class="connection-status">Offline</p>
+          <div class="row"><span class="name">Measured ping</span><span id="net-ping" class="readout">—</span></div>
+          <div class="row"><span class="name">Current input delay</span><span id="net-current-delay" class="readout">—</span></div>
+          <div class="row"><span class="name">Negotiated fight delay</span><span id="net-fight-delay" class="readout">—</span></div>
+          <div class="row"><span class="name">Rollbacks</span><span id="net-rollbacks" class="readout">0</span></div>
+          <div class="row"><span class="name">Maximum rollback depth</span><span id="net-depth" class="readout">0 frames</span></div>
+        </div>
+        <div id="page-launcher" class="page">
+          <h3>Advanced</h3><p class="network-help">These tools are optional for everyday play.</p>
+          <div id="asset-inputs" class="network-actions"><button id="prepare-game" class="mini">Get assets with ISO…</button><button id="import-assets" class="mini">Import asset folder</button></div>
+          <div class="network-actions"><button id="advanced-gameplay" class="mini">Gameplay options</button><button id="advanced-diagnostics" class="mini">Connection diagnostics</button></div>
+          <div id="disc-panel"><div class="side-label">GAME FILES</div><h3 id="disc-name">No game file selected</h3><p id="disc-info"></p><p id="disc-path" class="path"></p><p id="disc-note" class="note"></p><p id="custom-stage-home" class="note"></p><div class="network-actions"><button id="choose" class="mini">Use a different Melee ISO…</button><button id="verify" class="mini"><span id="verify-label">Verify game files</span></button></div></div>
+          <div class="row" data-desc="The size of these menus."><span class="name">Interface size</span>
+            <div class="slider-control"><input type="range" class="range" id="scale" min="75" max="150" step="25" value="100" /><span id="scale-val" class="slider-value">100%</span></div></div>
+          <p class="network-help"><span id="app-version"></span> &#183; Updates are installed manually so both friends keep the same compatible build.</p>
+          <div class="row android-only" data-desc="Save recent startup and crash logs to attach to a bug report. No PC is needed."><span class="name">Diagnostics</span><button id="export-logs" class="value action">Export logs</button></div>
+        </div>
+        <p id="settings-status" style="display: none;"></p>
+      </div>
+    </div>
+    <div id="descbar"><p id="desc">Choose how you want to play.</p></div>
+  </div>
+  <div id="hints" class="no-mobile">Arrows / D-Pad Move<span>Enter / A Select</span><span>Esc / B Back</span></div>
+</body>
+</rml>

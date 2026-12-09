@@ -1,0 +1,94 @@
+{
+  "description": "Navigate through Custom Settings to Special Melee, require the complete ten-row submenu to become interactive, and capture it. Run against a Web UI ISO built without VS-CSS autoboot.",
+  "timeout_seconds": 70,
+  "actions": [
+    {
+      "id": "navigate_to_special_melee",
+      "type": "script",
+      "pad": 1,
+      "at": { "frame": 0 },
+      "entries": [
+        { "frame": 300, "buttons": ["START"] },
+        { "frame": 304, "buttons": [] },
+        { "frame": 350, "sx": 0.5, "sy": 0.0 },
+        { "frame": 360, "sx": 0.5, "sy": 0.5 },
+        { "frame": 400, "buttons": ["A"] },
+        { "frame": 404, "buttons": [] },
+        { "frame": 650, "sx": 0.5, "sy": 0.0 },
+        { "frame": 660, "sx": 0.5, "sy": 0.5 },
+        { "frame": 700, "buttons": ["A"] },
+        { "frame": 704, "buttons": [] },
+        { "frame": 900, "sx": 0.5, "sy": 0.0 },
+        { "frame": 910, "sx": 0.5, "sy": 0.5 },
+        { "frame": 950, "buttons": ["A"] },
+        { "frame": 954, "buttons": [] },
+        { "frame": 1100, "buttons": ["B"] },
+        { "frame": 1104, "buttons": [] },
+        { "frame": 1190, "sy": 0.0 },
+        { "frame": 1204, "sy": 0.5 },
+        { "frame": 1280, "buttons": ["A"] },
+        { "frame": 1284, "buttons": [] },
+        { "frame": 1600, "sy": 0.0 },
+        { "frame": 1614, "sy": 0.5 },
+        { "frame": 1800, "buttons": ["B"] },
+        { "frame": 1804, "buttons": [] }
+      ]
+    },
+    {
+      "id": "special_melee_selected",
+      "type": "screenshot",
+      "at": {
+        "kind": "main_menu.state",
+        "where": {
+          "menu_kind_key": "vs",
+          "hovered_selection_key": "special_melee",
+          "ready": true
+        },
+        "after_frames": 30
+      },
+      "path": "./.runtime/artifacts/special-melee-menu-proof/special-melee-selected.png"
+    },
+    {
+      "id": "special_melee_stamina_selected",
+      "type": "screenshot",
+      "at": {
+        "kind": "main_menu.state",
+        "where": {
+          "menu_kind_key": "special_melee",
+          "hovered_selection": 1
+        },
+        "after_frames": 30
+      },
+      "path": "./.runtime/artifacts/special-melee-menu-proof/special-melee-stamina-selected.png"
+    },
+    {
+      "id": "special_melee_returned_to_vs",
+      "type": "screenshot",
+      "at": {
+        "kind": "main_menu.state",
+        "where": {
+          "menu_kind_key": "vs",
+          "prev_menu_key": "special_melee",
+          "hovered_selection_key": "special_melee",
+          "ready": true
+        },
+        "after_frames": 120
+      },
+      "path": "./.runtime/artifacts/special-melee-menu-proof/special-melee-returned-to-vs.png"
+    },
+    {
+      "id": "stop",
+      "type": "stop",
+      "at": {
+        "kind": "main_menu.state",
+        "where": {
+          "menu_kind_key": "vs",
+          "prev_menu_key": "special_melee",
+          "hovered_selection_key": "special_melee",
+          "ready": true
+        },
+        "after_frames": 240
+      }
+    }
+  ]
+}

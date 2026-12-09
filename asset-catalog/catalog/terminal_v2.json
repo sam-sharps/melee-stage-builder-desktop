@@ -1,0 +1,71 @@
+{
+  "schema": "melee.asset-source/v1",
+  "id": "terminal_v2",
+  "title": "Super Smash Bros. Terminal",
+  "version": "V2",
+  "dependencies": [
+    "melee_ntsc_1_02"
+  ],
+  "features": [
+    "Vaporwave and Gerudo Valley originals; Battlefield skin; four custom tracks; MxDt"
+  ],
+  "source_urls": [
+    "https://gamebanana.com/mods/647863",
+    "https://gamebanana.com/dl/1653162"
+  ],
+  "credits": [
+    "Super Smash Bros. Terminal contributors; detailed authorship remains in upstream release"
+  ],
+  "permission_record": {
+    "status": "not_established",
+    "statement": "No redistribution permission is inferred from availability, attribution, successful download, or inclusion in this private catalog."
+  },
+  "inputs": [
+    {
+      "id": "disc",
+      "filename": "Super Smash Bros. Terminal V2.iso",
+      "vault_path": "sources/terminal_v2/Super Smash Bros. Terminal V2.iso",
+      "size": 1849419904,
+      "hashes": {
+        "sha256": "ca80c43171da00cba8fcfb8fd622d7e6214483dfc264eb8e63e3c2a6fdb0010d",
+        "sha1": "f7aa32aa4c7fe1371acec85fcb0ac5c3a3108a58",
+        "md5": "d078b3d5d088045e9a0be97fa2ca9c58"
+      },
+      "required": true,
+      "kind": "original_input",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://gamebanana.com/mods/647863",
+          "https://gamebanana.com/dl/1653162"
+        ]
+      },
+      "status": "bytes_verified_2026_10_31"
+    }
+  ],
+  "recipe": "recipes/terminal_v2.json",
+  "known_gaps": [],
+  "known_derived_identities": {
+    "project_revision": "v2",
+    "disc_sha1": "f7aa32aa4c7fe1371acec85fcb0ac5c3a3108a58",
+    "disc_sha256": "ca80c43171da00cba8fcfb8fd622d7e6214483dfc264eb8e63e3c2a6fdb0010d"
+  },
+  "stage_entries": [
+    {
+      "id": "terminal_vaporwave",
+      "name": "Vaporwave",
+      "playable": true
+    },
+    {
+      "id": "terminal_gerudo_valley",
+      "name": "Gerudo Valley",
+      "playable": true
+    },
+    {
+      "id": "terminal_battlefield",
+      "name": "Terminal Battlefield",
+      "playable": true
+    }
+  ],
+  "evidence_date": "2026-10-31"
+}

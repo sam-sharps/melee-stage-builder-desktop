@@ -1,0 +1,130 @@
+{
+  "timeout_seconds": 90,
+  "description": "Cold-boot Sam Test's Inverse Battlefield from the current package manifest and require a live match plus three visible, distinct gameplay frames so an invisible runtime descriptor fails deterministically.",
+  "manifest_stage_targets": {
+    "inverse_battlefield": {
+      "manifest": "./.runtime/artifacts/meta_stage_decomp_main_dol.iso.manifest.json",
+      "selector": {"stage_slug": "sam_test/08_inverse_battlefield_2"}
+    }
+  },
+  "assertions": [
+    {
+      "id": "inverse_battlefield_match_survives",
+      "type": "match_survival",
+      "scene_key": "vs_match",
+      "manifest_stage": "inverse_battlefield",
+      "require_stage_identity_latched": true,
+      "min_match_rows": 1400,
+      "min_player_rows": 30,
+      "required_player_ports": [1, 2],
+      "max_abs_position": 2000
+    },
+    {
+      "id": "inverse_battlefield_surfaces_remain_visible",
+      "type": "stage_visual_sequence",
+      "screenshots": [
+        "./.runtime/artifacts/inverse-battlefield-canary/early.png",
+        "./.runtime/artifacts/inverse-battlefield-canary/middle.png",
+        "./.runtime/artifacts/inverse-battlefield-canary/late.png"
+      ],
+      "min_distinct_images": 3,
+      "min_pair_delta": 0.25,
+      "require_all_distinct": true,
+      "require_foreground_each": true
+    }
+  ],
+  "actions": [
+    {
+      "id": "select_vs_css_p1_fox",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 107, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "select_vs_css_p2_falco",
+      "type": "script",
+      "pad": 2,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 102, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "inverse_battlefield_force_vs_stage_select",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "vs_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 16
+      },
+      "entries": [
+        {"frame": 0, "buttons": ["START"]},
+        {"frame": 8, "buttons": []}
+      ]
+    },
+    {
+      "id": "inverse_battlefield_force_stage_slot",
+      "type": "guest_write",
+      "at": {"kind": "stage_select.state", "where": {"menu_key": "vs_sss", "ready": true, "lockout": 0}, "after_frames": 60},
+      "manifest_stage_select": "inverse_battlefield"
+    },
+    {
+      "id": "inverse_battlefield_early_screenshot",
+      "type": "screenshot",
+      "at": {"kind": "match.state", "where": {"scene_key": "vs_match", "stage_identity_latched": true}, "after_frames": 800},
+      "path": "./.runtime/artifacts/inverse-battlefield-canary/early.png"
+    },
+    {
+      "id": "inverse_battlefield_middle_screenshot",
+      "type": "screenshot",
+      "at": {"kind": "match.state", "where": {"scene_key": "vs_match", "stage_identity_latched": true}, "after_frames": 1100},
+      "path": "./.runtime/artifacts/inverse-battlefield-canary/middle.png"
+    },
+    {
+      "id": "inverse_battlefield_late_screenshot",
+      "type": "screenshot",
+      "at": {"kind": "match.state", "where": {"scene_key": "vs_match", "stage_identity_latched": true}, "after_frames": 1400},
+      "path": "./.runtime/artifacts/inverse-battlefield-canary/late.png"
+    },
+    {
+      "id": "inverse_battlefield_stop",
+      "type": "stop",
+      "at": {"kind": "screenshot.saved", "where": {"path": "./.runtime/artifacts/inverse-battlefield-canary/late.png"}, "after_frames": 60}
+    },
+    {"id": "inverse_battlefield_timeout_stop", "type": "stop", "at": {"frame": 3200}}
+  ]
+}

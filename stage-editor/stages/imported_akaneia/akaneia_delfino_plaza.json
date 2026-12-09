@@ -1,0 +1,520 @@
+{
+  "schema": "melee.stage_builder.source_stage_project/v1",
+  "name": "Delfino Plaza",
+  "baseStage": "battlefield",
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "battlefield",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native",
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "akaneia_delfino_plaza",
+      "sourceDat": "stage-editor/external-stages/akaneia/delfino_plaza/GrDo.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    }
+  },
+  "sourceManifest": {
+    "manifest": "stage-editor/components/manifests/akaneia_delfino_plaza_manifest.json",
+    "source": {
+      "project": "Akaneia Build 1.0.1",
+      "projectRevision": "dc1b405",
+      "stage": "Delfino Plaza",
+      "stageId": "akaneia_delfino_plaza",
+      "file": "/GrDo.dat",
+      "sourceDat": "stage-editor/external-stages/akaneia/delfino_plaza/GrDo.dat",
+      "size": 1947810,
+      "sha1": "e9b72ea767ca788fba2b8905b27670ae03eae57b",
+      "md5": "3106d15dfbb8ba9d6bcf324548031bdb",
+      "opaqueFallbackId": "akaneia_delfino_plaza"
+    },
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "experimental",
+      "label": "Experimental decomposition",
+      "editableVisualCoverage": 0.025,
+      "collisionGroupCoverage": 0.3714,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "117 of 120 source visual groups require the opaque fallback",
+        "64 animation or environment bind-pose groups are excluded from component authoring",
+        "22 of 35 collision groups were merged into nearby editable components",
+        "source animation is represented by bind-pose meshes only",
+        "source runtime callbacks are not imported"
+      ]
+    },
+    "warnings": [
+      "The inventory decodes source DObj meshes for constrained component authoring; runtime callbacks are not imported.",
+      "Source model descriptors contain animation data; static mesh components preserve their bind-pose visuals only.",
+      "The unchanged opaque source stage remains available and is the parity fallback for source callbacks, hazards, and items.",
+      "Runtime function roots are intentionally not imported into editable components: grFunction",
+      "53 skinned, envelope, or shape-animated mesh groups remain on the opaque fallback; editable components use the remaining static source meshes.",
+      "64 callback-controlled or out-of-envelope bind-pose mesh groups remain on the opaque fallback.",
+      "22 collision groups had no supported static visual and were explicitly merged into the nearest gameplay component; see collision_group_merges before editing those components.",
+      "This is a high-complexity decomposition; inspect component boundaries before treating it as gameplay-parity evidence."
+    ],
+    "landmarks": {
+      "schema": "melee.stage_builder.source_stage_landmarks/v1",
+      "parser": "map_head_desc0_child_chain",
+      "fields": {
+        "spawnPoints": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "dataOffsets": [
+            "0x1AE850",
+            "0x1AE890",
+            "0x1AF090",
+            "0x1AF0D0"
+          ]
+        },
+        "respawnPoints": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "dataOffsets": [
+            "0x1AF110",
+            "0x1AF150",
+            "0x1AF190",
+            "0x1AF1D0"
+          ]
+        },
+        "blastZone": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            3,
+            4
+          ],
+          "dataOffsets": [
+            "0x1AE7D0",
+            "0x1AE810"
+          ]
+        },
+        "cameraBounds": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            1,
+            2
+          ],
+          "dataOffsets": [
+            "0x1AE750",
+            "0x1AE790"
+          ]
+        }
+      },
+      "fallbacks": [],
+      "warnings": []
+    }
+  },
+  "importedStage": {
+    "assetId": "akaneia_delfino_plaza",
+    "sourceDat": "stage-editor/external-stages/akaneia/delfino_plaza/GrDo.dat",
+    "visualInventory": "stage-editor/components/assets/akaneia_delfino_plaza_visuals.json",
+    "preserveSourceVisuals": true,
+    "sourceEnvironmentRoots": [
+      "map_plit"
+    ],
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "akaneia_delfino_plaza",
+      "sourceDat": "stage-editor/external-stages/akaneia/delfino_plaza/GrDo.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    },
+    "opaqueFallbackId": "akaneia_delfino_plaza",
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "experimental",
+      "label": "Experimental decomposition",
+      "editableVisualCoverage": 0.025,
+      "collisionGroupCoverage": 0.3714,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "117 of 120 source visual groups require the opaque fallback",
+        "64 animation or environment bind-pose groups are excluded from component authoring",
+        "22 of 35 collision groups were merged into nearby editable components",
+        "source animation is represented by bind-pose meshes only",
+        "source runtime callbacks are not imported"
+      ]
+    },
+    "capabilities": {
+      "locked_visual_collision": true,
+      "static_source_meshes": true,
+      "complete_static_source_mesh_coverage": false,
+      "collision_editing": true,
+      "cross_stage_reuse": false,
+      "source_animations": false,
+      "source_runtime_callbacks": false,
+      "opaque_fallback": true
+    }
+  },
+  "components": [
+    {
+      "id": "akaneia_delfino_plaza_surface_01:source",
+      "definitionId": "akaneia_delfino_plaza_surface_01",
+      "transform": {
+        "x": 0.092,
+        "y": 1.3855,
+        "width": 64.468,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "akaneia_delfino_plaza_surface_02:source",
+      "definitionId": "akaneia_delfino_plaza_surface_02",
+      "transform": {
+        "x": 0.0665,
+        "y": 1.4515,
+        "width": 92.839,
+        "height": 5.671,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "akaneia_delfino_plaza_surface_03:source",
+      "definitionId": "akaneia_delfino_plaza_surface_03",
+      "transform": {
+        "x": 96.305,
+        "y": -23.2225,
+        "width": 327.39,
+        "height": 62.421,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": true
+      }
+    },
+    {
+      "id": "akaneia_delfino_plaza_surface_04:source",
+      "definitionId": "akaneia_delfino_plaza_surface_04",
+      "transform": {
+        "x": -4.428,
+        "y": 7.7055,
+        "width": 150.208,
+        "height": 26.055,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": true
+      }
+    },
+    {
+      "id": "akaneia_delfino_plaza_surface_05:source",
+      "definitionId": "akaneia_delfino_plaza_surface_05",
+      "transform": {
+        "x": 1.4855,
+        "y": -110.584,
+        "width": 196.915,
+        "height": 178.832,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "akaneia_delfino_plaza_surface_06:source",
+      "definitionId": "akaneia_delfino_plaza_surface_06",
+      "transform": {
+        "x": 0.0,
+        "y": -104.9945,
+        "width": 195.38,
+        "height": 190.011,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "akaneia_delfino_plaza_surface_07:source",
+      "definitionId": "akaneia_delfino_plaza_surface_07",
+      "transform": {
+        "x": -142.093,
+        "y": -94.456,
+        "width": 218.228,
+        "height": 191.088,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": true
+      }
+    },
+    {
+      "id": "akaneia_delfino_plaza_surface_08:source",
+      "definitionId": "akaneia_delfino_plaza_surface_08",
+      "transform": {
+        "x": -221.4955,
+        "y": -94.456,
+        "width": 149.999,
+        "height": 191.088,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "akaneia_delfino_plaza_surface_09:source",
+      "definitionId": "akaneia_delfino_plaza_surface_09",
+      "transform": {
+        "x": -78.832,
+        "y": -121.5325,
+        "width": 50.892,
+        "height": 201.379,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": true
+      }
+    },
+    {
+      "id": "akaneia_delfino_plaza_surface_10:source",
+      "definitionId": "akaneia_delfino_plaza_surface_10",
+      "transform": {
+        "x": 1.029,
+        "y": -121.665,
+        "width": 209.464,
+        "height": 211.408,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": true
+      }
+    },
+    {
+      "id": "akaneia_delfino_plaza_surface_11:source",
+      "definitionId": "akaneia_delfino_plaza_surface_11",
+      "transform": {
+        "x": -1.4955,
+        "y": -18.766,
+        "width": 99.999,
+        "height": 20.108,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "akaneia_delfino_plaza_surface_12:source",
+      "definitionId": "akaneia_delfino_plaza_surface_12",
+      "transform": {
+        "x": 205.877,
+        "y": -117.562,
+        "width": 345.254,
+        "height": 231.542,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "akaneia_delfino_plaza_surface_13:source",
+      "definitionId": "akaneia_delfino_plaza_surface_13",
+      "transform": {
+        "x": 3.909,
+        "y": -8.952,
+        "width": 512.182,
+        "height": 20.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "akaneia_delfino_plaza_scenery_01:source",
+      "definitionId": "akaneia_delfino_plaza_scenery_01",
+      "transform": {
+        "x": 9.5625,
+        "y": -121.4062,
+        "width": 2373.5,
+        "height": 293.1875,
+        "rotation": 0.0
+      }
+    }
+  ],
+  "blocks": [],
+  "landmarkProvenance": {
+    "schema": "melee.stage_builder.source_stage_landmarks/v1",
+    "parser": "map_head_desc0_child_chain",
+    "fields": {
+      "spawnPoints": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "dataOffsets": [
+          "0x1AE850",
+          "0x1AE890",
+          "0x1AF090",
+          "0x1AF0D0"
+        ]
+      },
+      "respawnPoints": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "dataOffsets": [
+          "0x1AF110",
+          "0x1AF150",
+          "0x1AF190",
+          "0x1AF1D0"
+        ]
+      },
+      "blastZone": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          3,
+          4
+        ],
+        "dataOffsets": [
+          "0x1AE7D0",
+          "0x1AE810"
+        ]
+      },
+      "cameraBounds": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          1,
+          2
+        ],
+        "dataOffsets": [
+          "0x1AE750",
+          "0x1AE790"
+        ]
+      }
+    },
+    "fallbacks": [],
+    "warnings": []
+  },
+  "spawnPoints": [
+    {
+      "x": -45.0,
+      "y": 0.0
+    },
+    {
+      "x": 45.0,
+      "y": 0.0
+    },
+    {
+      "x": -15.0,
+      "y": 0.0
+    },
+    {
+      "x": 15.0,
+      "y": 0.0
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": 0.0,
+      "y": 60.0
+    },
+    {
+      "x": 0.0,
+      "y": 60.0
+    },
+    {
+      "x": 0.0,
+      "y": 60.0
+    },
+    {
+      "x": 0.0,
+      "y": 60.0
+    }
+  ],
+  "blastZone": {
+    "left": -220.0,
+    "right": 220.0,
+    "top": 180.0,
+    "bottom": -115.0
+  },
+  "cameraBounds": {
+    "left": -160.0,
+    "right": 160.0,
+    "top": 130.0,
+    "bottom": -40.0
+  }
+}

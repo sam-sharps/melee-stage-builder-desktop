@@ -1,0 +1,57 @@
+{
+  "name": "Portable Component Catalog Proof",
+  "baseStage": "final_destination",
+  "components": [
+    {
+      "id": "base",
+      "definitionId": "final_destination_base"
+    },
+    {
+      "id": "hyrule-tower",
+      "definitionId": "akaneia_hyrule64_tent_roof",
+      "transform": {
+        "x": 50,
+        "y": 15,
+        "width": 19.2,
+        "height": 29.1759,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "left-wall",
+      "definitionId": "generic_left_wall",
+      "transform": {
+        "x": -15,
+        "y": 45,
+        "width": 4,
+        "height": 36,
+        "rotation": 0
+      }
+    },
+    {
+      "id": "right-wall",
+      "definitionId": "generic_right_wall",
+      "transform": {
+        "x": 20,
+        "y": 45,
+        "width": 4,
+        "height": 36,
+        "rotation": 0
+      }
+    }
+  ],
+  "spawnPoints": [
+    {"x": 50, "y": 42, "player": 1},
+    {"x": -30, "y": 10, "player": 2},
+    {"x": -10, "y": 10, "player": 3},
+    {"x": 10, "y": 10, "player": 4}
+  ],
+  "respawnPoints": [
+    {"x": -50, "y": 70},
+    {"x": 50, "y": 70},
+    {"x": -25, "y": 45},
+    {"x": 25, "y": 45}
+  ],
+  "blastZone": {"left": -246, "right": 246, "top": 188, "bottom": -140},
+  "cameraBounds": {"left": -170, "right": 170, "top": 114, "bottom": -80}
+}

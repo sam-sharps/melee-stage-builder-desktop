@@ -1,0 +1,41 @@
+{
+  "timeout_seconds": 20,
+  "description": "Load the stable Training CSS savestate and validate the baseline higher-level CSS focus semantics without any input. Run with --load-state ./.runtime/artifacts/title_to_training_css_character_select_ready_probe.sav.",
+  "actions": [
+    {
+      "id": "training_css_semantics_baseline_shot",
+      "type": "screenshot",
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "training_css",
+          "ready": true,
+          "start_actionable": false,
+          "active_hand_port": 1,
+          "hand_holding": false,
+          "tag_menu_open": false,
+          "focus_mode_key": "off_roster"
+        },
+        "after_frames": 2
+      },
+      "path": "./.runtime/artifacts/training_css_semantics_baseline_probe.png"
+    },
+    {
+      "id": "training_css_semantics_baseline_stop",
+      "type": "stop",
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "training_css",
+          "ready": true,
+          "start_actionable": false,
+          "active_hand_port": 1,
+          "hand_holding": false,
+          "tag_menu_open": false,
+          "focus_mode_key": "off_roster"
+        },
+        "after_frames": 20
+      }
+    }
+  ]
+}

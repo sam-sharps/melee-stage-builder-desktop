@@ -1,0 +1,185 @@
+{
+  "description": "Verified VS Name Entry regression probe for a US-language editor ISO with VS CSS autoboot and an initialized Melee game save. Click CSS Back, wrap UP to Name Entry, open NEW, type A, erase that unsaved character with B, cancel with B, and return to VS Mode. Does not submit or delete a saved name. Requires at least one free name slot. All input waits for vs_css readiness; first-boot Game Data prompts must be acknowledged separately. Screenshots need semantic visual review; a successful action sequence alone is not a name-entry assertion.",
+  "timeout_seconds": 65,
+  "actions": [
+    {
+      "id": "navigate_names",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 1.0,
+          "sy": 1.0
+        },
+        {
+          "frame": 90,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 130,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 138,
+          "buttons": []
+        },
+        {
+          "frame": 400,
+          "sy": 1.0
+        },
+        {
+          "frame": 410,
+          "sy": 0.5
+        },
+        {
+          "frame": 480,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 488,
+          "buttons": []
+        },
+        {
+          "frame": 900,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 908,
+          "buttons": []
+        },
+        {
+          "frame": 1320,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1328,
+          "buttons": []
+        },
+        {
+          "frame": 1600,
+          "buttons": [
+            "B"
+          ]
+        },
+        {
+          "frame": 1608,
+          "buttons": []
+        },
+        {
+          "frame": 1750,
+          "buttons": [
+            "B"
+          ]
+        },
+        {
+          "frame": 1758,
+          "buttons": []
+        },
+        {
+          "frame": 2050,
+          "buttons": [
+            "B"
+          ]
+        },
+        {
+          "frame": 2058,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "names_list",
+      "type": "screenshot",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 850
+      },
+      "path": "./.runtime/artifacts/name-entry-menu-proof/names-list.png"
+    },
+    {
+      "id": "name_keyboard",
+      "type": "screenshot",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 1320
+      },
+      "path": "./.runtime/artifacts/name-entry-menu-proof/name-keyboard.png"
+    },
+    {
+      "id": "typed_character",
+      "type": "screenshot",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 1590
+      },
+      "path": "./.runtime/artifacts/name-entry-menu-proof/typed-character.png"
+    },
+    {
+      "id": "names_after_cancel",
+      "type": "screenshot",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 2100
+      },
+      "path": "./.runtime/artifacts/name-entry-menu-proof/names-after-cancel.png"
+    },
+    {
+      "id": "vs_after_return",
+      "type": "screenshot",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 2400
+      },
+      "path": "./.runtime/artifacts/name-entry-menu-proof/vs-after-return.png"
+    },
+    {
+      "id": "stop",
+      "type": "stop",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 2520
+      }
+    }
+  ],
+  "boot": {
+    "config": [
+      "Dolphin.Core.EmulationSpeed=1.0"
+    ],
+    "visual_keepalive_interval_frames": 300
+  }
+}

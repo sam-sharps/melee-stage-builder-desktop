@@ -1,0 +1,33 @@
+{
+  "schema": "melee.stage_pack/v1",
+  "name": "Beast All Features",
+  "package_options": {
+    "external_stage_ids": [
+      "akaneia_hyrule_castle_64",
+      "akaneia_village",
+      "akaneia_peachs_castle_64",
+      "akaneia_metal_cavern",
+      "akaneia_delfino_plaza",
+      "akaneia_sector_z",
+      "akaneia_planet_zebes_64",
+      "akaneia_gamecube",
+      "akaneia_fichina",
+      "beyond_melee_smashville",
+      "beyond_melee_sprout_tower",
+      "beyond_melee_kongo_falls",
+      "beyond_melee_yoshi_island_zone",
+      "beyond_melee_wasteland",
+      "beyond_melee_baby_bowsers_castle",
+      "beyond_melee_dual_zone",
+      "beyond_melee_vapor_story",
+      "beyond_melee_kongo_jungle_64",
+      "beyond_melee_bmfd",
+      "beyond_melee_diet_ps",
+      "ace_build_arena_ferox",
+      "project_rs_cookie_land"
+    ]
+  },
+  "selected_stage_slugs": [
+    "sam_test/05_luigi_s_story"
+  ]
+}

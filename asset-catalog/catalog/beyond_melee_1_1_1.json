@@ -1,0 +1,150 @@
+{
+  "schema": "melee.asset-source/v1",
+  "id": "beyond_melee_1_1_1",
+  "title": "Beyond Melee",
+  "version": "1.1.1 / offline patcher v0.2.0",
+  "dependencies": [
+    "melee_ntsc_1_02"
+  ],
+  "features": [
+    "11 playable stages; music and MxDt runtime descriptors"
+  ],
+  "source_urls": [
+    "https://github.com/BeyondMelee/Beyond-Melee-Patcher/releases/tag/v0.2.0",
+    "https://github.com/BeyondMelee/Beyond-Melee-Patcher/releases/download/v0.2.0/beyond-melee-patcher-0-2-0-offline.exe"
+  ],
+  "credits": [
+    "Beyond Melee team"
+  ],
+  "permission_record": {
+    "status": "not_established",
+    "statement": "No redistribution permission is inferred from availability, attribution, successful download, or inclusion in this private catalog."
+  },
+  "inputs": [
+    {
+      "id": "archive",
+      "filename": "beyond-melee-patcher-0-2-0-offline.exe",
+      "vault_path": "sources/beyond_melee_1_1_1/beyond-melee-patcher-0-2-0-offline.exe",
+      "size": 303643052,
+      "hashes": {
+        "sha256": "df4b69a5555a684eaf4c3137f8c4adce27c469b241a532d47506ab0b8a6f29ac",
+        "sha1": "f24e1022852932f8efb5e04a6c1568ea646f8fad",
+        "md5": "93e6c40d1bdc03e2a6b99e517ae41f8c"
+      },
+      "required": true,
+      "kind": "original_input",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://github.com/BeyondMelee/Beyond-Melee-Patcher/releases/tag/v0.2.0",
+          "https://github.com/BeyondMelee/Beyond-Melee-Patcher/releases/download/v0.2.0/beyond-melee-patcher-0-2-0-offline.exe"
+        ]
+      },
+      "status": "bytes_verified_2026_10_31"
+    },
+    {
+      "id": "patch",
+      "filename": "Beyond Melee 1.1.1.xdelta",
+      "vault_path": "sources/beyond_melee_1_1_1/Beyond Melee 1.1.1.xdelta",
+      "size": 78819673,
+      "hashes": {
+        "sha256": "3c94ba6a2068e3f76f14310b49c260038cd47c4b5508e1fe62f3aa146b3d5951",
+        "sha1": "1d71bcdce0f17ca88beb8bef05a60cac992f87d3",
+        "md5": "3bf4522e874f27ea22afa89c7cd358b6"
+      },
+      "required": false,
+      "kind": "extracted_patch",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://github.com/BeyondMelee/Beyond-Melee-Patcher/releases/tag/v0.2.0"
+        ]
+      },
+      "status": "bytes_verified_2026_10_31",
+      "derived_from_input": "archive",
+      "extraction": {
+        "method": "bounded_byte_slice",
+        "archive_offset": 145698890,
+        "length": 78819673,
+        "length_prefix_offset": 145698886,
+        "length_prefix_encoding": "uint32_little_endian",
+        "description": "Full Beyond 1.1.1 VCDIFF stream stored as a .NET resource; upstream executable never run."
+      }
+    }
+  ],
+  "recipe": "recipes/beyond_melee_1_1_1.json",
+  "known_gaps": [],
+  "known_derived_identities": {
+    "disc_size": 1459978240,
+    "disc_sha256": "e44ed0eb0a23c0b3c56782060b5d1c93f1bdcdce5bb9b6b70afc58f1d3d122d1",
+    "disc_sha1": "fc07db30a93b9894654ad3b8d807d1e2ed6e9d3d",
+    "disc_md5": "f06ad217b8c0c1abd58ea3a5afeb71a3",
+    "decoder": "xdelta3 3.2.0"
+  },
+  "stage_entries": [
+    {
+      "id": "beyond_melee_smashville",
+      "name": "Smashville",
+      "playable": true
+    },
+    {
+      "id": "beyond_melee_sprout_tower",
+      "name": "Sprout Tower",
+      "playable": true
+    },
+    {
+      "id": "beyond_melee_kongo_falls",
+      "name": "Kongo Falls",
+      "playable": true
+    },
+    {
+      "id": "beyond_melee_yoshi_island_zone",
+      "name": "Yoshi's Island Zone",
+      "playable": true
+    },
+    {
+      "id": "beyond_melee_wasteland",
+      "name": "Wasteland",
+      "playable": true
+    },
+    {
+      "id": "beyond_melee_baby_bowsers_castle",
+      "name": "Baby Bowser's Castle",
+      "playable": true
+    },
+    {
+      "id": "beyond_melee_dual_zone",
+      "name": "Dual Zone",
+      "playable": true
+    },
+    {
+      "id": "beyond_melee_vapor_story",
+      "name": "Vapor Story",
+      "playable": true
+    },
+    {
+      "id": "beyond_melee_kongo_jungle_64",
+      "name": "Kongo Jungle 64",
+      "playable": true
+    },
+    {
+      "id": "beyond_melee_poke_float_stadium_2",
+      "name": "Poké Float Stadium 2",
+      "playable": true
+    },
+    {
+      "id": "beyond_melee_bmfd",
+      "name": "BMFD",
+      "playable": true
+    },
+    {
+      "id": "beyond_melee_diet_ps",
+      "name": "Diet PS",
+      "playable": true
+    }
+  ],
+  "evidence_date": "2026-10-31",
+  "identity_notes": [
+    "The historical main catalog labeled the offline EXE checksum as patch_sha256. The EXE container and full VCDIFF patch have separate identities here. The diet patch is not the selected donor."
+  ]
+}

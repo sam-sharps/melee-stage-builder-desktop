@@ -1,0 +1,126 @@
+{
+  "id": "yoshis_story_original",
+  "name": "Yoshi's Story Original",
+  "baseStage": "yoshis_story",
+  "blocks": [],
+  "spawns": [
+    {
+      "x": -30,
+      "y": 10
+    },
+    {
+      "x": -10,
+      "y": 10
+    },
+    {
+      "x": 10,
+      "y": 10
+    },
+    {
+      "x": 30,
+      "y": 10
+    }
+  ],
+  "respawns": [
+    {
+      "x": -53,
+      "y": 20
+    },
+    {
+      "x": 53,
+      "y": 20
+    },
+    {
+      "x": -32,
+      "y": 90
+    },
+    {
+      "x": 32,
+      "y": 90
+    }
+  ],
+  "blast_zone": {
+    "left": -175.7,
+    "right": 173.6,
+    "top": 168,
+    "bottom": -91
+  },
+  "camera_bounds": {
+    "left": -126,
+    "right": 125.3,
+    "top": 118.3,
+    "bottom": -49.7
+  },
+  "metaStageTemplate": "yoshis_story",
+  "description": "Static editable meta-stage original used for UI/runtime parity testing.",
+  "components": [
+    {
+      "id": "yoshis_story_base_0",
+      "definitionId": "yoshis_story_base",
+      "transform": {
+        "x": 0.0,
+        "y": -97.5,
+        "width": 160.0,
+        "height": 195.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "dropThrough": false,
+        "ledgeGrab": true
+      }
+    },
+    {
+      "id": "yoshis_story_left_platform_1",
+      "definitionId": "yoshis_story_left_platform",
+      "transform": {
+        "x": -62.5,
+        "y": 32.5,
+        "width": 45,
+        "height": 2,
+        "rotation": 0
+      },
+      "surface": {
+        "material": "native",
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "yoshis_story_right_platform_2",
+      "definitionId": "yoshis_story_right_platform",
+      "transform": {
+        "x": 62.5,
+        "y": 32.5,
+        "width": 45,
+        "height": 2,
+        "rotation": 0
+      },
+      "surface": {
+        "material": "native",
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "yoshis_story_top_platform_3",
+      "definitionId": "yoshis_story_top_platform",
+      "transform": {
+        "x": 0,
+        "y": 59,
+        "width": 45,
+        "height": 2,
+        "rotation": 0
+      },
+      "surface": {
+        "material": "native",
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "yoshis_story_randall",
+      "definitionId": "yoshis_story_randall"
+    }
+  ]
+}

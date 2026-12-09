@@ -1,0 +1,93 @@
+{
+  "description": "Older normal-speed fixed-frame smoke test for reaching the Classic character-select path.",
+  "timeout_seconds": 40,
+  "boot": {
+    "config": [
+      "Dolphin.Core.EmulationSpeed=1.0"
+    ]
+  },
+  "actions": [
+    {
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "frame": 0
+      },
+      "entries": [
+        {
+          "frame": 300,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 318,
+          "buttons": []
+        },
+        {
+          "frame": 420,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 438,
+          "buttons": []
+        },
+        {
+          "frame": 540,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 558,
+          "buttons": []
+        },
+        {
+          "frame": 660,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 678,
+          "buttons": []
+        },
+        {
+          "frame": 780,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 798,
+          "buttons": []
+        },
+        {
+          "frame": 900,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 918,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "type": "screenshot",
+      "at": {
+        "frame": 1080
+      },
+      "path": "./.runtime/artifacts/live_macro_classic_probe.png"
+    },
+    {
+      "type": "stop",
+      "at": {
+        "frame": 1140
+      }
+    }
+  ]
+}

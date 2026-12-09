@@ -1,0 +1,101 @@
+{
+  "id": "project_rs_cookie_land_surface_02_runtime_proof",
+  "name": "project//RS Cookie Land Platform Runtime Proof",
+  "baseStage": "battlefield",
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "battlefield",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native"
+  },
+  "components": [
+    {
+      "id": "battlefield_base_1",
+      "definitionId": "battlefield_base",
+      "transform": {
+        "x": 0,
+        "y": -25,
+        "width": 171,
+        "height": 50,
+        "rotation": 0
+      },
+      "surface": {
+        "material": "native",
+        "dropThrough": false,
+        "ledgeGrab": true,
+        "techable": true
+      }
+    },
+    {
+      "id": "project_rs_cookie_land_center_platform_proof",
+      "definitionId": "project_rs_cookie_land_surface_02_portable",
+      "transform": {
+        "x": 8,
+        "y": 42,
+        "width": 44,
+        "height": 3.3,
+        "rotation": 9
+      },
+      "surface": {
+        "material": "native",
+        "dropThrough": true,
+        "ledgeGrab": false,
+        "techable": true
+      }
+    }
+  ],
+  "blocks": [],
+  "spawnPoints": [
+    {
+      "x": -30,
+      "y": 10,
+      "player": 1
+    },
+    {
+      "x": -10,
+      "y": 10,
+      "player": 2
+    },
+    {
+      "x": 10,
+      "y": 10,
+      "player": 3
+    },
+    {
+      "x": 30,
+      "y": 10,
+      "player": 4
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": -50,
+      "y": 70
+    },
+    {
+      "x": 50,
+      "y": 70
+    },
+    {
+      "x": -25,
+      "y": 45
+    },
+    {
+      "x": 25,
+      "y": 45
+    }
+  ],
+  "blastZone": {
+    "left": -246,
+    "right": 246,
+    "top": 188,
+    "bottom": -140
+  },
+  "cameraBounds": {
+    "left": -170,
+    "right": 170,
+    "top": 114,
+    "bottom": -80
+  }
+}

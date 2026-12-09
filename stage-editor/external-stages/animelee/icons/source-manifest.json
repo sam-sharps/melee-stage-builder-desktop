@@ -1,0 +1,60 @@
+{
+  "source": "Animelee Complete Edition English MnSlMap.usd",
+  "source_sha256": "94141e1608f8e3159cb858de5df251b90beb3c67a6d0bbdd5f139a64d4052fb9",
+  "images": [
+    {
+      "stage": "Battlefield",
+      "path": "stage-editor/external-stages/animelee/icons/Battlefield.png",
+      "sha256": "fa06c89055cc5f46d0f3da589f7afc7df6abd39275b99aada37ef98d96c4dd6a",
+      "width": 64,
+      "height": 56,
+      "source_image_descriptor": 620224,
+      "source_palette_descriptor": 161184
+    },
+    {
+      "stage": "Dream Land",
+      "path": "stage-editor/external-stages/animelee/icons/Dream Land.png",
+      "sha256": "626cf2bdea18c595f8b28ac7da15993e1568d622da615a9294b8944fc36c5d60",
+      "width": 48,
+      "height": 48,
+      "source_image_descriptor": 620272,
+      "source_palette_descriptor": 168160
+    },
+    {
+      "stage": "Yoshi's Story",
+      "path": "stage-editor/external-stages/animelee/icons/Yoshi's Story.png",
+      "sha256": "1220278d8e9e2f809c2ffee4372ec3561d6614e447a196f84904e97f879b4f69",
+      "width": 64,
+      "height": 56,
+      "source_image_descriptor": 616668,
+      "source_palette_descriptor": 95136
+    },
+    {
+      "stage": "Fountain of Dreams",
+      "path": "stage-editor/external-stages/animelee/icons/Fountain of Dreams.png",
+      "sha256": "b25b327dd8595bf7b94294705c9a3b0e9d6925d07b31322e02e4c54bbe35efee",
+      "width": 64,
+      "height": 56,
+      "source_image_descriptor": 616692,
+      "source_palette_descriptor": 103392
+    },
+    {
+      "stage": "Final Destination",
+      "path": "stage-editor/external-stages/animelee/icons/Final Destination.png",
+      "sha256": "fc4e5dbcde26faafdd295b0496c5c12637fe9db041243339ba2671d0b4cc8517",
+      "width": 64,
+      "height": 56,
+      "source_image_descriptor": 620248,
+      "source_palette_descriptor": 165312
+    },
+    {
+      "stage": "Pokemon Stadium",
+      "path": "stage-editor/external-stages/animelee/icons/Pokemon Stadium.png",
+      "sha256": "a70cb418c2bf486f4eb5be7f5f4ea081a40f90b204a70af3aa08a0d934b6b120",
+      "width": 64,
+      "height": 56,
+      "source_image_descriptor": 616740,
+      "source_palette_descriptor": 119904
+    }
+  ]
+}

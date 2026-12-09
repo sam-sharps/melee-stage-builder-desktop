@@ -1,0 +1,125 @@
+/* Narrow layouts: the editor toolbar wraps below 1400px, side panels narrow below
+   1180px, the drawer overlays below 980px, and packs stack below 900px. */
+
+@media (max-width: 1400px) {
+  .editor-topbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    height: auto;
+    flex-basis: auto;
+    padding: 8px 12px;
+  }
+
+  .editor-tools {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 1180px) {
+  :root {
+    --inspector-w: 272px;
+    --rail-w: 248px;
+    --build-dock-w: 280px;
+    --packs-rail-w: 200px;
+  }
+
+  .editor-topbar .crumbs {
+    display: none;
+  }
+
+  .editor-topbar .input-title {
+    width: 170px;
+  }
+
+  .promptbar {
+    grid-template-columns: 150px 1fr auto;
+  }
+}
+
+@media (max-width: 980px) {
+  .drawer {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    width: var(--rail-w);
+    box-shadow: var(--shadow-pop);
+  }
+
+  .drawer-closed {
+    display: none;
+  }
+
+  .tool-strip > button {
+    padding: 0 8px;
+  }
+
+  .tool-strip .tool-key {
+    display: none;
+  }
+
+  .promptbar-prompts {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 900px) {
+  .workspace {
+    flex-direction: column;
+    overflow: auto;
+  }
+
+  .packs-rail,
+  .packs-main,
+  .build-dock {
+    flex: 0 0 auto;
+  }
+
+  .packs-rail,
+  .build-dock {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .packs-rail .column-scroll,
+  .packs-main .column-scroll,
+  .build-dock .column-scroll {
+    flex: 0 0 auto;
+    overflow: visible;
+  }
+
+  .editor-workspace {
+    flex-direction: row;
+  }
+
+  .inspector {
+    flex-basis: 240px;
+  }
+}
+
+@media (max-width: 720px) {
+  .editor-workspace .inspector {
+    display: none;
+  }
+
+  .editor-topbar {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .editor-tools {
+    grid-row: 3;
+  }
+
+  .editor-actions {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .editor-topbar .btn span,
+  .editor-topbar .btn:not(.btn-icon) {
+    font-size: var(--fs-2xs);
+  }
+}

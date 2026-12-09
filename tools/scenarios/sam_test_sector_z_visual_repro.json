@@ -1,0 +1,181 @@
+{
+  "timeout_seconds": 120,
+  "description": "Boot the exact current package ISO, resolve imported Sector Z from its manifest identity, require deterministic map-3 R-wing quarantine at stage initialization, and prove three established gameplay frames remain visible and distinct.",
+  "manifest_stage_targets": {
+    "sector_z": {
+      "manifest": "./.runtime/artifacts/meta_stage_decomp_main_dol.iso.manifest.json",
+      "selector": {
+        "external_stage_id": "akaneia_sector_z"
+      }
+    }
+  },
+  "assertions": [
+    {
+      "id": "sam_sector_z_match_survives",
+      "type": "match_survival",
+      "scene_key": "vs_match",
+      "manifest_stage": "sector_z",
+      "require_stage_identity_latched": true,
+      "min_match_rows": 1400,
+      "min_player_rows": 20,
+      "required_player_ports": [1, 2],
+      "max_abs_position": 2000,
+      "min_actor_proc_call_count": 1,
+      "min_actor_quarantine_count": 1,
+      "expected_actor_binding_miss_count": 0,
+      "expected_last_quarantined_map_id": 3,
+      "required_quarantined_map_ids": [3]
+    },
+    {
+      "id": "sam_sector_z_frames_remain_live",
+      "type": "stage_visual_sequence",
+      "screenshots": [
+        "./.runtime/artifacts/bug-repros/sector-z-early.png",
+        "./.runtime/artifacts/bug-repros/sector-z-middle.png",
+        "./.runtime/artifacts/bug-repros/sector-z-late.png"
+      ],
+      "min_distinct_images": 3,
+      "min_pair_delta": 0.25,
+      "require_all_distinct": true,
+      "require_foreground_each": true
+    }
+  ],
+  "actions": [
+    {
+      "id": "select_vs_css_p1_fox",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 107, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "select_vs_css_p2_falco",
+      "type": "script",
+      "pad": 2,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 102, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "sam_sector_z_force_vs_stage_select",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "vs_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 16
+      },
+      "entries": [
+        {"frame": 0, "buttons": ["START"]},
+        {"frame": 8, "buttons": []}
+      ]
+    },
+    {
+      "id": "sam_sector_z_force_stage_slot",
+      "type": "guest_write",
+      "at": {
+        "kind": "stage_select.state",
+        "where": { "menu_key": "vs_sss", "ready": true, "lockout": 0 },
+        "after_frames": 90
+      },
+      "manifest_stage_select": "sector_z"
+    },
+    {
+      "id": "sam_sector_z_video_start",
+      "type": "video_start",
+      "at": {
+        "kind": "match.state",
+        "where": { "scene_key": "vs_match", "stage_identity_latched": true }
+      },
+      "path": "./.runtime/artifacts/bug-repros/sector-z.avi",
+      "format": "avi",
+      "mode": "ffmpeg"
+    },
+    {
+      "id": "sam_sector_z_early_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": { "scene_key": "vs_match", "stage_identity_latched": true },
+        "after_frames": 800
+      },
+      "path": "./.runtime/artifacts/bug-repros/sector-z-early.png"
+    },
+    {
+      "id": "sam_sector_z_middle_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": { "scene_key": "vs_match", "stage_identity_latched": true },
+        "after_frames": 1100
+      },
+      "path": "./.runtime/artifacts/bug-repros/sector-z-middle.png"
+    },
+    {
+      "id": "sam_sector_z_late_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": { "scene_key": "vs_match", "stage_identity_latched": true },
+        "after_frames": 1400
+      },
+      "path": "./.runtime/artifacts/bug-repros/sector-z-late.png"
+    },
+    {
+      "id": "sam_sector_z_video_stop",
+      "type": "video_stop",
+      "at": {
+        "kind": "match.state",
+        "where": { "scene_key": "vs_match", "stage_identity_latched": true },
+        "after_frames": 1460
+      }
+    },
+    {
+      "id": "sam_sector_z_stop",
+      "type": "stop",
+      "at": {
+        "kind": "match.state",
+        "where": { "scene_key": "vs_match", "stage_identity_latched": true },
+        "after_frames": 1500
+      }
+    },
+    {
+      "id": "sam_sector_z_timeout_stop",
+      "type": "stop",
+      "at": { "frame": 7200 }
+    }
+  ]
+}

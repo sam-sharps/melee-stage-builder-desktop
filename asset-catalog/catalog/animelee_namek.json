@@ -1,0 +1,91 @@
+{
+  "schema": "melee.asset-source/v1",
+  "id": "animelee_namek",
+  "title": "Animelee Namek Stadium",
+  "version": "2022-04-03",
+  "dependencies": [
+    "melee_ntsc_1_02"
+  ],
+  "features": [
+    "Standalone visual skin for pokemon_stadium; parent stage music retained"
+  ],
+  "source_urls": [
+    "https://textures.gg/games/melee/packs/animelee-namek-stadium-19482",
+    "https://ssbmtextures.com/stages/pokemon-stadium/animelee-namek-stadium/",
+    "https://ssbmtextures.com/wp-content/uploads/2022/04/GrPs-ANIMELEE-NAMEK-04729e14.zip",
+    "https://www.patreon.com/vancity_primal/posts/animelee-x-dbz-64644943"
+  ],
+  "credits": [
+    "Vancity_Primal: AnimeleeRemaster Stadium integration",
+    "KDY Gaming: Namek environment",
+    "Tiebex: screen removal"
+  ],
+  "permission_record": {
+    "status": "not_established",
+    "statement": "No redistribution permission is inferred from availability, attribution, successful download, or inclusion in this private catalog."
+  },
+  "inputs": [
+    {
+      "id": "grps_animelee_namek_04729e14_zip",
+      "filename": "GrPs-ANIMELEE-NAMEK-04729e14.zip",
+      "vault_path": "sources/namek-stadium-19482/2026-10-21/GrPs-ANIMELEE-NAMEK-04729e14.zip",
+      "size": 1374558,
+      "hashes": {
+        "sha256": "85e4d9ad29e451571332999787908cee219e5c3cf31560e91d8ddfbfeeabef45"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://web.archive.org/web/20220403013741id_/https://ssbmtextures.com/wp-content/uploads/2022/04/GrPs-ANIMELEE-NAMEK-04729e14.zip"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/animelee-namek-stadium-19482"
+      },
+      "status": "bytes_verified_2026_10_31"
+    },
+    {
+      "id": "grps_animelee_namek_usd",
+      "filename": "GrPs-ANIMELEE-NAMEK.usd",
+      "vault_path": "sources/namek-stadium-19482/2026-10-21/GrPs-ANIMELEE-NAMEK.usd",
+      "size": 3402580,
+      "hashes": {
+        "sha256": "ab7b511f9985166b322d3060bef52a382df06be2dad02b0523d33c218b629607"
+      },
+      "required": false,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://web.archive.org/web/20220403013741id_/https://ssbmtextures.com/wp-content/uploads/2022/04/GrPs-ANIMELEE-NAMEK-04729e14.zip"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/animelee-namek-stadium-19482"
+      },
+      "status": "bytes_verified_2026_10_31"
+    },
+    {
+      "id": "namek_stadium_webp",
+      "filename": "namek-stadium.webp",
+      "vault_path": "sources/namek-stadium-19482/2026-10-21/namek-stadium.webp",
+      "size": 90432,
+      "hashes": {
+        "sha256": "6b7a15b6719bbeb616d78ed9d35603f964a3e293135caa2c78ffa1808028739a"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/WvIaaFAm11Ony-PGfQqxe/thumb_full.webp"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/animelee-namek-stadium-19482"
+      },
+      "status": "bytes_verified_2026_10_31"
+    }
+  ],
+  "recipe": "recipes/animelee_namek.json",
+  "known_gaps": [
+    "Original site was unavailable; pinned ZIP recovered through Wayback. The mirror DAT omitted the required original USD. Optional HD textures are outside this build."
+  ],
+  "evidence_date": "2026-10-31"
+}

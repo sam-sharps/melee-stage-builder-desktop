@@ -1,0 +1,107 @@
+{
+  "id": "ingame_editor_battlefield_all_components",
+  "name": "Battlefield Editor",
+  "baseStage": "battlefield",
+  "runtimeEditor": {
+    "componentPolicy": "all_gameplay"
+  },
+  "blocks": [
+    {
+      "type": "battlefield_base",
+      "x": 0.0,
+      "y": -25.0,
+      "width": 171.0,
+      "height": 50.0,
+      "rotation": 0.0,
+      "dropThrough": false,
+      "ledgeGrab": true,
+      "material": "native"
+    },
+    {
+      "type": "battlefield_left_platform",
+      "slot": "left",
+      "x": -48.5,
+      "y": 33,
+      "width": 47,
+      "height": 2,
+      "rotation": 0,
+      "dropThrough": true,
+      "ledgeGrab": false,
+      "material": "native"
+    },
+    {
+      "type": "battlefield_right_platform",
+      "slot": "right",
+      "x": 48.5,
+      "y": 33,
+      "width": 47,
+      "height": 2,
+      "rotation": 0,
+      "dropThrough": true,
+      "ledgeGrab": false,
+      "material": "native"
+    },
+    {
+      "type": "battlefield_top_platform",
+      "slot": "top",
+      "x": 0,
+      "y": 67,
+      "width": 47,
+      "height": 2,
+      "rotation": 0,
+      "dropThrough": true,
+      "ledgeGrab": false,
+      "material": "native"
+    }
+  ],
+  "spawns": [
+    {
+      "x": -30,
+      "y": 10
+    },
+    {
+      "x": -10,
+      "y": 10
+    },
+    {
+      "x": 10,
+      "y": 10
+    },
+    {
+      "x": 30,
+      "y": 10
+    }
+  ],
+  "respawns": [
+    {
+      "x": -70,
+      "y": 70
+    },
+    {
+      "x": 50,
+      "y": 70
+    },
+    {
+      "x": -30,
+      "y": 90
+    },
+    {
+      "x": 30,
+      "y": 90
+    }
+  ],
+  "blast_zone": {
+    "left": -224,
+    "right": 224,
+    "top": 200,
+    "bottom": -108.8
+  },
+  "camera_bounds": {
+    "left": -160,
+    "right": 160,
+    "top": 136,
+    "bottom": -47.2
+  },
+  "metaStageTemplate": "battlefield",
+  "description": "Self-contained fixture for full-component in-game editor proof."
+}

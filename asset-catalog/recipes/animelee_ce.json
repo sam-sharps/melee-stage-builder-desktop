@@ -1,0 +1,53 @@
+{
+  "schema": "melee.asset-recipe/v1",
+  "source_id": "animelee_ce",
+  "execution": "documentation_only; acquisition CLI never executes these steps",
+  "tools_in_code_repository": [
+    "tools/extract_gamecube_iso_file.py",
+    "tools/build_character_portraits.py"
+  ],
+  "steps": [
+    {
+      "operation": "extract_pinned_patch_as_data",
+      "input": "archive",
+      "output_input": "patch",
+      "method": "zip_member",
+      "archive_member": "ANIMELEE - COMPLETE EDITION/ANIMELEE - COMPLETE EDITION.xdelta",
+      "archive_path": "sources/animelee_ce/ANIMELEE - COMPLETE EDITION - PATCH 1.0.zip",
+      "expected_size": 13882404,
+      "expected_sha256": "4a3fde4a2119ce57e7894de99fce640063052f051c2395168c492fcc606d5b76"
+    },
+    {
+      "operation": "xdelta3_stream_decode",
+      "base_source": "melee_ntsc_1_02",
+      "expected_stream_size": 1434723876,
+      "expected_stream_sha256": "77607e4624f6576f2da35584e71116809db44863ecd768c9d94c0e742da1a94d",
+      "verified_output": {
+        "disc_size": 1434723876,
+        "disc_sha256": "77607e4624f6576f2da35584e71116809db44863ecd768c9d94c0e742da1a94d",
+        "disc_sha1": "8ef76a37c454aacdb14ce6024c36515b6e069b89",
+        "disc_md5": "1f91a05c09d65d2f20ff17551e532e76",
+        "decoder": "xdelta3 3.2.0"
+      }
+    },
+    {
+      "operation": "extract_and_rename_costumes",
+      "mapping": "stage-editor/character-skins/animelee/manifest.json assets[].source_file -> filename",
+      "bytes": "unchanged; English Captain Falcon red uses PlCaRe.usd"
+    },
+    {
+      "operation": "extract_stage_visuals",
+      "mapping": "stage-editor/external-stages/catalog.json source animelee_ce"
+    },
+    {
+      "operation": "prepare_portraits_and_hat_visuals",
+      "mappings": [
+        "stage-editor/character-skins/animelee/portrait-source-manifest.json",
+        "stage-editor/character-skins/animelee/hat-source-manifest.json"
+      ],
+      "scope": "Preserve source CI8 indices and RGB5A3 palettes; retain separate per-pack hat visual archives, not global gameplay archives."
+    }
+  ],
+  "validation": "Every prepared byte must match the selected profile before packaging. Input hashes alone do not qualify gameplay.",
+  "notes": []
+}

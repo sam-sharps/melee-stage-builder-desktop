@@ -1,0 +1,73 @@
+{
+  "description": "Smoke test for video_start/video_stop plus screenshot capture during early boot-to-menu automation.",
+  "timeout_seconds": 120,
+  "actions": [
+    {
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "frame": 0
+      },
+      "entries": [
+        {
+          "frame": 300,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 318,
+          "buttons": []
+        },
+        {
+          "frame": 420,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 438,
+          "buttons": []
+        },
+        {
+          "frame": 540,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 558,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "type": "video_start",
+      "at": {
+        "frame": 300
+      },
+      "path": "./.runtime/artifacts/boot_to_menu_probe.avi",
+      "format": "avi",
+      "mode": "ffmpeg"
+    },
+    {
+      "type": "video_stop",
+      "at": {
+        "frame": 540
+      }
+    },
+    {
+      "type": "screenshot",
+      "at": {
+        "frame": 500
+      },
+      "path": "./.runtime/artifacts/boot_to_menu_video_probe.png"
+    },
+    {
+      "type": "stop",
+      "at": {
+        "frame": 620
+      }
+    }
+  ]
+}

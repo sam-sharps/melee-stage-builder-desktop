@@ -1,0 +1,41 @@
+{
+  "schema": "melee.asset-source/v1",
+  "id": "melee_ntsc_1_02",
+  "title": "Super Smash Bros. Melee",
+  "version": "NTSC-U 1.02 / USA Rev 2 / GALE01",
+  "dependencies": [],
+  "features": [
+    "Retail game assets, English stage scenes, base executable, music and patch base"
+  ],
+  "source_urls": [],
+  "credits": [
+    "Nintendo / HAL Laboratory"
+  ],
+  "permission_record": {
+    "status": "user_supplied_retail_input",
+    "statement": "Provide an authorized local dump. This catalog supplies no retail game download, game data, or redistribution grant."
+  },
+  "inputs": [
+    {
+      "id": "base_iso",
+      "filename": "Super Smash Bros. Melee (USA) (En,Ja) (Rev 2).iso",
+      "vault_path": "sources/melee_ntsc_1_02/Super Smash Bros. Melee (USA) (En,Ja) (Rev 2).iso",
+      "size": 1459978240,
+      "hashes": {
+        "sha256": "0de05981a34156b9cedcef73c73d4244ac05cf6149ab3c9cfed917698819e464",
+        "sha1": "d4e70c064cc714ba8400a849cf299dbd1aa326fc",
+        "md5": "0e63d4223b01d9aba596259dc155a174"
+      },
+      "required": true,
+      "kind": "original_input",
+      "acquisition": {
+        "mode": "user_supplied",
+        "urls": []
+      },
+      "status": "bytes_verified_2026_10_31"
+    }
+  ],
+  "recipe": "recipes/melee_ntsc_1_02.json",
+  "known_gaps": [],
+  "evidence_date": "2026-10-31"
+}

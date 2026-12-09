@@ -1,0 +1,370 @@
+{
+  "schema": "melee.stage_builder.source_stage_project/v1",
+  "name": "Kongo Falls",
+  "baseStage": "battlefield",
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "battlefield",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native",
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "beyond_melee_kongo_falls",
+      "sourceDat": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrKon.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    }
+  },
+  "sourceManifest": {
+    "manifest": "stage-editor/components/manifests/beyond_melee_kongo_falls_manifest.json",
+    "source": {
+      "project": "Beyond Melee 1.1.1",
+      "projectRevision": "v0.2.0-offline",
+      "stage": "Kongo Falls",
+      "stageId": "beyond_melee_kongo_falls",
+      "file": "/GrKon.dat",
+      "sourceDat": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrKon.dat",
+      "size": 531199,
+      "sha1": "35ca23a827ec23571402e459f5cf3c040d0d8295",
+      "md5": "e104d1c3cee11cfcfbe40575e26a9f2d",
+      "opaqueFallbackId": "beyond_melee_kongo_falls"
+    },
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_complete",
+      "label": "Static coverage complete",
+      "editableVisualCoverage": 1.0,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "source animation is represented by bind-pose meshes only",
+        "source runtime callbacks are not imported"
+      ]
+    },
+    "warnings": [
+      "The inventory decodes source DObj meshes for constrained component authoring; runtime callbacks are not imported.",
+      "Source model descriptors contain animation data; static mesh components preserve their bind-pose visuals only.",
+      "Eight reviewed Kongo river meshes are baked at their source bind pose; native water animation is not imported.",
+      "The unchanged opaque source stage remains available and is the parity fallback for source callbacks, hazards, and items.",
+      "External runtime callback sources are intentionally not imported into editable components: MxDt.dat stage descriptor callbacks",
+      "This is a high-complexity decomposition; inspect component boundaries before treating it as gameplay-parity evidence."
+    ],
+    "landmarks": {
+      "schema": "melee.stage_builder.source_stage_landmarks/v1",
+      "parser": "map_head_desc0_child_chain",
+      "fields": {
+        "spawnPoints": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "dataOffsets": [
+            "0x6C288",
+            "0x6C2C8",
+            "0x6CE3C",
+            "0x6CE7C"
+          ]
+        },
+        "respawnPoints": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "dataOffsets": [
+            "0x6CEBC",
+            "0x6CEFC",
+            "0x6CF3C",
+            "0x6CF7C"
+          ]
+        },
+        "blastZone": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            3,
+            4
+          ],
+          "dataOffsets": [
+            "0x6C208",
+            "0x6C248"
+          ]
+        },
+        "cameraBounds": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            1,
+            2
+          ],
+          "dataOffsets": [
+            "0x6C188",
+            "0x6C1C8"
+          ]
+        }
+      },
+      "fallbacks": [],
+      "warnings": []
+    }
+  },
+  "importedStage": {
+    "assetId": "beyond_melee_kongo_falls",
+    "sourceDat": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrKon.dat",
+    "visualInventory": "stage-editor/components/assets/beyond_melee_kongo_falls_visuals.json",
+    "preserveSourceVisuals": true,
+    "sourceEnvironmentRoots": [
+      "map_plit"
+    ],
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "beyond_melee_kongo_falls",
+      "sourceDat": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrKon.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    },
+    "opaqueFallbackId": "beyond_melee_kongo_falls",
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_complete",
+      "label": "Static coverage complete",
+      "editableVisualCoverage": 1.0,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "source animation is represented by bind-pose meshes only",
+        "source runtime callbacks are not imported"
+      ]
+    },
+    "capabilities": {
+      "locked_visual_collision": true,
+      "static_source_meshes": true,
+      "complete_static_source_mesh_coverage": true,
+      "collision_editing": true,
+      "cross_stage_reuse": false,
+      "source_animations": false,
+      "source_runtime_callbacks": false,
+      "opaque_fallback": true
+    }
+  },
+  "components": [
+    {
+      "id": "beyond_melee_kongo_falls_surface_01:source",
+      "definitionId": "beyond_melee_kongo_falls_surface_01",
+      "transform": {
+        "x": 0.0,
+        "y": -18.5,
+        "width": 99.6,
+        "height": 37.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": true
+      }
+    },
+    {
+      "id": "beyond_melee_kongo_falls_surface_02:source",
+      "definitionId": "beyond_melee_kongo_falls_surface_02",
+      "transform": {
+        "x": -30.25,
+        "y": 27.65,
+        "width": 37.5,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "beyond_melee_kongo_falls_surface_03:source",
+      "definitionId": "beyond_melee_kongo_falls_surface_03",
+      "transform": {
+        "x": 31.2,
+        "y": 39.45,
+        "width": 37.6,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "beyond_melee_kongo_falls_surface_04:source",
+      "definitionId": "beyond_melee_kongo_falls_surface_04",
+      "transform": {
+        "x": -22.25,
+        "y": 59.05,
+        "width": 29.5,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "beyond_melee_kongo_falls_scenery_01:source",
+      "definitionId": "beyond_melee_kongo_falls_scenery_01",
+      "transform": {
+        "x": 0.1836,
+        "y": -332.4537,
+        "width": 1555.3672,
+        "height": 716.7488,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "beyond_melee_kongo_falls_scenery_02:source",
+      "definitionId": "beyond_melee_kongo_falls_scenery_02",
+      "transform": {
+        "x": 0.0,
+        "y": -2.0053,
+        "width": 1735.5352,
+        "height": 549.6435,
+        "rotation": 0.0
+      }
+    }
+  ],
+  "blocks": [],
+  "landmarkProvenance": {
+    "schema": "melee.stage_builder.source_stage_landmarks/v1",
+    "parser": "map_head_desc0_child_chain",
+    "fields": {
+      "spawnPoints": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "dataOffsets": [
+          "0x6C288",
+          "0x6C2C8",
+          "0x6CE3C",
+          "0x6CE7C"
+        ]
+      },
+      "respawnPoints": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "dataOffsets": [
+          "0x6CEBC",
+          "0x6CEFC",
+          "0x6CF3C",
+          "0x6CF7C"
+        ]
+      },
+      "blastZone": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          3,
+          4
+        ],
+        "dataOffsets": [
+          "0x6C208",
+          "0x6C248"
+        ]
+      },
+      "cameraBounds": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          1,
+          2
+        ],
+        "dataOffsets": [
+          "0x6C188",
+          "0x6C1C8"
+        ]
+      }
+    },
+    "fallbacks": [],
+    "warnings": []
+  },
+  "spawnPoints": [
+    {
+      "x": -35.0,
+      "y": 40.0
+    },
+    {
+      "x": -2.0,
+      "y": 80.0
+    },
+    {
+      "x": 35.0,
+      "y": 40.0
+    },
+    {
+      "x": -2.0,
+      "y": 12.0
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": -30.0,
+      "y": 40.0
+    },
+    {
+      "x": -20.0,
+      "y": 70.0
+    },
+    {
+      "x": 30.0,
+      "y": 50.0
+    },
+    {
+      "x": 40.0,
+      "y": 50.0
+    }
+  ],
+  "blastZone": {
+    "left": -210.0,
+    "right": 210.0,
+    "top": 180.0,
+    "bottom": -111.0
+  },
+  "cameraBounds": {
+    "left": -161.0,
+    "right": 160.25,
+    "top": 142.0,
+    "bottom": -66.0
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "decoder": "vgmstream r2117",
+  "tracks": [
+    {
+      "output": "ExMangoRed.hps",
+      "frames": 3414480,
+      "loop_start": 572880,
+      "loop_end": 3414480,
+      "loop_duration_seconds": 88.8,
+      "two_loop_frames": 6256080,
+      "repeat_samples_bit_identical": true,
+      "snr_db": 32.876081544917966,
+      "peak_normalized": 0.5196533203125,
+      "clipped_samples": 0,
+      "loop_seam_step_pcm": [
+        3461,
+        337
+      ],
+      "waveform_99th_percentile_step_pcm": [
+        6110,
+        5714
+      ],
+      "percentile_stride_samples_per_channel": 16,
+      "seam_step_below_typical_99th_percentile": true,
+      "rms_before_loop": 0.18042630007626692,
+      "rms_after_loop": 0.13363391095076457,
+      "nonzero": true,
+      "output_sha256": "8b9917d3187aeb9efc15b257ec34cf9c30ae837910b4da583caf65a71905582a"
+    },
+    {
+      "output": "ExMangoFFX.hps",
+      "frames": 3021752,
+      "loop_start": 515592,
+      "loop_end": 3021752,
+      "loop_duration_seconds": 78.3175,
+      "two_loop_frames": 5527912,
+      "repeat_samples_bit_identical": true,
+      "snr_db": 34.42249419924198,
+      "peak_normalized": 0.808135986328125,
+      "clipped_samples": 0,
+      "loop_seam_step_pcm": [
+        172,
+        56
+      ],
+      "waveform_99th_percentile_step_pcm": [
+        4875,
+        5407
+      ],
+      "percentile_stride_samples_per_channel": 16,
+      "seam_step_below_typical_99th_percentile": true,
+      "rms_before_loop": 0.039756999475448425,
+      "rms_after_loop": 0.03134025832923305,
+      "nonzero": true,
+      "output_sha256": "f43c7e9188434c9fc701c98bb99ad543a10bc2bdce70a7e27d58733813eb7b64"
+    },
+    {
+      "output": "ExMangoBeat.hps",
+      "frames": 8329600,
+      "loop_start": 171864,
+      "loop_end": 8329600,
+      "loop_duration_seconds": 254.92925,
+      "two_loop_frames": 16487336,
+      "repeat_samples_bit_identical": true,
+      "snr_db": 33.96429147562617,
+      "peak_normalized": 0.84722900390625,
+      "clipped_samples": 0,
+      "loop_seam_step_pcm": [
+        1451,
+        1519
+      ],
+      "waveform_99th_percentile_step_pcm": [
+        5822,
+        5825
+      ],
+      "percentile_stride_samples_per_channel": 16,
+      "seam_step_below_typical_99th_percentile": true,
+      "rms_before_loop": 0.08551225733911691,
+      "rms_after_loop": 0.1455002281863383,
+      "nonzero": true,
+      "output_sha256": "262812f90e56cd8745ee11f1b2f83996c471e8358af4eeb96eed90c94edf9f6f"
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "timeout_seconds": 900,
+  "description": "Stage the Arena Ferox component bundle, boot its matching ISO, and require Fox to land on the isolated rotated source platform.",
+  "assertions": [
+    {
+      "id": "arena_ferox_component_match_survives",
+      "type": "match_survival",
+      "scene_key": "vs_match",
+      "internal_stage_id": 71,
+      "custom_stage_sss_slot": 0,
+      "custom_stage_dat_path": "/GrCp00.dat",
+      "require_stage_identity_latched": true,
+      "min_match_rows": 300,
+      "min_player_rows": 10,
+      "required_player_ports": [
+        1,
+        2
+      ],
+      "max_abs_position": 2000
+    },
+    {
+      "id": "arena_ferox_component_supports_p1",
+      "type": "player_state_window",
+      "scene_key": "vs_match",
+      "internal_stage_id": 71,
+      "custom_stage_sss_slot": 0,
+      "custom_stage_dat_path": "/GrCp00.dat",
+      "require_stage_identity_latched": true,
+      "require_match_identity_stable": true,
+      "port": 1,
+      "start_after_match_frames": 650,
+      "frame_window": 360,
+      "ground_or_air_key": "ground",
+      "floor_index": 3,
+      "min_rows": 5,
+      "min_consecutive_rows": 5,
+      "max_frame_gap": 20,
+      "max_abs_position": 2000
+    }
+  ],
+  "actions": [
+    {
+      "id": "arena_ferox_component_load_bundle",
+      "type": "meta_stage_bundle",
+      "bundle": "./.runtime/artifacts/arena-ferox-component-proof/meta/meta_stage_bundle.grcb",
+      "stage_index": 0,
+      "at": {
+        "kind": "scene.changed",
+        "where": {
+          "scene_key": "title"
+        },
+        "after_frames": 1
+      }
+    },
+    {
+      "id": "select_vs_css_p1_fox",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 107, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "select_vs_css_p2_falco",
+      "type": "script",
+      "pad": 2,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 102, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "arena_ferox_component_force_vs_stage_select",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "vs_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 16
+      },
+      "entries": [
+        {"frame": 0, "buttons": ["START"]},
+        {"frame": 8, "buttons": []}
+      ]
+    },
+    {
+      "id": "arena_ferox_component_force_stage_slot",
+      "type": "guest_write",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "lockout": 0
+        },
+        "after_frames": 90
+      },
+      "writes": [
+        {
+          "symbol": "grCustomStageHarnessForceSssSlot",
+          "value": 0,
+          "size": 1
+        }
+      ]
+    },
+    {
+      "id": "arena_ferox_component_isolate_p2",
+      "type": "fighter_teleport",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "vs_match",
+          "stage_identity_latched": true,
+          "custom_stage_sss_slot": 0,
+          "custom_stage_dat_path": "/GrCp00.dat",
+          "internal_stage_id": 71
+        },
+        "after_frames": 590
+      },
+      "port": 2,
+      "x": -60,
+      "y": 10,
+      "set_air": true,
+      "clear_velocity": true
+    },
+    {
+      "id": "arena_ferox_component_drop_p1",
+      "type": "fighter_teleport",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "vs_match",
+          "stage_identity_latched": true,
+          "custom_stage_sss_slot": 0,
+          "custom_stage_dat_path": "/GrCp00.dat",
+          "internal_stage_id": 71
+        },
+        "after_frames": 600
+      },
+      "port": 1,
+      "x": 8,
+      "y": 60,
+      "set_air": true,
+      "clear_velocity": true
+    },
+    {
+      "id": "arena_ferox_component_match_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "player.state",
+        "where": {
+          "port": 1,
+          "ground_or_air_key": "ground",
+          "floor_index": 3
+        },
+        "after_frames": 30
+      },
+      "path": "./.runtime/artifacts/arena-ferox-component-proof/arena-ferox-platform-contact.png"
+    },
+    {
+      "id": "arena_ferox_component_stop",
+      "type": "stop",
+      "at": {
+        "kind": "screenshot.saved",
+        "after_frames": 180
+      }
+    },
+    {
+      "id": "arena_ferox_component_timeout_stop",
+      "type": "stop",
+      "at": {
+        "frame": 5400
+      }
+    }
+  ]
+}

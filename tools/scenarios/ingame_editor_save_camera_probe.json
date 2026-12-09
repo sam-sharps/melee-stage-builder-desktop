@@ -1,0 +1,771 @@
+{
+  "description": "PRECONDITION: use an isolated Dolphin runtime or back up and restore both Game Data and MeleeStageBuilder cards. Cold-boot the exact final Sam Test ISO, explicitly select fighters, enter Luigi's Story through real SSS Y, capture full controls, zoom out/in/reset with digital L+R and empty selection, create one catalog clone, START-save through real mounted CARD I/O, then play/pause/Y+B and prove the edit retained. The only guest write places the manifest-resolved SSS cursor; never inject editor/card/camera state. Require the companion telemetry expectations and fresh visual inspection; completion alone is not a visual or persistence pass. No savestate. This is save plus same-process reentry, not proof from a new process.",
+  "timeout_seconds": 110,
+  "boot": {
+    "iso": ".runtime/artifacts/meta_stage_decomp_main_dol.iso",
+    "fresh_stage_editor_card": true,
+    "visual_keepalive_interval_frames": 300
+  },
+  "manifest_stage_targets": {
+    "editor_target": {
+      "manifest": ".runtime/artifacts/meta_stage_decomp_main_dol.iso.manifest.json",
+      "selector": {
+        "stage_slug": "sam_test/05_luigi_s_story"
+      }
+    }
+  },
+  "actions": [
+    {
+      "id": "select_vs_css_p1_fox",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.0,
+          "sy": 1.0,
+          "buttons": []
+        },
+        {
+          "frame": 90,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 98,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 107,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 120,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 131,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 140,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 148,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "select_vs_css_p2_falco",
+      "type": "script",
+      "pad": 2,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.0,
+          "sy": 1.0,
+          "buttons": []
+        },
+        {
+          "frame": 90,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 98,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 102,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 120,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 131,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 140,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 148,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "save_camera_css_start",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "vs_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 16
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "save_camera_sss_cursor",
+      "type": "guest_write",
+      "manifest_stage_cursor_snap": "editor_target",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_sss"
+        },
+        "after_frames": 60
+      }
+    },
+    {
+      "id": "save_camera_sss",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "cursor_snap_applied": 1,
+          "selection_state": "stage_hover"
+        },
+        "after_frames": 120
+      },
+      "path": ".runtime/artifacts/save-camera-2026-10-02/sss.png"
+    },
+    {
+      "id": "save_camera_enter_y",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/save-camera-2026-10-02/sss.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Y"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "save_camera_empty",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "schema": "melee.stage_editor.state/v7",
+          "state": 3,
+          "prototype_offsets_present": true,
+          "prototype_mode": 0,
+          "selection_count": 0,
+          "help_open": 0,
+          "model_error": 0,
+          "item_count": 4,
+          "hud_live": 1,
+          "pause_owned": 1
+        },
+        "after_frames": 45
+      },
+      "path": ".runtime/artifacts/save-camera-2026-10-02/empty.png"
+    },
+    {
+      "id": "save_camera_open_help",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/save-camera-2026-10-02/empty.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Z",
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "save_camera_help",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "prototype_mode": 0,
+          "selection_count": 0,
+          "help_open": 1,
+          "model_error": 0
+        },
+        "after_frames": 20
+      },
+      "path": ".runtime/artifacts/save-camera-2026-10-02/help.png"
+    },
+    {
+      "id": "save_camera_close_help",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/save-camera-2026-10-02/help.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "B"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "save_camera_camera-baseline",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/save-camera-2026-10-02/help.png"
+        },
+        "after_frames": 70
+      },
+      "path": ".runtime/artifacts/save-camera-2026-10-02/camera-baseline.png"
+    },
+    {
+      "id": "save_camera_zoom_out",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/save-camera-2026-10-02/camera-baseline.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "L",
+            "R"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.0
+        },
+        {
+          "frame": 36,
+          "buttons": [
+            "L",
+            "R"
+          ],
+          "cy": 0.5
+        },
+        {
+          "frame": 44,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "save_camera_camera-active",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/save-camera-2026-10-02/camera-baseline.png"
+        },
+        "after_frames": 48
+      },
+      "path": ".runtime/artifacts/save-camera-2026-10-02/camera-active.png"
+    },
+    {
+      "id": "save_camera_zoom-out",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/save-camera-2026-10-02/camera-baseline.png"
+        },
+        "after_frames": 100
+      },
+      "path": ".runtime/artifacts/save-camera-2026-10-02/zoom-out.png"
+    },
+    {
+      "id": "save_camera_zoom_in",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/save-camera-2026-10-02/zoom-out.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "L",
+            "R"
+          ],
+          "cy": 1.0
+        },
+        {
+          "frame": 18,
+          "buttons": [
+            "L",
+            "R"
+          ],
+          "cy": 0.5
+        },
+        {
+          "frame": 26,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "save_camera_zoom-in",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/save-camera-2026-10-02/zoom-out.png"
+        },
+        "after_frames": 80
+      },
+      "path": ".runtime/artifacts/save-camera-2026-10-02/zoom-in.png"
+    },
+    {
+      "id": "save_camera_camera_reset",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/save-camera-2026-10-02/zoom-in.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "L",
+            "R",
+            "X"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "save_camera_camera-reset",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/save-camera-2026-10-02/zoom-in.png"
+        },
+        "after_frames": 70
+      },
+      "path": ".runtime/artifacts/save-camera-2026-10-02/camera-reset.png"
+    },
+    {
+      "id": "save_camera_open_catalog",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/save-camera-2026-10-02/camera-reset.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "R",
+            "A"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "save_camera_catalog",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "prototype_mode": 1,
+          "model_error": 0
+        },
+        "after_frames": 20
+      },
+      "path": ".runtime/artifacts/save-camera-2026-10-02/catalog.png"
+    },
+    {
+      "id": "save_camera_choose_piece",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/save-camera-2026-10-02/catalog.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "save_camera_draft",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "prototype_mode": 2,
+          "item_count": 4,
+          "model_error": 0
+        },
+        "after_frames": 20
+      },
+      "path": ".runtime/artifacts/save-camera-2026-10-02/draft.png"
+    },
+    {
+      "id": "save_camera_place_piece",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/save-camera-2026-10-02/draft.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.7,
+          "sy": 0.7
+        },
+        {
+          "frame": 30,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 40,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 48,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "save_camera_placed",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "prototype_mode": 0,
+          "item_count": 5,
+          "selection_count": 1,
+          "selected_is_clone": 1,
+          "history_position": 1,
+          "model_error": 0,
+          "clone_wrapper_live_count": 1
+        },
+        "after_frames": 20
+      },
+      "path": ".runtime/artifacts/save-camera-2026-10-02/placed.png"
+    },
+    {
+      "id": "save_camera_save_and_play",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/save-camera-2026-10-02/placed.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "save_camera_saving",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 4,
+          "last_action": 8,
+          "card_operation": 2,
+          "card_mount_active": 1,
+          "workspace_active": 1,
+          "hud_live": 1,
+          "pause_owned": 1,
+          "item_count": 5,
+          "clone_wrapper_live_count": 1
+        },
+        "after_frames": 0
+      },
+      "path": ".runtime/artifacts/save-camera-2026-10-02/saving.png"
+    },
+    {
+      "id": "save_camera_playing",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 5,
+          "item_count": 5,
+          "model_error": 0,
+          "card_result": 0,
+          "card_state": 0,
+          "card_operation": 0,
+          "card_mount_active": 0,
+          "card_shutdown_requested": 0,
+          "workspace_active": 1,
+          "session_retained": 1,
+          "hud_live": 0,
+          "pause_owned": 0,
+          "clone_wrapper_live_count": 1
+        },
+        "after_frames": 90
+      },
+      "path": ".runtime/artifacts/save-camera-2026-10-02/playing.png"
+    },
+    {
+      "id": "save_camera_pause",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/save-camera-2026-10-02/playing.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "save_camera_stock-pause",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 5,
+          "workspace_active": 1,
+          "session_retained": 1,
+          "pause_owned": 0,
+          "hud_live": 0,
+          "reentry_count": 0,
+          "stock_start_pass_through_count": 1,
+          "stock_pause_probe_ready": true,
+          "stock_pauser": 0
+        },
+        "after_frames": 15
+      },
+      "path": ".runtime/artifacts/save-camera-2026-10-02/stock-pause.png"
+    },
+    {
+      "id": "save_camera_reenter",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/save-camera-2026-10-02/stock-pause.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Y",
+            "B"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "save_camera_reentry",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "prototype_mode": 0,
+          "item_count": 5,
+          "model_error": 0,
+          "workspace_active": 1,
+          "session_retained": 1,
+          "hud_live": 1,
+          "pause_owned": 1,
+          "reentry_count": 1,
+          "reentry_preserved": 1,
+          "clone_wrapper_live_count": 1
+        },
+        "after_frames": 45
+      },
+      "path": ".runtime/artifacts/save-camera-2026-10-02/reentry.png"
+    },
+    {
+      "id": "save_camera_stop",
+      "type": "stop",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/save-camera-2026-10-02/reentry.png"
+        },
+        "after_frames": 30
+      }
+    },
+    {
+      "id": "save_camera_fail_safe",
+      "type": "stop",
+      "at": {
+        "frame": 5000
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "id": "save_camera_entry_freeze",
+      "type": "ingame_editor_freeze",
+      "max_request_frames_before_freeze": 180,
+      "min_observed_frames": 2,
+      "require_final_event": true
+    },
+    {
+      "id": "save_camera_reentry_preserved",
+      "type": "ingame_editor_reentry",
+      "minimum_reentry_count": 1
+    }
+  ]
+}

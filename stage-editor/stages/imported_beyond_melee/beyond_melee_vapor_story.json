@@ -1,0 +1,399 @@
+{
+  "schema": "melee.stage_builder.source_stage_project/v1",
+  "name": "Vapor Story",
+  "baseStage": "battlefield",
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "battlefield",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native",
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "beyond_melee_vapor_story",
+      "sourceDat": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrVpSt.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    }
+  },
+  "sourceManifest": {
+    "manifest": "stage-editor/components/manifests/beyond_melee_vapor_story_manifest.json",
+    "source": {
+      "project": "Beyond Melee 1.1.1",
+      "projectRevision": "v0.2.0-offline",
+      "stage": "Vapor Story",
+      "stageId": "beyond_melee_vapor_story",
+      "file": "/GrVpSt.dat",
+      "sourceDat": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrVpSt.dat",
+      "size": 1761199,
+      "sha1": "a55d769f6dbe513204e39057adfda60d50e72398",
+      "md5": "2c8535579565fd82ba1b45d4bf18986e",
+      "opaqueFallbackId": "beyond_melee_vapor_story"
+    },
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_partial",
+      "label": "Static coverage partial",
+      "editableVisualCoverage": 0.9789,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "2 of 95 source visual groups require the opaque fallback",
+        "source animation is represented by bind-pose meshes only",
+        "source runtime callbacks are not imported"
+      ]
+    },
+    "warnings": [
+      "The inventory decodes source DObj meshes for constrained component authoring; runtime callbacks are not imported.",
+      "Source model descriptors contain animation data; static mesh components preserve their bind-pose visuals only.",
+      "The unchanged opaque source stage remains available and is the parity fallback for source callbacks, hazards, and items.",
+      "External runtime callback sources are intentionally not imported into editable components: MxDt.dat stage descriptor callbacks",
+      "2 skinned, envelope, or shape-animated mesh groups remain on the opaque fallback; editable components use the remaining static source meshes."
+    ],
+    "landmarks": {
+      "schema": "melee.stage_builder.source_stage_landmarks/v1",
+      "parser": "map_head_desc0_child_chain",
+      "fields": {
+        "spawnPoints": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "dataOffsets": [
+            "0x115298",
+            "0x1152D8",
+            "0x115318",
+            "0x115358"
+          ]
+        },
+        "respawnPoints": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "dataOffsets": [
+            "0x115398",
+            "0x1153D8",
+            "0x115418",
+            "0x115458"
+          ]
+        },
+        "blastZone": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            3,
+            4
+          ],
+          "dataOffsets": [
+            "0x115218",
+            "0x115258"
+          ]
+        },
+        "cameraBounds": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            1,
+            2
+          ],
+          "dataOffsets": [
+            "0x115198",
+            "0x1151D8"
+          ]
+        }
+      },
+      "fallbacks": [],
+      "warnings": []
+    }
+  },
+  "importedStage": {
+    "assetId": "beyond_melee_vapor_story",
+    "sourceDat": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrVpSt.dat",
+    "visualInventory": "stage-editor/components/assets/beyond_melee_vapor_story_visuals.json",
+    "preserveSourceVisuals": true,
+    "sourceEnvironmentRoots": [
+      "map_plit"
+    ],
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "beyond_melee_vapor_story",
+      "sourceDat": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrVpSt.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    },
+    "opaqueFallbackId": "beyond_melee_vapor_story",
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_partial",
+      "label": "Static coverage partial",
+      "editableVisualCoverage": 0.9789,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "2 of 95 source visual groups require the opaque fallback",
+        "source animation is represented by bind-pose meshes only",
+        "source runtime callbacks are not imported"
+      ]
+    },
+    "capabilities": {
+      "locked_visual_collision": true,
+      "static_source_meshes": true,
+      "complete_static_source_mesh_coverage": false,
+      "collision_editing": true,
+      "cross_stage_reuse": false,
+      "source_animations": false,
+      "source_runtime_callbacks": false,
+      "opaque_fallback": true
+    }
+  },
+  "components": [
+    {
+      "id": "beyond_melee_vapor_story_surface_01:source",
+      "definitionId": "beyond_melee_vapor_story_surface_01",
+      "transform": {
+        "x": -0.25,
+        "y": 7.5,
+        "width": 17.0,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "beyond_melee_vapor_story_surface_02:source",
+      "definitionId": "beyond_melee_vapor_story_surface_02",
+      "transform": {
+        "x": -62.5,
+        "y": 33.5,
+        "width": 45.0,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "beyond_melee_vapor_story_surface_03:source",
+      "definitionId": "beyond_melee_vapor_story_surface_03",
+      "transform": {
+        "x": 0.0,
+        "y": -97.5,
+        "width": 160.0,
+        "height": 195.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": true
+      }
+    },
+    {
+      "id": "beyond_melee_vapor_story_surface_04:source",
+      "definitionId": "beyond_melee_vapor_story_surface_04",
+      "transform": {
+        "x": 0.0,
+        "y": 60.0,
+        "width": 45.0,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "beyond_melee_vapor_story_surface_05:source",
+      "definitionId": "beyond_melee_vapor_story_surface_05",
+      "transform": {
+        "x": 62.5,
+        "y": 33.5,
+        "width": 45.0,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "beyond_melee_vapor_story_scenery_01:source",
+      "definitionId": "beyond_melee_vapor_story_scenery_01",
+      "transform": {
+        "x": 77.7812,
+        "y": 0.0,
+        "width": 2863.5625,
+        "height": 1499.875,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "beyond_melee_vapor_story_scenery_02:source",
+      "definitionId": "beyond_melee_vapor_story_scenery_02",
+      "transform": {
+        "x": -136.75,
+        "y": -55.0,
+        "width": 26.0,
+        "height": 26.0,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "beyond_melee_vapor_story_scenery_03:source",
+      "definitionId": "beyond_melee_vapor_story_scenery_03",
+      "transform": {
+        "x": 0.0,
+        "y": -113.75,
+        "width": 280.5,
+        "height": 372.5,
+        "rotation": 0.0
+      }
+    }
+  ],
+  "blocks": [],
+  "landmarkProvenance": {
+    "schema": "melee.stage_builder.source_stage_landmarks/v1",
+    "parser": "map_head_desc0_child_chain",
+    "fields": {
+      "spawnPoints": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "dataOffsets": [
+          "0x115298",
+          "0x1152D8",
+          "0x115318",
+          "0x115358"
+        ]
+      },
+      "respawnPoints": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "dataOffsets": [
+          "0x115398",
+          "0x1153D8",
+          "0x115418",
+          "0x115458"
+        ]
+      },
+      "blastZone": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          3,
+          4
+        ],
+        "dataOffsets": [
+          "0x115218",
+          "0x115258"
+        ]
+      },
+      "cameraBounds": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          1,
+          2
+        ],
+        "dataOffsets": [
+          "0x115198",
+          "0x1151D8"
+        ]
+      }
+    },
+    "fallbacks": [],
+    "warnings": []
+  },
+  "spawnPoints": [
+    {
+      "x": 0.0,
+      "y": 40.0
+    },
+    {
+      "x": -60.0,
+      "y": 60.0
+    },
+    {
+      "x": 60.0,
+      "y": 60.0
+    },
+    {
+      "x": 0.0,
+      "y": 90.0
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": -53.0,
+      "y": 20.0
+    },
+    {
+      "x": 53.0,
+      "y": 20.0
+    },
+    {
+      "x": -32.0,
+      "y": 90.0
+    },
+    {
+      "x": 32.0,
+      "y": 90.0
+    }
+  ],
+  "blastZone": {
+    "left": -251.0,
+    "right": 248.0,
+    "top": 240.0,
+    "bottom": -130.0
+  },
+  "cameraBounds": {
+    "left": -180.0,
+    "right": 179.0,
+    "top": 169.0,
+    "bottom": -71.0
+  }
+}

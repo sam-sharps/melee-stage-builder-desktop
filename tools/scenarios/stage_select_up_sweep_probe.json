@@ -1,0 +1,34 @@
+{
+  "timeout_seconds": 12,
+  "description": "Load the stable Training SSS fixture, sweep upward from the default no-hover cursor state, and inspect the emitted stage_select.state sequence for loaded-fixture calibration. Run with --load-state ./.runtime/artifacts/title_to_training_sss_stage_select_ready_probe.sav.",
+  "actions": [
+    {
+      "id": "upward_sweep_from_loaded_sss",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "savestate.loaded",
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.5,
+          "sy": 1.0
+        },
+        {
+          "frame": 12,
+          "sx": 0.5,
+          "sy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "upward_sweep_stop",
+      "type": "stop",
+      "at": {
+        "frame": 140
+      }
+    }
+  ]
+}

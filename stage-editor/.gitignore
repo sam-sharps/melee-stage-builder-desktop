@@ -1,0 +1,14 @@
+# The catalog reconstructs game files and third-party artwork on the player's machine.
+*.dat
+*.usd
+*.hps
+*.ssm
+*.webm
+*.mp3
+/character-skins/**/*.png
+/character-skins/**/*.webp
+/character-skins/**/portraits/generated/
+/external-stages/**/*.png
+/external-stages/**/*.webp
+/external-stages/mango_2010/evidence/
+/external-stages/**/source-dats/

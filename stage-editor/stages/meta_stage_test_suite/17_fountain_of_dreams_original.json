@@ -1,0 +1,110 @@
+{
+  "id": "fountain_of_dreams_original",
+  "name": "Fountain of Dreams Original",
+  "baseStage": "fountain_of_dreams",
+  "blocks": [
+    {
+      "type": "fountain_base",
+      "x": 0.0,
+      "y": -164.53884,
+      "width": 168.9268,
+      "height": 330.74109,
+      "rotation": 0.0,
+      "dropThrough": false,
+      "ledgeGrab": true,
+      "material": "native",
+      "component": {
+        "schema": "melee.stage_builder.component/v1",
+        "id": "fountain_of_dreams/base",
+        "name": "Fountain of Dreams Base",
+        "kind": "gameplay",
+        "locked": true,
+        "source": {
+          "stage": "Fountain of Dreams",
+          "asset": "fountain_of_dreams/base",
+          "method": "semantic_rebuild"
+        },
+        "visual": {
+          "role": "main_floor",
+          "asset": "fountain_of_dreams/base"
+        },
+        "collision": {
+          "enabled": true,
+          "role": "main_floor"
+        }
+      }
+    },
+    {
+      "type": "fountain_left_platform",
+      "x": -49,
+      "y": 25,
+      "width": 38,
+      "height": 2,
+      "rotation": 0,
+      "dropThrough": true,
+      "ledgeGrab": false,
+      "material": "native"
+    },
+    {
+      "type": "fountain_right_platform",
+      "x": 49,
+      "y": 25,
+      "width": 38,
+      "height": 2,
+      "rotation": 0,
+      "dropThrough": true,
+      "ledgeGrab": false,
+      "material": "native"
+    }
+  ],
+  "spawns": [
+    {
+      "x": -28,
+      "y": 10
+    },
+    {
+      "x": -8,
+      "y": 10
+    },
+    {
+      "x": 12,
+      "y": 10
+    },
+    {
+      "x": 30,
+      "y": 10
+    }
+  ],
+  "respawns": [
+    {
+      "x": 35,
+      "y": 180
+    },
+    {
+      "x": -35,
+      "y": 180
+    },
+    {
+      "x": 55,
+      "y": 19.7
+    },
+    {
+      "x": -55,
+      "y": 19.7
+    }
+  ],
+  "blast_zone": {
+    "left": -198.75,
+    "right": 198.75,
+    "top": 202.5,
+    "bottom": -146.25
+  },
+  "camera_bounds": {
+    "left": -123.75,
+    "right": 123.75,
+    "top": 112.5,
+    "bottom": -84.75
+  },
+  "metaStageTemplate": "fountain_of_dreams",
+  "description": "Static editable meta-stage original used for UI/runtime parity testing."
+}

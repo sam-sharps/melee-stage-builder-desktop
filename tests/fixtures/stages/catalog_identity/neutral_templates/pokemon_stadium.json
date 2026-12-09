@@ -1,0 +1,115 @@
+{
+  "baseStage": "battlefield",
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "battlefield",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native"
+  },
+  "components": [
+    {
+      "id": "beyond_melee_diet_ps_surface_01:source",
+      "definitionId": "beyond_melee_diet_ps_surface_01_portable",
+      "transform": {
+        "x": 0.0,
+        "y": -67.5,
+        "width": 175.5,
+        "height": 135.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": true
+      }
+    },
+    {
+      "id": "beyond_melee_diet_ps_surface_02:source",
+      "definitionId": "beyond_melee_diet_ps_surface_02_portable",
+      "transform": {
+        "x": -40.0,
+        "y": 25.0,
+        "width": 30.0,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "beyond_melee_diet_ps_surface_03:source",
+      "definitionId": "beyond_melee_diet_ps_surface_03_portable",
+      "transform": {
+        "x": 40.0,
+        "y": 25.0,
+        "width": 30.0,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    }
+  ],
+  "blocks": [],
+  "spawnPoints": [
+    {
+      "x": -50.0,
+      "y": 80.0
+    },
+    {
+      "x": -40.0,
+      "y": 32.0
+    },
+    {
+      "x": 40.0,
+      "y": 32.0
+    },
+    {
+      "x": 70.0,
+      "y": 7.0
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": -43.875,
+      "y": 70.0
+    },
+    {
+      "x": -14.04,
+      "y": 70.0
+    },
+    {
+      "x": 14.04,
+      "y": 70.0
+    },
+    {
+      "x": 43.875,
+      "y": 70.0
+    }
+  ],
+  "blastZone": {
+    "left": -230.0,
+    "right": 230.0,
+    "top": 180.0,
+    "bottom": -111.0
+  },
+  "cameraBounds": {
+    "left": -181.0,
+    "right": 180.25,
+    "top": 142.0,
+    "bottom": -66.0
+  },
+  "name": "Stadium Static",
+  "description": "Static Stadium layout using Beyond Melee Diet PS meshes. No transformations or source-stage callbacks.",
+  "id": "neutral_template_pokemon_stadium"
+}

@@ -1,0 +1,129 @@
+{
+  "name": "Rotated Land",
+  "baseStage": "dream_land",
+  "components": [
+    {
+      "id": "dream_land_base",
+      "definitionId": "dream_land_base",
+      "transform": {
+        "x": 0,
+        "y": -20,
+        "width": 154.54,
+        "height": 35.77,
+        "rotation": 20
+      },
+      "surface": {
+        "material": "native",
+        "dropThrough": false,
+        "ledgeGrab": true,
+        "techable": true
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "type": "dream_land_left_platform",
+      "x": -60,
+      "y": 0,
+      "width": 29.67,
+      "height": 2,
+      "rotation": 20,
+      "dropThrough": true,
+      "ledgeGrab": false,
+      "material": "native",
+      "color": "#8a9a7a",
+      "texture": "dreamland_platform",
+      "id": "dream_land_left_platform:0",
+      "techable": true
+    },
+    {
+      "type": "dream_land_right_platform",
+      "x": 30,
+      "y": 35,
+      "width": 31.37,
+      "height": 2,
+      "rotation": 20,
+      "dropThrough": true,
+      "ledgeGrab": false,
+      "material": "native",
+      "color": "#8a9a7a",
+      "texture": "dreamland_platform",
+      "id": "dream_land_right_platform:1",
+      "techable": true
+    },
+    {
+      "type": "dream_land_top_platform",
+      "x": -25,
+      "y": 40,
+      "width": 38.04,
+      "height": 2,
+      "rotation": 20,
+      "dropThrough": true,
+      "ledgeGrab": false,
+      "material": "native",
+      "color": "#8a9a7a",
+      "texture": "dreamland_platform",
+      "id": "dream_land_top_platform:2",
+      "techable": true
+    }
+  ],
+  "spawnPoints": [
+    {
+      "x": -28,
+      "y": 12,
+      "player": 1
+    },
+    {
+      "x": -8,
+      "y": 12,
+      "player": 2
+    },
+    {
+      "x": 12,
+      "y": 12,
+      "player": 3
+    },
+    {
+      "x": 30,
+      "y": 12,
+      "player": 4
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": -56.5,
+      "y": 20.22
+    },
+    {
+      "x": -36.5,
+      "y": 20.22
+    },
+    {
+      "x": 36.5,
+      "y": 20.22
+    },
+    {
+      "x": 58.5,
+      "y": 20.22
+    }
+  ],
+  "blastZone": {
+    "left": -255,
+    "right": 255,
+    "top": 250,
+    "bottom": -123
+  },
+  "cameraBounds": {
+    "left": -165,
+    "right": 165,
+    "top": 190,
+    "bottom": -81
+  },
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "dream_land",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native"
+  }
+}

@@ -1,0 +1,301 @@
+{
+  "schema": "melee.stage_builder.source_stage_project/v1",
+  "name": "BMFD",
+  "baseStage": "battlefield",
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "battlefield",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native",
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "beyond_melee_bmfd",
+      "sourceDat": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrBMFD.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    }
+  },
+  "sourceManifest": {
+    "manifest": "stage-editor/components/manifests/beyond_melee_bmfd_manifest.json",
+    "source": {
+      "project": "Beyond Melee 1.1.1",
+      "projectRevision": "v0.2.0-offline",
+      "stage": "BMFD",
+      "stageId": "beyond_melee_bmfd",
+      "file": "/GrBMFD.dat",
+      "sourceDat": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrBMFD.dat",
+      "size": 907636,
+      "sha1": "d9b2d57243b556b242e50cca1b69d5fd3ef8c573",
+      "md5": "47cec99bb55350836855416982d6e088",
+      "opaqueFallbackId": "beyond_melee_bmfd"
+    },
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_complete",
+      "label": "Static coverage complete",
+      "editableVisualCoverage": 1.0,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "source animation is represented by bind-pose meshes only",
+        "source runtime callbacks are not imported"
+      ]
+    },
+    "warnings": [
+      "The inventory decodes source DObj meshes for constrained component authoring; runtime callbacks are not imported.",
+      "Source model descriptors contain animation data; static mesh components preserve their bind-pose visuals only.",
+      "The unchanged opaque source stage remains available and is the parity fallback for source callbacks, hazards, and items.",
+      "External runtime callback sources are intentionally not imported into editable components: MxDt.dat stage descriptor callbacks",
+      "Fell back to estimated respawn points."
+    ],
+    "landmarks": {
+      "schema": "melee.stage_builder.source_stage_landmarks/v1",
+      "parser": "map_head_desc0_child_chain",
+      "fields": {
+        "spawnPoints": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "dataOffsets": [
+            "0xD9EF8",
+            "0xD9F38",
+            "0xD9F78",
+            "0xDC51C"
+          ]
+        },
+        "respawnPoints": {
+          "source": "collision_extent_estimate",
+          "description": "Estimated from the imported collision extents because the source DAT did not expose a complete authored landmark set for this field.",
+          "fallbackReason": "required desc[0] landmark indices were missing or invalid"
+        },
+        "blastZone": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            3,
+            4
+          ],
+          "dataOffsets": [
+            "0xD9E78",
+            "0xD9EB8"
+          ]
+        },
+        "cameraBounds": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            1,
+            2
+          ],
+          "dataOffsets": [
+            "0xD9DF8",
+            "0xD9E38"
+          ]
+        }
+      },
+      "fallbacks": [
+        {
+          "field": "respawnPoints",
+          "source": "collision_extent_estimate",
+          "reason": "required desc[0] landmark indices were missing or invalid"
+        }
+      ],
+      "warnings": [
+        "Fell back to estimated respawn points."
+      ]
+    }
+  },
+  "importedStage": {
+    "assetId": "beyond_melee_bmfd",
+    "sourceDat": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrBMFD.dat",
+    "visualInventory": "stage-editor/components/assets/beyond_melee_bmfd_visuals.json",
+    "preserveSourceVisuals": true,
+    "sourceEnvironmentRoots": [
+      "map_plit"
+    ],
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "beyond_melee_bmfd",
+      "sourceDat": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrBMFD.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    },
+    "opaqueFallbackId": "beyond_melee_bmfd",
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_complete",
+      "label": "Static coverage complete",
+      "editableVisualCoverage": 1.0,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "source animation is represented by bind-pose meshes only",
+        "source runtime callbacks are not imported"
+      ]
+    },
+    "capabilities": {
+      "locked_visual_collision": true,
+      "static_source_meshes": true,
+      "complete_static_source_mesh_coverage": true,
+      "collision_editing": true,
+      "cross_stage_reuse": false,
+      "source_animations": false,
+      "source_runtime_callbacks": false,
+      "opaque_fallback": true
+    }
+  },
+  "components": [
+    {
+      "id": "beyond_melee_bmfd_surface_01:source",
+      "definitionId": "beyond_melee_bmfd_surface_01",
+      "transform": {
+        "x": 0.0,
+        "y": -41.25,
+        "width": 172.0,
+        "height": 82.5,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": true
+      }
+    },
+    {
+      "id": "beyond_melee_bmfd_scenery_01:source",
+      "definitionId": "beyond_melee_bmfd_scenery_01",
+      "transform": {
+        "x": 0.0,
+        "y": 157.0234,
+        "width": 1989.8124,
+        "height": 984.4656,
+        "rotation": 0.0
+      }
+    }
+  ],
+  "blocks": [],
+  "landmarkProvenance": {
+    "schema": "melee.stage_builder.source_stage_landmarks/v1",
+    "parser": "map_head_desc0_child_chain",
+    "fields": {
+      "spawnPoints": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "dataOffsets": [
+          "0xD9EF8",
+          "0xD9F38",
+          "0xD9F78",
+          "0xDC51C"
+        ]
+      },
+      "respawnPoints": {
+        "source": "collision_extent_estimate",
+        "description": "Estimated from the imported collision extents because the source DAT did not expose a complete authored landmark set for this field.",
+        "fallbackReason": "required desc[0] landmark indices were missing or invalid"
+      },
+      "blastZone": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          3,
+          4
+        ],
+        "dataOffsets": [
+          "0xD9E78",
+          "0xD9EB8"
+        ]
+      },
+      "cameraBounds": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          1,
+          2
+        ],
+        "dataOffsets": [
+          "0xD9DF8",
+          "0xD9E38"
+        ]
+      }
+    },
+    "fallbacks": [
+      {
+        "field": "respawnPoints",
+        "source": "collision_extent_estimate",
+        "reason": "required desc[0] landmark indices were missing or invalid"
+      }
+    ],
+    "warnings": [
+      "Fell back to estimated respawn points."
+    ]
+  },
+  "spawnPoints": [
+    {
+      "x": -50.0,
+      "y": 80.0
+    },
+    {
+      "x": -56.25,
+      "y": 10.0
+    },
+    {
+      "x": 56.25,
+      "y": 10.0
+    },
+    {
+      "x": 28.125,
+      "y": 10.0
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": -43.0,
+      "y": 45.0
+    },
+    {
+      "x": -13.76,
+      "y": 45.0
+    },
+    {
+      "x": 13.76,
+      "y": 45.0
+    },
+    {
+      "x": 43.0,
+      "y": 45.0
+    }
+  ],
+  "blastZone": {
+    "left": -275.0,
+    "right": 275.0,
+    "top": 221.176,
+    "bottom": -164.7
+  },
+  "cameraBounds": {
+    "left": -170.0,
+    "right": 170.0,
+    "top": 114.0,
+    "bottom": -80.0
+  }
+}

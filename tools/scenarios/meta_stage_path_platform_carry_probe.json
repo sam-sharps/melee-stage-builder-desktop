@@ -1,0 +1,173 @@
+{
+  "timeout_seconds": 90,
+  "description": "Load ./.runtime/artifacts/title_to_training_sss_stage_select_ready_probe.sav through --load-state, stage the v4 path-platform GRCB bundle, enter Training, teleport P1 onto the package-authored path platform, and verify the moving collision follows authored waypoints and carries the fighter.",
+  "assertions": [
+    {
+      "id": "meta_stage_path_platform_runtime",
+      "type": "meta_stage_runtime",
+      "build_summary": "./.runtime/artifacts/meta-stages/path-motion-v4-smoke/meta_stage_build.summary.json",
+      "stage_id": "path_platform_demo",
+      "stage_index": 0,
+      "min_rows": 1,
+      "require_active": true,
+      "require_package_header_valid": true,
+      "require_collision_installed": true,
+      "expected_collision_vertex_count": 8,
+      "expected_collision_line_count": 7,
+      "expected_collision_joint_count": 1,
+      "require_binding_sample": true,
+      "require_metadata_application": true,
+      "require_motion_binding": true,
+      "min_binding_sample_count": 2
+    },
+    {
+      "id": "meta_stage_path_platform_carries_player",
+      "type": "meta_stage_platform_motion",
+      "selected_stage_index": 0,
+      "motion_index": 0,
+      "component_id": "01_platform",
+      "min_rows": 10,
+      "required_x_span": 45.0,
+      "min_y_span": 18.0,
+      "min_applied_count": 1,
+      "expected_authored_start": {
+        "x": -45.0,
+        "y": 34.0
+      },
+      "expected_authored_end": {
+        "x": 35.0,
+        "y": 34.0
+      },
+      "require_player_contact": true,
+      "player_port": 1,
+      "min_player_contact_rows": 2,
+      "min_player_contact_span_frames": 30,
+      "required_player_x_span": 8.0,
+      "player_contact_frame_tolerance": 150,
+      "player_min_delta": 0.05
+    }
+  ],
+  "actions": [
+    {
+      "id": "load_meta_stage_path_bundle_from_loaded_sss",
+      "type": "meta_stage_bundle",
+      "bundle": "./.runtime/artifacts/meta-stages/path-motion-v4-smoke/meta_stage_bundle.grcb",
+      "stage_index": 0,
+      "at": {
+        "kind": "savestate.loaded",
+        "after_frames": 1
+      }
+    },
+    {
+      "id": "start_from_loaded_training_sss_no_hover",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "training_sss",
+          "ready": true,
+          "slot_index": 30,
+          "slot_kind": "none",
+          "selection_state": "no_hover"
+        },
+        "after_frames": 8
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 4,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "normalize_lbcard_interlock_before_training_match_transition",
+      "type": "guest_write",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "training_sss",
+          "confirm": 2,
+          "start": 0
+        }
+      },
+      "writes": [
+        {
+          "symbol": "lb_80433318",
+          "offset": 0,
+          "size": 4,
+          "value": 1
+        },
+        {
+          "symbol": "lb_80433318",
+          "offset": 4,
+          "size": 4,
+          "value": 0
+        },
+        {
+          "symbol": "lb_80433318",
+          "offset": 8,
+          "size": 4,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "teleport_p1_to_path_platform",
+      "type": "fighter_teleport",
+      "at": {
+        "kind": "meta_stage.platform",
+        "where": {
+          "selected_stage_index": 0,
+          "motion_index": 0,
+          "component_id": "01_platform"
+        },
+        "after_frames": 15
+      },
+      "port": 1,
+      "x": -40.5,
+      "y": 56,
+      "platform_motion_index": 0,
+      "platform_x_offset": 0,
+      "platform_y_offset": 22,
+      "set_air": true,
+      "clear_velocity": true
+    },
+    {
+      "id": "meta_stage_path_platform_carry_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "fighter.teleported",
+        "where": {
+          "action_id": "teleport_p1_to_path_platform"
+        },
+        "after_frames": 270
+      },
+      "path": "./.runtime/artifacts/meta_stage_path_platform_carry.png"
+    },
+    {
+      "id": "meta_stage_path_platform_carry_stop",
+      "type": "stop",
+      "at": {
+        "kind": "fighter.teleported",
+        "where": {
+          "action_id": "teleport_p1_to_path_platform"
+        },
+        "after_frames": 540
+      }
+    },
+    {
+      "id": "meta_stage_path_platform_carry_timeout_stop",
+      "type": "stop",
+      "at": {
+        "frame": 1300
+      }
+    }
+  ]
+}

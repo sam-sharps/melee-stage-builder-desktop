@@ -1,0 +1,380 @@
+{
+  "schema": "melee.stage_builder.source_stage_project/v1",
+  "name": "Arena Ferox",
+  "baseStage": "battlefield",
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "battlefield",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native",
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "ace_build_arena_ferox",
+      "sourceDat": "stage-editor/external-stages/ace_build_1_0_1/source-dats/GrAr.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    }
+  },
+  "sourceManifest": {
+    "manifest": "stage-editor/components/manifests/ace_build_arena_ferox_manifest.json",
+    "source": {
+      "project": "Smash ACE Build 1.0.1",
+      "projectRevision": "bb32b1c71aab6e98258fa4dc7e562e3f82b16fd5",
+      "stage": "Arena Ferox",
+      "stageId": "ace_build_arena_ferox",
+      "file": "/GrAr.dat",
+      "sourceDat": "stage-editor/external-stages/ace_build_1_0_1/source-dats/GrAr.dat",
+      "size": 499903,
+      "sha1": "560d18094139fa80e98aeecb2130e22ed3519a88",
+      "md5": "534eab7dc1435bc4f2e1644244dad0bb",
+      "opaqueFallbackId": "ace_build_arena_ferox"
+    },
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_complete",
+      "label": "Static coverage complete",
+      "editableVisualCoverage": 1.0,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "source animation is represented by bind-pose meshes only",
+        "source runtime callbacks are not imported"
+      ]
+    },
+    "warnings": [
+      "The inventory decodes source DObj meshes for constrained component authoring; runtime callbacks are not imported.",
+      "Source model descriptors contain animation data; static mesh components preserve their bind-pose visuals only.",
+      "The unchanged opaque source stage remains available and is the parity fallback for source callbacks, hazards, and items.",
+      "External runtime callback sources are intentionally not imported into editable components: data/stages/111.json shared m-ex stage callbacks",
+      "Fell back to estimated respawn points."
+    ],
+    "landmarks": {
+      "schema": "melee.stage_builder.source_stage_landmarks/v1",
+      "parser": "map_head_desc0_child_chain",
+      "fields": {
+        "spawnPoints": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "dataOffsets": [
+            "0x6C170",
+            "0x6C1B0",
+            "0x6C1F0",
+            "0x6CDAC"
+          ]
+        },
+        "respawnPoints": {
+          "source": "collision_extent_estimate",
+          "description": "Estimated from the imported collision extents because the source DAT did not expose a complete authored landmark set for this field.",
+          "fallbackReason": "required desc[0] landmark indices were missing or invalid"
+        },
+        "blastZone": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            3,
+            4
+          ],
+          "dataOffsets": [
+            "0x6C0F0",
+            "0x6C130"
+          ]
+        },
+        "cameraBounds": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            1,
+            2
+          ],
+          "dataOffsets": [
+            "0x6C070",
+            "0x6C0B0"
+          ]
+        }
+      },
+      "fallbacks": [
+        {
+          "field": "respawnPoints",
+          "source": "collision_extent_estimate",
+          "reason": "required desc[0] landmark indices were missing or invalid"
+        }
+      ],
+      "warnings": [
+        "Fell back to estimated respawn points."
+      ]
+    }
+  },
+  "importedStage": {
+    "assetId": "ace_build_arena_ferox",
+    "sourceDat": "stage-editor/external-stages/ace_build_1_0_1/source-dats/GrAr.dat",
+    "visualInventory": "stage-editor/components/assets/ace_build_arena_ferox_visuals.json",
+    "preserveSourceVisuals": true,
+    "sourceEnvironmentRoots": [
+      "map_plit"
+    ],
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "ace_build_arena_ferox",
+      "sourceDat": "stage-editor/external-stages/ace_build_1_0_1/source-dats/GrAr.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    },
+    "opaqueFallbackId": "ace_build_arena_ferox",
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_complete",
+      "label": "Static coverage complete",
+      "editableVisualCoverage": 1.0,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "source animation is represented by bind-pose meshes only",
+        "source runtime callbacks are not imported"
+      ]
+    },
+    "capabilities": {
+      "locked_visual_collision": true,
+      "static_source_meshes": true,
+      "complete_static_source_mesh_coverage": true,
+      "collision_editing": true,
+      "cross_stage_reuse": false,
+      "source_animations": false,
+      "source_runtime_callbacks": false,
+      "opaque_fallback": true
+    }
+  },
+  "components": [
+    {
+      "id": "ace_build_arena_ferox_surface_01:source",
+      "definitionId": "ace_build_arena_ferox_surface_01",
+      "transform": {
+        "x": 0.0,
+        "y": -118.75,
+        "width": 173.8,
+        "height": 237.5,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": true
+      }
+    },
+    {
+      "id": "ace_build_arena_ferox_surface_02:source",
+      "definitionId": "ace_build_arena_ferox_surface_02",
+      "transform": {
+        "x": 80.0,
+        "y": 45.5,
+        "width": 40.0,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "ace_build_arena_ferox_surface_03:source",
+      "definitionId": "ace_build_arena_ferox_surface_03",
+      "transform": {
+        "x": 0.0,
+        "y": 65.5,
+        "width": 40.0,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "ace_build_arena_ferox_surface_04:source",
+      "definitionId": "ace_build_arena_ferox_surface_04",
+      "transform": {
+        "x": -80.0,
+        "y": 45.5,
+        "width": 40.0,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "ace_build_arena_ferox_surface_05:source",
+      "definitionId": "ace_build_arena_ferox_surface_05",
+      "transform": {
+        "x": 0.0,
+        "y": 15.75,
+        "width": 50.0,
+        "height": 33.5,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "ace_build_arena_ferox_scenery_01:source",
+      "definitionId": "ace_build_arena_ferox_scenery_01",
+      "transform": {
+        "x": 0.0,
+        "y": -4.3125,
+        "width": 1967.5,
+        "height": 2065.375,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "ace_build_arena_ferox_scenery_02:source",
+      "definitionId": "ace_build_arena_ferox_scenery_02",
+      "transform": {
+        "x": -0.0001,
+        "y": 209.6034,
+        "width": 197.1009,
+        "height": 420.7777,
+        "rotation": 0.0
+      }
+    }
+  ],
+  "blocks": [],
+  "landmarkProvenance": {
+    "schema": "melee.stage_builder.source_stage_landmarks/v1",
+    "parser": "map_head_desc0_child_chain",
+    "fields": {
+      "spawnPoints": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "dataOffsets": [
+          "0x6C170",
+          "0x6C1B0",
+          "0x6C1F0",
+          "0x6CDAC"
+        ]
+      },
+      "respawnPoints": {
+        "source": "collision_extent_estimate",
+        "description": "Estimated from the imported collision extents because the source DAT did not expose a complete authored landmark set for this field.",
+        "fallbackReason": "required desc[0] landmark indices were missing or invalid"
+      },
+      "blastZone": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          3,
+          4
+        ],
+        "dataOffsets": [
+          "0x6C0F0",
+          "0x6C130"
+        ]
+      },
+      "cameraBounds": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          1,
+          2
+        ],
+        "dataOffsets": [
+          "0x6C070",
+          "0x6C0B0"
+        ]
+      }
+    },
+    "fallbacks": [
+      {
+        "field": "respawnPoints",
+        "source": "collision_extent_estimate",
+        "reason": "required desc[0] landmark indices were missing or invalid"
+      }
+    ],
+    "warnings": [
+      "Fell back to estimated respawn points."
+    ]
+  },
+  "spawnPoints": [
+    {
+      "x": -50.0,
+      "y": 80.0
+    },
+    {
+      "x": -40.0,
+      "y": 10.0
+    },
+    {
+      "x": 40.0,
+      "y": 10.0
+    },
+    {
+      "x": -15.0,
+      "y": 10.0
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": -50.0,
+      "y": 110.5
+    },
+    {
+      "x": -16.0,
+      "y": 110.5
+    },
+    {
+      "x": 16.0,
+      "y": 110.5
+    },
+    {
+      "x": 50.0,
+      "y": 110.5
+    }
+  ],
+  "blastZone": {
+    "left": -210.0,
+    "right": 210.0,
+    "top": 200.0,
+    "bottom": -100.0
+  },
+  "cameraBounds": {
+    "left": -150.0,
+    "right": 150.0,
+    "top": 160.0,
+    "bottom": -60.0
+  }
+}

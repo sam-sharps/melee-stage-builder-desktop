@@ -1,0 +1,103 @@
+{
+  "timeout_seconds": 12,
+  "description": "Load the stable Training SSS fixture, sweep past Fourside to Onett, re-enter Fourside from a neighboring tile, and test whether that re-hovered tile is confirmable. Run with --load-state ./.runtime/artifacts/title_to_training_sss_stage_select_ready_probe.sav.",
+  "actions": [
+    {
+      "id": "sweep_up_to_onett",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "savestate.loaded",
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.5,
+          "sy": 1.0
+        },
+        {
+          "frame": 12,
+          "sx": 0.5,
+          "sy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "reenter_fourside_and_confirm",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "training_sss",
+          "slot_index": 14,
+          "slot_kind": "stage",
+          "stage_select_load_id": 9,
+          "internal_stage_id": 20,
+          "ready": true
+        },
+        "after_frames": 12
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 4,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 12,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 16,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "training_match_from_rehover_shot",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "stage_select_load_id": 18,
+          "internal_stage_id": 21,
+          "stage_key": "fourside",
+          "stage_identity_latched": true
+        }
+      },
+      "path": "./.runtime/artifacts/stage_select_match_entry_rehover_probe.png"
+    },
+    {
+      "id": "training_match_from_rehover_stop",
+      "type": "stop",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "stage_select_load_id": 18,
+          "internal_stage_id": 21,
+          "stage_key": "fourside",
+          "stage_identity_latched": true
+        },
+        "after_frames": 10
+      }
+    },
+    {
+      "id": "training_match_from_rehover_timeout_stop",
+      "type": "stop",
+      "at": {
+        "frame": 260
+      }
+    }
+  ]
+}

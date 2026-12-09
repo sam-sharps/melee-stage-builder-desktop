@@ -1,0 +1,426 @@
+{
+  "boot": {
+    "iso": ".runtime/artifacts/meta_stage_decomp_main_dol.iso",
+    "fresh_stage_editor_card": false,
+    "visual_keepalive_interval_frames": 300
+  },
+  "manifest_stage_targets": {
+    "editor_target": {
+      "manifest": ".runtime/artifacts/meta_stage_decomp_main_dol.iso.manifest.json",
+      "selector": {
+        "stage_slug": "sam_test/11_battlefield_new"
+      }
+    }
+  },
+  "timeout_seconds": 120,
+  "description": "PRECONDITION: fresh isolated runtime seeded with the actual saved card produced by ingame_editor_library_probe, same ISO/package identity. Cold boot; no injected favorite or editor state. Use actual CSS/SSS Y entry and controller input to inspect Common/All categories, global card favorites, and the visible Help START Reset Stage confirmation. Screenshots require manual inspection; event expectations are separate.",
+  "actions": [
+    {
+      "id": "select_vs_css_p1_fox",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.0,
+          "sy": 1.0,
+          "buttons": []
+        },
+        {
+          "frame": 90,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 98,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 107,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 120,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 131,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 140,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 148,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "select_vs_css_p2_falco",
+      "type": "script",
+      "pad": 2,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.0,
+          "sy": 1.0,
+          "buttons": []
+        },
+        {
+          "frame": 90,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 98,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 102,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 120,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 131,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 140,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 148,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "library-cold_css_start",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "vs_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 16
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "library-cold_sss_cursor",
+      "type": "guest_write",
+      "manifest_stage_cursor_snap": "editor_target",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_sss"
+        },
+        "after_frames": 60
+      }
+    },
+    {
+      "id": "library-cold_sss",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "cursor_snap_applied": 1,
+          "selection_state": "stage_hover"
+        },
+        "after_frames": 120
+      },
+      "path": ".runtime/artifacts/editor-library-proof/library-cold-sss.png"
+    },
+    {
+      "id": "library-cold_enter_y",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-library-proof/library-cold-sss.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Y"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "library-cold_fitted",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "schema": "melee.stage_editor.state/v7",
+          "state": 3,
+          "prototype_offsets_present": true,
+          "prototype_mode": 0,
+          "selection_count": 0,
+          "help_open": 0,
+          "model_error": 0,
+          "item_count": 4,
+          "hud_live": 1,
+          "pause_owned": 1
+        },
+        "after_frames": 45
+      },
+      "path": ".runtime/artifacts/editor-library-proof/library-cold-fitted.png"
+    },
+    {
+      "id": "library-cold_open",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-library-proof/library-cold-fitted.png"
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "R",
+            "A"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": [],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "library-cold_common",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-library-proof/library-cold-fitted.png"
+        },
+        "after_frames": 65
+      },
+      "path": ".runtime/artifacts/editor-library-proof/library-cold-common.png"
+    },
+    {
+      "id": "library-cold_bases_tab",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-library-proof/library-cold-common.png"
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "L"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": [],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "library-cold_bases",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-library-proof/library-cold-common.png"
+        },
+        "after_frames": 65
+      },
+      "path": ".runtime/artifacts/editor-library-proof/library-cold-bases.png"
+    },
+    {
+      "id": "library-cold_favorites_tab",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-library-proof/library-cold-bases.png"
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "L"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": [],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "library-cold_favorites",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-library-proof/library-cold-bases.png"
+        },
+        "after_frames": 65
+      },
+      "path": ".runtime/artifacts/editor-library-proof/library-cold-favorites.png"
+    },
+    {
+      "id": "library-cold_play",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-library-proof/library-cold-favorites.png"
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": [],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "library-cold_playing",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 5,
+          "card_result": 0,
+          "favorite_count": 1,
+          "pause_owned": 0
+        },
+        "after_frames": 300
+      },
+      "path": ".runtime/artifacts/editor-library-proof/library-cold-playing.png"
+    },
+    {
+      "id": "library-cold_stop",
+      "type": "stop",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-library-proof/library-cold-playing.png"
+        },
+        "after_frames": 20
+      }
+    },
+    {
+      "id": "library-cold_failsafe",
+      "type": "stop",
+      "at": {
+        "frame": 6500
+      }
+    }
+  ],
+  "assertions": []
+}

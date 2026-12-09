@@ -1,0 +1,106 @@
+{
+  "schema": "melee.mex_stage_catalog/v1",
+  "source": {
+    "path": "stage-editor/external-stages/terminal_v2/MxDt.dat",
+    "size": 175304,
+    "sha1": "691331f9f147a8e208198b25c50894f76d1563cd",
+    "md5": "f690daf1e2fa5b1d21088abbe143b0c7"
+  },
+  "mex": {
+    "versionMajor": 1,
+    "versionMinor": 1,
+    "flags": 0,
+    "internalStageCount": 89,
+    "externalStageCount": 306,
+    "firstCustomInternalId": 71
+  },
+  "stages": [
+    {
+      "internalId": 36,
+      "declaredInternalId": 36,
+      "name": "Battlefield",
+      "fileName": "/GrNBa.dat",
+      "classification": "stock",
+      "callbacks": {
+        "onStageInit": 2149686436,
+        "onUnknown1": 2149686424,
+        "onStageLoad": 2149686612,
+        "onStageGo": 2149686616,
+        "onUnknown2": 2149686652,
+        "onUnknown3": 2149688848,
+        "onUnknown4": 2149688856
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 21816,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/terminal_v2/source-dats/GrNBa.dat",
+        "size": 1578219,
+        "sha1": "96d210738f77b4bde3b760b78591db8d54f459eb",
+        "md5": "7c097d7f989de54dbffe749c4f2de77b",
+        "available": true,
+        "fstPath": "/GrNBa.dat"
+      }
+    },
+    {
+      "internalId": 75,
+      "declaredInternalId": 75,
+      "name": "Vaporwave",
+      "fileName": "/GrVw.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149686436,
+        "onUnknown1": 2149686424,
+        "onStageLoad": 2149686612,
+        "onStageGo": 2149686616,
+        "onUnknown2": 2149686652,
+        "onUnknown3": 2149688848,
+        "onUnknown4": 2149688856
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 18536,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/terminal_v2/source-dats/GrVw.dat",
+        "size": 995431,
+        "sha1": "89ec455ff0fa98005b5141ae48384f28640e8a21",
+        "md5": "027c4167b4481556f5d5744d266185a2",
+        "available": true,
+        "fstPath": "/GrVw.dat"
+      }
+    },
+    {
+      "internalId": 78,
+      "declaredInternalId": 78,
+      "name": "Gerudo Valley",
+      "fileName": "/GrGv.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149648352,
+        "onUnknown1": 2149648348,
+        "onStageLoad": 2149648516,
+        "onStageGo": 2149648520,
+        "onUnknown2": 2149648556,
+        "onUnknown3": 2149653664,
+        "onUnknown4": 2149653672
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 18216,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/terminal_v2/source-dats/GrGv.dat",
+        "size": 926035,
+        "sha1": "bd89defe710dbdb91de8ee96e26c2b97de1407e3",
+        "md5": "e4d0605febd58169c4b07ba834e6d5cb",
+        "available": true,
+        "fstPath": "/GrGv.dat"
+      }
+    }
+  ],
+  "stageDirectory": {
+    "path": "stage-editor/external-stages/terminal_v2/source-dats"
+  }
+}

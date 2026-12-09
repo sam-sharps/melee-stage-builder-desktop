@@ -1,0 +1,77 @@
+{
+  "baseStage": "final_destination",
+  "blast_zone": {
+    "bottom": -140,
+    "left": -246,
+    "right": 246,
+    "top": 188
+  },
+  "blocks": [
+    {
+      "dropThrough": false,
+      "height": 55.3882,
+      "ledgeGrab": true,
+      "material": "native",
+      "rotation": 0.0,
+      "type": "final_destination_base",
+      "width": 171.1314,
+      "x": 0.0,
+      "y": -27.6941
+    },
+    {
+      "dropThrough": true,
+      "height": 8.0,
+      "ledgeGrab": false,
+      "material": "ice",
+      "rotation": 0.0,
+      "type": "dream_land_top_platform",
+      "width": 72.0,
+      "x": 0.0,
+      "y": 72.0
+    }
+  ],
+  "camera_bounds": {
+    "bottom": -80,
+    "left": -170,
+    "right": 170,
+    "top": 114
+  },
+  "id": "final_destination_added_dream_land_platform",
+  "name": "FD Added Dream",
+  "respawns": [
+    {
+      "x": -50,
+      "y": 70
+    },
+    {
+      "x": 50,
+      "y": 70
+    },
+    {
+      "x": -25,
+      "y": 45
+    },
+    {
+      "x": 25,
+      "y": 45
+    }
+  ],
+  "spawns": [
+    {
+      "x": -30,
+      "y": 10
+    },
+    {
+      "x": -10,
+      "y": 10
+    },
+    {
+      "x": 10,
+      "y": 10
+    },
+    {
+      "x": 30,
+      "y": 10
+    }
+  ]
+}

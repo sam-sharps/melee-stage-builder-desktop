@@ -1,0 +1,6 @@
+<rml><head><title>Match status</title><style>
+body { font-family: "Liberation Sans"; font-size: 15dp; line-height: 1.2; color: #ffffff;
+    background-color: #0b101cd9; position: absolute; top: 8dp; left: 8dp;
+    width: auto; height: auto; padding: 3dp 7dp; border-radius: 3dp; pointer-events: none; z-index: 100; }
+#health-count { font-size: 14dp; line-height: 1.3; }
+</style></head><body><div id="count"></div><div id="health-count"></div></body></rml>

@@ -1,0 +1,134 @@
+{
+  "description": "Navigate through VS Mode's Tournament button, select Randomized Stage Music in Custom Settings, toggle it on with normal menu input, and capture the enabled state.",
+  "timeout_seconds": 60,
+  "actions": [
+    {
+      "id": "navigate_and_enable_randomized_music",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "frame": 0
+      },
+      "entries": [
+        {
+          "frame": 300,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 304,
+          "buttons": []
+        },
+        {
+          "frame": 350,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 360,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 400,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 404,
+          "buttons": []
+        },
+        {
+          "frame": 650,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 660,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 700,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 704,
+          "buttons": []
+        },
+        {
+          "frame": 900,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 910,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 950,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 954,
+          "buttons": []
+        },
+        {
+          "frame": 1050,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 1060,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 1100,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1104,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "randomized_music_enabled_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "main_menu.state",
+        "where": {
+          "custom_settings_menu_open": true,
+          "randomized_stage_music_enabled": true
+        },
+        "after_frames": 30
+      },
+      "path": "./.runtime/artifacts/custom_settings_randomized_music_on.png"
+    },
+    {
+      "id": "stop_after_randomized_music_screenshot",
+      "type": "stop",
+      "at": {
+        "kind": "screenshot.saved",
+        "after_frames": 30
+      }
+    },
+    {
+      "id": "randomized_music_ui_timeout",
+      "type": "stop",
+      "at": {
+        "frame": 1800
+      }
+    }
+  ]
+}

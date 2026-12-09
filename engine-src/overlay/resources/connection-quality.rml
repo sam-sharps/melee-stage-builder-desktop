@@ -1,0 +1,90 @@
+<rml><head><title>Match report</title><style>
+div, p, h3 { display: block; }
+body { font-family: "Liberation Sans"; font-size: 12px; line-height: 1.15; color: #edf1f7; position: absolute; top: 0.666667em; right: 0.666667em; width: 30em; max-width: 46%; max-height: 90%; overflow-y: auto; overflow-x: hidden; margin: 0; padding: 0.75em; box-sizing: border-box; background-color: #111c2af2; border: 1px #43546c; border-radius: 0.6em; pointer-events: auto; z-index: 110; }
+scrollbarvertical { width: 0.75em; margin: 0.166667em 0; }
+scrollbarvertical slidertrack { background-color: #223246; }
+scrollbarvertical sliderbar { min-height: 2em; background-color: #758ba8; border-radius: 0.25em; }
+scrollbarvertical sliderarrowdec, scrollbarvertical sliderarrowinc { height: 0; }
+h3 { font-size: 1.166667em; margin: 0; font-weight: bold; }
+p { margin: 0; }
+button, select { font-family: "Liberation Sans"; font-size: 1em; color: #edf1f7; background-color: #233348; border: 0; box-sizing: border-box; tab-index: auto; cursor: pointer; pointer-events: auto; }
+button { display: block; padding: 0.3em 0.4em; border-radius: 0.25em; text-align: left; }
+button:hover, button:focus, select:hover, select:focus { background-color: #38516c; }
+button:active { background-color: #456584; }
+button:disabled { color: #61748b; background-color: #182638; }
+.header, .history, .columns, .card-head, .metrics, .section-heading, .counter-row { display: flex; align-items: center; justify-content: space-between; }
+.header { margin-bottom: 0.4em; }
+#quality-close { padding: 0 0.4em; font-size: 1.166667em; background-color: #111c2a00; }
+.history { margin-bottom: 0.5em; }
+#quality-window { display: block; width: 82%; padding: 0.35em 0.4em; border-radius: 0.25em; }
+#quality-previous, #quality-next { width: 8%; padding: 0.25em 0; text-align: center; font-size: 1.166667em; }
+select selectvalue { padding: 0; }
+select selectbox { background-color: #233348; border: 1px #60748f; max-height: 18em; overflow-y: auto; padding: 0.25em; z-index: 250; }
+select option { display: block; padding: 0.45em 0.5em; }
+select option:hover, select option:checked { background-color: #38516c; }
+#quality-match-title { font-weight: bold; font-size: 1.083333em; margin-bottom: 0.15em; }
+#quality-match-meta { color: #aebed1; font-size: 0.916667em; margin-bottom: 0.35em; }
+.section { border-top: 1px #34475d; padding-top: 0.35em; margin-top: 0.4em; }
+.section-heading { margin-bottom: 0.3em; }
+.section-toggle { width: auto; font-weight: bold; background-color: #111c2a00; padding: 0; }
+.section-toggle:hover, .section-toggle:focus { color: #c0dbff; background-color: #111c2a00; }
+.more { font-weight: normal; color: #9fb3cc; padding-left: 0.3em; }
+.more-open { display: none; }
+.expanded .more-open { display: inline; }
+.expanded .more-closed { display: none; }
+.columns { align-items: stretch; }
+.card { display: block; width: 49%; box-sizing: border-box; padding: 0.35em 0.4em; background-color: #1a293b; border-radius: 0.3em; }
+.card-head { margin-bottom: 0.3em; }
+.person { display: block; font-weight: bold; }
+.badge { display: block; font-size: 0.833333em; line-height: 1.15; color: #c4cfdd; background-color: #344559; border-radius: 0.25em; padding: 0.15em 0.35em; }
+.badge.green { color: #b9f6d1; background-color: #204b39; }
+.badge.yellow { color: #ffe8a7; background-color: #615020; }
+.badge.red { color: #ffd0d4; background-color: #703641; }
+.metric { display: block; width: 49%; }
+.triple .metric { width: 32%; }
+.value { display: block; font-size: 1.083333em; line-height: 1.05; font-weight: bold; white-space: nowrap; }
+.metric-label { display: block; font-size: 0.833333em; color: #aebed1; margin-top: 0.2em; }
+.counter-row { font-size: 0.916667em; margin-top: 0.2em; }
+.counter-row .value { display: inline; font-size: 1.090909em; }
+#quality-match-toggle { font-size: 0.916667em; color: #aebed1; font-weight: normal; }
+#quality-frame-report { color: #edf1f7; margin: 0.35em 0 0.6em; }
+#quality-summary { font-size: 0.833333em; color: #aebed1; }
+.details { display: none; background-color: #0d1724; padding: 0.5em; margin-top: 0.45em; border-radius: 0.3em; }
+.expanded .details { display: block; }
+.detail-title { font-weight: bold; font-size: 0.916667em; margin-bottom: 0.2em; }
+.detail-copy { font-size: 0.916667em; color: #c4cfdd; line-height: 1.25; margin-bottom: 0.45em; }
+.help { font-size: 0.833333em; color: #9fb3cc; line-height: 1.25; }
+#quality-coverage { margin-top: 0.4em; }
+#quality-inspection-hint { display: none; margin-top: 0.5em; text-align: right; }
+.inspecting #quality-inspection-hint { display: block; }
+</style></head><body>
+<div class="header"><h3>Match report</h3><button id="quality-close">×</button></div>
+<div class="history"><select id="quality-window"><option value="0">Current match</option></select><button id="quality-previous">‹</button><button id="quality-next">›</button></div>
+<p id="quality-match-title">Current match</p><p id="quality-match-meta">Waiting for a match</p>
+<p id="quality-frame-report"></p>
+<div id="quality-match-section">
+<div class="columns">
+<div class="card"><div class="card-head"><span class="person">You</span><span id="quality-summary">Waiting</span></div><div class="counter-row"><span>Pauses</span><span id="quality-local-pauses" class="value">—</span><span>Rollbacks</span><span id="quality-local-rollbacks" class="value">—</span></div></div>
+<div class="card"><div class="card-head"><span class="person">Friend</span></div><div class="counter-row"><span>Pauses</span><span id="quality-peer-pauses" class="value">—</span><span>Rollbacks</span><span id="quality-peer-rollbacks" class="value">—</span></div></div>
+</div>
+<button id="quality-match-toggle" class="section-toggle">Match details<span class="more more-closed"> ›</span><span class="more more-open"> ‹</span></button>
+<div id="quality-match-details" class="details"><p id="quality-match-detail" class="detail-copy"></p><p id="quality-coverage" class="help"></p><p class="help">Pauses stop the game timeline. Rollbacks correct predicted inputs without pausing. Nearby slow work is evidence, not a confirmed cause.</p></div>
+</div>
+<div id="quality-computer-section" class="section"><div class="section-heading"><button id="quality-computer-toggle" class="section-toggle">Computer<span class="more more-closed"> ›</span><span class="more more-open"> ‹</span></button></div>
+<div class="columns">
+<div class="card"><div class="card-head"><span class="person">You</span><span id="quality-local-computer-badge" class="badge">Waiting</span></div><div class="metrics"><div class="metric"><span id="quality-local-computer-value-1" class="value">—</span><span class="metric-label">Slow frames</span></div><div class="metric"><span id="quality-local-computer-value-2" class="value">—</span><span class="metric-label">Worst work</span></div></div></div>
+<div class="card"><div class="card-head"><span class="person">Friend</span><span id="quality-peer-computer-badge" class="badge">Waiting</span></div><div class="metrics"><div class="metric"><span id="quality-peer-computer-value-1" class="value">—</span><span class="metric-label">Slow frames</span></div><div class="metric"><span id="quality-peer-computer-value-2" class="value">—</span><span class="metric-label">Worst work</span></div></div></div>
+</div>
+<div id="quality-computer-details" class="details"><p class="detail-title">You</p><p id="quality-local-computer-detail" class="detail-copy"></p><p class="detail-title">Friend</p><p id="quality-peer-computer-detail" class="detail-copy"></p><p class="help">Slow frames take over 16.7 ms of local work, excluding deliberate waits. Display delays are gaps between images the app presents; the simulation may already be caught up. CPU overruns specifically measure CPU work.</p></div></div>
+<div id="quality-network-section" class="section"><div class="section-heading"><button id="quality-network-toggle" class="section-toggle">Peer connection<span class="more more-closed"> ›</span><span class="more more-open"> ‹</span></button><span id="quality-network-badge" class="badge">Waiting</span></div>
+<div class="metrics triple"><div class="metric"><span id="quality-network-value-1" class="value">—</span><span class="metric-label">Last ms</span></div><div class="metric"><span id="quality-network-value-2" class="value">—</span><span class="metric-label">Worst ms</span></div><div class="metric"><span id="quality-network-value-3" class="value">—</span><span class="metric-label">Spikes</span></div></div>
+<div id="quality-network-details" class="details"><p id="quality-network-detail" class="detail-copy"></p><p class="help">Round-trip time between you and your friend. Spikes counts affected seconds. An unanswered packet may be delayed or lost, including its acknowledgment.</p></div></div>
+<div id="quality-internet-section" class="section"><div class="section-heading"><button id="quality-internet-toggle" class="section-toggle">Internet check<span class="more more-closed"> ›</span><span class="more more-open"> ‹</span></button></div>
+<div class="columns">
+<div class="card"><div class="card-head"><span class="person">You</span><span id="quality-local-google-badge" class="badge">Waiting</span></div><div class="metrics triple"><div class="metric"><span id="quality-local-google-value-1" class="value">—</span><span class="metric-label">Last ms</span></div><div class="metric"><span id="quality-local-google-value-2" class="value">—</span><span class="metric-label">Worst ms</span></div><div class="metric"><span id="quality-local-google-value-3" class="value">—</span><span class="metric-label">Spikes</span></div></div></div>
+<div class="card"><div class="card-head"><span class="person">Friend</span><span id="quality-peer-google-badge" class="badge">Waiting</span></div><div class="metrics triple"><div class="metric"><span id="quality-peer-google-value-1" class="value">—</span><span class="metric-label">Last ms</span></div><div class="metric"><span id="quality-peer-google-value-2" class="value">—</span><span class="metric-label">Worst ms</span></div><div class="metric"><span id="quality-peer-google-value-3" class="value">—</span><span class="metric-label">Spikes</span></div></div></div>
+</div>
+<div id="quality-internet-details" class="details"><p class="detail-title">You</p><p id="quality-local-google-detail" class="detail-copy"></p><p class="detail-title">Friend</p><p id="quality-peer-google-detail" class="detail-copy"></p><p class="help">One Google DNS round trip each second. Spikes exceed twice the recent baseline and baseline +20 ms. Earlier spikes remain in this view; turn checking on or off in Diagnostics.</p></div></div>
+<button id="quality-files">Open saved reports</button>
+<p id="quality-inspection-hint" class="help">Esc or controller B returns to the game.</p>
+</body></rml>

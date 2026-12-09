@@ -1,0 +1,65 @@
+{
+  "timeout_seconds": 20,
+  "description": "Load the stable Training SSS fixture, wait for the settled no-hover state, then pulse START to test whether a resume-style no-hover launch enters Training match. Run with --load-state pointing at ./.runtime/artifacts/title_to_training_sss_stage_select_ready_probe.sav.",
+  "actions": [
+    {
+      "id": "start_from_loaded_training_sss_no_hover",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "training_sss",
+          "ready": true,
+          "slot_index": 30,
+          "slot_kind": "none",
+          "selection_state": "no_hover"
+        },
+        "after_frames": 8
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 4,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "loaded_training_match_from_no_hover_start_shot",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "stage_identity_latched": true
+        }
+      },
+      "path": "./.runtime/artifacts/stage_select_no_hover_start_match_probe.png"
+    },
+    {
+      "id": "loaded_training_match_from_no_hover_start_stop",
+      "type": "stop",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "stage_identity_latched": true
+        },
+        "after_frames": 10
+      }
+    },
+    {
+      "id": "loaded_training_match_from_no_hover_start_timeout_stop",
+      "type": "stop",
+      "at": {
+        "frame": 260
+      }
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "schema": "melee.asset-source/v1",
+  "id": "project_rs_1_0",
+  "title": "project//RS",
+  "version": "Public Beta 1.0",
+  "dependencies": [
+    "melee_ntsc_1_02"
+  ],
+  "features": [
+    "18 playable originals; MxDt, three custom music tracks, retail track references"
+  ],
+  "source_urls": [
+    "https://github.com/ra0ul-duke/project-rs/releases/tag/v1.0",
+    "https://github.com/ra0ul-duke/project-rs/releases/download/v1.0/projectRS_1.0_Beta.zip"
+  ],
+  "credits": [
+    "project//RS contributors / ra0ul-duke"
+  ],
+  "permission_record": {
+    "status": "not_established",
+    "statement": "No redistribution permission is inferred from availability, attribution, successful download, or inclusion in this private catalog."
+  },
+  "inputs": [
+    {
+      "id": "archive",
+      "filename": "projectRS_1.0_Beta.zip",
+      "vault_path": "sources/project_rs_1_0/projectRS_1.0_Beta.zip",
+      "size": 23876439,
+      "hashes": {
+        "sha256": "836bf4b69973db82f91de48f6e27659c07ac7b81b38719d1a9db17af5a5a9090",
+        "sha1": "86b24393bf457d426d6e1710f70fe3d1d2e7635f",
+        "md5": "6bf98c911ab2c17eaa608d08b4e66381"
+      },
+      "required": true,
+      "kind": "original_input",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://github.com/ra0ul-duke/project-rs/releases/tag/v1.0",
+          "https://github.com/ra0ul-duke/project-rs/releases/download/v1.0/projectRS_1.0_Beta.zip"
+        ]
+      },
+      "status": "bytes_verified_2026_10_31"
+    },
+    {
+      "id": "patch",
+      "filename": "patch.xdelta",
+      "vault_path": "sources/project_rs_1_0/patch.xdelta",
+      "size": 23240367,
+      "hashes": {
+        "sha256": "cc21ebce81339e0da512bf48a1d21ff48ae584bf8d6c9aaecf761b98fad6b330",
+        "sha1": "21ef2c746d97b32e1fe899a43ea744e3283545b1",
+        "md5": "f7a863b485b99cc56d9420bdcfd23475"
+      },
+      "required": false,
+      "kind": "extracted_patch",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://github.com/ra0ul-duke/project-rs/releases/tag/v1.0"
+        ]
+      },
+      "status": "bytes_verified_2026_10_31",
+      "derived_from_input": "archive",
+      "extraction": {
+        "method": "zip_member",
+        "archive_member": "projectRS 1.0 Beta/patch.xdelta",
+        "archive_path": "sources/project_rs_1_0/projectRS_1.0_Beta.zip"
+      }
+    }
+  ],
+  "recipe": "recipes/project_rs_1_0.json",
+  "known_gaps": [],
+  "known_derived_identities": {
+    "disc_size": 1463077880,
+    "disc_sha256": "d9419b7e1d76c1cec88d969d2da0c77aa94b85006272a62d730f9394e9741cac",
+    "disc_sha1": "353274c59286eb0a767517b5be5a1d86e742b8e4",
+    "disc_md5": "01d065f6f48d5b4fe83ab0ae508714bc",
+    "decoder": "xdelta3 3.2.0"
+  },
+  "stage_entries": [
+    {
+      "id": "project_rs_onett_ville",
+      "name": "Onett-Ville",
+      "playable": true
+    },
+    {
+      "id": "project_rs_termina_secret",
+      "name": "Termina Secret",
+      "playable": true
+    },
+    {
+      "id": "project_rs_town_greens",
+      "name": "Town Greens",
+      "playable": true
+    },
+    {
+      "id": "project_rs_tree_house",
+      "name": "Tree House",
+      "playable": true
+    },
+    {
+      "id": "project_rs_kalos",
+      "name": "Kalos",
+      "playable": true
+    },
+    {
+      "id": "project_rs_wario_race",
+      "name": "Wario Race",
+      "playable": true
+    },
+    {
+      "id": "project_rs_yoshi_island_zone",
+      "name": "Yoshi's Island Zone",
+      "playable": true
+    },
+    {
+      "id": "project_rs_arena_ferox",
+      "name": "Arena Ferox",
+      "playable": true
+    },
+    {
+      "id": "project_rs_mushroom_panic",
+      "name": "Mushroom Panic",
+      "playable": true
+    },
+    {
+      "id": "project_rs_metal_cavern",
+      "name": "Metal Cavern",
+      "playable": true
+    },
+    {
+      "id": "project_rs_rainbow_ride",
+      "name": "Rainbow Ride",
+      "playable": true
+    },
+    {
+      "id": "project_rs_infinite_glacier",
+      "name": "Infinite Glacier",
+      "playable": true
+    },
+    {
+      "id": "project_rs_kongo_jungle_64",
+      "name": "Kongo Jungle 64",
+      "playable": true
+    },
+    {
+      "id": "project_rs_kongo_falls",
+      "name": "Kongo Falls",
+      "playable": true
+    },
+    {
+      "id": "project_rs_poke_float_stadium_2",
+      "name": "Poké Float Stadium 2",
+      "playable": true
+    },
+    {
+      "id": "project_rs_mute",
+      "name": "Mute",
+      "playable": true
+    },
+    {
+      "id": "project_rs_cookie_land",
+      "name": "Cookie Land",
+      "playable": true
+    },
+    {
+      "id": "project_rs_brinstar_lab",
+      "name": "Brinstar Lab",
+      "playable": true
+    }
+  ],
+  "evidence_date": "2026-10-31"
+}

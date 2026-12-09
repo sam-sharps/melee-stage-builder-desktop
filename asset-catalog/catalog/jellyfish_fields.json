@@ -1,0 +1,66 @@
+{
+  "schema": "melee.asset-source/v1",
+  "id": "jellyfish_fields",
+  "title": "Jellyfish Fields",
+  "version": "2021-07-16",
+  "dependencies": [
+    "melee_ntsc_1_02"
+  ],
+  "features": [
+    "Standalone visual skin for yoshis_story; parent stage music retained"
+  ],
+  "source_urls": [
+    "https://textures.gg/games/melee/packs/jellyfish-fields-14657",
+    "https://ssbmtextures.com/stages/yoshis-story/jellyfish-fields/"
+  ],
+  "credits": [
+    "Vancity_Primal"
+  ],
+  "permission_record": {
+    "status": "not_established",
+    "statement": "No redistribution permission is inferred from availability, attribution, successful download, or inclusion in this private catalog."
+  },
+  "inputs": [
+    {
+      "id": "grst_jellyfish_fields_dat",
+      "filename": "GrSt-JELLYFISH-FIELDS.dat",
+      "vault_path": "sources/jellyfish-fields-14657/2026-10-21/GrSt-JELLYFISH-FIELDS.dat",
+      "size": 2413608,
+      "hashes": {
+        "sha256": "cf4dd8990a425f95f0989e5f56dd65a0db1f3287e793986233ba0d63a5044352"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/KczOH3ZiuG1dPzmWAtcw-/mods/nWesgMkgEScXoUTruFriO/GrSt-JELLYFISH-FIELDS.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/jellyfish-fields-14657"
+      },
+      "status": "bytes_verified_2026_10_31"
+    },
+    {
+      "id": "jellyfish_fields_webp",
+      "filename": "jellyfish-fields.webp",
+      "vault_path": "sources/jellyfish-fields-14657/2026-10-21/jellyfish-fields.webp",
+      "size": 106062,
+      "hashes": {
+        "sha256": "b5a5f2a7634334bbe0e6bd84fa604d7c9156d2376fe6844a1eb3611403afebd2"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/KczOH3ZiuG1dPzmWAtcw-/thumb_full.webp"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/jellyfish-fields-14657"
+      },
+      "status": "bytes_verified_2026_10_31"
+    }
+  ],
+  "recipe": "recipes/jellyfish_fields.json",
+  "known_gaps": [],
+  "evidence_date": "2026-10-31"
+}

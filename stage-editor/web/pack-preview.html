@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pack library · Melee Stage Builder</title>
+  <link rel="stylesheet" href="/fonts/fonts.css"><link rel="stylesheet" href="/styles/00-tokens.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--ink); color: var(--text); font: 16px/1.45 "Chakra Petch", system-ui, sans-serif; }
+    main { max-width: 1024px; padding: clamp(18px, 4vw, 48px); margin: 0 auto; }
+    header { display: flex; align-items: end; justify-content: space-between; gap: 18px; flex-wrap: wrap; border-bottom: 1px solid var(--line-strong); padding-bottom: 22px; }
+    .home { display: inline-block; color: var(--text); text-decoration: none; margin-bottom: 10px; }
+    .home[hidden] { display: none; }
+    .home:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+    h1 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 4px; line-height: 1.2; }
+    header p { margin: 0; color: var(--muted); }
+    input { font: inherit; background: var(--panel-2); color: var(--text); border: 1px solid var(--line-strong); border-radius: 6px; padding: 8px 12px; max-width: 100%; }
+    input:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+    h2 { font-size: 20px; margin: 24px 0 8px; }
+    ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill,minmax(min(155px,100%),1fr)); gap: 8px; }
+    li { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+    li span { display: block; padding: 9px 11px; }
+    img { width: 100%; aspect-ratio: 4/3; object-fit: contain; background: var(--ink); display: block; }
+  </style>
+</head>
+<body>
+<main>
+  <a class="home" id="desktop-home" href="/__stage_builder_home__" hidden>‹ Home</a>
+  <header><div><h1>Pack library</h1><p>Browse your stage pack. Editing and console export unlock when asset setup finishes.</p></div>
+    <input type="search" id="filter" aria-label="Find a stage" placeholder="Find a stage"></header>
+  <div id="groups"></div><p id="status" role="status">Loading stages…</p>
+</main>
+<script type="module">
+  const groups = document.querySelector('#groups'), status = document.querySelector('#status'), filter = document.querySelector('#filter');
+  document.querySelector('#desktop-home').hidden = new URLSearchParams(location.search).get('desktop') !== '1';
+  let stages = [];
+  function draw() {
+    groups.replaceChildren();
+    const lists = new Map(), query = filter.value.trim().toLocaleLowerCase();
+    for (const stage of stages) {
+      if (!(stage.name + ' ' + stage.group).toLocaleLowerCase().includes(query)) continue;
+      if (!lists.has(stage.group)) {
+        const heading = document.createElement('h2'), list = document.createElement('ul');
+        heading.textContent = stage.group;
+        groups.append(heading, list);
+        lists.set(stage.group, list);
+      }
+      const item = document.createElement('li'), name = document.createElement('span');
+      if (stage.photo) {
+        const image = document.createElement('img');
+        image.src = '/setup/photo/' + encodeURIComponent(stage.photo);
+        image.alt = '';
+        item.append(image);
+      }
+      name.textContent = stage.name;
+      item.append(name);
+      lists.get(stage.group).append(item);
+    }
+    status.textContent = lists.size ? '' : 'No matching stages.';
+  }
+  filter.addEventListener('input', draw);
+  try {
+    const res = await fetch('/setup/stages');
+    if (!res.ok) throw Error();
+    stages = (await res.json()).stages;
+    draw();
+  } catch { status.textContent = 'The stage catalog could not be read. Reopen Pack library to try again.'; }
+  async function checkSetup() {
+    try { if ((await (await fetch('/setup/ready', {cache:'no-store'})).json()).ready) { location.reload(); return; } } catch {}
+    setTimeout(checkSetup, 1500);
+  }
+  checkSetup();
+</script>
+</body></html>

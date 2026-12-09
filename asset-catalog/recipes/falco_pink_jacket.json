@@ -1,0 +1,33 @@
+{
+  "schema": "melee.asset-recipe/v1",
+  "source_id": "falco_pink_jacket",
+  "execution": "documentation_only; acquisition CLI never executes these steps",
+  "tools_in_code_repository": [
+    "tools/extract_gamecube_iso_file.py",
+    "tools/build_character_portraits.py"
+  ],
+  "steps": [
+    {
+      "operation": "extract_creator_patch_without_running_executables",
+      "patch_sha256": "7f675995e000eda80cfdb340a1272b4370d8ef492cc7f576bf9bfa5e581048a5"
+    },
+    {
+      "operation": "xdelta3_decode",
+      "base_source": "melee_ntsc_1_02",
+      "disc_md5": "d926ba5b39551f5245fd655bc1dfeb3f"
+    },
+    {
+      "operation": "extract_iso_file",
+      "fst_name": "PlFcNr.lat",
+      "installed_name": "PlFcPk.dat",
+      "sha256": "97bcd2b85063ee55ca0e1204e234dfac138779bdbaa0529fd637fd0d3798a36e"
+    },
+    {
+      "operation": "render_model_portrait",
+      "recipe_reference": "stage-editor/character-skins/falco_pink_jacket/portrait-source.json",
+      "scope": "Project render of original costume, not creator-supplied CSP."
+    }
+  ],
+  "validation": "Every prepared byte must match the selected profile before packaging. Input hashes alone do not qualify gameplay.",
+  "notes": []
+}

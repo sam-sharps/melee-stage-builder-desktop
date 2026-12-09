@@ -1,0 +1,66 @@
+{
+  "schema": "melee.asset-source/v1",
+  "id": "hello_kitty_yoshis_story",
+  "title": "Hello Kitty Animelee Yoshi's Story",
+  "version": "2022-06-29",
+  "dependencies": [
+    "melee_ntsc_1_02"
+  ],
+  "features": [
+    "Yoshi's Story cosmetic stage skin with parent stage music"
+  ],
+  "source_urls": [
+    "https://textures.gg/games/melee/packs/hello-kitty-animelee-yoshis-story-20988"
+  ],
+  "credits": [
+    "@PigsSSBM (creator)",
+    "cuteboysdontcry-60400016 (archived uploader)"
+  ],
+  "permission_record": {
+    "status": "not_established",
+    "statement": "The archived listing credits the creator and gives no redistribution license."
+  },
+  "inputs": [
+    {
+      "id": "grst",
+      "filename": "GrSt (1).dat",
+      "vault_path": "sources/hello-kitty-animelee-yoshis-story-20988/2022-06-29/GrSt (1).dat",
+      "size": 1553508,
+      "hashes": {
+        "sha256": "764983e9c2599d7643e2d02dfa308a0a802f438c9e88c6d4b5ae59ea71d4b423"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/COaf_J63sUGlJ_kV-39vW/mods/Bt3P0sXwDa5THGOaKrA_J/GrSt%20%281%29.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/hello-kitty-animelee-yoshis-story-20988"
+      },
+      "status": "bytes_verified_2026_11_20"
+    },
+    {
+      "id": "stage_preview",
+      "filename": "hello-kitty-yoshis-story.webp",
+      "vault_path": "sources/hello-kitty-animelee-yoshis-story-20988/2022-06-29/hello-kitty-yoshis-story.webp",
+      "size": 84876,
+      "hashes": {
+        "sha256": "61e2afa3ab70526b5e4ddc3922570e824d4d4857de9b67cee828fc85b2875945"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/COaf_J63sUGlJ_kV-39vW/thumb_full.webp"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/hello-kitty-animelee-yoshis-story-20988"
+      },
+      "status": "bytes_verified_2026_11_20"
+    }
+  ],
+  "recipe": "recipes/hello_kitty_yoshis_story.json",
+  "known_gaps": [],
+  "evidence_date": "2026-11-20"
+}

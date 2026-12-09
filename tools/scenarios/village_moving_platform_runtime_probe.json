@@ -1,0 +1,202 @@
+{
+  "timeout_seconds": 100,
+  "description": "Cold-boot the branch-built one-stage preview ISO through the native auto-start Training path, inject the Village Moving Platform Lab bundle before startup selects its sole visible slot, place P1 above the exact ten-PObj Village platform, and retain aligned visual/collision/carry telemetry, three frames, and video.",
+  "assertions": [
+    {
+      "id": "village_platform_runtime",
+      "type": "meta_stage_runtime",
+      "build_summary": "./.runtime/artifacts/moving-platform-proof/meta-stages/meta_stage_build.summary.json",
+      "stage_id": "meta_stage_test_suite__21_village_moving_platform_lab",
+      "stage_index": 0,
+      "min_rows": 1,
+      "require_active": true,
+      "require_package_header_valid": true,
+      "require_collision_installed": true,
+      "expected_collision_vertex_count": 18,
+      "expected_collision_line_count": 17,
+      "expected_collision_joint_count": 1,
+      "require_binding_sample": true,
+      "require_metadata_application": true,
+      "require_motion_binding": true,
+      "min_binding_sample_count": 2
+    },
+    {
+      "id": "village_platform_visual_collision_carry",
+      "type": "meta_stage_platform_motion",
+      "selected_stage_index": 0,
+      "motion_index": 0,
+      "component_id": "akaneia_village_moving_platform_ms0tq8i9_1",
+      "min_rows": 16,
+      "required_x_span": 35.0,
+      "max_y_span": 0.5,
+      "min_applied_count": 1,
+      "expected_authored_start": {
+        "x": 118.517,
+        "y": 28.0
+      },
+      "expected_authored_end": {
+        "x": -121.483,
+        "y": 28.0
+      },
+      "require_visual_alignment": true,
+      "visual_alignment_tolerance": 0.25,
+      "expected_wrapper_map_id": 10,
+      "expected_wrapper_child_index": 1,
+      "require_visual_world_bounds": true,
+      "visual_bounds_tolerance": 0.5,
+      "expected_visual_pobj_count": 10,
+      "require_player_contact": true,
+      "player_port": 1,
+      "expected_player_character_kind": 2,
+      "min_player_contact_rows": 6,
+      "min_player_contact_span_frames": 120,
+      "required_player_x_span": 20.0,
+      "player_contact_frame_tolerance": 180,
+      "player_min_delta": 0.05
+    }
+  ],
+  "actions": [
+    {
+      "id": "load_village_platform_bundle",
+      "type": "meta_stage_bundle",
+      "bundle": "./.runtime/artifacts/moving-platform-proof/meta-stages/meta_stage_bundle.grcb",
+      "stage_index": 0,
+      "populate_sss": true,
+      "sss_start_slot": 0,
+      "sss_physical_stage_id": 36,
+      "at": {
+        "frame": 1
+      }
+    },
+    {
+      "id": "advance_native_preview_css",
+      "type": "guest_write",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "training_css"
+        },
+        "after_frames": 300
+      },
+      "writes": [
+        {
+          "symbol": "mnCharSel_804D6CF6",
+          "value": 1,
+          "size": 1
+        }
+      ]
+    },
+    {
+      "id": "teleport_p1_to_village_platform",
+      "type": "fighter_teleport",
+      "at": {
+        "kind": "meta_stage.platform",
+        "where": {
+          "selected_stage_index": 0,
+          "motion_index": 0,
+          "component_id": "akaneia_village_moving_platform_ms0tq8i9_1"
+        },
+        "after_frames": 240
+      },
+      "port": 1,
+      "x": 0,
+      "y": 70,
+      "platform_motion_index": 0,
+      "platform_x_offset": 0,
+      "platform_y_offset": 22,
+      "set_air": true,
+      "clear_velocity": true
+    },
+    {
+      "id": "village_platform_video_start",
+      "type": "video_start",
+      "at": {
+        "kind": "player.state",
+        "where": {
+          "port": 1,
+          "ground_or_air_key": "ground",
+          "floor_index": 3
+        },
+        "occurrence": 1
+      },
+      "path": "./.runtime/artifacts/moving-platform-proof/village-moving-platform-carry.avi",
+      "format": "avi",
+      "mode": "ffmpeg"
+    },
+    {
+      "id": "village_platform_contact_frame_1",
+      "type": "screenshot",
+      "at": {
+        "kind": "player.state",
+        "where": {
+          "port": 1,
+          "ground_or_air_key": "ground",
+          "floor_index": 3
+        },
+        "occurrence": 6
+      },
+      "path": "./.runtime/artifacts/moving-platform-proof/village-moving-platform-contact-1.png"
+    },
+    {
+      "id": "village_platform_contact_frame_2",
+      "type": "screenshot",
+      "at": {
+        "kind": "player.state",
+        "where": {
+          "port": 1,
+          "ground_or_air_key": "ground",
+          "floor_index": 3
+        },
+        "occurrence": 26
+      },
+      "path": "./.runtime/artifacts/moving-platform-proof/village-moving-platform-contact-2.png"
+    },
+    {
+      "id": "village_platform_contact_frame_3",
+      "type": "screenshot",
+      "at": {
+        "kind": "player.state",
+        "where": {
+          "port": 1,
+          "ground_or_air_key": "ground",
+          "floor_index": 3
+        },
+        "occurrence": 46
+      },
+      "path": "./.runtime/artifacts/moving-platform-proof/village-moving-platform-contact-3.png"
+    },
+    {
+      "id": "village_platform_video_stop",
+      "type": "video_stop",
+      "at": {
+        "kind": "player.state",
+        "where": {
+          "port": 1,
+          "ground_or_air_key": "ground",
+          "floor_index": 3
+        },
+        "occurrence": 50
+      }
+    },
+    {
+      "id": "village_platform_stop",
+      "type": "stop",
+      "at": {
+        "kind": "player.state",
+        "where": {
+          "port": 1,
+          "ground_or_air_key": "ground",
+          "floor_index": 3
+        },
+        "occurrence": 52
+      }
+    },
+    {
+      "id": "village_platform_timeout_stop",
+      "type": "stop",
+      "at": {
+        "frame": 5200
+      }
+    }
+  ]
+}

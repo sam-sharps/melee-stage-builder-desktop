@@ -1,0 +1,296 @@
+{
+  "timeout_seconds": 100,
+  "description": "Boot a multi-stage stage-builder ISO, navigate to Training, select the custom Fountain SSS slot with normal stick input, submit it, move P1, and save a video proof.",
+  "actions": [
+    {
+      "id": "stage_builder_tournament_title_to_training_sss_prefix",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "frame": 0
+      },
+      "entries": [
+        {
+          "frame": 300,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 304,
+          "buttons": []
+        },
+        {
+          "frame": 400,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 404,
+          "buttons": []
+        },
+        {
+          "frame": 1005,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1009,
+          "buttons": []
+        },
+        {
+          "frame": 1350,
+          "sx": 0.5,
+          "sy": 1.0
+        },
+        {
+          "frame": 1362,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 1450,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1454,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "stage_builder_tournament_css_prepare_start",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "training_css",
+          "ready": true
+        },
+        "after_frames": 12
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.0,
+          "sy": 1.0
+        },
+        {
+          "frame": 40,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 50,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 57,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 58,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 61,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 65,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 69,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "stage_builder_tournament_css_start",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "training_css",
+          "start_actionable": true
+        },
+        "after_frames": 8
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 5,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "stage_builder_tournament_natural_fountain_slot_step",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "training_sss",
+          "slot_index": 6,
+          "ready": true
+        },
+        "after_frames": 4
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 6,
+          "sx": 0.5,
+          "sy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "stage_builder_tournament_natural_fountain_submit",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "training_sss",
+          "slot_index": 8,
+          "ready": true
+        },
+        "after_frames": 8
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 5,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "stage_builder_tournament_natural_fountain_video_start",
+      "type": "video_start",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "stage_identity_latched": true
+        }
+      },
+      "path": "./.runtime/artifacts/stage_builder_tournament_fountain_natural_slot.avi",
+      "format": "avi",
+      "mode": "ffmpeg"
+    },
+    {
+      "id": "stage_builder_tournament_natural_fountain_match_movement",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "stage_identity_latched": true
+        },
+        "after_frames": 45
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": []
+        },
+        {
+          "frame": 20,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 82,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 105,
+          "buttons": [
+            "Y"
+          ],
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 111,
+          "buttons": [],
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 124,
+          "sx": 0.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 188,
+          "sx": 0.5,
+          "sy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "stage_builder_tournament_natural_fountain_video_stop",
+      "type": "video_stop",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "stage_identity_latched": true
+        },
+        "after_frames": 900
+      }
+    },
+    {
+      "id": "stage_builder_tournament_natural_fountain_stop",
+      "type": "stop",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "stage_identity_latched": true
+        },
+        "after_frames": 930
+      }
+    },
+    {
+      "id": "stage_builder_tournament_natural_fountain_timeout_stop",
+      "type": "stop",
+      "at": {
+        "frame": 4800
+      }
+    }
+  ]
+}

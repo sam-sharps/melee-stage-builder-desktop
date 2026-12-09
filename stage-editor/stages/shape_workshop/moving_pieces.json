@@ -1,0 +1,218 @@
+{
+  "id": "shape_workshop_moving_pieces",
+  "name": "Shape Workshop - Moving Pieces",
+  "baseStage": "final_destination",
+  "runtimeEditor": {
+    "componentPolicy": "all_gameplay",
+    "palette": "all"
+  },
+  "components": [
+    {
+      "id": "base",
+      "definitionId": "final_destination_base"
+    },
+    {
+      "id": "smashville_platform",
+      "definitionId": "beyond_melee_smashville_moving_platform",
+      "transform": {
+        "x": 0,
+        "y": 35,
+        "width": 75,
+        "height": 5.25
+      },
+      "motion": {
+        "type": "linear",
+        "period": 240,
+        "phase": 0,
+        "points": [
+          {
+            "x": -60,
+            "y": 30
+          },
+          {
+            "x": 10,
+            "y": 65
+          }
+        ]
+      },
+      "shape": {
+        "version": 1,
+        "points": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            0.5,
+            1.0,
+            0.5,
+            1.8
+          ]
+        ],
+        "triangles": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            2,
+            4,
+            0
+          ],
+          [
+            4,
+            3,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "randall",
+      "definitionId": "yoshis_story_randall",
+      "transform": {
+        "x": 55,
+        "y": 45,
+        "width": 25.5,
+        "height": 39
+      },
+      "motion": {
+        "type": "path",
+        "period": 360,
+        "phase": 0,
+        "points": [
+          {
+            "x": 35,
+            "y": 35
+          },
+          {
+            "x": 85,
+            "y": 35
+          },
+          {
+            "x": 85,
+            "y": 70
+          },
+          {
+            "x": 35,
+            "y": 70
+          }
+        ]
+      },
+      "shape": {
+        "version": 1,
+        "points": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1.2,
+            1.12
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        "triangles": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            3
+          ]
+        ]
+      }
+    }
+  ],
+  "spawnPoints": [
+    {
+      "player": 1,
+      "x": -60,
+      "y": 40
+    },
+    {
+      "player": 2,
+      "x": 35,
+      "y": 10
+    },
+    {
+      "player": 3,
+      "x": 0,
+      "y": 10
+    },
+    {
+      "player": 4,
+      "x": 55,
+      "y": 10
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": -30,
+      "y": 90
+    },
+    {
+      "x": 30,
+      "y": 90
+    },
+    {
+      "x": -50,
+      "y": 90
+    },
+    {
+      "x": 50,
+      "y": 90
+    }
+  ],
+  "cameraBounds": {
+    "left": -150,
+    "right": 150,
+    "top": 120,
+    "bottom": -70
+  },
+  "blastZone": {
+    "left": -230,
+    "right": 230,
+    "top": 200,
+    "bottom": -130
+  }
+}

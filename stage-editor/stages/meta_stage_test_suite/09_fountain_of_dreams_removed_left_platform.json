@@ -1,0 +1,97 @@
+{
+  "baseStage": "fountain_of_dreams",
+  "blast_zone": {
+    "left": -198.75,
+    "right": 198.75,
+    "top": 202.5,
+    "bottom": -146.25
+  },
+  "blocks": [
+    {
+      "component": {
+        "collision": {
+          "enabled": true,
+          "role": "main_floor"
+        },
+        "id": "fountain_of_dreams/base",
+        "kind": "gameplay",
+        "locked": true,
+        "name": "Fountain of Dreams Base",
+        "schema": "melee.stage_builder.component/v1",
+        "source": {
+          "asset": "fountain_of_dreams/base",
+          "method": "semantic_rebuild",
+          "stage": "Fountain of Dreams"
+        },
+        "visual": {
+          "asset": "fountain_of_dreams/base",
+          "role": "main_floor"
+        }
+      },
+      "dropThrough": false,
+      "height": 330.74109,
+      "ledgeGrab": true,
+      "material": "native",
+      "rotation": 0.0,
+      "type": "fountain_base",
+      "width": 168.9268,
+      "x": 0.0,
+      "y": -164.53884
+    },
+    {
+      "dropThrough": true,
+      "height": 2,
+      "ledgeGrab": false,
+      "material": "basic",
+      "rotation": 0,
+      "type": "fountain_right_platform",
+      "width": 38,
+      "x": 49,
+      "y": 25
+    }
+  ],
+  "camera_bounds": {
+    "left": -123.75,
+    "right": 123.75,
+    "top": 112.5,
+    "bottom": -84.75
+  },
+  "id": "fountain_of_dreams_removed_left_platform",
+  "name": "FoD Removed Left",
+  "respawns": [
+    {
+      "x": 35,
+      "y": 180
+    },
+    {
+      "x": -35,
+      "y": 180
+    },
+    {
+      "x": 55,
+      "y": 19.7
+    },
+    {
+      "x": -55,
+      "y": 19.7
+    }
+  ],
+  "spawns": [
+    {
+      "x": -28,
+      "y": 10
+    },
+    {
+      "x": -8,
+      "y": 10
+    },
+    {
+      "x": 12,
+      "y": 10
+    },
+    {
+      "x": 30,
+      "y": 10
+    }
+  ]
+}

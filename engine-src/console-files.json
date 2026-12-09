@@ -1,0 +1,14 @@
+{
+  "roots": [
+    "melee",
+    "sysdolphin",
+    "Runtime"
+  ],
+  "omit": [
+    "Runtime/eabi_save_restore.s",
+    "melee/gr/grpura.c",
+    "melee/lb/lbcollision.c",
+    "sysdolphin/baselib/hsd_3915.c",
+    "sysdolphin/baselib/hsd_3A76.c"
+  ]
+}

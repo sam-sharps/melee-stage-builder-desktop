@@ -1,0 +1,84 @@
+{
+  "schema": "melee.asset-source/v1",
+  "id": "night_cherry_blossom",
+  "title": "Night Cherry Blossom Remastered Dream Land",
+  "version": "2024-10-30",
+  "dependencies": [
+    "melee_ntsc_1_02"
+  ],
+  "features": [
+    "Standalone visual skin for dream_land; parent stage music retained"
+  ],
+  "source_urls": [
+    "https://textures.gg/games/melee/packs/night-cherry-blossom-remastered-dream-land-34595"
+  ],
+  "credits": [
+    "Gay-Lord-Erika"
+  ],
+  "permission_record": {
+    "status": "not_established",
+    "statement": "No redistribution permission is inferred from availability, attribution, successful download, or inclusion in this private catalog."
+  },
+  "inputs": [
+    {
+      "id": "grop_night_cherry_dat",
+      "filename": "GrOp-night cherry.dat",
+      "vault_path": "sources/night-cherry-blossom-34595/2026-10-21/GrOp-night cherry.dat",
+      "size": 1498935,
+      "hashes": {
+        "sha256": "b3a1fb13bf0f4706b8ad81746ec4a3d07d5a479fd00d6655f39cd798d151728f"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/LOJGnFRU7mA7xikMVfzRK/mods/8jvt8ZhRZKo3Mzx37_Y-R/GrOp-night%20cherry.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/night-cherry-blossom-remastered-dream-land-34595"
+      },
+      "status": "bytes_verified_2026_10_31"
+    },
+    {
+      "id": "grop_night_cherry_ani_dat",
+      "filename": "GrOp-night cherry ani.dat",
+      "vault_path": "sources/night-cherry-blossom-34595/2026-10-21/GrOp-night cherry ani.dat",
+      "size": 1498935,
+      "hashes": {
+        "sha256": "cf1e8dba642e9795c0e8c88027f0bcbb95918a5dd9328aa2fc3c24fa43bd33ea"
+      },
+      "required": false,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/LOJGnFRU7mA7xikMVfzRK/mods/PkZpfyvjfIqKE5RR4XG62/GrOp-night%20cherry%20ani.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/night-cherry-blossom-remastered-dream-land-34595"
+      },
+      "status": "bytes_verified_2026_10_31"
+    },
+    {
+      "id": "night_cherry_webp",
+      "filename": "night-cherry.webp",
+      "vault_path": "sources/night-cherry-blossom-34595/2026-10-21/night-cherry.webp",
+      "size": 165984,
+      "hashes": {
+        "sha256": "2f9b7d63a1d6b3686258b8a36a2597bed58b100032d46e1db739c2165a75c7db"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/LOJGnFRU7mA7xikMVfzRK/thumb_full.webp"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/night-cherry-blossom-remastered-dream-land-34595"
+      },
+      "status": "bytes_verified_2026_10_31"
+    }
+  ],
+  "recipe": "recipes/night_cherry_blossom.json",
+  "known_gaps": [],
+  "evidence_date": "2026-10-31"
+}

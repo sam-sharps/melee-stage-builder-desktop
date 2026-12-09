@@ -1,0 +1,113 @@
+{
+  "baseStage": "battlefield",
+  "blast_zone": {
+    "left": -224,
+    "right": 224,
+    "top": 200,
+    "bottom": -108.8
+  },
+  "blocks": [
+    {
+      "dropThrough": false,
+      "height": 50.0,
+      "ledgeGrab": true,
+      "material": "native",
+      "rotation": 0.0,
+      "type": "battlefield_base",
+      "width": 171.0,
+      "x": 0.0,
+      "y": -25.0
+    },
+    {
+      "dropThrough": true,
+      "height": 2,
+      "ledgeGrab": false,
+      "material": "wood",
+      "rotation": 0,
+      "slot": "left",
+      "type": "battlefield_left_platform",
+      "width": 47,
+      "x": -48.5,
+      "y": 33
+    },
+    {
+      "dropThrough": true,
+      "height": 2,
+      "ledgeGrab": false,
+      "material": "wood",
+      "rotation": 0,
+      "slot": "right",
+      "type": "battlefield_right_platform",
+      "width": 47,
+      "x": 48.5,
+      "y": 33
+    },
+    {
+      "dropThrough": true,
+      "height": 2,
+      "ledgeGrab": false,
+      "material": "wood",
+      "rotation": 0,
+      "slot": "top",
+      "type": "battlefield_top_platform",
+      "width": 47,
+      "x": 0,
+      "y": 67
+    },
+    {
+      "dropThrough": true,
+      "height": 4.0,
+      "ledgeGrab": false,
+      "material": "ice",
+      "rotation": -18.0,
+      "type": "dream_land_top_platform",
+      "width": 52.0,
+      "x": -18.0,
+      "y": 84.0
+    }
+  ],
+  "camera_bounds": {
+    "left": -160,
+    "right": 160,
+    "top": 136,
+    "bottom": -47.2
+  },
+  "id": "battlefield_added_dream_land_platform",
+  "name": "BF Added Dream",
+  "respawns": [
+    {
+      "x": -70,
+      "y": 70
+    },
+    {
+      "x": 50,
+      "y": 70
+    },
+    {
+      "x": -30,
+      "y": 90
+    },
+    {
+      "x": 30,
+      "y": 90
+    }
+  ],
+  "spawns": [
+    {
+      "x": -30,
+      "y": 10
+    },
+    {
+      "x": -10,
+      "y": 10
+    },
+    {
+      "x": 10,
+      "y": 10
+    },
+    {
+      "x": 30,
+      "y": 10
+    }
+  ]
+}

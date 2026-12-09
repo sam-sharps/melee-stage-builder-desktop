@@ -1,0 +1,3722 @@
+{
+  "schema": "melee.external_stage_catalog/v1",
+  "sources": {
+    "akaneia_1_0_1": {
+      "display_name": "Akaneia Build 1.0.1",
+      "library_slug": "akaneia",
+      "project_revision": "dc1b405",
+      "disc_md5": "63ea8e113e451c9369f17f7a49012412"
+    },
+    "beyond_melee_1_1_1": {
+      "display_name": "Beyond Melee 1.1.1",
+      "library_slug": "beyond_melee",
+      "project_revision": "v0.2.0-offline",
+      "disc_md5": "f06ad217b8c0c1abd58ea3a5afeb71a3",
+      "disc_sha1": "fc07db30a93b9894654ad3b8d807d1e2ed6e9d3d",
+      "base_disc_md5": "0e63d4223b01d9aba596259dc155a174",
+      "patch_url": "https://github.com/BeyondMelee/Beyond-Melee-Patcher/releases/tag/v0.2.0",
+      "patch_sha256": "df4b69a5555a684eaf4c3137f8c4adce27c469b241a532d47506ab0b8a6f29ac",
+      "mxdt_path": "beyond_melee_1_1_1/MxDt.dat",
+      "mxdt_size": 183600,
+      "mxdt_sha1": "9593d65111f9a05f2f56d215af2e32927a59c3d2",
+      "mxdt_md5": "840fd6a285cbcadb69ae8733ae339a45",
+      "external_runtime_callback_sources": [
+        "MxDt.dat stage descriptor callbacks"
+      ]
+    },
+    "ace_build_1_0_1": {
+      "display_name": "Smash ACE Build 1.0.1",
+      "library_slug": "ace_build",
+      "project_revision": "bb32b1c71aab6e98258fa4dc7e562e3f82b16fd5",
+      "project_url": "https://github.com/Chri222k/ACE-BUILD-PUBLIC-",
+      "release_tag": "v1.0.1",
+      "release_url": "https://github.com/Chri222k/ACE-BUILD-PUBLIC-/releases/tag/v1.0.1",
+      "release_asset": "ACE.Builder.1.0.1.zip",
+      "release_asset_url": "https://github.com/Chri222k/ACE-BUILD-PUBLIC-/releases/download/v1.0.1/ACE.Builder.1.0.1.zip",
+      "release_asset_sha256": "43bc05aa8a002a6f5d7632768bbaf8d8475228b8e29f508b74e4ccbad7ff60cb",
+      "patch_sha256": "c44275d1f6e6597dedfe60988a85dfd9af458c16203d50643abfeaeb9a0bcc7c",
+      "disc_md5": "072f3f07cfaa1602960be31e68d7e800",
+      "disc_sha1": "6059b45d3517af379e72fe9001186a2a9080e6ad",
+      "base_disc_md5": "0e63d4223b01d9aba596259dc155a174",
+      "external_runtime_callback_sources": [
+        "data/stages/111.json shared m-ex stage callbacks"
+      ]
+    },
+    "project_rs_1_0": {
+      "display_name": "project//RS Public Beta 1.0",
+      "library_slug": "project_rs",
+      "project_revision": "0bfc74402976183ed8f98b2e8b9e5cd4b0ed56d4",
+      "project_url": "https://github.com/ra0ul-duke/project-rs",
+      "release_tag": "v1.0",
+      "release_url": "https://github.com/ra0ul-duke/project-rs/releases/tag/v1.0",
+      "release_asset": "projectRS_1.0_Beta.zip",
+      "release_asset_url": "https://github.com/ra0ul-duke/project-rs/releases/download/v1.0/projectRS_1.0_Beta.zip",
+      "release_asset_sha256": "836bf4b69973db82f91de48f6e27659c07ac7b81b38719d1a9db17af5a5a9090",
+      "patch_sha256": "cc21ebce81339e0da512bf48a1d21ff48ae584bf8d6c9aaecf761b98fad6b330",
+      "disc_md5": "01d065f6f48d5b4fe83ab0ae508714bc",
+      "disc_sha1": "353274c59286eb0a767517b5be5a1d86e742b8e4",
+      "base_disc_md5": "0e63d4223b01d9aba596259dc155a174",
+      "mxdt_size": 163812,
+      "mxdt_sha1": "3b0de8ec083f072d1bd5f73af6437812c2cbe2b3",
+      "mxdt_md5": "eb55b2a2d398a541bc2814ec604b842b",
+      "external_runtime_callback_sources": [
+        "MxDt.dat stage descriptor 87 callbacks"
+      ]
+    },
+    "terminal_v2": {
+      "display_name": "Super Smash Bros. Terminal V2",
+      "library_slug": "terminal",
+      "project_revision": "v2",
+      "release_url": "https://gamebanana.com/mods/647863",
+      "release_asset_url": "https://gamebanana.com/dl/1653162",
+      "disc_sha1": "f7aa32aa4c7fe1371acec85fcb0ac5c3a3108a58",
+      "disc_sha256": "ca80c43171da00cba8fcfb8fd622d7e6214483dfc264eb8e63e3c2a6fdb0010d",
+      "mxdt_path": "terminal_v2/MxDt.dat",
+      "mxdt_size": 175304,
+      "mxdt_sha1": "691331f9f147a8e208198b25c50894f76d1563cd",
+      "mxdt_md5": "f690daf1e2fa5b1d21088abbe143b0c7",
+      "external_runtime_callback_sources": [
+        "MxDt.dat source stage descriptors 75 and 78"
+      ]
+    },
+    "mango_2010": {
+      "display_name": "Mango Lucky Pride Match",
+      "library_slug": "mango_2010",
+      "project_revision": "2010-03-25",
+      "reference_url": "https://www.youtube.com/watch?v=ZS_wtLB6ywI",
+      "provenance_path": "mango_2010/provenance.json",
+      "external_runtime_callback_sources": [
+        "Matching retail Melee 1.02 StageData; no external executable callbacks"
+      ]
+    },
+    "animelee_dbz": {
+      "display_name": "Animelee Dragon Ball Z",
+      "library_slug": "animelee_dbz",
+      "project_revision": "2023-03-23",
+      "reference_url": "https://textures.gg/games/melee/packs/dbz-pack-kame-house-26015",
+      "provenance_path": "animelee_dbz/source-receipt.json",
+      "external_runtime_callback_sources": [
+        "Matching retail Melee 1.02 Final Destination StageData; no external executable callbacks"
+      ]
+    },
+    "animelee_ce": {
+      "display_name": "Animelee Complete Edition",
+      "library_slug": "animelee",
+      "project_revision": "Patch1.0",
+      "reference_url": "https://www.animelee.xyz/pack-downloads",
+      "provenance_path": "animelee/source-receipt.json",
+      "external_runtime_callback_sources": [
+        "Matching retail Melee 1.02 StageData; no external executable callbacks"
+      ]
+    },
+    "jellyfish_fields": {
+      "display_name": "Jellyfish Fields",
+      "library_slug": "jellyfish_fields",
+      "project_revision": "2021-07-16",
+      "reference_url": "https://textures.gg/games/melee/packs/jellyfish-fields-14657",
+      "provenance_path": "jellyfish_fields/source-receipt.json",
+      "external_runtime_callback_sources": [
+        "Matching retail Melee 1.02 StageData; no external executable callbacks"
+      ]
+    },
+    "animelee_namek": {
+      "display_name": "Namek Stadium",
+      "library_slug": "animelee_namek",
+      "project_revision": "2022-04-03",
+      "reference_url": "https://textures.gg/games/melee/packs/animelee-namek-stadium-19482",
+      "provenance_path": "animelee_namek/source-receipt.json",
+      "external_runtime_callback_sources": [
+        "Matching retail Melee 1.02 StageData; no external executable callbacks"
+      ]
+    },
+    "night_cherry_blossom": {
+      "display_name": "Night Cherry Blossom",
+      "library_slug": "night_cherry_blossom",
+      "project_revision": "2024-10-30",
+      "reference_url": "https://textures.gg/games/melee/packs/night-cherry-blossom-remastered-dream-land-34595",
+      "provenance_path": "night_cherry_blossom/source-receipt.json",
+      "external_runtime_callback_sources": [
+        "Matching retail Melee 1.02 StageData; no external executable callbacks"
+      ]
+    },
+    "hello_kitty_yoshis_story": {
+      "display_name": "Hello Kitty Animelee Yoshi's Story",
+      "library_slug": "hello_kitty_yoshis_story",
+      "project_revision": "2022-06-29",
+      "reference_url": "https://textures.gg/games/melee/packs/hello-kitty-animelee-yoshis-story-20988",
+      "provenance_path": "hello_kitty_yoshis_story/source-receipt.json",
+      "external_runtime_callback_sources": [
+        "Matching retail Melee 1.02 StageData; no external executable callbacks"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "id": "akaneia_hyrule_castle_64",
+      "source": "akaneia_1_0_1",
+      "name": "Hyrule Castle 64",
+      "menu_icon": "A64",
+      "runtime_kind": 1,
+      "runtime_host_internal_stage_id": 28,
+      "load_id": 28,
+      "runtime_function_roots": [
+        {
+          "name": "grFunction",
+          "container": "single"
+        },
+        {
+          "name": "itFunction",
+          "container": "array"
+        }
+      ],
+      "thumbnail": "akaneia/hyrule_castle_64/icon.png",
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "../components/assets/akaneia_hyrule64/GrOHy.dat",
+          "iso_path": "GrOHy.dat",
+          "expected_size": 465551,
+          "expected_sha1": "f7987665d0a600b31eeb27ac09160ba5cfebbd29",
+          "expected_md5": "1f883fd508622252fe450c1e056e475c"
+        },
+        {
+          "role": "stage_sound_bank",
+          "source_path": "akaneia/hyrule_castle_64/audio/us/hyrule.ssm",
+          "iso_path": "ExHy.ssm",
+          "expected_size": 81296,
+          "expected_sha1": "406a9a2fcd610cd733379ba6fcd738be58186682",
+          "expected_md5": "8becb935138c7ec5577a826eb4ae8f4c"
+        },
+        {
+          "role": "music",
+          "music_id": 100,
+          "source_path": "akaneia/hyrule_castle_64/audio/old_hyrule.hps",
+          "iso_path": "ExHy.hps",
+          "expected_size": 1595744,
+          "expected_sha1": "47bda5e94f22631cb812d3c9f19dd092fa50b07f",
+          "expected_md5": "f5063c8d712ba2f9654300440f3fed6e"
+        }
+      ],
+      "thumbnail_fingerprint": {
+        "expected_size": 2936,
+        "expected_sha1": "40da7489d721b0bb64f1799471cd0a273b4fe6d5",
+        "expected_md5": "652ca0770d9ccc0490e324a5f64b458f"
+      }
+    },
+    {
+      "id": "akaneia_saturn_valley",
+      "source": "akaneia_1_0_1",
+      "name": "Saturn Valley",
+      "authoring_only": true,
+      "menu_icon": "SATURN",
+      "runtime_kind": 9,
+      "runtime_host_internal_stage_id": 60,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "portable_gameplay_components": true,
+        "reason": "Descriptors 0–8 contain the static stage and scenery. Descriptor 9 contains two screen-sized translucent weather/fade effect planes, including an opaque black bind pose; its source material animation must control visibility, so it is excluded from the static authoring view. Static gameplay meshes with isolated selector ownership may be reused across stages.",
+        "component_descriptor_allowlist": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      },
+      "thumbnail": "akaneia/saturn_valley/icon.png",
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "akaneia/saturn_valley/GrSv.dat",
+          "iso_path": "GrSv.dat",
+          "expected_size": 1045824,
+          "expected_sha1": "de206ed57241c2a6fce6ec26bfde0d980a455662",
+          "expected_md5": "ab30393d99fd4376b59f153a3df2b5d8"
+        }
+      ]
+    },
+    {
+      "id": "akaneia_saffron_city_64",
+      "source": "akaneia_1_0_1",
+      "source_descriptor": "data/stages/073.json",
+      "name": "Saffron City 64",
+      "authoring_only": true,
+      "menu_icon": "SAFFRON",
+      "runtime_kind": 9,
+      "runtime_host_internal_stage_id": 60,
+      "load_id": 28,
+      "runtime_function_roots": [
+        {
+          "name": "grFunction",
+          "container": "single"
+        },
+        {
+          "name": "itFunction",
+          "container": "array"
+        }
+      ],
+      "authoring": {
+        "portable_gameplay_components": true,
+        "reason": "Akaneia stage descriptor 073 declares static collision with no moving-collision table, but its nonzero stage callbacks and item state machine remain opaque. Only static meshes with bounded exact selector ownership may become editable or reusable.",
+        "curated_components": [
+          {
+            "schema": "melee.stage_builder.source_component_curation/v1",
+            "key": "west_floating_platform",
+            "name": "Saffron West Floating Platform",
+            "collision": {
+              "mode": "horizontal_platform",
+              "sourceLineIds": [
+                0
+              ],
+              "sourceJointIds": [
+                0
+              ]
+            },
+            "visual": {
+              "sourceSelectors": [
+                {
+                  "descriptor": 2,
+                  "dobjIndex": 0,
+                  "pobjOffset": "0x3A64C",
+                  "vdlOffset": "0x3A664"
+                },
+                {
+                  "descriptor": 2,
+                  "dobjIndex": 1,
+                  "pobjOffset": "0x3A514",
+                  "vdlOffset": "0x3A52C"
+                },
+                {
+                  "descriptor": 2,
+                  "dobjIndex": 2,
+                  "pobjOffset": "0x3A3AC",
+                  "vdlOffset": "0x3A3C4"
+                },
+                {
+                  "descriptor": 2,
+                  "dobjIndex": 3,
+                  "pobjOffset": "0x3A274",
+                  "vdlOffset": "0x3A28C"
+                }
+              ]
+            },
+            "sourceTransform": {
+              "x": -140.4658,
+              "y": -18.8447,
+              "width": 35.96,
+              "height": 20.1699,
+              "rotation": 0.0
+            },
+            "transform": {
+              "x": -140.4658,
+              "y": -18.8447,
+              "width": 35.96,
+              "height": 20.1699,
+              "rotation": 0.0
+            },
+            "portable": {
+              "id": "akaneia_saffron_city_64_west_floating_platform",
+              "name": "Saffron West Floating Platform",
+              "assetRef": "akaneia/saffron_city_64/west_floating_platform"
+            },
+            "sourceCallbacksImported": false
+          },
+          {
+            "schema": "melee.stage_builder.source_component_curation/v1",
+            "key": "upper_floating_platform",
+            "name": "Saffron Upper Floating Platform",
+            "collision": {
+              "mode": "explicit_segments",
+              "sourceLineIds": [
+                1
+              ],
+              "sourceJointIds": [
+                1
+              ]
+            },
+            "visual": {
+              "sourceSelectors": [
+                {
+                  "descriptor": 2,
+                  "dobjIndex": 0,
+                  "pobjOffset": "0x3AB9C",
+                  "vdlOffset": "0x3ABB4"
+                },
+                {
+                  "descriptor": 2,
+                  "dobjIndex": 1,
+                  "pobjOffset": "0x3AA64",
+                  "vdlOffset": "0x3AA7C"
+                },
+                {
+                  "descriptor": 2,
+                  "dobjIndex": 2,
+                  "pobjOffset": "0x3A92C",
+                  "vdlOffset": "0x3A944"
+                },
+                {
+                  "descriptor": 2,
+                  "dobjIndex": 3,
+                  "pobjOffset": "0x3A7F4",
+                  "vdlOffset": "0x3A80C"
+                }
+              ]
+            },
+            "sourceTransform": {
+              "x": -77.4421,
+              "y": 33.2541,
+              "width": 35.33,
+              "height": 15.7513,
+              "rotation": -15.4535
+            },
+            "transform": {
+              "x": -77.4421,
+              "y": 33.2541,
+              "width": 35.33,
+              "height": 15.7513,
+              "rotation": -15.4535
+            },
+            "portable": {
+              "id": "akaneia_saffron_city_64_upper_floating_platform",
+              "name": "Saffron Upper Floating Platform",
+              "assetRef": "akaneia/saffron_city_64/upper_floating_platform"
+            },
+            "sourceCallbacksImported": false
+          }
+        ]
+      },
+      "thumbnail": "akaneia/saffron_city_64/icon.png",
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "akaneia/saffron_city_64/GrOSf.dat",
+          "iso_path": "GrOSf.dat",
+          "expected_size": 271507,
+          "expected_sha1": "e1238b7201c2ae6a2cffe1542c3cab177ad34033",
+          "expected_md5": "0bf254e19dc031b5f54a035c6242a218"
+        }
+      ]
+    },
+    {
+      "id": "akaneia_village",
+      "source": "akaneia_1_0_1",
+      "name": "Village",
+      "menu_icon": "AC",
+      "runtime_kind": 2,
+      "runtime_host_internal_stage_id": 60,
+      "load_id": 28,
+      "runtime_function_roots": [
+        {
+          "name": "grFunction",
+          "container": "single"
+        }
+      ],
+      "authoring": {
+        "component_descriptor_allowlist": [
+          6,
+          7,
+          8
+        ],
+        "reason": "Descriptors 6 and 7 contain the stable village floor and scenery. Descriptor 8 is the static-decodable moving-platform mesh and is curated against collision joint 1. The remaining descriptors are runtime-controlled props or animation bind poses that do not form a faithful static authoring view.",
+        "curated_components": [
+          {
+            "schema": "melee.stage_builder.source_component_curation/v1",
+            "key": "moving_platform",
+            "name": "Village Moving Platform",
+            "collision": {
+              "mode": "horizontal_platform",
+              "sourceLineIds": [
+                1
+              ],
+              "sourceJointIds": [
+                1
+              ]
+            },
+            "visual": {
+              "sourceSelectors": [
+                {
+                  "descriptor": 8,
+                  "dobjIndex": 0,
+                  "pobjOffset": "0x59FD8",
+                  "vdlOffset": "0x59FF0"
+                },
+                {
+                  "descriptor": 8,
+                  "dobjIndex": 1,
+                  "pobjOffset": "0x59EC0",
+                  "vdlOffset": "0x59ED8"
+                },
+                {
+                  "descriptor": 8,
+                  "dobjIndex": 2,
+                  "pobjOffset": "0x59D88",
+                  "vdlOffset": "0x59DA0"
+                },
+                {
+                  "descriptor": 8,
+                  "dobjIndex": 3,
+                  "pobjOffset": "0x59C58",
+                  "vdlOffset": "0x59C70"
+                },
+                {
+                  "descriptor": 8,
+                  "dobjIndex": 4,
+                  "pobjOffset": "0x59B40",
+                  "vdlOffset": "0x59B58"
+                },
+                {
+                  "descriptor": 8,
+                  "dobjIndex": 5,
+                  "pobjOffset": "0x599E0",
+                  "vdlOffset": "0x599F8"
+                },
+                {
+                  "descriptor": 8,
+                  "dobjIndex": 6,
+                  "pobjOffset": "0x598C8",
+                  "vdlOffset": "0x598E0"
+                },
+                {
+                  "descriptor": 8,
+                  "dobjIndex": 7,
+                  "pobjOffset": "0x597B0",
+                  "vdlOffset": "0x597C8"
+                },
+                {
+                  "descriptor": 8,
+                  "dobjIndex": 8,
+                  "pobjOffset": "0x59698",
+                  "vdlOffset": "0x596B0"
+                },
+                {
+                  "descriptor": 8,
+                  "dobjIndex": 9,
+                  "pobjOffset": "0x59580",
+                  "vdlOffset": "0x59598"
+                }
+              ]
+            },
+            "sourceTransform": {
+              "x": 56.7077,
+              "y": 27.1596,
+              "width": 50.0,
+              "height": 5.3896,
+              "rotation": 0.0
+            },
+            "transform": {
+              "x": 120.0,
+              "y": 27.1596,
+              "width": 50.0,
+              "height": 5.3896,
+              "rotation": 0.0
+            },
+            "motion": {
+              "type": "linear",
+              "dx": -240.0,
+              "dy": 0.0,
+              "period": 2000,
+              "phase": 0
+            },
+            "sourceMotion": {
+              "descriptor": 8,
+              "animationIndex": 0,
+              "animatedJobjOffset": "0x50834",
+              "animJointOffset": "0x5087C",
+              "aobjOffset": "0x508A4",
+              "fobjOffset": "0x508B4",
+              "fobjDataOffset": "0x508C8",
+              "channel": "HSD_A_J_TRAX",
+              "valueSemantics": "absolute_local_translation",
+              "authoringApproximation": "linear_ping_pong_preserve_endpoints_and_loop_period"
+            },
+            "motionPolicy": "controlled_authoring_replacement",
+            "sourceCallbacksImported": false,
+            "portable": {
+              "id": "akaneia_village_moving_platform",
+              "name": "Village Moving Platform",
+              "assetRef": "akaneia/village/moving_platform"
+            }
+          }
+        ]
+      },
+      "thumbnail": "akaneia/village/icon.png",
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "akaneia/village/GrAc.dat",
+          "iso_path": "GrAc.dat",
+          "expected_size": 388157,
+          "expected_sha1": "ad02e1e68952eaf4f3f038f8c72800e40b30a2c7",
+          "expected_md5": "d38ade512aba0a1ac1877172832c996a"
+        },
+        {
+          "role": "support",
+          "source_path": "akaneia/village/GrAcDn.dat",
+          "iso_path": "GrAcDn.dat",
+          "expected_size": 1061621,
+          "expected_sha1": "0ae780a60007c5167f2efd55b0deced2edaf3360",
+          "expected_md5": "dc9b1589b0d196ced307c3bb8275ffe5"
+        },
+        {
+          "role": "support",
+          "source_path": "akaneia/village/GrAcDy.dat",
+          "iso_path": "GrAcDy.dat",
+          "expected_size": 967084,
+          "expected_sha1": "e955580b14c4533a86ff4ceaa9c24940a63e061e",
+          "expected_md5": "4446a4d29ac4922995ff8e48f95643b5"
+        },
+        {
+          "role": "support",
+          "source_path": "akaneia/village/GrAcHm.dat",
+          "iso_path": "GrAcHm.dat",
+          "expected_size": 12509,
+          "expected_sha1": "e3aa785a500d7e9d5100ee509ea227e5a025ad55",
+          "expected_md5": "e3c47d6ed3871b3ce42b0e944ef31e53"
+        },
+        {
+          "role": "support",
+          "source_path": "akaneia/village/GrAcKk.dat",
+          "iso_path": "GrAcKk.dat",
+          "expected_size": 149249,
+          "expected_sha1": "cd15eda56a426d93747c4433e69eab36eca3f0b5",
+          "expected_md5": "28b34f7840fac49fe0b8f45ba055868c"
+        },
+        {
+          "role": "support",
+          "source_path": "akaneia/village/GrAcNt.dat",
+          "iso_path": "GrAcNt.dat",
+          "expected_size": 928997,
+          "expected_sha1": "aea3f6ec7d21954e38a1a8d4ca2d00e7b1cb5061",
+          "expected_md5": "b00bb804250c3cda06b20252719e0631"
+        },
+        {
+          "role": "support",
+          "source_path": "akaneia/village/GrAcNy.dat",
+          "iso_path": "GrAcNy.dat",
+          "expected_size": 48069,
+          "expected_sha1": "14e1e6bd2523143d3f9e05aceb65b712a3179599",
+          "expected_md5": "40f8b8fafb327873c438c3a7456c7636"
+        },
+        {
+          "role": "support",
+          "source_path": "akaneia/village/GrAcSs.dat",
+          "iso_path": "GrAcSs.dat",
+          "expected_size": 991104,
+          "expected_sha1": "0b1291d46b3ccbfb3ab1b2a74208ecd6dd5d2855",
+          "expected_md5": "70acc4054d038c9f0c3000d92b1d2022"
+        },
+        {
+          "role": "support",
+          "source_path": "akaneia/village/GrAcVBlanca.dat",
+          "iso_path": "GrAcVBlanca.dat",
+          "expected_size": 12514,
+          "expected_sha1": "5688638f40e88cd5c838d8c9a48f5de0a4ce9ed2",
+          "expected_md5": "e36896f8a30cc7bd7b2c800ff62724d8"
+        },
+        {
+          "role": "support",
+          "source_path": "akaneia/village/GrAcVBlathers.dat",
+          "iso_path": "GrAcVBlathers.dat",
+          "expected_size": 21270,
+          "expected_sha1": "7a39b867efd4af81cbc95af4e5c03658cacca1eb",
+          "expected_md5": "132dc2f4e92df04832fb2267bd6f6c6e"
+        },
+        {
+          "role": "support",
+          "source_path": "akaneia/village/GrAcVBooker.dat",
+          "iso_path": "GrAcVBooker.dat",
+          "expected_size": 18350,
+          "expected_sha1": "e680e294732d9aa914050b907fcce66394bf5fbe",
+          "expected_md5": "24b9f91c77f4217ba4e2e5b6a0b4f93a"
+        },
+        {
+          "role": "support",
+          "source_path": "akaneia/village/GrAcVBoy1.dat",
+          "iso_path": "GrAcVBoy1.dat",
+          "expected_size": 16882,
+          "expected_sha1": "c0276603ae9b1abe5a5b439af3726b26c0566228",
+          "expected_md5": "a83e99cbd14ac7d0992c69366c8a651a"
+        },
+        {
+          "role": "support",
+          "source_path": "akaneia/village/GrAcVBoy2.dat",
+          "iso_path": "GrAcVBoy2.dat",
+          "expected_size": 19186,
+          "expected_sha1": "7d0c6ea68b75706eb1eaf6d32ee5dc42cd656aea",
+          "expected_md5": "67e1afc04c6bca2bb7891a825882f1d6"
+        },
+        {
+          "role": "support",
+          "source_path": "akaneia/village/GrAcVCopper.dat",
+          "iso_path": "GrAcVCopper.dat",
+          "expected_size": 19378,
+          "expected_sha1": "d75b155922ece090dcb3ff7731d05594bf8a7e58",
+          "expected_md5": "551485a0eb4d299d89cc1205b00b53ba"
+        },
+        {
+          "role": "support",
+          "source_path": "akaneia/village/GrAcVGirl1.dat",
+          "iso_path": "GrAcVGirl1.dat",
+          "expected_size": 15214,
+          "expected_sha1": "ee84645b2d07307647dd1c4d7ee27cf758829e8d",
+          "expected_md5": "318066340e5d43e9addd0aa9641a9860"
+        },
+        {
+          "role": "support",
+          "source_path": "akaneia/village/GrAcVGirl2.dat",
+          "iso_path": "GrAcVGirl2.dat",
+          "expected_size": 15358,
+          "expected_sha1": "2422ff8c432f0b522646b56792ade0d3b6eccbba",
+          "expected_md5": "0153a095587206244273f77f53b250f4"
+        },
+        {
+          "role": "support",
+          "source_path": "akaneia/village/GrAcVJack.dat",
+          "iso_path": "GrAcVJack.dat",
+          "expected_size": 10459,
+          "expected_sha1": "0f1fe2781c82cdbf1b723a235aa2e5fdeb1666b6",
+          "expected_md5": "fe409a5e5eab1582921341d3a6494daf"
+        },
+        {
+          "role": "support",
+          "source_path": "akaneia/village/GrAcVJingle.dat",
+          "iso_path": "GrAcVJingle.dat",
+          "expected_size": 21630,
+          "expected_sha1": "89a21ff28530be2b07d958c5a6207cc9fcddc9aa",
+          "expected_md5": "9f62a794416c42473b6bf26861c84352"
+        },
+        {
+          "role": "support",
+          "source_path": "akaneia/village/GrAcVJoan.dat",
+          "iso_path": "GrAcVJoan.dat",
+          "expected_size": 15286,
+          "expected_sha1": "0c4ea0d06e22fb6cc79384a29491354d166f2ef3",
+          "expected_md5": "88b1b50e5fdd31eaaa56b0f65ddecb36"
+        },
+        {
+          "role": "support",
+          "source_path": "akaneia/village/GrAcVKatrina.dat",
+          "iso_path": "GrAcVKatrina.dat",
+          "expected_size": 17338,
+          "expected_sha1": "b450e5482d81046b9040c6771ad244fe4274a40f",
+          "expected_md5": "be5da9d75720580ddeef9c21c6a9d2a6"
+        },
+        {
+          "role": "support",
+          "source_path": "akaneia/village/GrAcVMable.dat",
+          "iso_path": "GrAcVMable.dat",
+          "expected_size": 18658,
+          "expected_sha1": "c4270fe9ebc3121b9f9a26ef47a3fe1543858892",
+          "expected_md5": "59b32fd6b99b46f52a21b410d98cfe28"
+        },
+        {
+          "role": "support",
+          "source_path": "akaneia/village/GrAcVMayor.dat",
+          "iso_path": "GrAcVMayor.dat",
+          "expected_size": 14730,
+          "expected_sha1": "7d12f6cd122ee599310cb647bea1f79e897bc048",
+          "expected_md5": "0819301843bfe83d6bd99177f8db252e"
+        },
+        {
+          "role": "support",
+          "source_path": "akaneia/village/GrAcVPelly.dat",
+          "iso_path": "GrAcVPelly.dat",
+          "expected_size": 14246,
+          "expected_sha1": "289ce1dcc16a918339bc3c2a78f7be2b1c794b29",
+          "expected_md5": "8d79ddbd643d2c1de217cb4e4dce4b55"
+        },
+        {
+          "role": "support",
+          "source_path": "akaneia/village/GrAcVPorter.dat",
+          "iso_path": "GrAcVPorter.dat",
+          "expected_size": 15002,
+          "expected_sha1": "3b2ac0b8d9f1307a54c789cb70a61aaaa6c4246c",
+          "expected_md5": "2f58520c2b6a384cca40451aa520dcd4"
+        },
+        {
+          "role": "support",
+          "source_path": "akaneia/village/GrAcVRover.dat",
+          "iso_path": "GrAcVRover.dat",
+          "expected_size": 14366,
+          "expected_sha1": "73e9652a1299a1a045845c8bf42bf1e86ba0fd18",
+          "expected_md5": "17a9c24375a98aa07f675330d7a667b5"
+        },
+        {
+          "role": "support",
+          "source_path": "akaneia/village/GrAcVSable.dat",
+          "iso_path": "GrAcVSable.dat",
+          "expected_size": 13818,
+          "expected_sha1": "e2a1608e59c7a44bfd4f4e3f85f1df82983d8056",
+          "expected_md5": "0483bbb98f03efa3e2738ae5a818a255"
+        },
+        {
+          "role": "support",
+          "source_path": "akaneia/village/GrAcVTom.dat",
+          "iso_path": "GrAcVTom.dat",
+          "expected_size": 15074,
+          "expected_sha1": "a1f50a7750f7f0b8e6efd72c3684b28eaa9f38cf",
+          "expected_md5": "396e0b59be7e058b70d8ab7416d0e55c"
+        },
+        {
+          "role": "stage_sound_bank",
+          "source_path": "akaneia/village/audio/us/village.ssm",
+          "iso_path": "ExAc.ssm",
+          "expected_size": 223904,
+          "expected_sha1": "5118e54f1f6f575e2e09ba948727cb75bd0c7aec",
+          "expected_md5": "352ef011cf66d9b7062343fbd995bd9a"
+        },
+        {
+          "role": "music",
+          "music_id": 106,
+          "source_path": "akaneia/village/audio/ac_title.hps",
+          "iso_path": "ExAc00.hps",
+          "expected_size": 5153056,
+          "expected_sha1": "b819c80787b65620ff84c9605d7f5c908d6c3c45",
+          "expected_md5": "cbcde2499479ff6cf984c1e6e3b08183"
+        }
+      ],
+      "thumbnail_fingerprint": {
+        "expected_size": 6567,
+        "expected_sha1": "962f9f3f5e3b500f8c6674649bc88e2125ade6aa",
+        "expected_md5": "481bb60ec69b5d92c8b12afde329d03b"
+      }
+    },
+    {
+      "id": "akaneia_peachs_castle_64",
+      "source": "akaneia_1_0_1",
+      "name": "Peach's Castle 64",
+      "menu_icon": "PC64",
+      "runtime_kind": 3,
+      "runtime_host_internal_stage_id": 28,
+      "load_id": 28,
+      "runtime_function_roots": [
+        {
+          "name": "grFunction",
+          "container": "single"
+        },
+        {
+          "name": "itFunction",
+          "container": "array"
+        }
+      ],
+      "authoring": {
+        "portable_gameplay_components": true,
+        "reason": "Expose only bounded static gameplay meshes; animated and item-managed source geometry remains stage-local."
+      },
+      "thumbnail": "akaneia/peachs_castle_64/icon.png",
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "akaneia/peachs_castle_64/GrOPc.dat",
+          "iso_path": "GrOPc.dat",
+          "expected_size": 304451,
+          "expected_sha1": "52f4369ff715c888f3ddde8590459c05abb074a9",
+          "expected_md5": "79fd10dc3c9df5a45d366a6cb21481c9"
+        },
+        {
+          "role": "stage_sound_bank",
+          "source_path": "akaneia/peachs_castle_64/audio/us/pcastle64.ssm",
+          "iso_path": "ExPc.ssm",
+          "expected_size": 33376,
+          "expected_sha1": "72d7efb5151c5d90ac02070b39c9e4db34c905aa",
+          "expected_md5": "7f9f7a4d6d9ff61197858ae7f83e14a1"
+        },
+        {
+          "role": "music",
+          "music_id": 99,
+          "weight": 100,
+          "source_path": "akaneia/music/old_castle.hps",
+          "iso_path": "old_castle.hps",
+          "expected_size": 3069056,
+          "expected_sha1": "3f8b22f7c12bc90f47f799dbccc2f0d08c0c41df",
+          "expected_md5": "5a0bd1f435338d5222ef19cd04500e15"
+        }
+      ],
+      "thumbnail_fingerprint": {
+        "expected_size": 4612,
+        "expected_sha1": "fc9e526b26970615085c0dc3014111af4b1e682a",
+        "expected_md5": "2037ad7b006a89b9a3967a5a982579a7"
+      }
+    },
+    {
+      "id": "akaneia_metal_cavern",
+      "source": "akaneia_1_0_1",
+      "name": "Metal Cavern",
+      "menu_icon": "METAL",
+      "runtime_kind": 4,
+      "runtime_host_internal_stage_id": 60,
+      "load_id": 28,
+      "runtime_function_roots": [
+        {
+          "name": "grFunction",
+          "container": "single"
+        }
+      ],
+      "authoring": {
+        "portable_gameplay_components": true,
+        "reason": "Preserve the full static scene: descriptor 1 is the backdrop, the crystal mesh is independent scenery, and collision joint 1 is the protected main base.",
+        "scenery_depth_offset": 0,
+        "background_descriptor_indices": [
+          1
+        ],
+        "base_collision_joint_ids": [
+          1
+        ],
+        "scenery_visual_selectors": [
+          {
+            "descriptor": 2,
+            "dobjIndex": 0,
+            "pobjOffset": "0x45BB8",
+            "vdlOffset": "0x45BD0"
+          }
+        ]
+      },
+      "thumbnail": "akaneia/metal_cavern/icon.png",
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "akaneia/metal_cavern/GrOMc.dat",
+          "iso_path": "GrOMc.dat",
+          "expected_size": 290956,
+          "expected_sha1": "05117d42ff39473bfc5095480d838df38ad5292e",
+          "expected_md5": "e5002d27e7485f035033ccd0ee64a20d"
+        },
+        {
+          "role": "stage_sound_bank",
+          "source_path": "akaneia/metal_cavern/audio/us/null.ssm",
+          "iso_path": "ExMc.ssm",
+          "expected_size": 1664,
+          "expected_sha1": "39c3cd6c2602fdfa4373e710ae63cba1fe8892d4",
+          "expected_md5": "a5a82b608e0f697c9948e5d107ab5423"
+        },
+        {
+          "role": "music",
+          "music_id": 98,
+          "weight": 100,
+          "source_path": "akaneia/music/mcavern.hps",
+          "iso_path": "mcavern.hps",
+          "expected_size": 1254400,
+          "expected_sha1": "a4e1811d4832ff11c0a680240d1efc9cdc87a8b7",
+          "expected_md5": "82134134e66119586fadf5a81b4a703c"
+        }
+      ],
+      "thumbnail_fingerprint": {
+        "expected_size": 3428,
+        "expected_sha1": "4104dbf8a2b131e81e7f23a0a4b547043d82836b",
+        "expected_md5": "93525f29ba9b257040a1e09ab6a6e4e4"
+      }
+    },
+    {
+      "id": "akaneia_delfino_plaza",
+      "source": "akaneia_1_0_1",
+      "name": "Delfino Plaza",
+      "menu_icon": "DELFINO",
+      "runtime_kind": 5,
+      "runtime_host_internal_stage_id": 60,
+      "load_id": 28,
+      "runtime_function_roots": [
+        {
+          "name": "grFunction",
+          "container": "single"
+        }
+      ],
+      "thumbnail": "akaneia/delfino_plaza/icon.png",
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "akaneia/delfino_plaza/GrDo.dat",
+          "iso_path": "GrDo.dat",
+          "expected_size": 1947810,
+          "expected_sha1": "e9b72ea767ca788fba2b8905b27670ae03eae57b",
+          "expected_md5": "3106d15dfbb8ba9d6bcf324548031bdb"
+        },
+        {
+          "role": "stage_sound_bank",
+          "source_path": "akaneia/delfino_plaza/audio/us/delfino.ssm",
+          "iso_path": "ExDo.ssm",
+          "expected_size": 246336,
+          "expected_sha1": "31cd0961cd29fa11f2ac38b2ef36e1e800bb7a72",
+          "expected_md5": "e2a2351748556ff89a1a2fdbede6639f"
+        },
+        {
+          "role": "music",
+          "music_id": 115,
+          "weight": 75,
+          "source_path": "akaneia/music/delfino.hps",
+          "iso_path": "delfino.hps",
+          "expected_size": 3314304,
+          "expected_sha1": "6dea680cf8a9f27b6380e0af2a42d334c0f447b3",
+          "expected_md5": "e4bc75ef2fe07b2dc2fe2fbe68d10f56"
+        },
+        {
+          "role": "music",
+          "music_id": 116,
+          "weight": 64,
+          "source_path": "akaneia/music/ricco.hps",
+          "iso_path": "ricco.hps",
+          "expected_size": 4257088,
+          "expected_sha1": "13ae86d880a4cf18fbf42f016fe0c4bae752b9d4",
+          "expected_md5": "9df416b4270124b3b21eb83101bf84f9"
+        }
+      ],
+      "thumbnail_fingerprint": {
+        "expected_size": 5489,
+        "expected_sha1": "fd69886016cf45784cb414fa7ecc70d65448f205",
+        "expected_md5": "a296ca2df4fbf8752fb201561e8a4fb0"
+      }
+    },
+    {
+      "id": "akaneia_sector_z",
+      "source": "akaneia_1_0_1",
+      "name": "Sector Z",
+      "menu_icon": "SECTOR Z",
+      "runtime_kind": 6,
+      "runtime_host_internal_stage_id": 60,
+      "load_id": 28,
+      "runtime_function_roots": [
+        {
+          "name": "grFunction",
+          "container": "single"
+        },
+        {
+          "name": "itFunction",
+          "container": "array"
+        }
+      ],
+      "authoring": {
+        "portable_gameplay_components": true,
+        "reason": "The complete static gameplay reconstruction has bounded mesh ownership suitable for cross-stage reuse."
+      },
+      "thumbnail": "akaneia/sector_z/icon.png",
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "akaneia/sector_z/GrOSz.dat",
+          "iso_path": "GrOSz.dat",
+          "expected_size": 371955,
+          "expected_sha1": "35c10a096d52d0cbb5c83f14745bacef3123695c",
+          "expected_md5": "4f3ee9d0a800dd99e930b6a664035125"
+        },
+        {
+          "role": "stage_sound_bank",
+          "source_path": "akaneia/sector_z/audio/us/old_zebes.ssm",
+          "iso_path": "ExSz.ssm",
+          "expected_size": 144440,
+          "expected_sha1": "2ca9c2961d8a724a399006162c7667bf37ea8e3d",
+          "expected_md5": "da9a3516a497ab432c4fa2235112aed0"
+        },
+        {
+          "role": "music",
+          "music_id": 136,
+          "weight": 50,
+          "source_path": "akaneia/music/old_sectorz.hps",
+          "iso_path": "old_sectorz.hps",
+          "expected_size": 2805312,
+          "expected_sha1": "fdbfd4669cb6f4107051670115aa691dba400727",
+          "expected_md5": "836d634dcebd2d6970dd80e791042608"
+        }
+      ],
+      "thumbnail_fingerprint": {
+        "expected_size": 3955,
+        "expected_sha1": "8c2c36cbdd78ceb21f01430dc52f32a154847cb1",
+        "expected_md5": "7f8bec85408c31d149ae988201b6071e"
+      }
+    },
+    {
+      "id": "akaneia_planet_zebes_64",
+      "source": "akaneia_1_0_1",
+      "name": "Planet Zebes 64",
+      "menu_icon": "ZEBES 64",
+      "runtime_kind": 7,
+      "runtime_host_internal_stage_id": 28,
+      "load_id": 28,
+      "runtime_function_roots": [
+        {
+          "name": "grFunction",
+          "container": "single"
+        }
+      ],
+      "authoring": {
+        "portable_gameplay_components": true,
+        "reason": "The complete static gameplay reconstruction has bounded mesh ownership suitable for cross-stage reuse."
+      },
+      "thumbnail": "akaneia/planet_zebes_64/icon.png",
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "akaneia/planet_zebes_64/GrOPz.dat",
+          "iso_path": "GrOPz.dat",
+          "expected_size": 221560,
+          "expected_sha1": "ffff0030dcbea318a3a404be5664a9eba439c4bd",
+          "expected_md5": "631c28eaccbc6c12946587c532a77290"
+        },
+        {
+          "role": "stage_sound_bank",
+          "source_path": "akaneia/planet_zebes_64/audio/us/old_zebes.ssm",
+          "iso_path": "ExPz.ssm",
+          "expected_size": 144440,
+          "expected_sha1": "2ca9c2961d8a724a399006162c7667bf37ea8e3d",
+          "expected_md5": "da9a3516a497ab432c4fa2235112aed0"
+        },
+        {
+          "role": "music",
+          "music_id": 103,
+          "weight": 100,
+          "source_path": "akaneia/music/old_zebes.hps",
+          "iso_path": "old_zebes.hps",
+          "expected_size": 2140256,
+          "expected_sha1": "2cbcf8708b3f037432f13ff866dd4c1c5c7aa155",
+          "expected_md5": "f6f9971d6db999ee3a2cc10953926d6e"
+        }
+      ],
+      "thumbnail_fingerprint": {
+        "expected_size": 3171,
+        "expected_sha1": "f84a31167865138cf8f75a0295e64a2747eafa6b",
+        "expected_md5": "2285a7602d80cce76ae6bfb326139a8a"
+      }
+    },
+    {
+      "id": "akaneia_gamecube",
+      "source": "akaneia_1_0_1",
+      "name": "Gamecube",
+      "menu_icon": "GAMECUBE",
+      "runtime_kind": 8,
+      "runtime_host_internal_stage_id": 60,
+      "load_id": 28,
+      "runtime_function_roots": [
+        {
+          "name": "grFunction",
+          "container": "single"
+        }
+      ],
+      "authoring": {
+        "component_descriptor_allowlist": [
+          2
+        ],
+        "reason": "Descriptor 2 contains the stable GameCube body and side platforms. Other descriptors are controlled by grFunction animations or visibility state and do not have a faithful static bind pose."
+      },
+      "thumbnail": "akaneia/gamecube/icon.png",
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "akaneia/gamecube/GrGc.dat",
+          "iso_path": "GrGc.dat",
+          "expected_size": 627201,
+          "expected_sha1": "27b8fa6687925a37724800e6ebcbf8856b4bac19",
+          "expected_md5": "9074ca18a80fe505421d7df44705e494"
+        },
+        {
+          "role": "stage_sound_bank",
+          "source_path": "akaneia/gamecube/audio/us/bios.ssm",
+          "iso_path": "ExGc.ssm",
+          "expected_size": 668960,
+          "expected_sha1": "fac48929cfa78db48e8d706f7fd1cfbd97cb474c",
+          "expected_md5": "67b470b70a65f7de4ea87d711ee50c20"
+        },
+        {
+          "role": "music",
+          "music_id": 127,
+          "weight": 50,
+          "source_path": "akaneia/music/gcnrealm.hps",
+          "iso_path": "gcnrealm.hps",
+          "expected_size": 5831808,
+          "expected_sha1": "30855de53bfc9d79a8eeabd3c1d7331cb5d92d75",
+          "expected_md5": "741ddcbaeca1d3ef25dc9e8222cfdcc5"
+        }
+      ],
+      "thumbnail_fingerprint": {
+        "expected_size": 3075,
+        "expected_sha1": "68a51f06be35a2e29957f409e29d95c8763290dd",
+        "expected_md5": "1ccbf7c0f3d370a2e903bda0ddb079b7"
+      }
+    },
+    {
+      "id": "akaneia_fichina",
+      "source": "akaneia_1_0_1",
+      "name": "Fichina",
+      "menu_icon": "FICHINA",
+      "runtime_kind": 9,
+      "runtime_host_internal_stage_id": 60,
+      "load_id": 28,
+      "runtime_function_roots": [
+        {
+          "name": "grFunction",
+          "container": "single"
+        }
+      ],
+      "authoring": {
+        "curated_components": [
+          {
+            "schema": "melee.stage_builder.source_component_curation/v1",
+            "key": "left_platform",
+            "name": "Fichina Left Platform",
+            "collision": {
+              "mode": "explicit_segments",
+              "sourceLineIds": [
+                3
+              ],
+              "sourceJointIds": [
+                0
+              ]
+            },
+            "visual": {
+              "sourceSelectors": [
+                {
+                  "descriptor": 2,
+                  "dobjIndex": 0,
+                  "pobjOffset": "0x122108",
+                  "vdlOffset": "0x122120"
+                }
+              ]
+            },
+            "sourceTransform": {
+              "x": -66.4939,
+              "y": 27.2736,
+              "width": 42.4989,
+              "height": 11.3974,
+              "rotation": 0.0
+            },
+            "transform": {
+              "x": -66.4939,
+              "y": 27.2736,
+              "width": 42.4989,
+              "height": 11.3974,
+              "rotation": 0.0
+            },
+            "portable": {
+              "id": "akaneia_fichina_left_platform",
+              "name": "Fichina Left Platform",
+              "assetRef": "akaneia/fichina/left_platform"
+            },
+            "sourceCallbacksImported": false
+          },
+          {
+            "schema": "melee.stage_builder.source_component_curation/v1",
+            "key": "right_platform",
+            "name": "Fichina Right Platform",
+            "collision": {
+              "mode": "explicit_segments",
+              "sourceLineIds": [
+                4
+              ],
+              "sourceJointIds": [
+                0
+              ]
+            },
+            "visual": {
+              "sourceSelectors": [
+                {
+                  "descriptor": 2,
+                  "dobjIndex": 0,
+                  "pobjOffset": "0x121FC8",
+                  "vdlOffset": "0x121FE0"
+                }
+              ]
+            },
+            "sourceTransform": {
+              "x": 66.4641,
+              "y": 27.2804,
+              "width": 42.5586,
+              "height": 11.411,
+              "rotation": 0.0
+            },
+            "transform": {
+              "x": 66.4641,
+              "y": 27.2804,
+              "width": 42.5586,
+              "height": 11.411,
+              "rotation": 0.0
+            },
+            "portable": {
+              "id": "akaneia_fichina_right_platform",
+              "name": "Fichina Right Platform",
+              "assetRef": "akaneia/fichina/right_platform"
+            },
+            "sourceCallbacksImported": false
+          },
+          {
+            "schema": "melee.stage_builder.source_component_curation/v1",
+            "key": "top_platform",
+            "name": "Fichina Top Platform",
+            "collision": {
+              "mode": "horizontal_platform",
+              "sourceLineIds": [
+                5
+              ],
+              "sourceJointIds": [
+                0
+              ]
+            },
+            "visual": {
+              "sourceSelectors": [
+                {
+                  "descriptor": 2,
+                  "dobjIndex": 0,
+                  "pobjOffset": "0x122248",
+                  "vdlOffset": "0x122260"
+                }
+              ]
+            },
+            "sourceTransform": {
+              "x": 0.0,
+              "y": 37.2957,
+              "width": 44.0086,
+              "height": 3.0,
+              "rotation": 0.0
+            },
+            "transform": {
+              "x": 0.0,
+              "y": 37.2957,
+              "width": 44.0086,
+              "height": 3.0,
+              "rotation": 0.0
+            },
+            "portable": {
+              "id": "akaneia_fichina_top_platform",
+              "name": "Fichina Top Platform",
+              "assetRef": "akaneia/fichina/top_platform"
+            },
+            "sourceCallbacksImported": false
+          }
+        ]
+      },
+      "thumbnail": "akaneia/fichina/icon.png",
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "akaneia/fichina/GrFc.dat",
+          "iso_path": "GrFc.dat",
+          "expected_size": 1215510,
+          "expected_sha1": "269196830196fc686899b8b4d7f5bd87f7c02045",
+          "expected_md5": "e6418e8c29aa87b3be76fb4022899bbc"
+        },
+        {
+          "role": "stage_sound_bank",
+          "source_path": "akaneia/fichina/audio/us/fichina.ssm",
+          "iso_path": "ExFc.ssm",
+          "expected_size": 438112,
+          "expected_sha1": "4bee1adba5ba70c7e83bc0f0f1bf6ee92460fda2",
+          "expected_md5": "83815e48721c605d0a4df4540b1aaad8"
+        },
+        {
+          "role": "music",
+          "music_id": 133,
+          "weight": 89,
+          "source_path": "akaneia/music/fichina.hps",
+          "iso_path": "fichina.hps",
+          "expected_size": 2233440,
+          "expected_sha1": "2a10ee74a07b5019ba02f97ec9e17f7fe8721592",
+          "expected_md5": "5ba1847e4e79300b8dc56ef0a9b8c962"
+        },
+        {
+          "role": "music",
+          "music_id": 104,
+          "weight": 51,
+          "source_path": "akaneia/music/starwolf.hps",
+          "iso_path": "starwolf.hps",
+          "expected_size": 3459072,
+          "expected_sha1": "2c2bcce3614ad01d5a91666b9e8a61d71fa75f9e",
+          "expected_md5": "25302eab3aba4d4af30ce72317119f67"
+        },
+        {
+          "role": "music",
+          "music_id": 128,
+          "weight": 28,
+          "source_path": "akaneia/music/area6.hps",
+          "iso_path": "area6.hps",
+          "expected_size": 2868896,
+          "expected_sha1": "07216e306e521a3e4107d9dd713b254d4577522e",
+          "expected_md5": "21d5c1151856fa52d84c6ca83b8bb4ee"
+        }
+      ],
+      "thumbnail_fingerprint": {
+        "expected_size": 6071,
+        "expected_sha1": "d4d8aba513fd1c691fb1ad313c98d33ed5bfcf11",
+        "expected_md5": "df419f5d3970744c3b371930097f8718"
+      }
+    },
+    {
+      "id": "beyond_melee_smashville",
+      "source": "beyond_melee_1_1_1",
+      "name": "Smashville",
+      "menu_icon": "SMASHVILLE",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 41,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "publish_editor_project": false,
+        "reason": "Beyond Melee MxDt internal stage 72 identifies GrSv.dat as Smashville. Its source callbacks drive stage behavior, so this first import exposes only statically decoded meshes and collision. The moving platform must pass the controlled motion and cross-host Dolphin proof gates before it is advertised as a reusable component."
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "beyond_melee_1_1_1/source-dats/GrSv.dat",
+          "iso_path": "GrSv.dat",
+          "expected_size": 1219532,
+          "expected_sha1": "c1d0d44f87cc1139b8ef5e017284d6760de80cd9",
+          "expected_md5": "75ea86a54919616e55c9221544e89c94"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "beyond_melee_1_1_1/MxDt.dat",
+          "iso_path": "MxDtBM.dat",
+          "expected_size": 183600,
+          "expected_sha1": "9593d65111f9a05f2f56d215af2e32927a59c3d2",
+          "expected_md5": "840fd6a285cbcadb69ae8733ae339a45"
+        },
+        {
+          "role": "music",
+          "source_path": "beyond_melee_1_1_1/audio/crossing.hps",
+          "iso_path": "crossing.hps",
+          "expected_size": 2337568,
+          "expected_sha1": "73063e907c16198dc66521da5d37c824ca5ad33f",
+          "expected_md5": "18510c062ea5a66125a8144d76e14e27"
+        }
+      ],
+      "thumbnail": "beyond_melee_1_1_1/icons/smashville.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 463018,
+        "expected_sha1": "155e3336d93724562fbab4f68b84bf6adf6dbec0",
+        "expected_md5": "0fcfd2d5c847a9aaee1b6d94f7ab21dd"
+      }
+    },
+    {
+      "id": "beyond_melee_sprout_tower",
+      "source": "beyond_melee_1_1_1",
+      "name": "Sprout Tower",
+      "menu_icon": "SPROUT",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 57,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "portable_gameplay_components": true,
+        "reason": "Beyond Melee MxDt internal stage 73 identifies GrBst.dat as Sprout Tower. The static import is intentionally conservative: editable meshes and collision are exposed, while executable source callbacks remain opaque until they have controlled runtime equivalents."
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "beyond_melee_1_1_1/source-dats/GrBst.dat",
+          "iso_path": "GrBst.dat",
+          "expected_size": 1858573,
+          "expected_sha1": "0733c1be70029deb60721f23e3bed2d9a559e1ed",
+          "expected_md5": "b0f624f7cd6ed22f62582ec368fa0233"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "beyond_melee_1_1_1/MxDt.dat",
+          "iso_path": "MxDtBM.dat",
+          "expected_size": 183600,
+          "expected_sha1": "9593d65111f9a05f2f56d215af2e32927a59c3d2",
+          "expected_md5": "840fd6a285cbcadb69ae8733ae339a45"
+        }
+      ],
+      "thumbnail": "beyond_melee_1_1_1/icons/sprout_tower.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 271605,
+        "expected_sha1": "64107169910c960800e838aa38dc59686fc90835",
+        "expected_md5": "127520750d6bb069f01be1772850e8ef"
+      }
+    },
+    {
+      "id": "beyond_melee_kongo_falls",
+      "source": "beyond_melee_1_1_1",
+      "name": "Kongo Falls",
+      "menu_icon": "KONGO",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 41,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "portable_gameplay_components": true,
+        "reason": "Beyond Melee MxDt internal stage 79 identifies GrKon.dat as Kongo Falls. Its high-coverage static meshes and collision are exposed as editable authoring data; MxDt callbacks remain opaque."
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "beyond_melee_1_1_1/source-dats/GrKon.dat",
+          "iso_path": "GrKon.dat",
+          "expected_size": 531199,
+          "expected_sha1": "35ca23a827ec23571402e459f5cf3c040d0d8295",
+          "expected_md5": "e104d1c3cee11cfcfbe40575e26a9f2d"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "beyond_melee_1_1_1/MxDt.dat",
+          "iso_path": "MxDtBM.dat",
+          "expected_size": 183600,
+          "expected_sha1": "9593d65111f9a05f2f56d215af2e32927a59c3d2",
+          "expected_md5": "840fd6a285cbcadb69ae8733ae339a45"
+        }
+      ],
+      "thumbnail": "beyond_melee_1_1_1/icons/kongo_falls.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 582150,
+        "expected_sha1": "4b29c90d4f13e1654b55a98fe798d831bf6e5a84",
+        "expected_md5": "588ed0b72e7ce9d446ad0b122a131bae"
+      }
+    },
+    {
+      "id": "beyond_melee_yoshi_island_zone",
+      "source": "beyond_melee_1_1_1",
+      "name": "Yoshi's Island Zone",
+      "menu_icon": "YOSHI ZONE",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 41,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "portable_gameplay_components": true,
+        "reason": "Beyond Melee MxDt internal stage 84 identifies GrYHz.dat as Yoshi's Island Zone. Its complete static mesh and collision decomposition is exposed for authoring while external callbacks remain opaque."
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "beyond_melee_1_1_1/source-dats/GrYHz.dat",
+          "iso_path": "GrYHz.dat",
+          "expected_size": 736263,
+          "expected_sha1": "47804b911a00db9d5a9172bc7bc9c38b3356b5d9",
+          "expected_md5": "3d93d7d45b8daa829f1b7963266f7c5a"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "beyond_melee_1_1_1/MxDt.dat",
+          "iso_path": "MxDtBM.dat",
+          "expected_size": 183600,
+          "expected_sha1": "9593d65111f9a05f2f56d215af2e32927a59c3d2",
+          "expected_md5": "840fd6a285cbcadb69ae8733ae339a45"
+        }
+      ],
+      "thumbnail": "beyond_melee_1_1_1/icons/yoshi_island_zone.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 553442,
+        "expected_sha1": "fba55249ac19642851306094794b7a934e1f66cc",
+        "expected_md5": "dc6a4d8b1aca5cfeb882df399c7019d1"
+      }
+    },
+    {
+      "id": "beyond_melee_wasteland",
+      "source": "beyond_melee_1_1_1",
+      "name": "Wasteland",
+      "menu_icon": "WASTELAND",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 60,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "portable_gameplay_components": true,
+        "reason": "Beyond Melee MxDt internal stage 85 identifies GrOpSmog.dat as Wasteland. Its complete static mesh and collision decomposition is exposed for authoring while external callbacks remain opaque."
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "beyond_melee_1_1_1/source-dats/GrOpSmog.dat",
+          "iso_path": "GrOpSmog.dat",
+          "expected_size": 953776,
+          "expected_sha1": "4b918d90634c24c24ff9a1c58e2303067b390864",
+          "expected_md5": "c4965233485c2918da6abcf460c973cc"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "beyond_melee_1_1_1/MxDt.dat",
+          "iso_path": "MxDtBM.dat",
+          "expected_size": 183600,
+          "expected_sha1": "9593d65111f9a05f2f56d215af2e32927a59c3d2",
+          "expected_md5": "840fd6a285cbcadb69ae8733ae339a45"
+        },
+        {
+          "role": "music",
+          "source_path": "beyond_melee_1_1_1/audio/wasteland.hps",
+          "iso_path": "wasteland.hps",
+          "expected_size": 6894112,
+          "expected_sha1": "c1fba5e5d46e7812f171a0cb058eb267e7ef2074",
+          "expected_md5": "837cc2e0036b6d9900ac5b9279ccac51"
+        }
+      ],
+      "thumbnail": "beyond_melee_1_1_1/icons/wasteland.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 320412,
+        "expected_sha1": "adff2767985999714d14363c90cff45269afab6a",
+        "expected_md5": "46eb01067269a016f223a261213c7b1a"
+      }
+    },
+    {
+      "id": "beyond_melee_baby_bowsers_castle",
+      "source": "beyond_melee_1_1_1",
+      "name": "Baby Bowser's Castle",
+      "menu_icon": "BOWSER",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 60,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "portable_gameplay_components": true,
+        "reason": "Beyond Melee MxDt internal stage 86 identifies GrPsYoshi.dat as Baby Bowser's Castle. Its complete static mesh and collision decomposition is exposed for authoring while external callbacks remain opaque."
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "beyond_melee_1_1_1/source-dats/GrPsYoshi.dat",
+          "iso_path": "GrPsYoshi.dat",
+          "expected_size": 342040,
+          "expected_sha1": "38f77983d2e90e35c822d8dd9a78bbdf48105f0f",
+          "expected_md5": "ec0bd934e39560549530f58542b04af6"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "beyond_melee_1_1_1/MxDt.dat",
+          "iso_path": "MxDtBM.dat",
+          "expected_size": 183600,
+          "expected_sha1": "9593d65111f9a05f2f56d215af2e32927a59c3d2",
+          "expected_md5": "840fd6a285cbcadb69ae8733ae339a45"
+        },
+        {
+          "role": "music",
+          "source_path": "beyond_melee_1_1_1/audio/bowsercastleYI.hps",
+          "iso_path": "bowsercastleYI.hps",
+          "expected_size": 2433920,
+          "expected_sha1": "d898ab1275532e9485f4db58d94dff4bc6d24705",
+          "expected_md5": "f50259706933c265c5494cb74196c515"
+        },
+        {
+          "role": "music",
+          "source_path": "beyond_melee_1_1_1/audio/bowserbossYI.hps",
+          "iso_path": "bowserbossYI.hps",
+          "expected_size": 5049920,
+          "expected_sha1": "1c87339fc369bd2302f104e66e0f4a2bc5ed27a5",
+          "expected_md5": "812166d02b11a054838910aaf180fade"
+        }
+      ],
+      "thumbnail": "beyond_melee_1_1_1/icons/baby_bowsers_castle.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 377955,
+        "expected_sha1": "a413fea3ab851fd29435672cf3c3ffb916203510",
+        "expected_md5": "aaf55fbe7b80b03f8019351a7a4a2336"
+      }
+    },
+    {
+      "id": "beyond_melee_dual_zone",
+      "source": "beyond_melee_1_1_1",
+      "name": "Dual Zone",
+      "menu_icon": "DUAL",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 60,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "portable_gameplay_components": true,
+        "reason": "Beyond Melee MxDt internal stage 89 identifies GrDual.dat as Dual Zone. Its complete static mesh and collision decomposition is exposed for authoring while external callbacks remain opaque."
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "beyond_melee_1_1_1/source-dats/GrDual.dat",
+          "iso_path": "GrDual.dat",
+          "expected_size": 115448,
+          "expected_sha1": "9efb03e1aae80f8c45efa6791dfb265bd773ddad",
+          "expected_md5": "d7be88d0a0b1149c34b2cbb27ff1653a"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "beyond_melee_1_1_1/MxDt.dat",
+          "iso_path": "MxDtBM.dat",
+          "expected_size": 183600,
+          "expected_sha1": "9593d65111f9a05f2f56d215af2e32927a59c3d2",
+          "expected_md5": "840fd6a285cbcadb69ae8733ae339a45"
+        },
+        {
+          "role": "music",
+          "source_path": "beyond_melee_1_1_1/audio/duelzone.hps",
+          "iso_path": "duelzone.hps",
+          "expected_size": 2978752,
+          "expected_sha1": "3b541d0cd5b8bc2892b55ce937ad67bf89a62523",
+          "expected_md5": "a9ba143c1d193bdab9022889856c5fd8"
+        }
+      ],
+      "thumbnail": "beyond_melee_1_1_1/icons/dual_zone.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 322395,
+        "expected_sha1": "b5d9a8f3846972875019c352dd760dfd565f59f0",
+        "expected_md5": "027958388838ec11e3e84c26da3e1e16"
+      }
+    },
+    {
+      "id": "beyond_melee_vapor_story",
+      "source": "beyond_melee_1_1_1",
+      "name": "Vapor Story",
+      "menu_icon": "VAPOR",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 10,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "portable_gameplay_components": true,
+        "reason": "Beyond Melee MxDt internal stage 95 identifies GrVpSt.dat as Vapor Story. Its high-coverage static meshes and collision are exposed as editable authoring data; MxDt callbacks remain opaque."
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "beyond_melee_1_1_1/source-dats/GrVpSt.dat",
+          "iso_path": "GrVpSt.dat",
+          "expected_size": 1761199,
+          "expected_sha1": "a55d769f6dbe513204e39057adfda60d50e72398",
+          "expected_md5": "2c8535579565fd82ba1b45d4bf18986e"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "beyond_melee_1_1_1/MxDt.dat",
+          "iso_path": "MxDtBM.dat",
+          "expected_size": 183600,
+          "expected_sha1": "9593d65111f9a05f2f56d215af2e32927a59c3d2",
+          "expected_md5": "840fd6a285cbcadb69ae8733ae339a45"
+        }
+      ],
+      "thumbnail": "beyond_melee_1_1_1/icons/vapor_story.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 328858,
+        "expected_sha1": "e22f23381ef8ba7f9af2091c058e66094ff93963",
+        "expected_md5": "5d8759065fed08342facef724f09799e"
+      }
+    },
+    {
+      "id": "beyond_melee_kongo_jungle_64",
+      "source": "beyond_melee_1_1_1",
+      "name": "Kongo Jungle 64",
+      "menu_icon": "KONGO 64",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 41,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "portable_gameplay_components": true,
+        "publish_editor_project": false,
+        "reason": "Beyond Melee MxDt internal stage 81 identifies GrKSf.dat as Kongo Jungle 64. The importer finds useful bounded gameplay pieces, but one visual group remains fallback-only and one collision group must be merged, so this is exposed as a component source only rather than a complete editable template."
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "beyond_melee_1_1_1/source-dats/GrKSf.dat",
+          "iso_path": "GrKSf.dat",
+          "expected_size": 1376847,
+          "expected_sha1": "ad727d68eaddd1327e02d1f688374ac3131a08ae",
+          "expected_md5": "51b3337adec7424acfba786ee693ee4e"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "beyond_melee_1_1_1/MxDt.dat",
+          "iso_path": "MxDtBM.dat",
+          "expected_size": 183600,
+          "expected_sha1": "9593d65111f9a05f2f56d215af2e32927a59c3d2",
+          "expected_md5": "840fd6a285cbcadb69ae8733ae339a45"
+        }
+      ],
+      "thumbnail": "beyond_melee_1_1_1/icons/kongo_jungle_64.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 287105,
+        "expected_sha1": "d83258f2d02299079724ca2b5001dc2e4439fbc2",
+        "expected_md5": "b3a21f2a78b74aff192580728263580e"
+      }
+    },
+    {
+      "id": "beyond_melee_poke_float_stadium_2",
+      "source": "beyond_melee_1_1_1",
+      "name": "Poké Float Stadium 2",
+      "authoring_only": true,
+      "menu_icon": "P FLOAT 2",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 60,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "portable_gameplay_components": true,
+        "reason": "The upstream release removed Poké Float Stadium 2 and intentionally substituted Baby Bowser's Castle art. The original source data remains readable for saved stages, but is not offered as a new template or component.",
+        "publish_editor_project": false,
+        "preserve_unpublished_project": true,
+        "catalog_availability": {
+          "available": false,
+          "reason": "The upstream release removed Poké Float Stadium 2 and intentionally substituted Baby Bowser's Castle art. The original source data remains readable for saved stages, but is not offered as a new template or component.",
+          "source_url": "https://github.com/BeyondMelee/Beyond-Melee-Patcher/releases/tag/v0.1.2",
+          "source_status": "upstream_placeholder"
+        }
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "beyond_melee_1_1_1/source-dats/GrPFs.dat",
+          "iso_path": "GrPFs.dat",
+          "expected_size": 344936,
+          "expected_sha1": "31ab4f5ed43afe07547e4730406b5e9c6b6ba0ef",
+          "expected_md5": "b6b1ef14e4767311d42a77c53b1d9c94"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "beyond_melee_1_1_1/MxDt.dat",
+          "iso_path": "MxDtBM.dat",
+          "expected_size": 183600,
+          "expected_sha1": "9593d65111f9a05f2f56d215af2e32927a59c3d2",
+          "expected_md5": "840fd6a285cbcadb69ae8733ae339a45"
+        }
+      ],
+      "thumbnail": "beyond_melee_1_1_1/icons/poke_float_stadium_2.png"
+    },
+    {
+      "id": "beyond_melee_bmfd",
+      "source": "beyond_melee_1_1_1",
+      "name": "BMFD",
+      "menu_icon": "BMFD",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 60,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "portable_gameplay_components": true,
+        "reason": "Beyond Melee MxDt internal stage 87 identifies GrBMFD.dat as BMFD. Its single playable floor and static scenery have complete authoring coverage, making it a conservative editable flat-stage template and reusable platform source."
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "beyond_melee_1_1_1/source-dats/GrBMFD.dat",
+          "iso_path": "GrBMFD.dat",
+          "expected_size": 907636,
+          "expected_sha1": "d9b2d57243b556b242e50cca1b69d5fd3ef8c573",
+          "expected_md5": "47cec99bb55350836855416982d6e088"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "beyond_melee_1_1_1/MxDt.dat",
+          "iso_path": "MxDtBM.dat",
+          "expected_size": 183600,
+          "expected_sha1": "9593d65111f9a05f2f56d215af2e32927a59c3d2",
+          "expected_md5": "840fd6a285cbcadb69ae8733ae339a45"
+        }
+      ],
+      "thumbnail": "beyond_melee_1_1_1/icons/bmfd.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 239325,
+        "expected_sha1": "4fddbfb75aef190e682e0e22aa31ceefdc0c4738",
+        "expected_md5": "b04c04c44a5c36dd9a14b858519dad08"
+      }
+    },
+    {
+      "id": "beyond_melee_diet_ps",
+      "source": "beyond_melee_1_1_1",
+      "name": "Diet PS",
+      "menu_icon": "DIET PS",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 60,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "portable_gameplay_components": true,
+        "reason": "Beyond Melee MxDt internal stage 98 identifies GrPs_diet.dat as Diet PS. Its static platform layout has complete mesh and collision-group coverage with no m-ex moving-collision table, so it is exposed as an editable template and reusable component source.",
+        "cross_host_dolphin_proofs": {
+          "beyond_melee_diet_ps_surface_02_portable": {
+            "state": "verified",
+            "reason": "A fresh Dolphin run rendered the isolated source mesh on Final Destination and recorded Fox grounded on its matching rotated collision for 12 consecutive telemetry samples.",
+            "artifacts": [
+              {
+                "type": "fixture",
+                "path": "tests/fixtures/stages/components/beyond_diet_ps_surface_02.json"
+              },
+              {
+                "type": "scenario",
+                "path": "tools/scenarios/beyond_diet_ps_component_probe.json"
+              },
+              {
+                "type": "dolphin_run",
+                "run_id": "1785023812682626000_ok",
+                "screenshot": ".runtime/artifacts/beyond-component-proof/diet-ps-platform-contact.png",
+                "grounded_floor_index": 3,
+                "grounded_samples": 12,
+                "floor_normal": [
+                  0.17365,
+                  0.98481
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "beyond_melee_1_1_1/source-dats/GrPs_diet.dat",
+          "iso_path": "GrPs_diet.dat",
+          "expected_size": 392672,
+          "expected_sha1": "ef9c0e520638a7e75584152a913197c392c14b3d",
+          "expected_md5": "a04f0cf12137ad853c504dc1dd8fa13d"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "beyond_melee_1_1_1/MxDt.dat",
+          "iso_path": "MxDtBM.dat",
+          "expected_size": 183600,
+          "expected_sha1": "9593d65111f9a05f2f56d215af2e32927a59c3d2",
+          "expected_md5": "840fd6a285cbcadb69ae8733ae339a45"
+        }
+      ],
+      "thumbnail": "beyond_melee_1_1_1/icons/diet_ps.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 169339,
+        "expected_sha1": "4393f1c2cd4d63967e6ed338aeaab08b8f039066",
+        "expected_md5": "aa819a420a25d6d31a6bab0075d70e2f"
+      }
+    },
+    {
+      "id": "ace_build_scuttle_town",
+      "source": "ace_build_1_0_1",
+      "source_descriptor": "data/stages/102.json",
+      "source_descriptor_url": "https://raw.githubusercontent.com/Chri222k/ACE-BUILD-PUBLIC-/bb32b1c71aab6e98258fa4dc7e562e3f82b16fd5/data/stages/102.json",
+      "source_descriptor_blob_sha1": "08629e44810a480ee0fdf85d23d0df676c04ad8f",
+      "name": "Scuttle Town",
+      "authoring_only": true,
+      "menu_icon": "SCUTTLE",
+      "runtime_kind": 0,
+      "runtime_host_internal_stage_id": 102,
+      "load_id": 28,
+      "runtime_function_roots": [
+        {
+          "name": "grFunction",
+          "container": "single"
+        }
+      ],
+      "external_runtime_callback_sources": [
+        "data/stages/102.json shared m-ex stage callbacks"
+      ],
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": true,
+        "reason": "ACE stage descriptor 102 identifies GrSct.dat as Scuttle Town with no moving-collision table. The audited generic import has complete collision coverage but partial static visual coverage, so only bounded locked gameplay components are published. Shared m-ex callbacks and unsupported visual or animation groups remain opaque.",
+        "cross_host_dolphin_proofs": {
+          "ace_build_scuttle_town_surface_01_portable": {
+            "state": "verified",
+            "reason": "A fresh Dolphin run rendered the isolated red Scuttle Town platform on Final Destination and recorded Fox grounded on its matching rotated collision for 12 consecutive telemetry samples.",
+            "artifacts": [
+              {
+                "type": "fixture",
+                "path": "tests/fixtures/stages/components/scuttle_town_surface_01.json"
+              },
+              {
+                "type": "scenario",
+                "path": "tools/scenarios/scuttle_town_component_probe.json"
+              },
+              {
+                "type": "dolphin_run",
+                "run_id": "1785025917868068000_ok",
+                "screenshot": ".runtime/artifacts/scuttle-town-component-proof/scuttle-town-platform-contact.png",
+                "screenshot_sha1": "d0ce1ffe95eb15ab44947bebd96e647a7ee8bcbe",
+                "grounded_floor_index": 3,
+                "grounded_samples": 12,
+                "floor_normal": [
+                  0.12187,
+                  0.99255
+                ],
+                "visual_verdict": "passes",
+                "support_crop": [
+                  390,
+                  205,
+                  470,
+                  245
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "ace_build_1_0_1/source-dats/GrSct.dat",
+          "iso_path": "GrSct.dat",
+          "expected_size": 974271,
+          "expected_sha1": "7807918ca92845413bea45167c0f65c40292cd1f",
+          "expected_md5": "814836f7f4785649b77f785411bafac2",
+          "expected_sha256": "16556defd4da846258bc4dc630a7fe386d2c5d4dde6949e3791f553d11f0d20b"
+        }
+      ]
+    },
+    {
+      "id": "ace_build_edo_town",
+      "source": "ace_build_1_0_1",
+      "source_descriptor": "data/stages/103.json",
+      "source_descriptor_url": "https://raw.githubusercontent.com/Chri222k/ACE-BUILD-PUBLIC-/bb32b1c71aab6e98258fa4dc7e562e3f82b16fd5/data/stages/103.json",
+      "source_descriptor_blob_sha1": "0a3f49149349dcf60fe0933a2a8075e37deb9bd1",
+      "name": "Edo Town",
+      "authoring_only": true,
+      "menu_icon": "EDO",
+      "runtime_kind": 0,
+      "runtime_host_internal_stage_id": 103,
+      "load_id": 28,
+      "runtime_function_roots": [
+        {
+          "name": "grFunction",
+          "container": "single"
+        }
+      ],
+      "external_runtime_callback_sources": [
+        "data/stages/103.json shared m-ex stage callbacks"
+      ],
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": true,
+        "reason": "ACE stage descriptor 103 identifies GrEt.dat as Edo Town with no moving-collision table. The audited generic import has complete collision coverage but partial static visual coverage, so only bounded locked gameplay components are published. Shared m-ex callbacks and unsupported visual or animation groups remain opaque."
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "ace_build_1_0_1/source-dats/GrEt.dat",
+          "iso_path": "GrEt.dat",
+          "expected_size": 959251,
+          "expected_sha1": "9713e318787395a08a55922e95e769190dc8b88e",
+          "expected_md5": "cbf3bb5bc62f4a488da300924d5b4b93",
+          "expected_sha256": "9e7c7b5e2e282681f4f1bf6bba28862b364b4a2ec08b97288bedea15aa6a4a8c"
+        }
+      ]
+    },
+    {
+      "id": "ace_build_gerudo_valley",
+      "source": "ace_build_1_0_1",
+      "source_descriptor": "data/stages/104.json",
+      "source_descriptor_url": "https://raw.githubusercontent.com/Chri222k/ACE-BUILD-PUBLIC-/bb32b1c71aab6e98258fa4dc7e562e3f82b16fd5/data/stages/104.json",
+      "source_descriptor_blob_sha1": "0007afd8d5fbd432f08521892027b6305c737c4b",
+      "name": "Gerudo Valley",
+      "authoring_only": true,
+      "menu_icon": "GERUDO",
+      "runtime_kind": 0,
+      "runtime_host_internal_stage_id": 104,
+      "load_id": 28,
+      "runtime_function_roots": [
+        {
+          "name": "grFunction",
+          "container": "single"
+        }
+      ],
+      "external_runtime_callback_sources": [
+        "data/stages/104.json shared m-ex stage callbacks"
+      ],
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": true,
+        "reason": "ACE stage descriptor 104 identifies GrGv.dat as Gerudo Valley with no moving-collision table. The audited generic import has complete collision coverage but partial static visual coverage, so only bounded locked gameplay components are published. Shared m-ex callbacks and unsupported visual or animation groups remain opaque."
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "ace_build_1_0_1/source-dats/GrGv.dat",
+          "iso_path": "GrGv.dat",
+          "expected_size": 927027,
+          "expected_sha1": "14540e05112242546c99b1c04c6772de05b72faf",
+          "expected_md5": "97e773dd3f398d3cf4384d8756326a8f",
+          "expected_sha256": "2924fc122b1dfbc76a64e9761b5c217f9e15bb25076d7c15008312f41c312e92"
+        }
+      ]
+    },
+    {
+      "id": "ace_build_arena_ferox",
+      "source": "ace_build_1_0_1",
+      "source_descriptor": "data/stages/111.json",
+      "source_descriptor_url": "https://raw.githubusercontent.com/Chri222k/ACE-BUILD-PUBLIC-/bb32b1c71aab6e98258fa4dc7e562e3f82b16fd5/data/stages/111.json",
+      "source_descriptor_blob_sha1": "5231061fef9f337c48b0aa151e4ad56d8a3e8a0e",
+      "name": "Arena Ferox",
+      "menu_icon": "FEROX",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 60,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "portable_gameplay_components": true,
+        "reason": "ACE stage descriptor 111 identifies GrAr.dat as Arena Ferox with no moving-collision table. The generic importer covers every static visual and collision group, so its five bounded gameplay pieces are reusable and the static whole-stage reconstruction is published as an editable template. Shared m-ex callbacks remain opaque and are not imported.",
+        "cross_host_dolphin_proofs": {
+          "ace_build_arena_ferox_surface_03_portable": {
+            "state": "verified",
+            "reason": "A fresh Dolphin run rendered the isolated Arena Ferox upper platform on Final Destination and recorded Fox grounded on its matching rotated collision for 13 consecutive telemetry samples.",
+            "artifacts": [
+              {
+                "type": "fixture",
+                "path": "tests/fixtures/stages/components/arena_ferox_surface_03.json"
+              },
+              {
+                "type": "scenario",
+                "path": "tools/scenarios/arena_ferox_component_probe.json"
+              },
+              {
+                "type": "dolphin_run",
+                "run_id": "1785024490002551000_ok",
+                "screenshot": ".runtime/artifacts/arena-ferox-component-proof/arena-ferox-platform-contact.png",
+                "grounded_floor_index": 3,
+                "grounded_samples": 13,
+                "floor_normal": [
+                  0.12187,
+                  0.99255
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "ace_build_1_0_1/source-dats/GrAr.dat",
+          "iso_path": "GrAr.dat",
+          "expected_size": 499903,
+          "expected_sha1": "560d18094139fa80e98aeecb2130e22ed3519a88",
+          "expected_md5": "534eab7dc1435bc4f2e1644244dad0bb"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "ace_build_1_0_1/MxDt.dat",
+          "iso_path": "MxDtACE.dat",
+          "expected_size": 149828,
+          "expected_sha1": "3a5a39278ce3ff2c1a1a11f455fb08d935aff81c",
+          "expected_md5": "4e3e1be1b24ce23d45ab1499a6f318ec"
+        },
+        {
+          "role": "music",
+          "source_path": "ace_build_1_0_1/audio/Id (Purpose).hps",
+          "iso_path": "Id (Purpose).hps",
+          "expected_size": 4657728,
+          "expected_sha1": "82b12f3379f2f8208092ce4e010fde3ec72c568e",
+          "expected_md5": "93ce4ea6076c9a2f0777cb3321a0b079"
+        }
+      ],
+      "thumbnail": "ace_build_1_0_1/icons/arena_ferox.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 509328,
+        "expected_sha1": "72b352c2f1fbd30988733ddcc4f9aa9f90eade3c",
+        "expected_md5": "121c0d6cc4f37bbbc2f4a25ade2a19b1"
+      }
+    },
+    {
+      "id": "project_rs_onett_ville",
+      "source": "project_rs_1_0",
+      "source_descriptor": "MxDt.dat stage descriptor 84",
+      "name": "Onett-Ville",
+      "menu_icon": "ONETT",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 41,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "The complete original source scene and native callbacks are installed for play; no editable reconstruction or portable component is published."
+      },
+      "thumbnail": "project_rs_1_0/icons/onett_ville.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 1987614,
+        "expected_sha1": "c92eebcc9cd4909c6e09351f1134aeb9c4611fd4",
+        "expected_md5": "94cc4bc96ba7978d8372aaf749104b80"
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "project_rs_1_0/source-dats/GrOtv.dat",
+          "iso_path": "GrOtv.dat",
+          "expected_size": 1718672,
+          "expected_sha1": "6f6b11f4f63d718e9bda990ad3152e03b158a96c",
+          "expected_md5": "2ec36a3d8cb2e0fd40e9372b6429b2d4"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "project_rs_1_0/MxDt.dat",
+          "iso_path": "MxDtRS.dat",
+          "expected_size": 163812,
+          "expected_sha1": "3b0de8ec083f072d1bd5f73af6437812c2cbe2b3",
+          "expected_md5": "eb55b2a2d398a541bc2814ec604b842b"
+        }
+      ],
+      "default_music": [
+        {
+          "track": "melee:60:onetto",
+          "weight": 50
+        },
+        {
+          "track": "melee:61:onetto2",
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "id": "project_rs_termina_secret",
+      "source": "project_rs_1_0",
+      "source_descriptor": "MxDt.dat stage descriptor 80",
+      "name": "Termina Secret",
+      "menu_icon": "TERMINA",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 41,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "The complete original source scene and native callbacks are installed for play; no editable reconstruction or portable component is published."
+      },
+      "thumbnail": "project_rs_1_0/icons/termina_secret.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 1895464,
+        "expected_sha1": "6586c66e6d2978df23ee6b91b4979d3dbc01a53a",
+        "expected_md5": "a2e95778765d1f21f1a08a3076c0132b"
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "project_rs_1_0/source-dats/GrTBp.dat",
+          "iso_path": "GrTBp.dat",
+          "expected_size": 471892,
+          "expected_sha1": "17f11b7bb6b2ca23b0a72881e81e169037c49909",
+          "expected_md5": "aa72ee4192fbe4834e63f20c9ab5170d"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "project_rs_1_0/MxDt.dat",
+          "iso_path": "MxDtRS.dat",
+          "expected_size": 163812,
+          "expected_sha1": "3b0de8ec083f072d1bd5f73af6437812c2cbe2b3",
+          "expected_md5": "eb55b2a2d398a541bc2814ec604b842b"
+        }
+      ],
+      "default_music": [
+        {
+          "track": "melee:34:greatbay",
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "id": "project_rs_town_greens",
+      "source": "project_rs_1_0",
+      "source_descriptor": "MxDt.dat stage descriptor 71",
+      "name": "Town Greens",
+      "menu_icon": "GREENS",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 13,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "The complete original source scene and native callbacks are installed for play; no editable reconstruction or portable component is published."
+      },
+      "thumbnail": "project_rs_1_0/icons/town_greens.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 995632,
+        "expected_sha1": "162ef82dd38d44e507651982e62fed92243007c7",
+        "expected_md5": "b913c95d17de976ae81703468f9ab5e4"
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "project_rs_1_0/source-dats/GrTgC.dat",
+          "iso_path": "GrTgC.dat",
+          "expected_size": 907805,
+          "expected_sha1": "e1439698ab3fb5ed142970d8625da5b34ff0717e",
+          "expected_md5": "b8f80dbc13571a34d2726beecf6ae1bc"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "project_rs_1_0/MxDt.dat",
+          "iso_path": "MxDtRS.dat",
+          "expected_size": 163812,
+          "expected_sha1": "3b0de8ec083f072d1bd5f73af6437812c2cbe2b3",
+          "expected_md5": "eb55b2a2d398a541bc2814ec604b842b"
+        }
+      ],
+      "default_music": [
+        {
+          "track": "melee:35:greens",
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "id": "project_rs_tree_house",
+      "source": "project_rs_1_0",
+      "source_descriptor": "MxDt.dat stage descriptor 72",
+      "name": "Tree House",
+      "menu_icon": "TREE",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 36,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "The complete original source scene and native callbacks are installed for play; no editable reconstruction or portable component is published."
+      },
+      "thumbnail": "project_rs_1_0/icons/tree_house.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 1070008,
+        "expected_sha1": "3b566e1a0486b91a5f438d55d835eabc0447dfb2",
+        "expected_md5": "b7cf16eac6f47935137b9ee03452dc93"
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "project_rs_1_0/source-dats/GrJJ.dat",
+          "iso_path": "GrJJ.dat",
+          "expected_size": 1015275,
+          "expected_sha1": "03131bb6a651b873d6b24738b4e1299f8b0e5f8a",
+          "expected_md5": "3355d3b1b9728f8c0653974fc4aeb31d"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "project_rs_1_0/MxDt.dat",
+          "iso_path": "MxDtRS.dat",
+          "expected_size": 163812,
+          "expected_sha1": "3b0de8ec083f072d1bd5f73af6437812c2cbe2b3",
+          "expected_md5": "eb55b2a2d398a541bc2814ec604b842b"
+        }
+      ],
+      "default_music": [
+        {
+          "track": "melee:50:kongo",
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "id": "project_rs_kalos",
+      "source": "project_rs_1_0",
+      "source_descriptor": "MxDt.dat stage descriptor 73",
+      "name": "Kalos",
+      "menu_icon": "KALOS",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 37,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "The complete original source scene and native callbacks are installed for play; no editable reconstruction or portable component is published."
+      },
+      "thumbnail": "project_rs_1_0/icons/kalos.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 1443542,
+        "expected_sha1": "ccf36941b8a00e88660ca917d111d11b5714c4cc",
+        "expected_md5": "7b5f4c3a9b20c0c395514547a63af1b4"
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "project_rs_1_0/source-dats/GrKal.dat",
+          "iso_path": "GrKal.dat",
+          "expected_size": 1695640,
+          "expected_sha1": "1c12067f2761ad23bfb309d89fcaa9ad9bb60a11",
+          "expected_md5": "aae523f9429e33e5db3ed3b7ffd753cc"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "project_rs_1_0/MxDt.dat",
+          "iso_path": "MxDtRS.dat",
+          "expected_size": 163812,
+          "expected_sha1": "3b0de8ec083f072d1bd5f73af6437812c2cbe2b3",
+          "expected_md5": "eb55b2a2d398a541bc2814ec604b842b"
+        },
+        {
+          "role": "music",
+          "source_path": "project_rs_1_0/audio/Trainer Battle.hps",
+          "iso_path": "ExRSTrain.hps",
+          "expected_size": 10306944,
+          "expected_sha1": "c8595049afe24a6ff44e82ef61de6021ab0b7f6e",
+          "expected_md5": "da6d2be175d7be4869f496e5eb85dc94",
+          "music_id": 145,
+          "source_music_id": 100
+        }
+      ],
+      "default_music": [
+        {
+          "track": "project_rs:145:trainer_battle",
+          "weight": 31
+        }
+      ]
+    },
+    {
+      "id": "project_rs_wario_race",
+      "source": "project_rs_1_0",
+      "source_descriptor": "MxDt.dat stage descriptor 75",
+      "name": "Wario Race",
+      "menu_icon": "WARIO",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 29,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "The complete original source scene and native callbacks are installed for play; no editable reconstruction or portable component is published."
+      },
+      "thumbnail": "project_rs_1_0/icons/wario_race.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 208392,
+        "expected_sha1": "8d486d1e92600e81c9e4aa70ecd80e53df7cc660",
+        "expected_md5": "e375552b6dce8f9c7618e1122c2e2700"
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "project_rs_1_0/source-dats/GrWr.dat",
+          "iso_path": "GrWr.dat",
+          "expected_size": 572169,
+          "expected_sha1": "da0707701043c3eca5251f707e9e6bd21d477b52",
+          "expected_md5": "f068d6c348a77150d9368125d5c3d9e9"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "project_rs_1_0/MxDt.dat",
+          "iso_path": "MxDtRS.dat",
+          "expected_size": 163812,
+          "expected_sha1": "3b0de8ec083f072d1bd5f73af6437812c2cbe2b3",
+          "expected_md5": "eb55b2a2d398a541bc2814ec604b842b"
+        }
+      ],
+      "default_music": [
+        {
+          "track": "melee:81:sp_zako",
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "id": "project_rs_yoshi_island_zone",
+      "source": "project_rs_1_0",
+      "source_descriptor": "MxDt.dat stage descriptor 77",
+      "name": "Yoshi's Island Zone",
+      "menu_icon": "YOSHI",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 41,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "The complete original source scene and native callbacks are installed for play; no editable reconstruction or portable component is published."
+      },
+      "thumbnail": "project_rs_1_0/icons/yoshi_island_zone.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 1751147,
+        "expected_sha1": "83cdfe5e78fd6e762f3130821476bd2802abe86c",
+        "expected_md5": "2463392a55ea8f6026fa156eea6e1ba5"
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "project_rs_1_0/source-dats/GrYHz.dat",
+          "iso_path": "GrYHz.dat",
+          "expected_size": 527568,
+          "expected_sha1": "354a00359ad59ddb548a2bebebefd9691c7713c6",
+          "expected_md5": "7d53c1c9dc8ac0a2ec84c1321e6ed710"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "project_rs_1_0/MxDt.dat",
+          "iso_path": "MxDtRS.dat",
+          "expected_size": 163812,
+          "expected_sha1": "3b0de8ec083f072d1bd5f73af6437812c2cbe2b3",
+          "expected_md5": "eb55b2a2d398a541bc2814ec604b842b"
+        }
+      ],
+      "default_music": [
+        {
+          "track": "melee:95:yorster",
+          "weight": 50
+        },
+        {
+          "track": "melee:59:old_ys",
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "id": "project_rs_arena_ferox",
+      "source": "project_rs_1_0",
+      "source_descriptor": "MxDt.dat stage descriptor 74",
+      "name": "Arena Ferox",
+      "menu_icon": "FEROX",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 36,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "The complete original source scene and native callbacks are installed for play; no editable reconstruction or portable component is published."
+      },
+      "thumbnail": "project_rs_1_0/icons/arena_ferox.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 1582816,
+        "expected_sha1": "715e6a6f08381915c1bf97aff5195424cc53d518",
+        "expected_md5": "e7edae6a6cb02e355d2a48e3f9df41d6"
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "project_rs_1_0/source-dats/GrNCs.dat",
+          "iso_path": "GrNCs.dat",
+          "expected_size": 968863,
+          "expected_sha1": "e062d46508ba2bccd9c416763d719bee7b699c7d",
+          "expected_md5": "aa14fd80a7b993123158f729c6060bf9"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "project_rs_1_0/MxDt.dat",
+          "iso_path": "MxDtRS.dat",
+          "expected_size": 163812,
+          "expected_sha1": "3b0de8ec083f072d1bd5f73af6437812c2cbe2b3",
+          "expected_md5": "eb55b2a2d398a541bc2814ec604b842b"
+        }
+      ],
+      "default_music": [
+        {
+          "track": "melee:01:akaneia",
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "id": "project_rs_mushroom_panic",
+      "source": "project_rs_1_0",
+      "source_descriptor": "MxDt.dat stage descriptor 78",
+      "name": "Mushroom Panic",
+      "menu_icon": "PANIC",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 24,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "The complete original source scene and native callbacks are installed for play; no editable reconstruction or portable component is published."
+      },
+      "thumbnail": "project_rs_1_0/icons/mushroom_panic.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 1662409,
+        "expected_sha1": "06d3a0563b8da859055c9c1143939098d3bd5205",
+        "expected_md5": "b7a9cf6232530233c4fd315d2ad966ae"
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "project_rs_1_0/source-dats/GrMPI.dat",
+          "iso_path": "GrMPI.dat",
+          "expected_size": 945423,
+          "expected_sha1": "ace32d38c531de6d70c13fd887114789d860827b",
+          "expected_md5": "44a6c6771ad46270e83fd0b0485ff6ee"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "project_rs_1_0/MxDt.dat",
+          "iso_path": "MxDtRS.dat",
+          "expected_size": 163812,
+          "expected_sha1": "3b0de8ec083f072d1bd5f73af6437812c2cbe2b3",
+          "expected_md5": "eb55b2a2d398a541bc2814ec604b842b"
+        }
+      ],
+      "default_music": [
+        {
+          "track": "melee:41:inis1_01",
+          "weight": 16
+        },
+        {
+          "track": "melee:43:inis2_01",
+          "weight": 16
+        },
+        {
+          "track": "melee:04:castle",
+          "weight": 83
+        }
+      ]
+    },
+    {
+      "id": "project_rs_metal_cavern",
+      "source": "project_rs_1_0",
+      "source_descriptor": "MxDt.dat stage descriptor 76",
+      "name": "Metal Cavern",
+      "menu_icon": "CAVERN",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 41,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "The complete original source scene and native callbacks are installed for play; no editable reconstruction or portable component is published."
+      },
+      "thumbnail": "project_rs_1_0/icons/metal_cavern.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 1546827,
+        "expected_sha1": "61749af40311fcf6850b2915d788cceaeb2b5a4d",
+        "expected_md5": "2f003d9c6c3b8a32b915d7757ca10a07"
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "project_rs_1_0/source-dats/GrCav.dat",
+          "iso_path": "GrCav.dat",
+          "expected_size": 1375332,
+          "expected_sha1": "7c6d0387cc1a991b85f35bdb58cc3acba8f166af",
+          "expected_md5": "066add63cef1d28cb83d6c05c9039e0f"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "project_rs_1_0/MxDt.dat",
+          "iso_path": "MxDtRS.dat",
+          "expected_size": 163812,
+          "expected_sha1": "3b0de8ec083f072d1bd5f73af6437812c2cbe2b3",
+          "expected_md5": "eb55b2a2d398a541bc2814ec604b842b"
+        },
+        {
+          "role": "music",
+          "source_path": "project_rs_1_0/audio/Meta Crystal - Super Smash Bros..hps",
+          "iso_path": "ExRSMeta.hps",
+          "expected_size": 1254400,
+          "expected_sha1": "c291abd8a432cbcee0df9ec1ec39cabf89af9337",
+          "expected_md5": "8f3fccf44434f14da52a3493c0e1ef30",
+          "music_id": 143,
+          "source_music_id": 98
+        }
+      ],
+      "default_music": [
+        {
+          "track": "project_rs:143:meta_crystal",
+          "weight": 50
+        },
+        {
+          "track": "melee:80:sp_metal",
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "id": "project_rs_rainbow_ride",
+      "source": "project_rs_1_0",
+      "source_descriptor": "MxDt.dat stage descriptor 79",
+      "name": "Rainbow Ride",
+      "menu_icon": "RAINBOW",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 41,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "The complete original source scene and native callbacks are installed for play; no editable reconstruction or portable component is published."
+      },
+      "thumbnail": "project_rs_1_0/icons/rainbow_ride.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 2046992,
+        "expected_sha1": "2dad93661eb088d6ed63d42235c16d6839386a05",
+        "expected_md5": "7d855052138efc9b6db3e9a9bc56c5e8"
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "project_rs_1_0/source-dats/GrNRc.dat",
+          "iso_path": "GrNRc.dat",
+          "expected_size": 438348,
+          "expected_sha1": "d4a81c078123bfd246bfde4f6f1ba2c8d39bf55c",
+          "expected_md5": "648a57cb21dac286b6182d645c27715b"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "project_rs_1_0/MxDt.dat",
+          "iso_path": "MxDtRS.dat",
+          "expected_size": 163812,
+          "expected_sha1": "3b0de8ec083f072d1bd5f73af6437812c2cbe2b3",
+          "expected_md5": "eb55b2a2d398a541bc2814ec604b842b"
+        }
+      ],
+      "default_music": [
+        {
+          "track": "melee:66:rcruise",
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "id": "project_rs_infinite_glacier",
+      "source": "project_rs_1_0",
+      "source_descriptor": "MxDt.dat stage descriptor 81",
+      "name": "Infinite Glacier",
+      "menu_icon": "GLACIER",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 41,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "The complete original source scene and native callbacks are installed for play; no editable reconstruction or portable component is published."
+      },
+      "thumbnail": "project_rs_1_0/icons/infinite_glacier.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 1851976,
+        "expected_sha1": "3dedaffbcf5fd94553119fd486e0e7ddefd0d985",
+        "expected_md5": "b3d3e01907f10bd14b0ffb2b56d77a55"
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "project_rs_1_0/source-dats/GrIGr.dat",
+          "iso_path": "GrIGr.dat",
+          "expected_size": 1636704,
+          "expected_sha1": "a2528d65170173d271e6062d059dab4fb781186b",
+          "expected_md5": "7c372d801c4045683ec19314134e96d6"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "project_rs_1_0/MxDt.dat",
+          "iso_path": "MxDtRS.dat",
+          "expected_size": 163812,
+          "expected_sha1": "3b0de8ec083f072d1bd5f73af6437812c2cbe2b3",
+          "expected_md5": "eb55b2a2d398a541bc2814ec604b842b"
+        }
+      ],
+      "default_music": [
+        {
+          "track": "melee:40:icemt",
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "id": "project_rs_kongo_jungle_64",
+      "source": "project_rs_1_0",
+      "source_descriptor": "MxDt.dat stage descriptor 82",
+      "name": "Kongo Jungle 64",
+      "menu_icon": "KONGO64",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 41,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "The complete original source scene and native callbacks are installed for play; no editable reconstruction or portable component is published."
+      },
+      "thumbnail": "project_rs_1_0/icons/kongo_jungle_64.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 597471,
+        "expected_sha1": "cdbd6c3dff169c5c62363e947ffb80b71337bc27",
+        "expected_md5": "ef68e74a024046a6b7af1a78fdb40537"
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "project_rs_1_0/source-dats/GrKSf.dat",
+          "iso_path": "GrKSf.dat",
+          "expected_size": 398048,
+          "expected_sha1": "ab643737b786182210ff75766a960aaba53e579d",
+          "expected_md5": "dda58850fc47559a34074d6cae0f128f"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "project_rs_1_0/MxDt.dat",
+          "iso_path": "MxDtRS.dat",
+          "expected_size": 163812,
+          "expected_sha1": "3b0de8ec083f072d1bd5f73af6437812c2cbe2b3",
+          "expected_md5": "eb55b2a2d398a541bc2814ec604b842b"
+        }
+      ],
+      "default_music": [
+        {
+          "track": "melee:57:old_dk",
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "id": "project_rs_kongo_falls",
+      "source": "project_rs_1_0",
+      "source_descriptor": "MxDt.dat stage descriptor 83",
+      "name": "Kongo Falls",
+      "menu_icon": "KONGO",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 41,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "The complete original source scene and native callbacks are installed for play; no editable reconstruction or portable component is published."
+      },
+      "thumbnail": "project_rs_1_0/icons/kongo_falls.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 1711683,
+        "expected_sha1": "c4f114983af5f98018ea3dc61d10470932b1551c",
+        "expected_md5": "f2659c7ea2dc04114b4c6a393237ede5"
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "project_rs_1_0/source-dats/GrKon.dat",
+          "iso_path": "GrKon.dat",
+          "expected_size": 521604,
+          "expected_sha1": "fe05febdb1dcc2e2d2e0b8ce4eebf86795ae62b0",
+          "expected_md5": "e4a11cf786eeb5a145065b860b2ef4d1"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "project_rs_1_0/MxDt.dat",
+          "iso_path": "MxDtRS.dat",
+          "expected_size": 163812,
+          "expected_sha1": "3b0de8ec083f072d1bd5f73af6437812c2cbe2b3",
+          "expected_md5": "eb55b2a2d398a541bc2814ec604b842b"
+        }
+      ],
+      "default_music": [
+        {
+          "track": "melee:33:garden",
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "id": "project_rs_poke_float_stadium_2",
+      "source": "project_rs_1_0",
+      "source_descriptor": "MxDt.dat stage descriptor 85",
+      "name": "Poké Float Stadium 2",
+      "menu_icon": "FLOATS",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 60,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "The complete original source scene and native callbacks are installed for play; no editable reconstruction or portable component is published."
+      },
+      "thumbnail": "project_rs_1_0/icons/poke_float_stadium_2.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 740322,
+        "expected_sha1": "eba1a9c827df0f6d8850b74a4300ba388a27fe3f",
+        "expected_md5": "f62ed3b2b405d2039a3307036ebac8dd"
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "project_rs_1_0/source-dats/GrPFs.dat",
+          "iso_path": "GrPFs.dat",
+          "expected_size": 1288233,
+          "expected_sha1": "68c2e6f1e0c901c2cece2350e8fe3ab93bcdda0d",
+          "expected_md5": "dc82355da3de6929a077533cee06123c"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "project_rs_1_0/MxDt.dat",
+          "iso_path": "MxDtRS.dat",
+          "expected_size": 163812,
+          "expected_sha1": "3b0de8ec083f072d1bd5f73af6437812c2cbe2b3",
+          "expected_md5": "eb55b2a2d398a541bc2814ec604b842b"
+        }
+      ],
+      "default_music": [
+        {
+          "track": "melee:65:pura",
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "id": "project_rs_mute",
+      "source": "project_rs_1_0",
+      "source_descriptor": "MxDt.dat stage descriptor 86",
+      "name": "Mute",
+      "menu_icon": "MUTE",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 41,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "The complete original source scene and native callbacks are installed for play; no editable reconstruction or portable component is published."
+      },
+      "thumbnail": "project_rs_1_0/icons/mute.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 1586152,
+        "expected_sha1": "f6bd95e268dabb540f30ef2898df764d511437e5",
+        "expected_md5": "187ff1297b63a330c90b9d52a9180a15"
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "project_rs_1_0/source-dats/GrMcTt.dat",
+          "iso_path": "GrMcTt.dat",
+          "expected_size": 919424,
+          "expected_sha1": "7c6961d91c525b46149f6cf6e8c04472958696b5",
+          "expected_md5": "e513391e0f4156111a93db6050426e77"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "project_rs_1_0/MxDt.dat",
+          "iso_path": "MxDtRS.dat",
+          "expected_size": 163812,
+          "expected_sha1": "3b0de8ec083f072d1bd5f73af6437812c2cbe2b3",
+          "expected_md5": "eb55b2a2d398a541bc2814ec604b842b"
+        }
+      ],
+      "default_music": [
+        {
+          "track": "melee:56:mutecity",
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "id": "project_rs_cookie_land",
+      "source": "project_rs_1_0",
+      "source_descriptor": "MxDt.dat stage descriptor 87",
+      "name": "Cookie Land",
+      "menu_icon": "COOKIE",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 60,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "portable_gameplay_components": true,
+        "reason": "project//RS describes Cookie Land as a compact competitive layout with platforms over both ledges and a raised center platform. Its m-ex descriptor has no moving-collision table, and the generic importer covers every static visual and collision group. Four bounded gameplay pieces are reusable and the static whole-stage reconstruction is published as an editable template; source callbacks remain opaque and are not imported.",
+        "portable_component_depth_envelopes": {
+          "project_rs_cookie_land_surface_02": {
+            "near_z": -75.0,
+            "far_z": 75.0,
+            "reason": "The retained Dolphin proof identifies the near-plane center-platform PObjs as the portable gameplay assembly; remote projected scenery remains part of the static whole-stage template."
+          }
+        },
+        "cross_host_dolphin_proofs": {
+          "project_rs_cookie_land_surface_02_portable": {
+            "state": "verified",
+            "reason": "A fresh Dolphin run rendered the isolated Cookie Land center platform on Battlefield and recorded Fox grounded on its matching moved, resized, and rotated collision for 13 consecutive telemetry samples.",
+            "artifacts": [
+              {
+                "type": "fixture",
+                "path": "tests/fixtures/stages/components/project_rs_cookie_land_surface_02.json"
+              },
+              {
+                "type": "scenario",
+                "path": "tools/scenarios/project_rs_cookie_land_component_probe.json"
+              },
+              {
+                "type": "dolphin_run",
+                "run_id": "1785028603110860000_ok",
+                "screenshot": ".runtime/artifacts/project-rs-cookie-land-proof/project-rs-cookie-land-platform-contact.png",
+                "result": ".runtime/artifacts/scenario-runs/1785028603110860000_ok.json",
+                "events": ".runtime/artifacts/scenario-runs/1785028603110860000_ok.events.jsonl",
+                "grounded_floor_index": 3,
+                "grounded_samples": 13,
+                "floor_normal": [
+                  -0.15643,
+                  0.98769
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "project_rs_1_0/source-dats/GrCl.dat",
+          "iso_path": "GrCl.dat",
+          "expected_size": 522016,
+          "expected_sha1": "07ec85c6d79373763d39059b5f35843e3a8ecba9",
+          "expected_md5": "d15834e86e66b7ce9c64b9cc84f5f3c3"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "project_rs_1_0/MxDt.dat",
+          "iso_path": "MxDtRS.dat",
+          "expected_size": 163812,
+          "expected_sha1": "3b0de8ec083f072d1bd5f73af6437812c2cbe2b3",
+          "expected_md5": "eb55b2a2d398a541bc2814ec604b842b"
+        },
+        {
+          "role": "music",
+          "source_path": "project_rs_1_0/audio/Cookie Land.hps",
+          "iso_path": "ExRSCookie.hps",
+          "expected_size": 4858592,
+          "expected_sha1": "d0310fd7df9ffaaf32fd848bce2a53f1f10cf003",
+          "expected_md5": "72b5390a01c2935f4f6b161450d7717c",
+          "music_id": 144,
+          "source_music_id": 99
+        }
+      ],
+      "thumbnail": "project_rs_1_0/icons/cookie_land.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 517755,
+        "expected_sha1": "eeed49c52eec8ec2e47628b05ab3ff8d7e2aceba",
+        "expected_md5": "3e06366b925999ac451e40b6fbae1efb"
+      },
+      "default_music": [
+        {
+          "track": "project_rs:144:cookie_land",
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "id": "project_rs_brinstar_lab",
+      "source": "project_rs_1_0",
+      "source_descriptor": "MxDt.dat stage descriptor 88",
+      "name": "Brinstar Lab",
+      "menu_icon": "BRINSTAR",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 41,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "The complete original source scene and native callbacks are installed for play; no editable reconstruction or portable component is published."
+      },
+      "thumbnail": "project_rs_1_0/icons/brinstar_lab.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 1090328,
+        "expected_sha1": "fa14294acffed8670bca8f3b54617ee932f89872",
+        "expected_md5": "fdcb6614f85c86e66488babd129f49d1"
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "project_rs_1_0/source-dats/GrNfLb.dat",
+          "iso_path": "GrNfLb.dat",
+          "expected_size": 429912,
+          "expected_sha1": "a358ce69a4e8b8e0fcaca865e7e534c6c55d4887",
+          "expected_md5": "4d431b4e8be31d06cd161819e6e40bf5"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "project_rs_1_0/MxDt.dat",
+          "iso_path": "MxDtRS.dat",
+          "expected_size": 163812,
+          "expected_sha1": "3b0de8ec083f072d1bd5f73af6437812c2cbe2b3",
+          "expected_md5": "eb55b2a2d398a541bc2814ec604b842b"
+        }
+      ],
+      "default_music": [
+        {
+          "track": "melee:97:zebes",
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "id": "terminal_vaporwave",
+      "source": "terminal_v2",
+      "source_descriptor": "MxDt.dat stage descriptor 75",
+      "name": "Vaporwave",
+      "menu_icon": "VAPORWAVE",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 36,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "terminal_v2/source-dats/GrVw.dat",
+          "iso_path": "GrVw.dat",
+          "expected_size": 995431,
+          "expected_sha1": "89ec455ff0fa98005b5141ae48384f28640e8a21",
+          "expected_md5": "027c4167b4481556f5d5744d266185a2"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "terminal_v2/MxDt.dat",
+          "iso_path": "MxDtTerm.dat",
+          "expected_size": 175304,
+          "expected_sha1": "691331f9f147a8e208198b25c50894f76d1563cd",
+          "expected_md5": "f690daf1e2fa5b1d21088abbe143b0c7"
+        },
+        {
+          "role": "music",
+          "source_path": "terminal_v2/audio/Shploink Overdose.hps",
+          "iso_path": "Shploink Overdose.hps",
+          "expected_size": 3077280,
+          "expected_sha1": "f469222a808736d71058ef8484619fc6bbacaece",
+          "expected_md5": "cff24b9e5587c480dd7b9321d8e5dbb9",
+          "music_id": 139,
+          "weight": 50
+        }
+      ],
+      "thumbnail": "terminal_v2/icons/vaporwave.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 389580,
+        "expected_sha1": "bd89f569126874d3a4d9158b9d6c50986b7bb8f1",
+        "expected_md5": "6ad4b64b093866e55862766db3f99520"
+      },
+      "authoring": {
+        "conversion": "terminal_static_scene",
+        "publish_editor_project": true,
+        "portable_gameplay_components": false,
+        "reason": "Curated complete static scene: exact triangle ownership, independent scenery, source world scale and point IDs. Source animations and callbacks remain on the native original. Runtime qualification is recorded separately."
+      },
+      "default_music": [
+        {
+          "track": "terminal:139:shploink_overdose",
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "id": "terminal_gerudo_valley",
+      "source": "terminal_v2",
+      "source_descriptor": "MxDt.dat stage descriptor 78",
+      "name": "Gerudo Valley",
+      "menu_icon": "GERUDO",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 28,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "terminal_v2/source-dats/GrGv.dat",
+          "iso_path": "GrGv.dat",
+          "expected_size": 926035,
+          "expected_sha1": "bd89defe710dbdb91de8ee96e26c2b97de1407e3",
+          "expected_md5": "e4d0605febd58169c4b07ba834e6d5cb"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "terminal_v2/MxDt.dat",
+          "iso_path": "MxDtTerm.dat",
+          "expected_size": 175304,
+          "expected_sha1": "691331f9f147a8e208198b25c50894f76d1563cd",
+          "expected_md5": "f690daf1e2fa5b1d21088abbe143b0c7"
+        },
+        {
+          "role": "music",
+          "source_path": "terminal_v2/audio/Gerudo Valley (SR).hps",
+          "iso_path": "Gerudo Valley (SR).hps",
+          "expected_size": 3664992,
+          "expected_sha1": "86c276f25b8519cbcc14a11e937d6b42fea73d76",
+          "expected_md5": "97879503316d6428a5d617da73f70b79",
+          "music_id": 140,
+          "weight": 100
+        },
+        {
+          "role": "music",
+          "source_path": "terminal_v2/audio/Gerudo Valley (3DS).hps",
+          "iso_path": "Gerudo Valley (3DS).hps",
+          "expected_size": 4381440,
+          "expected_sha1": "10394b13ec828659b1280a06aca524fe00ea19f4",
+          "expected_md5": "d5aa847f3b1eff87c8ff2f89ebdbb9b4",
+          "music_id": 141,
+          "weight": 100
+        }
+      ],
+      "thumbnail": "terminal_v2/icons/gerudo_valley.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 1157667,
+        "expected_sha1": "01f84bae43177bde300104026127f2d86c45446a",
+        "expected_md5": "ace3bbac72fb62f16e1a17cce001d1de"
+      },
+      "authoring": {
+        "conversion": "terminal_static_scene",
+        "publish_editor_project": true,
+        "portable_gameplay_components": false,
+        "reason": "Curated complete static scene: exact triangle ownership, independent scenery, source world scale and point IDs. Source animations and callbacks remain on the native original. Runtime qualification is recorded separately."
+      },
+      "default_music": [
+        {
+          "track": "terminal:140:gerudo_valley_sr",
+          "weight": 100
+        },
+        {
+          "track": "terminal:141:gerudo_valley_3ds",
+          "weight": 100
+        }
+      ]
+    },
+    {
+      "id": "terminal_battlefield",
+      "source": "terminal_v2",
+      "source_descriptor": "MxDt.dat stage descriptor 36",
+      "name": "Terminal Battlefield",
+      "menu_icon": "TERMINAL",
+      "skin_of": "battlefield",
+      "runtime_kind": 10,
+      "runtime_host_internal_stage_id": 36,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "terminal_v2/source-dats/GrNBa.dat",
+          "iso_path": "GrNBa.dat",
+          "expected_size": 1578219,
+          "expected_sha1": "96d210738f77b4bde3b760b78591db8d54f459eb",
+          "expected_md5": "7c097d7f989de54dbffe749c4f2de77b"
+        },
+        {
+          "role": "runtime_descriptor_source",
+          "source_path": "terminal_v2/MxDt.dat",
+          "iso_path": "MxDtTerm.dat",
+          "expected_size": 175304,
+          "expected_sha1": "691331f9f147a8e208198b25c50894f76d1563cd",
+          "expected_md5": "f690daf1e2fa5b1d21088abbe143b0c7"
+        },
+        {
+          "role": "music",
+          "source_path": "terminal_v2/audio/Battlefield - Super Smash Flash 2 Music Extended.hps",
+          "iso_path": "ExTermBF.hps",
+          "expected_size": 65873184,
+          "expected_sha1": "8e9aefecf73ab65887e405576f859cf199febfeb",
+          "expected_md5": "a1d5f944fa74d9046ec6dc002fdc9279",
+          "music_id": 142,
+          "weight": 75
+        }
+      ],
+      "thumbnail": "terminal_v2/icons/battlefield.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 993489,
+        "expected_sha1": "b046b5901bec80f994fb9f9ecb31c898dd46f746",
+        "expected_md5": "4b6e06f794efb7f2f63fb6bb3f7c53ea"
+      },
+      "authoring": {
+        "conversion": "terminal_static_scene",
+        "publish_editor_project": true,
+        "portable_gameplay_components": false,
+        "reason": "Curated complete static scene: exact triangle ownership, independent scenery, source world scale and point IDs. Source animations and callbacks remain on the native original. Runtime qualification is recorded separately."
+      },
+      "default_music": [
+        {
+          "track": "terminal:142:battlefield_ssf2",
+          "weight": 75
+        },
+        {
+          "track": "melee:81:sp_zako",
+          "weight": 50
+        },
+        {
+          "track": "melee:80:sp_metal",
+          "weight": 50
+        }
+      ]
+    },
+    {
+      "id": "mango_pride_final_destination",
+      "source": "mango_2010",
+      "name": "Mango Lucky Pride Match",
+      "menu_icon": "PRIDE",
+      "skin_of": "final_destination",
+      "runtime_kind": 0,
+      "runtime_host_internal_stage_id": 37,
+      "load_id": 32,
+      "runtime_function_roots": [],
+      "thumbnail": "mango_2010/previews/giygas-destination-archive.webp",
+      "thumbnail_fingerprint": {
+        "expected_size": 26878,
+        "expected_sha1": "85c0d18cc8a0ee92b9667ac7b2b684cc43da2a88",
+        "expected_md5": "38a6f9a8860cacba2cdf762d6945bdc1"
+      },
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "Native cosmetic/music skin with original stage callbacks; no separate editable scene has been qualified."
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "mango_2010/source-dats/GrNLa.dat",
+          "iso_path": "GrMPrFD.dat",
+          "expected_size": 611125,
+          "expected_sha1": "be83fc6179c1a63d97761fbe74c5d00ce1bb6f61",
+          "expected_md5": "da7850014f7e222477c4773e913d2a02"
+        },
+        {
+          "role": "music",
+          "source_path": "mango_2010/audio/ExMangoFFX.hps",
+          "iso_path": "ExMangoFFX.hps",
+          "music_id": 147,
+          "weight": 100,
+          "expected_size": 3455264,
+          "expected_sha1": "f5693adc7fd4b515977624d665a4e6cf0a872479",
+          "expected_md5": "eba60a02ea559da7ff448b68af0cfbb6"
+        }
+      ],
+      "default_music": [
+        {
+          "track": "mango_2010:147:ffx_battle_theme",
+          "weight": 100
+        }
+      ]
+    },
+    {
+      "id": "mango_pride_yoshis_story",
+      "source": "mango_2010",
+      "name": "Mango Lucky Pride Match",
+      "menu_icon": "PRIDE",
+      "skin_of": "yoshis_story",
+      "runtime_kind": 0,
+      "runtime_host_internal_stage_id": 10,
+      "load_id": 8,
+      "runtime_function_roots": [],
+      "thumbnail": "mango_2010/previews/neon-yoshis-story-original.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 570309,
+        "expected_sha1": "302bae8acc61edfd8bb7d7ead2945aa1d87145a3",
+        "expected_md5": "b5fe0be6e8de6d9983bc01e584e6c932"
+      },
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "Native cosmetic/music skin with original stage callbacks; no separate editable scene has been qualified."
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "mango_2010/source-dats/GrSt.dat",
+          "iso_path": "GrMPrYS.dat",
+          "expected_size": 824648,
+          "expected_sha1": "d3835c5fa03833e2c32934120bf98dc6f64ce535",
+          "expected_md5": "ef9780d978b370056f4498383734baa8"
+        },
+        {
+          "role": "music",
+          "source_path": "mango_2010/audio/ExMangoBeat.hps",
+          "iso_path": "ExMangoBeat.hps",
+          "music_id": 148,
+          "weight": 100,
+          "expected_size": 9524352,
+          "expected_sha1": "3e549f009ff330f22ff257d4a961fc20393ab22b",
+          "expected_md5": "5bd48bd2c4c0f01be35009214d1663a9"
+        }
+      ],
+      "default_music": [
+        {
+          "track": "mango_2010:148:beat_to_wonderland",
+          "weight": 100
+        }
+      ]
+    },
+    {
+      "id": "mango_pride_pokemon_stadium",
+      "source": "mango_2010",
+      "name": "Mango Lucky Pride Match",
+      "menu_icon": "PRIDE",
+      "skin_of": "pokemon_stadium",
+      "runtime_kind": 0,
+      "runtime_host_internal_stage_id": 16,
+      "load_id": 3,
+      "runtime_function_roots": [],
+      "thumbnail": "mango_2010/icons/pokemon-stadium.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 4883,
+        "expected_sha1": "579d5e41da066da50830916d9d443a93a39f01c7",
+        "expected_md5": "5f840c51a763d71e99b61bebcfff31c2"
+      },
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "Native cosmetic/music skin with original stage callbacks; no separate editable scene has been qualified."
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "mango_2010/source-dats/GrPs.usd",
+          "iso_path": "GrMPrPS.dat",
+          "expected_size": 1461024,
+          "expected_sha1": "40f7ddad86866f13dc588cf38e02699f1c5b95b8",
+          "expected_md5": "54d131c53ffcf1cff7d17c731d0aa584"
+        },
+        {
+          "role": "music",
+          "source_path": "mango_2010/audio/ExMangoRed.hps",
+          "iso_path": "ExMangoRed.hps",
+          "music_id": 146,
+          "weight": 100,
+          "expected_size": 3904320,
+          "expected_sha1": "dd03fa171d354218f78139c1129a667eb6733da1",
+          "expected_md5": "6b8a2b833ff99db3356a08e7d8b8dbe7"
+        }
+      ],
+      "default_music": [
+        {
+          "track": "mango_2010:146:battle_with_red",
+          "weight": 100
+        }
+      ]
+    },
+    {
+      "id": "animelee_kame_house",
+      "source": "animelee_dbz",
+      "name": "Kame House",
+      "menu_icon": "KAME",
+      "skin_of": "final_destination",
+      "runtime_kind": 0,
+      "runtime_host_internal_stage_id": 37,
+      "load_id": 32,
+      "runtime_function_roots": [],
+      "thumbnail": "animelee_dbz/icons/kame-house.webp",
+      "thumbnail_fingerprint": {
+        "expected_size": 164144,
+        "expected_sha1": "53e5a1210b52b5c220bfda08a1adc9ab721b09db",
+        "expected_md5": "6c55c1b2c1db87409a73020d9dfb9d52"
+      },
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "Native cosmetic skin with original Final Destination callbacks; no separate editable scene has been qualified."
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "animelee_dbz/source-dats/GrNLa-KAME-HOUSE.dat",
+          "iso_path": "GrKameFD.dat",
+          "expected_size": 2416765,
+          "expected_sha1": "d14784a95a587e3a3463b7e886c2cff82a7f784c",
+          "expected_md5": "63d65938c6264e1da4a3fd0189c489f1"
+        }
+      ],
+      "default_music": [
+        {
+          "track": "melee:78:sp_end",
+          "weight": 100
+        }
+      ]
+    },
+    {
+      "id": "animelee_ce_battlefield",
+      "source": "animelee_ce",
+      "name": "Animelee",
+      "menu_icon": "ANIMELEE",
+      "skin_of": "battlefield",
+      "skin_theme": "animelee",
+      "runtime_kind": 0,
+      "runtime_host_internal_stage_id": 36,
+      "load_id": 31,
+      "runtime_function_roots": [],
+      "thumbnail": "animelee/icons/Battlefield.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 5474,
+        "expected_sha1": "f882d8c00db89f58c1daa81713a85d9b7f376b1b",
+        "expected_md5": "3e710e4909c05b8bfab241d71824c4ed"
+      },
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "Cosmetic native stage; same gameplay and retail callbacks, no editable copy qualification."
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "animelee/source-dats/GrNBa.dat",
+          "iso_path": "GrAnBa.dat",
+          "expected_size": 719675,
+          "expected_sha1": "a89686abd5b2671ed95603c0d980db5afd92dedd",
+          "expected_md5": "45062f346ad39a5cf14c5f95aa563ada"
+        }
+      ],
+      "default_music": []
+    },
+    {
+      "id": "animelee_ce_final_destination",
+      "source": "animelee_ce",
+      "name": "Animelee",
+      "menu_icon": "ANIMELEE",
+      "skin_of": "final_destination",
+      "skin_theme": "animelee",
+      "runtime_kind": 0,
+      "runtime_host_internal_stage_id": 37,
+      "load_id": 32,
+      "runtime_function_roots": [],
+      "thumbnail": "animelee/icons/Final Destination.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 4814,
+        "expected_sha1": "96aaf76dfb7f430da5540807deab1f2dbf82efc8",
+        "expected_md5": "36220abc872add12660c4e465eb29fc8"
+      },
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "Cosmetic native stage; same gameplay and retail callbacks, no editable copy qualification."
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "animelee/source-dats/GrNLa.dat",
+          "iso_path": "GrAnLa.dat",
+          "expected_size": 1307541,
+          "expected_sha1": "8894970c8f8f3c5ebb5ac8c4fa8b75be841b6573",
+          "expected_md5": "6e01513fd097027b0720f6e338c08d18"
+        }
+      ],
+      "default_music": []
+    },
+    {
+      "id": "animelee_ce_dream_land",
+      "source": "animelee_ce",
+      "name": "Animelee",
+      "menu_icon": "ANIMELEE",
+      "skin_of": "dream_land",
+      "skin_theme": "animelee",
+      "runtime_kind": 0,
+      "runtime_host_internal_stage_id": 28,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "thumbnail": "animelee/icons/Dream Land.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 2941,
+        "expected_sha1": "b180212becdf36ee461677703e93ca641dad5394",
+        "expected_md5": "498a492724515b85d01bef562fed8663"
+      },
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "Cosmetic native stage; same gameplay and retail callbacks, no editable copy qualification."
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "animelee/source-dats/GrOp.dat",
+          "iso_path": "GrAnOp.dat",
+          "expected_size": 1588827,
+          "expected_sha1": "206c08d069331463c815e9928acc99476a2c178f",
+          "expected_md5": "a031f20e3f553a3ee54272e16d1d1b35"
+        }
+      ],
+      "default_music": []
+    },
+    {
+      "id": "animelee_ce_fountain_of_dreams",
+      "source": "animelee_ce",
+      "name": "Animelee",
+      "menu_icon": "ANIMELEE",
+      "skin_of": "fountain_of_dreams",
+      "skin_theme": "animelee",
+      "runtime_kind": 0,
+      "runtime_host_internal_stage_id": 12,
+      "load_id": 2,
+      "runtime_function_roots": [],
+      "thumbnail": "animelee/icons/Fountain of Dreams.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 5770,
+        "expected_sha1": "22408b51e38aacd732f1a64e391c6e00f4607d8b",
+        "expected_md5": "12a931c51acf9c0ac89f0511b75134f6"
+      },
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "Cosmetic native stage; same gameplay and retail callbacks, no editable copy qualification."
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "animelee/source-dats/GrIz.dat",
+          "iso_path": "GrAnIz.dat",
+          "expected_size": 2445642,
+          "expected_sha1": "672a28d310c758da61856b0784d1acb6a4887869",
+          "expected_md5": "52c56e2a344dbbb3edd638cc1798b1e9"
+        }
+      ],
+      "default_music": []
+    },
+    {
+      "id": "animelee_ce_yoshis_story",
+      "source": "animelee_ce",
+      "name": "Animelee",
+      "menu_icon": "ANIMELEE",
+      "skin_of": "yoshis_story",
+      "skin_theme": "animelee",
+      "runtime_kind": 0,
+      "runtime_host_internal_stage_id": 10,
+      "load_id": 8,
+      "runtime_function_roots": [],
+      "thumbnail": "animelee/icons/Yoshi's Story.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 5198,
+        "expected_sha1": "44fff8cb2ab264b49471a56b8987ebb8f628ca37",
+        "expected_md5": "a29d8a419e858ceafa74877badfe895e"
+      },
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "Cosmetic native stage; same gameplay and retail callbacks, no editable copy qualification."
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "animelee/source-dats/GrSt.dat",
+          "iso_path": "GrAnSt.dat",
+          "expected_size": 1347900,
+          "expected_sha1": "5cb5da20865242b6accb0114e79c0af34fcdec11",
+          "expected_md5": "a62a7addfc7d70d9d1a468ecf72cf3d7"
+        }
+      ],
+      "default_music": []
+    },
+    {
+      "id": "animelee_ce_pokemon_stadium",
+      "source": "animelee_ce",
+      "name": "Animelee",
+      "menu_icon": "ANIMELEE",
+      "skin_of": "pokemon_stadium",
+      "skin_theme": "animelee",
+      "runtime_kind": 0,
+      "runtime_host_internal_stage_id": 16,
+      "load_id": 3,
+      "runtime_function_roots": [],
+      "thumbnail": "animelee/icons/Pokemon Stadium.png",
+      "thumbnail_fingerprint": {
+        "expected_size": 4883,
+        "expected_sha1": "579d5e41da066da50830916d9d443a93a39f01c7",
+        "expected_md5": "5f840c51a763d71e99b61bebcfff31c2"
+      },
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "Cosmetic native stage; same gameplay and retail callbacks, no editable copy qualification."
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "animelee/source-dats/GrPs.usd",
+          "iso_path": "GrAnPs.dat",
+          "expected_size": 1808384,
+          "expected_sha1": "98165badec9724412f165f735bc960ae66462afb",
+          "expected_md5": "451fac50fccb1a28c0b8940d2367be51"
+        }
+      ],
+      "default_music": []
+    },
+    {
+      "id": "jellyfish_fields",
+      "source": "jellyfish_fields",
+      "name": "Jellyfish Fields",
+      "menu_icon": "JELLYFISH",
+      "skin_of": "yoshis_story",
+      "runtime_kind": 0,
+      "runtime_host_internal_stage_id": 10,
+      "load_id": 8,
+      "runtime_function_roots": [],
+      "thumbnail": "jellyfish_fields/icons/jellyfish-fields.webp",
+      "thumbnail_fingerprint": {
+        "expected_size": 106062,
+        "expected_sha1": "70fd90c56888dd3d6d2ac79c4e1d8a84e9e193ef",
+        "expected_md5": "d58d508dd9183ade78eb6b3d05c050ad"
+      },
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "Cosmetic native stage skin; no separate editable scene has been qualified."
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "jellyfish_fields/source-dats/GrSt-JELLYFISH-FIELDS.dat",
+          "iso_path": "GrJellSt.dat",
+          "expected_size": 2413608,
+          "expected_sha1": "b64ef0aa872a29b1b24bd0e2f86f1fb8360497b9",
+          "expected_md5": "c58287cfe60ce09be0ef8e99c9e36d85"
+        }
+      ],
+      "default_music": []
+    },
+    {
+      "id": "animelee_namek_stadium",
+      "source": "animelee_namek",
+      "name": "Namek Stadium",
+      "menu_icon": "NAMEK",
+      "skin_of": "pokemon_stadium",
+      "runtime_kind": 0,
+      "runtime_host_internal_stage_id": 16,
+      "load_id": 3,
+      "runtime_function_roots": [],
+      "thumbnail": "animelee_namek/icons/namek-stadium.webp",
+      "thumbnail_fingerprint": {
+        "expected_size": 90432,
+        "expected_sha1": "b6a6f5033dee9d1cafaa32ff88a19e0fe06c66de",
+        "expected_md5": "04550139864e76a3ed2aa571dd207310"
+      },
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "Cosmetic native stage skin; no separate editable scene has been qualified."
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "animelee_namek/runtime/GrPs-NAMEK.usd",
+          "iso_path": "GrNamekPs.dat",
+          "expected_size": 3402880,
+          "expected_sha1": "03057010ed37f7577a8571796deb0d23e9dd71a4",
+          "expected_md5": "72ba6225a900940aa34b71869fa6d8ac"
+        }
+      ],
+      "default_music": []
+    },
+    {
+      "id": "night_cherry_blossom",
+      "source": "night_cherry_blossom",
+      "name": "Night Cherry Blossom",
+      "menu_icon": "NIGHT",
+      "skin_of": "dream_land",
+      "runtime_kind": 0,
+      "runtime_host_internal_stage_id": 28,
+      "load_id": 28,
+      "runtime_function_roots": [],
+      "thumbnail": "night_cherry_blossom/icons/night-cherry.webp",
+      "thumbnail_fingerprint": {
+        "expected_size": 165984,
+        "expected_sha1": "fdac8fd0c1ac1f6a405d67be14c78b6e6ca89eef",
+        "expected_md5": "686a63cf783bc482b74d931cea344aee"
+      },
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "Cosmetic native stage skin; no separate editable scene has been qualified."
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "night_cherry_blossom/source-dats/GrOp-night cherry.dat",
+          "iso_path": "GrCherryOp.dat",
+          "expected_size": 1498935,
+          "expected_sha1": "c2c6df3b6042df13ddd67c7632ffbd86f6f2df0a",
+          "expected_md5": "3ad78e7df65fe75c8146a6dc5bb4928f"
+        }
+      ],
+      "default_music": []
+    },
+    {
+      "id": "hello_kitty_yoshis_story",
+      "source": "hello_kitty_yoshis_story",
+      "name": "Hello Kitty",
+      "menu_icon": "KITTY",
+      "skin_of": "yoshis_story",
+      "runtime_kind": 0,
+      "runtime_host_internal_stage_id": 10,
+      "load_id": 8,
+      "runtime_function_roots": [],
+      "thumbnail": "hello_kitty_yoshis_story/icons/hello-kitty-yoshis-story.webp",
+      "thumbnail_fingerprint": {
+        "expected_size": 84876,
+        "expected_sha1": "b58aadd9a8d13b1975267485cf8f97527068330e",
+        "expected_md5": "0f910f9d858faca58c1caba36cd892e5"
+      },
+      "authoring": {
+        "publish_editor_project": false,
+        "portable_gameplay_components": false,
+        "reason": "Cosmetic native stage skin; no separate editable scene has been qualified."
+      },
+      "files": [
+        {
+          "role": "stage",
+          "source_path": "hello_kitty_yoshis_story/source-dats/GrSt-HelloKitty.dat",
+          "iso_path": "GrKittySt.dat",
+          "expected_size": 1553508,
+          "expected_sha1": "9548fe1fd1ed1aad1be2a695d8ddbc8b2a0465d9",
+          "expected_md5": "c8d02fd826e7db31a3e45ec7acd12f49"
+        }
+      ],
+      "default_music": []
+    }
+  ]
+}

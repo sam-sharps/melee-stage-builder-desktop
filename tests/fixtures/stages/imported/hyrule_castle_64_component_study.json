@@ -1,0 +1,154 @@
+{
+  "name": "Hyrule Castle 64 Component Study",
+  "baseStage": "battlefield",
+  "importManifest": "stage-editor/imports/hyrule_castle_64_manifest.json",
+  "blocks": [
+    {
+      "type": "hyrule64_background_keep",
+      "x": 0,
+      "y": 18,
+      "width": 54,
+      "height": 66,
+      "rotation": 0,
+      "dropThrough": false,
+      "ledgeGrab": false,
+      "material": "basic",
+      "color": "#485566",
+      "collision": false,
+      "visualOnly": true,
+      "visualZ": -8
+    },
+    {
+      "type": "hyrule64_main_span",
+      "x": 0,
+      "y": -30,
+      "width": 152,
+      "height": 8,
+      "rotation": 0,
+      "dropThrough": false,
+      "ledgeGrab": true,
+      "material": "rock",
+      "texture": "rainbow_cruise_floor"
+    },
+    {
+      "type": "hyrule64_left_tower",
+      "x": -79,
+      "y": -9,
+      "width": 28,
+      "height": 44,
+      "rotation": 0,
+      "dropThrough": false,
+      "ledgeGrab": true,
+      "material": "rock",
+      "texture": "battlefield_platform"
+    },
+    {
+      "type": "hyrule64_right_tower",
+      "x": 79,
+      "y": -9,
+      "width": 28,
+      "height": 44,
+      "rotation": 0,
+      "dropThrough": false,
+      "ledgeGrab": true,
+      "material": "rock",
+      "texture": "battlefield_platform"
+    },
+    {
+      "type": "hyrule64_center_platform",
+      "x": 0,
+      "y": 28,
+      "width": 58,
+      "height": 4,
+      "rotation": 0,
+      "dropThrough": true,
+      "ledgeGrab": false,
+      "material": "wood",
+      "texture": "yoshis_platform"
+    },
+    {
+      "type": "hyrule64_roof",
+      "x": 0,
+      "y": 63,
+      "width": 54,
+      "height": 5,
+      "rotation": 0,
+      "dropThrough": false,
+      "ledgeGrab": false,
+      "material": "wood",
+      "texture": "fod_platform"
+    },
+    {
+      "type": "hyrule64_center_platform",
+      "x": -48,
+      "y": 20,
+      "width": 34,
+      "height": 4,
+      "rotation": -11,
+      "dropThrough": true,
+      "ledgeGrab": false,
+      "material": "wood",
+      "texture": "yoshis_platform"
+    },
+    {
+      "type": "hyrule64_center_platform",
+      "x": 48,
+      "y": 20,
+      "width": 34,
+      "height": 4,
+      "rotation": 11,
+      "dropThrough": true,
+      "ledgeGrab": false,
+      "material": "wood",
+      "texture": "yoshis_platform"
+    }
+  ],
+  "spawns": [
+    {
+      "x": -36,
+      "y": 0
+    },
+    {
+      "x": 36,
+      "y": 0
+    },
+    {
+      "x": -14,
+      "y": 42
+    },
+    {
+      "x": 14,
+      "y": 42
+    }
+  ],
+  "respawns": [
+    {
+      "x": -82,
+      "y": 74
+    },
+    {
+      "x": 82,
+      "y": 74
+    },
+    {
+      "x": -24,
+      "y": 98
+    },
+    {
+      "x": 24,
+      "y": 98
+    }
+  ],
+  "blast_zone": {
+    "left": -240,
+    "right": 240,
+    "top": 198,
+    "bottom": -124
+  },
+  "camera_bounds": {
+    "left": -178,
+    "right": 178,
+    "top": 134,
+    "bottom": -70
+  }
+}

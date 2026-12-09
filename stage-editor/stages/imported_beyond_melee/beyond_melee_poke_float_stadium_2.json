@@ -1,0 +1,335 @@
+{
+  "schema": "melee.stage_builder.source_stage_project/v1",
+  "name": "Pok\u00e9 Float Stadium 2",
+  "baseStage": "battlefield",
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "battlefield",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native",
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "beyond_melee_poke_float_stadium_2",
+      "sourceDat": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrPFs.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    }
+  },
+  "sourceManifest": {
+    "manifest": "stage-editor/components/manifests/beyond_melee_poke_float_stadium_2_manifest.json",
+    "source": {
+      "project": "Beyond Melee 1.1.1",
+      "projectRevision": "v0.2.0-offline",
+      "stage": "Pok\u00e9 Float Stadium 2",
+      "stageId": "beyond_melee_poke_float_stadium_2",
+      "file": "/GrPFs.dat",
+      "sourceDat": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrPFs.dat",
+      "size": 344936,
+      "sha1": "31ab4f5ed43afe07547e4730406b5e9c6b6ba0ef",
+      "md5": "b6b1ef14e4767311d42a77c53b1d9c94",
+      "opaqueFallbackId": "beyond_melee_poke_float_stadium_2"
+    },
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_complete",
+      "label": "Static coverage complete",
+      "editableVisualCoverage": 1.0,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "source animation is represented by bind-pose meshes only",
+        "source runtime callbacks are not imported"
+      ]
+    },
+    "warnings": [
+      "The inventory decodes source DObj meshes for constrained component authoring; runtime callbacks are not imported.",
+      "Source model descriptors contain animation data; static mesh components preserve their bind-pose visuals only.",
+      "The unchanged opaque source stage remains available and is the parity fallback for source callbacks, hazards, and items.",
+      "External runtime callback sources are intentionally not imported into editable components: MxDt.dat stage descriptor callbacks",
+      "Fell back to estimated respawn points."
+    ],
+    "landmarks": {
+      "schema": "melee.stage_builder.source_stage_landmarks/v1",
+      "parser": "map_head_desc0_child_chain",
+      "fields": {
+        "spawnPoints": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "dataOffsets": [
+            "0x509E0",
+            "0x50A20",
+            "0x50A60",
+            "0x50DBC"
+          ]
+        },
+        "respawnPoints": {
+          "source": "collision_extent_estimate",
+          "description": "Estimated from the imported collision extents because the source DAT did not expose a complete authored landmark set for this field.",
+          "fallbackReason": "required desc[0] landmark indices were missing or invalid"
+        },
+        "blastZone": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            3,
+            4
+          ],
+          "dataOffsets": [
+            "0x50960",
+            "0x509A0"
+          ]
+        },
+        "cameraBounds": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            1,
+            2
+          ],
+          "dataOffsets": [
+            "0x508E0",
+            "0x50920"
+          ]
+        }
+      },
+      "fallbacks": [
+        {
+          "field": "respawnPoints",
+          "source": "collision_extent_estimate",
+          "reason": "required desc[0] landmark indices were missing or invalid"
+        }
+      ],
+      "warnings": [
+        "Fell back to estimated respawn points."
+      ]
+    }
+  },
+  "importedStage": {
+    "assetId": "beyond_melee_poke_float_stadium_2",
+    "sourceDat": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrPFs.dat",
+    "visualInventory": "stage-editor/components/assets/beyond_melee_poke_float_stadium_2_visuals.json",
+    "preserveSourceVisuals": true,
+    "sourceEnvironmentRoots": [
+      "map_plit"
+    ],
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "beyond_melee_poke_float_stadium_2",
+      "sourceDat": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrPFs.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    },
+    "opaqueFallbackId": "beyond_melee_poke_float_stadium_2",
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_complete",
+      "label": "Static coverage complete",
+      "editableVisualCoverage": 1.0,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "source animation is represented by bind-pose meshes only",
+        "source runtime callbacks are not imported"
+      ]
+    },
+    "capabilities": {
+      "locked_visual_collision": true,
+      "static_source_meshes": true,
+      "complete_static_source_mesh_coverage": true,
+      "collision_editing": true,
+      "cross_stage_reuse": false,
+      "source_animations": false,
+      "source_runtime_callbacks": false,
+      "opaque_fallback": true
+    }
+  },
+  "components": [
+    {
+      "id": "beyond_melee_poke_float_stadium_2_surface_01:source",
+      "definitionId": "beyond_melee_poke_float_stadium_2_surface_01",
+      "transform": {
+        "x": 0.0,
+        "y": -82.5,
+        "width": 175.5,
+        "height": 165.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": true
+      }
+    },
+    {
+      "id": "beyond_melee_poke_float_stadium_2_surface_02:source",
+      "definitionId": "beyond_melee_poke_float_stadium_2_surface_02",
+      "transform": {
+        "x": -40.0,
+        "y": 25.0,
+        "width": 30.0,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "beyond_melee_poke_float_stadium_2_surface_03:source",
+      "definitionId": "beyond_melee_poke_float_stadium_2_surface_03",
+      "transform": {
+        "x": 40.0,
+        "y": 25.0,
+        "width": 30.0,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "beyond_melee_poke_float_stadium_2_scenery_01:source",
+      "definitionId": "beyond_melee_poke_float_stadium_2_scenery_01",
+      "transform": {
+        "x": 0.0,
+        "y": -0.8594,
+        "width": 1350.75,
+        "height": 506.1563,
+        "rotation": 0.0
+      }
+    }
+  ],
+  "blocks": [],
+  "landmarkProvenance": {
+    "schema": "melee.stage_builder.source_stage_landmarks/v1",
+    "parser": "map_head_desc0_child_chain",
+    "fields": {
+      "spawnPoints": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "dataOffsets": [
+          "0x509E0",
+          "0x50A20",
+          "0x50A60",
+          "0x50DBC"
+        ]
+      },
+      "respawnPoints": {
+        "source": "collision_extent_estimate",
+        "description": "Estimated from the imported collision extents because the source DAT did not expose a complete authored landmark set for this field.",
+        "fallbackReason": "required desc[0] landmark indices were missing or invalid"
+      },
+      "blastZone": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          3,
+          4
+        ],
+        "dataOffsets": [
+          "0x50960",
+          "0x509A0"
+        ]
+      },
+      "cameraBounds": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          1,
+          2
+        ],
+        "dataOffsets": [
+          "0x508E0",
+          "0x50920"
+        ]
+      }
+    },
+    "fallbacks": [
+      {
+        "field": "respawnPoints",
+        "source": "collision_extent_estimate",
+        "reason": "required desc[0] landmark indices were missing or invalid"
+      }
+    ],
+    "warnings": [
+      "Fell back to estimated respawn points."
+    ]
+  },
+  "spawnPoints": [
+    {
+      "x": 0.0,
+      "y": 70.0
+    },
+    {
+      "x": -40.0,
+      "y": 32.0
+    },
+    {
+      "x": 0.0,
+      "y": 60.0
+    },
+    {
+      "x": 40.0,
+      "y": 32.0
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": -43.875,
+      "y": 70.0
+    },
+    {
+      "x": -14.04,
+      "y": 70.0
+    },
+    {
+      "x": 14.04,
+      "y": 70.0
+    },
+    {
+      "x": 43.875,
+      "y": 70.0
+    }
+  ],
+  "blastZone": {
+    "left": -230.0,
+    "right": 230.0,
+    "top": 180.0,
+    "bottom": -111.0
+  },
+  "cameraBounds": {
+    "left": -181.0,
+    "right": 180.25,
+    "top": 142.0,
+    "bottom": -66.0
+  }
+}

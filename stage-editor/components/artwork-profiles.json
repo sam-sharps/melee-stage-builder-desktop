@@ -1,0 +1,3014 @@
+{
+  "schema": "melee.artwork_profiles/v1",
+  "scope": "Source-owned continuous artwork attachment. Logical controls and saves are unchanged. Thin floor rails and safe local horizontal floor bands are supported; arbitrary concave side/underside bevel associations are not inferred. Identity policies are explicit.",
+  "profiles": [
+    {
+      "prototype_id": "ace_build_scuttle_town_surface_01_portable",
+      "reviewed_asset_sha256": "9d6dd74f9d98a151588fa1a51082dd903ef90bfb0005997952dd470e94b0290b",
+      "definition_sha256": "426027a2d25b548b7c797c7bf6d70e6bc3da72dba79f1aee16c8c5cca60766aa",
+      "collision_sha256": "e22e5c0a0fcf7052299ff1831a84b811ff68a27ff8722bcfa0d9c3eedefbdd7d",
+      "source_measurement": {
+        "path": "stage-editor/external-stages/ace_build_1_0_1/source-dats/GrSct.dat",
+        "sha1": "7807918ca92845413bea45167c0f65c40292cd1f",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 8,
+        "triangle_count": 8,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -81.536,
+            -60.544
+          ],
+          [
+            39.894,
+            46.646
+          ],
+          [
+            -16.352,
+            10.08
+          ]
+        ],
+        "source_floor_y": 45.09,
+        "owned_roots": [
+          "0x4FCB0"
+        ]
+      },
+      "mode": "thin_rails",
+      "reason": "Flat floor-only thin piece: one shared section rail normalizes the exact owned artwork depth to the logical underside while keeping the collision floor pinned. All material groups share this chart.",
+      "parameters": {
+        "artwork_depth_below_floor": 5.196000000000005
+      }
+    },
+    {
+      "prototype_id": "ace_build_scuttle_town_surface_03_portable",
+      "reviewed_asset_sha256": "642ff281334390b53179d2c5c09096e41da419cacbd8f656ac44a9c70d9626ed",
+      "definition_sha256": "398c26579d268cae8fab3c987eb60b8345066034774f56f28050f26f4d8b174b",
+      "collision_sha256": "4e937a540178fafa3007c6a0ec3fca1abfbe1224580a9c7ea80f6a9a8bde1ca8",
+      "source_measurement": {
+        "path": "stage-editor/external-stages/ace_build_1_0_1/source-dats/GrSct.dat",
+        "sha1": "7807918ca92845413bea45167c0f65c40292cd1f",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 9,
+        "triangle_count": 10,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -37.92,
+            -16.928
+          ],
+          [
+            39.894,
+            66.0638
+          ],
+          [
+            -16.352,
+            10.08
+          ]
+        ],
+        "source_floor_y": 45.09,
+        "owned_roots": [
+          "0x45F68",
+          "0x4FCB0"
+        ]
+      },
+      "mode": "thin_rails",
+      "reason": "Flat floor-only thin piece: one shared section rail normalizes the exact owned artwork depth to the logical underside while keeping the collision floor pinned. All material groups share this chart.",
+      "parameters": {
+        "artwork_depth_below_floor": 5.196000000000005
+      }
+    },
+    {
+      "prototype_id": "akaneia_hyrule64_editable_lower_platform",
+      "reviewed_asset_sha256": "1177a276508058660e9218dd5da99e8e26313a3c85a72b16947b9782d05c443a",
+      "definition_sha256": "d61f58bc5bf5b0fed83c902e16ceda434c44f4ce7ede2f601c8fc0427b293015",
+      "collision_sha256": "1bd0bcffd334483d692907abd864774d8da934348d2fc43564c8f8be5ea18c86",
+      "source_measurement": {
+        "path": "stage-editor/components/assets/akaneia_hyrule64/GrOHy.dat",
+        "sha1": "f7987665d0a600b31eeb27ac09160ba5cfebbd29",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 3,
+        "triangle_count": 12,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            16.6444,
+            37.1977
+          ],
+          [
+            10.0625,
+            22.5375
+          ],
+          [
+            -9.9,
+            5.575
+          ]
+        ],
+        "source_floor_y": 22.6,
+        "owned_roots": [
+          "0x6EB04"
+        ]
+      },
+      "mode": "thin_rails",
+      "reason": "Flat floor-only thin piece: one shared section rail normalizes the exact owned artwork depth to the logical underside while keeping the collision floor pinned. All material groups share this chart.",
+      "parameters": {
+        "artwork_depth_below_floor": 12.537500000000001
+      }
+    },
+    {
+      "prototype_id": "akaneia_hyrule64_editable_mid_platform",
+      "reviewed_asset_sha256": "0a528b9f92901bba9fd97eb500b44378807514e611eca4d4beab27011667bc25",
+      "definition_sha256": "766f5f8a2428367aa41884beaf4182f14f3025b6fdde26febc116257aa5fd9c5",
+      "collision_sha256": "1bd0bcffd334483d692907abd864774d8da934348d2fc43564c8f8be5ea18c86",
+      "source_measurement": {
+        "path": "stage-editor/components/assets/akaneia_hyrule64/GrOHy.dat",
+        "sha1": "f7987665d0a600b31eeb27ac09160ba5cfebbd29",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 3,
+        "triangle_count": 12,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            34.5616,
+            55.1531
+          ],
+          [
+            34.5875,
+            46.8625
+          ],
+          [
+            -9.9,
+            5.575
+          ]
+        ],
+        "source_floor_y": 47.0,
+        "owned_roots": [
+          "0x6EB04"
+        ]
+      },
+      "mode": "thin_rails",
+      "reason": "Flat floor-only thin piece: one shared section rail normalizes the exact owned artwork depth to the logical underside while keeping the collision floor pinned. All material groups share this chart.",
+      "parameters": {
+        "artwork_depth_below_floor": 12.412500000000001
+      }
+    },
+    {
+      "prototype_id": "akaneia_hyrule64_editable_tent_roof",
+      "reviewed_asset_sha256": "3b76ba2dcaede2cd623f5eba36ca9e1de1170a0559f5a3a253b5a64fc3956551",
+      "definition_sha256": "d0a8bbee596935b3aa829e3c05264b44aa90327293f44a2fd77260d308e3414c",
+      "collision_sha256": "19f76cf763be9ee7280356d303004c9518092f60b1fe7c172c8125478b3b9e7c",
+      "source_measurement": {
+        "path": "stage-editor/components/assets/akaneia_hyrule64/GrOHy.dat",
+        "sha1": "f7987665d0a600b31eeb27ac09160ba5cfebbd29",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 3,
+        "triangle_count": 25,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            108.7521,
+            134.0426
+          ],
+          [
+            -29.2375,
+            21.7125
+          ],
+          [
+            -12.4625,
+            12.425
+          ]
+        ],
+        "source_floor_y": null,
+        "owned_roots": [
+          "0x6EB04"
+        ]
+      },
+      "mode": "floor_band",
+      "reason": "Closed trapezoidal collision outline with a narrow horizontal top and sloping side walls: bind the near-top artwork band to that floor, fade before the deep eaves and attached trim, and keep all four collision segments pinned. A thin global rail would incorrectly flatten the tall roof.",
+      "parameters": {
+        "near_depth": 1.5,
+        "fade_depth": 7.5,
+        "end_fade": 3.0
+      }
+    },
+    {
+      "prototype_id": "akaneia_hyrule64_editable_top_platform",
+      "reviewed_asset_sha256": "12abec649489c85ce00cee6b04b5d7ec6c2760e18c62ef2a788d4f683ba61da9",
+      "definition_sha256": "c8a17e66d820bc2fdbf7fa549ced2f7f7a1fde206c46872a8835df1eb0437a5f",
+      "collision_sha256": "1bd0bcffd334483d692907abd864774d8da934348d2fc43564c8f8be5ea18c86",
+      "source_measurement": {
+        "path": "stage-editor/components/assets/akaneia_hyrule64/GrOHy.dat",
+        "sha1": "f7987665d0a600b31eeb27ac09160ba5cfebbd29",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 3,
+        "triangle_count": 12,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            16.7208,
+            37.2741
+          ],
+          [
+            59.475,
+            71.2875
+          ],
+          [
+            -9.9,
+            5.575
+          ]
+        ],
+        "source_floor_y": 71.4,
+        "owned_roots": [
+          "0x6EB04"
+        ]
+      },
+      "mode": "thin_rails",
+      "reason": "Flat floor-only thin piece: one shared section rail normalizes the exact owned artwork depth to the logical underside while keeping the collision floor pinned. All material groups share this chart.",
+      "parameters": {
+        "artwork_depth_below_floor": 11.925000000000004
+      }
+    },
+    {
+      "prototype_id": "akaneia_hyrule64_terrain",
+      "reviewed_asset_sha256": "13bc92087d49b6f2c64b9b53390efe1ce5d16e88321aa84f4abd2a9cf222c06e",
+      "definition_sha256": "a5c5223f9e104b51f19e946329702654e02012662e7ee750e11ace68d25f2e8d",
+      "collision_sha256": "97509f3d55110255393040a8d0342b6b637677c2daccf7b06da32757b31be5fd",
+      "source_measurement": {
+        "path": "stage-editor/components/assets/akaneia_hyrule64/GrOHy.dat",
+        "sha1": "f7987665d0a600b31eeb27ac09160ba5cfebbd29",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 10,
+        "triangle_count": 145,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -96.0421,
+            150.0242
+          ],
+          [
+            -229.425,
+            193.175
+          ],
+          [
+            -60.8625,
+            54.6125
+          ]
+        ],
+        "source_floor_y": null,
+        "owned_roots": [
+          "0x6EB04"
+        ]
+      },
+      "mode": "floor_band",
+      "reason": "Bind a local band below the central horizontal floor. Its side walls lean inward by up to 0.208 source units; a reviewed 0.25-unit end inset keeps the whole band clear of both walls. The lower ledges, deep castle body and tall attached scenery retain their original coordinates. Every original collision segment remains pinned.",
+      "parameters": {
+        "near_depth": 1.5,
+        "fade_depth": 7.5,
+        "end_fade": 6.0,
+        "end_inset": 0.25
+      }
+    },
+    {
+      "prototype_id": "akaneia_metal_cavern_surface_01_portable",
+      "reviewed_asset_sha256": "94ca6a26162eb2133c5567ded885deb1f6be167adeeec8e4fc96fba9e1b7f8e5",
+      "definition_sha256": "66c89885b03ce184a1da199e7790f2cfa3a8d74257796bbd66a4d33add7b998f",
+      "collision_sha256": "f7b5e37a3b2ab9d8ce30dd71df89085ff8ff906af907da6a2bb0bf97ca747fb0",
+      "source_measurement": {
+        "path": "stage-editor/external-stages/akaneia/metal_cavern/GrOMc.dat",
+        "sha1": "05117d42ff39473bfc5095480d838df38ad5292e",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 2,
+        "triangle_count": 20,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -20.196,
+            20.196
+          ],
+          [
+            25.707,
+            31.317
+          ],
+          [
+            -9.075,
+            9.075
+          ]
+        ],
+        "source_floor_y": 31.284,
+        "owned_roots": [
+          "0x44830"
+        ]
+      },
+      "mode": "thin_rails",
+      "reason": "Flat floor-only thin piece: one shared section rail normalizes the exact owned artwork depth to the logical underside while keeping the collision floor pinned. All material groups share this chart.",
+      "parameters": {
+        "artwork_depth_below_floor": 5.576999999999998
+      }
+    },
+    {
+      "prototype_id": "akaneia_planet_zebes_64_surface_02_portable",
+      "reviewed_asset_sha256": "1512000a202cfc213b34caca9c6785d7eb57a4e09bf135dd6e9e3a3c921eb212",
+      "definition_sha256": "7405770e5a81e827ba6ef383f393d7eefc2beb326c9de87919afabc35880f1d3",
+      "collision_sha256": "93547ef41272f4607e59846ecbd881245edaff365c6d9e2538a7cb8d08023470",
+      "source_measurement": {
+        "path": "stage-editor/external-stages/akaneia/planet_zebes_64/GrOPz.dat",
+        "sha1": "ffff0030dcbea318a3a404be5664a9eba439c4bd",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 2,
+        "triangle_count": 8,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -8.8711,
+            33.0859
+          ],
+          [
+            93.8477,
+            102.4883
+          ],
+          [
+            -6.6289,
+            6.6289
+          ]
+        ],
+        "source_floor_y": 103.53,
+        "owned_roots": [
+          "0x303E8"
+        ]
+      },
+      "mode": "thin_rails",
+      "reason": "Flat floor-only thin piece: one shared section rail normalizes the exact owned artwork depth to the logical underside while keeping the collision floor pinned. All material groups share this chart.",
+      "parameters": {
+        "artwork_depth_below_floor": 9.682299999999998
+      }
+    },
+    {
+      "prototype_id": "akaneia_planet_zebes_64_surface_03_portable",
+      "reviewed_asset_sha256": "7bb0b2679c2da37d2c0ca22045350c64bfa465f8242218924c97b12eff39d2c1",
+      "definition_sha256": "c2d8e31c70e9b71b879051f113d46ce41778868b08177a3d8c56fac7ded583cf",
+      "collision_sha256": "b9d70a5887e4adc8571eb2489083a96ce65b63d8806bfa74e1d8880f57c17b1c",
+      "source_measurement": {
+        "path": "stage-editor/external-stages/akaneia/planet_zebes_64/GrOPz.dat",
+        "sha1": "ffff0030dcbea318a3a404be5664a9eba439c4bd",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 2,
+        "triangle_count": 8,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -82.6953,
+            -18.7031
+          ],
+          [
+            68.6445,
+            77.2539
+          ],
+          [
+            -6.6289,
+            6.6289
+          ]
+        ],
+        "source_floor_y": 78.03,
+        "owned_roots": [
+          "0x303E8"
+        ]
+      },
+      "mode": "thin_rails",
+      "reason": "Flat floor-only thin piece: one shared section rail normalizes the exact owned artwork depth to the logical underside while keeping the collision floor pinned. All material groups share this chart.",
+      "parameters": {
+        "artwork_depth_below_floor": 9.385500000000008
+      }
+    },
+    {
+      "prototype_id": "battlefield_base",
+      "reviewed_asset_sha256": "fc94036db8e6fdcb2c80bdcccca82708afc1da511a70e0589a7f4afc7dc64b9d",
+      "definition_sha256": "9c0e540cc1bd638a80301c0f376715d45ae9516537d14c09263ef28f81daa725",
+      "collision_sha256": "e12407163a3b6249585f9b59f36ca095a0f1ac36e582e5e24a7461ef86eebf34",
+      "source_measurement": {
+        "path": ".runtime/stage-builder/raw/GrNBa.dat",
+        "sha1": "4fa22299247c6dc28d22e25981468c2cffa8f549",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 34,
+        "triangle_count": 7064,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -85.5,
+            85.5
+          ],
+          [
+            -50.0,
+            0.0
+          ],
+          [
+            -36.5,
+            36.5
+          ]
+        ],
+        "source_floor_y": null,
+        "owned_roots": [
+          "0x1A3E8",
+          "0x1A468",
+          "0x1A4E8",
+          "0x1A568",
+          "0x1A5E8",
+          "0x1A628",
+          "0x1A668",
+          "0x1A6A8"
+        ]
+      },
+      "mode": "floor_band",
+      "reason": "Bind the near-floor detail band to the longest safe horizontal collision floor, fade to identity inward and at its ends. Radius is capped in source world units and collision pins are checked on every segment. Side, underside and distant layered decoration retain identity; no closed solid is inferred.",
+      "parameters": {
+        "near_depth": 1.5,
+        "fade_depth": 7.5,
+        "end_fade": 6.0
+      },
+      "mesh_bindings": [
+        {
+          "id": "main_body_contour_rails",
+          "reason": "The two disconnected body wings contain connected outer and inset bevel rails. Corresponding stations share logical displacement across depth; the cap and actual wing boundaries retain their original anchors. Other meshes keep the component floor policy.",
+          "source_owner": {
+            "jobj_offset": "0x1A6A8",
+            "dobj_index": 4,
+            "pobj_index": 0,
+            "pobj_offset": "0x0E140"
+          },
+          "wrapper_paths": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              2
+            ]
+          ],
+          "source_signature": {
+            "pobj_flags": 32768,
+            "display_blocks": 43,
+            "display_fnv1a32": 4018633882,
+            "position_first": 3040,
+            "position_count": 66,
+            "position_fnv1a32": 1865345375,
+            "descriptors": [
+              [
+                9,
+                3,
+                1,
+                3,
+                8,
+                6
+              ],
+              [
+                11,
+                1,
+                1,
+                5,
+                0,
+                4
+              ],
+              [
+                13,
+                3,
+                1,
+                2,
+                14,
+                4
+              ]
+            ]
+          },
+          "world_bounds": [
+            -85.5,
+            -50,
+            85.5,
+            0
+          ],
+          "footprints_world": [
+            [
+              -47.5,
+              -50,
+              -13,
+              -17
+            ],
+            [
+              13,
+              -50,
+              47.5,
+              -17
+            ]
+          ],
+          "normalized_padding": 1.52587890625e-05,
+          "associations": [
+            {
+              "outer": [
+                44.5,
+                -22.5
+              ],
+              "inner": [
+                43,
+                -22.5
+              ],
+              "outer3d": [
+                [
+                  44.5,
+                  -22.5,
+                  -1.49609375
+                ],
+                [
+                  44.5,
+                  -22.5,
+                  1.49609375
+                ]
+              ],
+              "inner3d": [
+                [
+                  43.0,
+                  -22.5,
+                  -2.96875
+                ],
+                [
+                  43.0,
+                  -22.5,
+                  2.96875
+                ]
+              ]
+            },
+            {
+              "outer": [
+                47.5,
+                -26.5
+              ],
+              "inner": [
+                45,
+                -26
+              ],
+              "outer3d": [
+                [
+                  47.5,
+                  -26.5,
+                  -1.29296875
+                ],
+                [
+                  47.5,
+                  -26.5,
+                  1.29296875
+                ]
+              ],
+              "inner3d": [
+                [
+                  45.0,
+                  -26.0,
+                  -2.62109375
+                ],
+                [
+                  45.0,
+                  -26.0,
+                  2.62109375
+                ]
+              ]
+            },
+            {
+              "outer": [
+                41,
+                -31
+              ],
+              "inner": [
+                39,
+                -30
+              ],
+              "outer3d": [
+                [
+                  41.0,
+                  -31.0,
+                  -1.05859375
+                ],
+                [
+                  41.0,
+                  -31.0,
+                  1.05859375
+                ]
+              ],
+              "inner3d": [
+                [
+                  39.0,
+                  -30.0,
+                  -2.21484375
+                ],
+                [
+                  39.0,
+                  -30.0,
+                  2.21484375
+                ]
+              ]
+            },
+            {
+              "outer": [
+                38,
+                -36
+              ],
+              "inner": [
+                37,
+                -35
+              ],
+              "outer3d": [
+                [
+                  38.0,
+                  -36.0,
+                  -0.796875
+                ],
+                [
+                  38.0,
+                  -36.0,
+                  0.796875
+                ]
+              ],
+              "inner3d": [
+                [
+                  37.0,
+                  -35.0,
+                  -1.69921875
+                ],
+                [
+                  37.0,
+                  -35.0,
+                  1.69921875
+                ]
+              ]
+            },
+            {
+              "outer": [
+                36.5,
+                -43.5
+              ],
+              "inner": [
+                35,
+                -42.5
+              ],
+              "outer3d": [
+                [
+                  36.5,
+                  -43.5,
+                  -0.40625
+                ],
+                [
+                  36.5,
+                  -43.5,
+                  0.40625
+                ]
+              ],
+              "inner3d": [
+                [
+                  35.0,
+                  -42.5,
+                  -0.9296875
+                ],
+                [
+                  35.0,
+                  -42.5,
+                  0.9296875
+                ]
+              ]
+            },
+            {
+              "outer": [
+                -44.5,
+                -22.5
+              ],
+              "inner": [
+                -43,
+                -22.5
+              ],
+              "outer3d": [
+                [
+                  -44.5,
+                  -22.5,
+                  -1.49609375
+                ],
+                [
+                  -44.5,
+                  -22.5,
+                  1.49609375
+                ]
+              ],
+              "inner3d": [
+                [
+                  -43.0,
+                  -22.5,
+                  -2.96875
+                ],
+                [
+                  -43.0,
+                  -22.5,
+                  2.96875
+                ]
+              ]
+            },
+            {
+              "outer": [
+                -47.5,
+                -26.5
+              ],
+              "inner": [
+                -45,
+                -26
+              ],
+              "outer3d": [
+                [
+                  -47.5,
+                  -26.5,
+                  -1.29296875
+                ],
+                [
+                  -47.5,
+                  -26.5,
+                  1.29296875
+                ]
+              ],
+              "inner3d": [
+                [
+                  -45.0,
+                  -26.0,
+                  -2.62109375
+                ],
+                [
+                  -45.0,
+                  -26.0,
+                  2.62109375
+                ]
+              ]
+            },
+            {
+              "outer": [
+                -41,
+                -31
+              ],
+              "inner": [
+                -39,
+                -30
+              ],
+              "outer3d": [
+                [
+                  -41.0,
+                  -31.0,
+                  -1.05859375
+                ],
+                [
+                  -41.0,
+                  -31.0,
+                  1.05859375
+                ]
+              ],
+              "inner3d": [
+                [
+                  -39.0,
+                  -30.0,
+                  -2.21484375
+                ],
+                [
+                  -39.0,
+                  -30.0,
+                  2.21484375
+                ]
+              ]
+            },
+            {
+              "outer": [
+                -38,
+                -36
+              ],
+              "inner": [
+                -37,
+                -35
+              ],
+              "outer3d": [
+                [
+                  -38.0,
+                  -36.0,
+                  -0.796875
+                ],
+                [
+                  -38.0,
+                  -36.0,
+                  0.796875
+                ]
+              ],
+              "inner3d": [
+                [
+                  -37.0,
+                  -35.0,
+                  -1.69921875
+                ],
+                [
+                  -37.0,
+                  -35.0,
+                  1.69921875
+                ]
+              ]
+            },
+            {
+              "outer": [
+                -36.5,
+                -43.5
+              ],
+              "inner": [
+                -35,
+                -42.5
+              ],
+              "outer3d": [
+                [
+                  -36.5,
+                  -43.5,
+                  -0.40625
+                ],
+                [
+                  -36.5,
+                  -43.5,
+                  0.40625
+                ]
+              ],
+              "inner3d": [
+                [
+                  -35.0,
+                  -42.5,
+                  -0.9296875
+                ],
+                [
+                  -35.0,
+                  -42.5,
+                  0.9296875
+                ]
+              ]
+            }
+          ],
+          "chart": {
+            "version": 1,
+            "points": [
+              [
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                1,
+                0
+              ],
+              [
+                1,
+                1,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                0,
+                1
+              ],
+              [
+                0.23976608187134502,
+                0.55,
+                0.23976608187134502,
+                0.55
+              ],
+              [
+                0.4239766081871345,
+                0.0,
+                0.4239766081871345,
+                0.0
+              ],
+              [
+                0.28654970760233917,
+                0.13,
+                0.28654970760233917,
+                0.13
+              ],
+              [
+                0.7134502923976608,
+                0.13,
+                0.7134502923976608,
+                0.13
+              ],
+              [
+                0.5760233918128655,
+                0.0,
+                0.5760233918128655,
+                0.0
+              ],
+              [
+                0.7602339181286549,
+                0.55,
+                0.7602339181286549,
+                0.55
+              ],
+              [
+                0.7222222222222222,
+                0.28,
+                0.7222222222222222,
+                0.28
+              ],
+              [
+                0.7397660818713451,
+                0.38,
+                0.7397660818713451,
+                0.38
+              ],
+              [
+                0.7777777777777778,
+                0.47,
+                0.7777777777777778,
+                0.47
+              ],
+              [
+                0.2222222222222222,
+                0.47,
+                0.2222222222222222,
+                0.47
+              ],
+              [
+                0.260233918128655,
+                0.38,
+                0.260233918128655,
+                0.38
+              ],
+              [
+                0.2777777777777778,
+                0.28,
+                0.2777777777777778,
+                0.28
+              ],
+              [
+                0.23684210526315788,
+                0.48,
+                0.2222222222222222,
+                0.47
+              ],
+              [
+                0.24561403508771928,
+                0.61,
+                0.24561403508771928,
+                0.61
+              ],
+              [
+                0.24853801169590642,
+                0.55,
+                0.23976608187134502,
+                0.55
+              ],
+              [
+                0.25146198830409355,
+                0.61,
+                0.25146198830409355,
+                0.61
+              ],
+              [
+                0.2719298245614035,
+                0.4,
+                0.260233918128655,
+                0.38
+              ],
+              [
+                0.28362573099415206,
+                0.3,
+                0.2777777777777778,
+                0.28
+              ],
+              [
+                0.28362573099415206,
+                0.5,
+                0.28362573099415206,
+                0.5
+              ],
+              [
+                0.2953216374269006,
+                0.15,
+                0.28654970760233917,
+                0.13
+              ],
+              [
+                0.3128654970760234,
+                0.18,
+                0.3128654970760234,
+                0.18
+              ],
+              [
+                0.347953216374269,
+                0.1,
+                0.347953216374269,
+                0.1
+              ],
+              [
+                0.652046783625731,
+                0.1,
+                0.652046783625731,
+                0.1
+              ],
+              [
+                0.6871345029239766,
+                0.18,
+                0.6871345029239766,
+                0.18
+              ],
+              [
+                0.7046783625730995,
+                0.15,
+                0.7134502923976608,
+                0.13
+              ],
+              [
+                0.716374269005848,
+                0.3,
+                0.7222222222222222,
+                0.28
+              ],
+              [
+                0.716374269005848,
+                0.5,
+                0.716374269005848,
+                0.5
+              ],
+              [
+                0.7280701754385965,
+                0.4,
+                0.7397660818713451,
+                0.38
+              ],
+              [
+                0.7485380116959064,
+                0.61,
+                0.7485380116959064,
+                0.61
+              ],
+              [
+                0.7514619883040936,
+                0.55,
+                0.7602339181286549,
+                0.55
+              ],
+              [
+                0.7543859649122807,
+                0.61,
+                0.7543859649122807,
+                0.61
+              ],
+              [
+                0.7631578947368421,
+                0.48,
+                0.7777777777777778,
+                0.47
+              ]
+            ],
+            "triangles": [
+              [
+                0,
+                5,
+                6
+              ],
+              [
+                8,
+                1,
+                7
+              ],
+              [
+                34,
+                9,
+                2
+              ],
+              [
+                4,
+                0,
+                13
+              ],
+              [
+                15,
+                14,
+                0
+              ],
+              [
+                13,
+                0,
+                14
+              ],
+              [
+                6,
+                15,
+                0
+              ],
+              [
+                20,
+                13,
+                14
+              ],
+              [
+                22,
+                19,
+                18
+              ],
+              [
+                16,
+                4,
+                13
+              ],
+              [
+                4,
+                16,
+                18
+              ],
+              [
+                18,
+                17,
+                4
+              ],
+              [
+                17,
+                18,
+                19
+              ],
+              [
+                13,
+                20,
+                16
+              ],
+              [
+                21,
+                20,
+                14
+              ],
+              [
+                14,
+                15,
+                21
+              ],
+              [
+                24,
+                22,
+                21
+              ],
+              [
+                22,
+                18,
+                16
+              ],
+              [
+                16,
+                20,
+                22
+              ],
+              [
+                21,
+                22,
+                20
+              ],
+              [
+                15,
+                6,
+                23
+              ],
+              [
+                5,
+                23,
+                6
+              ],
+              [
+                23,
+                21,
+                15
+              ],
+              [
+                23,
+                5,
+                25
+              ],
+              [
+                25,
+                24,
+                23
+              ],
+              [
+                28,
+                8,
+                7
+              ],
+              [
+                10,
+                7,
+                1
+              ],
+              [
+                29,
+                28,
+                10
+              ],
+              [
+                29,
+                30,
+                27
+              ],
+              [
+                21,
+                23,
+                24
+              ],
+              [
+                27,
+                26,
+                28
+              ],
+              [
+                8,
+                28,
+                26
+              ],
+              [
+                7,
+                10,
+                28
+              ],
+              [
+                28,
+                29,
+                27
+              ],
+              [
+                10,
+                11,
+                29
+              ],
+              [
+                30,
+                29,
+                31
+              ],
+              [
+                9,
+                34,
+                33
+              ],
+              [
+                31,
+                29,
+                11
+              ],
+              [
+                11,
+                12,
+                31
+              ],
+              [
+                30,
+                31,
+                35
+              ],
+              [
+                33,
+                35,
+                9
+              ],
+              [
+                33,
+                32,
+                30
+              ],
+              [
+                30,
+                35,
+                33
+              ],
+              [
+                2,
+                32,
+                34
+              ],
+              [
+                32,
+                33,
+                34
+              ],
+              [
+                35,
+                31,
+                12
+              ],
+              [
+                12,
+                9,
+                35
+              ],
+              [
+                4,
+                17,
+                3
+              ],
+              [
+                3,
+                0,
+                4
+              ],
+              [
+                8,
+                26,
+                27
+              ],
+              [
+                8,
+                27,
+                30
+              ],
+              [
+                30,
+                24,
+                25
+              ],
+              [
+                30,
+                25,
+                5
+              ],
+              [
+                5,
+                8,
+                30
+              ],
+              [
+                10,
+                1,
+                2
+              ],
+              [
+                2,
+                9,
+                12
+              ],
+              [
+                10,
+                2,
+                12
+              ],
+              [
+                12,
+                11,
+                10
+              ],
+              [
+                2,
+                3,
+                17
+              ],
+              [
+                2,
+                17,
+                19
+              ],
+              [
+                2,
+                19,
+                22
+              ],
+              [
+                32,
+                2,
+                22
+              ],
+              [
+                30,
+                32,
+                22
+              ],
+              [
+                22,
+                24,
+                30
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "prototype_id": "battlefield_left_platform",
+      "reviewed_asset_sha256": "dfcf1efa3a92b7750f340a721556d92b12ed9d9b7133ee714ca4b45df6f9cc1e",
+      "definition_sha256": "561b8d63f757c435becf28a26178852439c870902c0d4e067b922dfb1b48a60f",
+      "collision_sha256": "35dd9e6cf318761d1d85c74ab0d9e191c7693d234d13130e68db2b8577f26be4",
+      "source_measurement": {
+        "path": ".runtime/stage-builder/raw/GrNBa.dat",
+        "sha1": "4fa22299247c6dc28d22e25981468c2cffa8f549",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 7,
+        "triangle_count": 150,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -72.0,
+            -25.0
+          ],
+          [
+            29.0,
+            34.0
+          ],
+          [
+            -18.0,
+            18.0
+          ]
+        ],
+        "source_floor_y": 34.0,
+        "owned_roots": [
+          "0x1A6E8"
+        ]
+      },
+      "mode": "thin_rails",
+      "reason": "Flat floor-only thin piece: one shared section rail normalizes the exact owned artwork depth to the logical underside while keeping the collision floor pinned. All material groups share this chart.",
+      "parameters": {
+        "artwork_depth_below_floor": 5.0
+      }
+    },
+    {
+      "prototype_id": "battlefield_right_platform",
+      "reviewed_asset_sha256": "1b5bcb507e0c9017f4bb933523acf7632e88c439624217b7c5675665b1aeb023",
+      "definition_sha256": "21ebbeecec447a3d8367da9db7fa006d6af7302353f286bb23a7af6e8dfcf712",
+      "collision_sha256": "35dd9e6cf318761d1d85c74ab0d9e191c7693d234d13130e68db2b8577f26be4",
+      "source_measurement": {
+        "path": ".runtime/stage-builder/raw/GrNBa.dat",
+        "sha1": "4fa22299247c6dc28d22e25981468c2cffa8f549",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 7,
+        "triangle_count": 150,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            25.0,
+            72.0
+          ],
+          [
+            29.0,
+            34.0
+          ],
+          [
+            -18.0,
+            18.0
+          ]
+        ],
+        "source_floor_y": 34.0,
+        "owned_roots": [
+          "0x1A728"
+        ]
+      },
+      "mode": "thin_rails",
+      "reason": "Flat floor-only thin piece: one shared section rail normalizes the exact owned artwork depth to the logical underside while keeping the collision floor pinned. All material groups share this chart.",
+      "parameters": {
+        "artwork_depth_below_floor": 5.0
+      }
+    },
+    {
+      "prototype_id": "battlefield_top_platform",
+      "reviewed_asset_sha256": "1b5bcb507e0c9017f4bb933523acf7632e88c439624217b7c5675665b1aeb023",
+      "definition_sha256": "15ea5a0007da12196f58cd45abe71944f3fcdaea47c026c393ef6c20ea72822e",
+      "collision_sha256": "35dd9e6cf318761d1d85c74ab0d9e191c7693d234d13130e68db2b8577f26be4",
+      "source_measurement": {
+        "path": ".runtime/stage-builder/raw/GrNBa.dat",
+        "sha1": "4fa22299247c6dc28d22e25981468c2cffa8f549",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 7,
+        "triangle_count": 150,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -23.5,
+            23.5
+          ],
+          [
+            63.0,
+            68.0
+          ],
+          [
+            -18.0,
+            18.0
+          ]
+        ],
+        "source_floor_y": 68.0,
+        "owned_roots": [
+          "0x1A768"
+        ]
+      },
+      "mode": "thin_rails",
+      "reason": "Flat floor-only thin piece: one shared section rail normalizes the exact owned artwork depth to the logical underside while keeping the collision floor pinned. All material groups share this chart.",
+      "parameters": {
+        "artwork_depth_below_floor": 5.0
+      }
+    },
+    {
+      "prototype_id": "beyond_melee_baby_bowsers_castle_surface_01_portable",
+      "reviewed_asset_sha256": "43182fd1605265d062fb27f0258bea0e348f7683231476122aacde835853086d",
+      "definition_sha256": "1654b516dfc32f123d9e732ceacd69308656b8df685b124cb8b85797b3ec8f90",
+      "collision_sha256": "1dc305fa347df3ff5d16249d6ace3c82298a2169e2427db69ccc4d48201964ae",
+      "source_measurement": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrPsYoshi.dat",
+        "sha1": "38f77983d2e90e35c822d8dd9a78bbdf48105f0f",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 15,
+        "triangle_count": 794,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -89.0391,
+            89.0391
+          ],
+          [
+            -171.1875,
+            34.75
+          ],
+          [
+            -240.4062,
+            14.3359
+          ]
+        ],
+        "source_floor_y": null,
+        "owned_roots": [
+          "0x50780",
+          "0x508AC",
+          "0x5111C",
+          "0x5115C",
+          "0x5119C"
+        ]
+      },
+      "mode": "floor_band",
+      "reason": "Bind the near-floor detail band to the longest safe horizontal collision floor, fade to identity inward and at its ends. Radius is capped in source world units and collision pins are checked on every segment. Side, underside and distant layered decoration retain identity; no closed solid is inferred.",
+      "parameters": {
+        "near_depth": 1.5,
+        "fade_depth": 7.5,
+        "end_fade": 6.0
+      }
+    },
+    {
+      "prototype_id": "beyond_melee_bmfd_surface_01_portable",
+      "reviewed_asset_sha256": "06f23949a1175bbfdbc81052eb58ec301583a214007db7fda5f410a50bf11a4d",
+      "definition_sha256": "27060ff7f1997e1e04918b331e8329ac9afd90f39a15c8e3577c9c8be748816c",
+      "collision_sha256": "52201bc4fc473878bedb96e9af2a97dac549e4a8b909cf804b3b4ab28517ca21",
+      "source_measurement": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrBMFD.dat",
+        "sha1": "d9b2d57243b556b242e50cca1b69d5fd3ef8c573",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 23,
+        "triangle_count": 836,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -227.3375,
+            86.0156
+          ],
+          [
+            -157.8406,
+            126.575
+          ],
+          [
+            -910.9343,
+            86.0156
+          ]
+        ],
+        "source_floor_y": null,
+        "owned_roots": [
+          "0xD9700",
+          "0xD982C",
+          "0xDBF1C",
+          "0xDBF5C",
+          "0xDC5DC",
+          "0xDC6E8",
+          "0xDC7F4",
+          "0xDC900"
+        ]
+      },
+      "mode": "floor_band",
+      "reason": "Bind the near-floor detail band to the longest safe horizontal collision floor, fade to identity inward and at its ends. Radius is capped in source world units and collision pins are checked on every segment. Side, underside and distant layered decoration retain identity; no closed solid is inferred.",
+      "parameters": {
+        "near_depth": 1.5,
+        "fade_depth": 7.5,
+        "end_fade": 6.0
+      }
+    },
+    {
+      "prototype_id": "beyond_melee_diet_ps_surface_01_portable",
+      "reviewed_asset_sha256": "3c8231ccb60157519fc63c64b5af9806b3caed9554053f6d88e915d6ad69d77e",
+      "definition_sha256": "7203c4df5ffd9193b9df86849a256001f5d8c60a939b106ad1c0e623e30f6205",
+      "collision_sha256": "1dc305fa347df3ff5d16249d6ace3c82298a2169e2427db69ccc4d48201964ae",
+      "source_measurement": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrPs_diet.dat",
+        "sha1": "ef9c0e520638a7e75584152a913197c392c14b3d",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 16,
+        "triangle_count": 290,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -87.7578,
+            87.7578
+          ],
+          [
+            -131.3203,
+            0.1172
+          ],
+          [
+            -60.0156,
+            60.0156
+          ]
+        ],
+        "source_floor_y": null,
+        "owned_roots": [
+          "0x5D740"
+        ]
+      },
+      "mode": "floor_band",
+      "reason": "Bind the near-floor detail band to the longest safe horizontal collision floor, fade to identity inward and at its ends. Radius is capped in source world units and collision pins are checked on every segment. Side, underside and distant layered decoration retain identity; no closed solid is inferred.",
+      "parameters": {
+        "near_depth": 1.5,
+        "fade_depth": 7.5,
+        "end_fade": 6.0
+      }
+    },
+    {
+      "prototype_id": "beyond_melee_diet_ps_surface_02_portable",
+      "reviewed_asset_sha256": "568934b9cda39f32d21d533375c02ecf90244983e56b6c5f1da0b9684b9a92a9",
+      "definition_sha256": "26a1e20fa90c79359b25e4a663529f952050dbf4e30cac39c1f5eaa65aab88e0",
+      "collision_sha256": "f4b7110e85657b298172abc94d9787f1e599b25ed1e13729037311b65cd572ee",
+      "source_measurement": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrPs_diet.dat",
+        "sha1": "ef9c0e520638a7e75584152a913197c392c14b3d",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 2,
+        "triangle_count": 92,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -55.5234,
+            -24.4609
+          ],
+          [
+            22.4453,
+            25.5469
+          ],
+          [
+            -10.4141,
+            10.4141
+          ]
+        ],
+        "source_floor_y": 25.0,
+        "owned_roots": [
+          "0x5D740"
+        ]
+      },
+      "mode": "thin_rails",
+      "reason": "Flat floor-only thin piece: one shared section rail normalizes the exact owned artwork depth to the logical underside while keeping the collision floor pinned. All material groups share this chart.",
+      "parameters": {
+        "artwork_depth_below_floor": 2.5547000000000004
+      }
+    },
+    {
+      "prototype_id": "beyond_melee_diet_ps_surface_03_portable",
+      "reviewed_asset_sha256": "7b42e152fe339675f3d492a0fc60ba89fafa41f054fd13ff072b6331b9865134",
+      "definition_sha256": "c34e91224fe3dc3f3d529e243cd8a8de2e7d3246a494dc398a3acf9e0c68e067",
+      "collision_sha256": "f4b7110e85657b298172abc94d9787f1e599b25ed1e13729037311b65cd572ee",
+      "source_measurement": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrPs_diet.dat",
+        "sha1": "ef9c0e520638a7e75584152a913197c392c14b3d",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 2,
+        "triangle_count": 92,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            24.4609,
+            55.5234
+          ],
+          [
+            22.4453,
+            25.5469
+          ],
+          [
+            -10.4141,
+            10.4141
+          ]
+        ],
+        "source_floor_y": 25.0,
+        "owned_roots": [
+          "0x5D740"
+        ]
+      },
+      "mode": "thin_rails",
+      "reason": "Flat floor-only thin piece: one shared section rail normalizes the exact owned artwork depth to the logical underside while keeping the collision floor pinned. All material groups share this chart.",
+      "parameters": {
+        "artwork_depth_below_floor": 2.5547000000000004
+      }
+    },
+    {
+      "prototype_id": "beyond_melee_dual_zone_surface_01_portable",
+      "reviewed_asset_sha256": "5d60dd4122cf0099a6b60b9e8aaa25bb83bcb7cf648eb595da6ad498434af59a",
+      "definition_sha256": "915d95eabed7a5d6f17795a826f4f62499533d502ea98ba23e2b7a924bd10a90",
+      "collision_sha256": "c5554faec6efafae8cfc443f1b893803a32080f7a9fe1f1b3bb60b1474b7376f",
+      "source_measurement": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrDual.dat",
+        "sha1": "9efb03e1aae80f8c45efa6791dfb265bd773ddad",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 7,
+        "triangle_count": 164,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -85.5273,
+            85.5312
+          ],
+          [
+            -47.3242,
+            -0.0039
+          ],
+          [
+            -36.75,
+            36.75
+          ]
+        ],
+        "source_floor_y": null,
+        "owned_roots": [
+          "0x1A560"
+        ]
+      },
+      "mode": "floor_band",
+      "reason": "Bind the near-floor detail band to the longest safe horizontal collision floor, fade to identity inward and at its ends. Radius is capped in source world units and collision pins are checked on every segment. Side, underside and distant layered decoration retain identity; no closed solid is inferred.",
+      "parameters": {
+        "near_depth": 1.5,
+        "fade_depth": 7.5,
+        "end_fade": 6.0
+      }
+    },
+    {
+      "prototype_id": "beyond_melee_dual_zone_surface_02_portable",
+      "reviewed_asset_sha256": "d7af06fb5c9c7513e3e0b97c47ca13db620d63f506dc1a901336d51199e4e2fc",
+      "definition_sha256": "cee2c52062bd57ea82c65f4df6213e99d24c9ffc60d724a7f15c2bc00d823ee2",
+      "collision_sha256": "e667d1bcebf4ced3579ed703431880eddfa44008b3893656202eebbe468dacbc",
+      "source_measurement": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrDual.dat",
+        "sha1": "9efb03e1aae80f8c45efa6791dfb265bd773ddad",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 3,
+        "triangle_count": 18,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -71.6641,
+            -25.0664
+          ],
+          [
+            28.3281,
+            34.0039
+          ],
+          [
+            -8.9297,
+            8.9297
+          ]
+        ],
+        "source_floor_y": 34.0,
+        "owned_roots": [
+          "0x1A560"
+        ]
+      },
+      "mode": "thin_rails",
+      "reason": "Flat floor-only thin piece: one shared section rail normalizes the exact owned artwork depth to the logical underside while keeping the collision floor pinned. All material groups share this chart.",
+      "parameters": {
+        "artwork_depth_below_floor": 5.671900000000001
+      }
+    },
+    {
+      "prototype_id": "beyond_melee_dual_zone_surface_03_portable",
+      "reviewed_asset_sha256": "696fc41b13392720bee7bd6a8ea52e4e664814794c57c95570d5aac6c6f13316",
+      "definition_sha256": "3bb93efec23d7911f47cc7a2536826c39513812bbc15028ae2cd897e0e75024d",
+      "collision_sha256": "e667d1bcebf4ced3579ed703431880eddfa44008b3893656202eebbe468dacbc",
+      "source_measurement": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrDual.dat",
+        "sha1": "9efb03e1aae80f8c45efa6791dfb265bd773ddad",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 3,
+        "triangle_count": 26,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            25.0508,
+            71.4492
+          ],
+          [
+            28.4219,
+            34.0078
+          ],
+          [
+            -9.0195,
+            9.0195
+          ]
+        ],
+        "source_floor_y": 34.0,
+        "owned_roots": [
+          "0x1A560"
+        ]
+      },
+      "mode": "thin_rails",
+      "reason": "Flat floor-only thin piece: one shared section rail normalizes the exact owned artwork depth to the logical underside while keeping the collision floor pinned. All material groups share this chart.",
+      "parameters": {
+        "artwork_depth_below_floor": 5.578099999999999
+      }
+    },
+    {
+      "prototype_id": "beyond_melee_smashville_moving_platform",
+      "reviewed_asset_sha256": "db29abea8cf38ee734b7f411381fbaa09b4e959a19ba0fd9a420cc71ad084d8b",
+      "definition_sha256": "0b76b455a5bdbcc68695f6b03be8c90b2efbe52fa986a75c349e309ad18b2248",
+      "collision_sha256": "80724fbdc915205889b1ebc016e1833f5135cd29fcf88c7fc933a6dac3df7afb",
+      "source_measurement": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrSv.dat",
+        "sha1": "c1d0d44f87cc1139b8ef5e017284d6760de80cd9",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 10,
+        "triangle_count": 440,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            32.8917,
+            80.5675
+          ],
+          [
+            23.8352,
+            27.2413
+          ],
+          [
+            -13.1418,
+            19.0532
+          ]
+        ],
+        "source_floor_y": 27.1679,
+        "owned_roots": [
+          "0x125BA8",
+          "0x125BE8",
+          "0x125C28",
+          "0x125C68",
+          "0x125CA8",
+          "0x125CE8",
+          "0x125D28",
+          "0x125D68",
+          "0x125DA8",
+          "0x125DE8"
+        ]
+      },
+      "mode": "thin_rails",
+      "reason": "Flat floor-only thin piece: one shared section rail normalizes the exact owned artwork depth to the logical underside while keeping the collision floor pinned. All material groups share this chart.",
+      "parameters": {
+        "artwork_depth_below_floor": 3.332699999999999
+      }
+    },
+    {
+      "prototype_id": "beyond_melee_wasteland_surface_04_portable",
+      "reviewed_asset_sha256": "10c4fea72cb587f25efc8e774d9ebe49cbce1c0cd5988072ca2f03b6f0203a25",
+      "definition_sha256": "5351ea72af41612a0b84bdeb7e579908b5f21c8c0254a188a58a83254e0e1ca2",
+      "collision_sha256": "1cd306756767ee85283993106204455c9b946b6e91ec724bf0fe7dbd3bbdc2a6",
+      "source_measurement": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrOpSmog.dat",
+        "sha1": "4b918d90634c24c24ff9a1c58e2303067b390864",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 23,
+        "triangle_count": 3909,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -77.3125,
+            77.375
+          ],
+          [
+            -37.4102,
+            26.0781
+          ],
+          [
+            -63.5234,
+            54.3242
+          ]
+        ],
+        "source_floor_y": null,
+        "owned_roots": [
+          "0xE4C88",
+          "0xE6FC4",
+          "0xE78FC",
+          "0xE7E28"
+        ]
+      },
+      "mode": "floor_band",
+      "reason": "Bind the near-floor detail band to the longest safe horizontal collision floor, fade to identity inward and at its ends. Radius is capped in source world units and collision pins are checked on every segment. Side, underside and distant layered decoration retain identity; no closed solid is inferred.",
+      "parameters": {
+        "near_depth": 1.07295,
+        "fade_depth": 5.36475,
+        "end_fade": 4.2918
+      }
+    },
+    {
+      "prototype_id": "dream_land_base",
+      "reviewed_asset_sha256": "d2e656ee34e7dc205fc33e45d1e30819508f650c06924423f459479243c98529",
+      "definition_sha256": "da9f46e55be811372cd2ce1ca5d7e396fd2f77a3a59afbc3c2ddb7f61874d8dc",
+      "collision_sha256": "1cd306756767ee85283993106204455c9b946b6e91ec724bf0fe7dbd3bbdc2a6",
+      "source_measurement": {
+        "path": ".runtime/stage-builder/raw/GrOp.dat",
+        "sha1": "99ce0c92cef70c56c0e6d059ebd9ac8a42897da0",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 56,
+        "triangle_count": 175,
+        "unsupported_mesh_count": 5,
+        "bounds": [
+          [
+            -108.3125,
+            108.3125
+          ],
+          [
+            -35.7969,
+            127.2031
+          ],
+          [
+            -92.2344,
+            51.3594
+          ]
+        ],
+        "source_floor_y": null,
+        "owned_roots": [
+          "0x02128",
+          "0x02168",
+          "0x021A8",
+          "0x021E8",
+          "0x02228",
+          "0x022A8",
+          "0x022E8",
+          "0x02328",
+          "0x02368",
+          "0x023A8",
+          "0x023E8",
+          "0x02428",
+          "0x02468",
+          "0x024A8",
+          "0x024E8",
+          "0x02528",
+          "0x02568",
+          "0x025A8",
+          "0x03428",
+          "0x03468",
+          "0x034A8",
+          "0x034E8",
+          "0x03528",
+          "0x035A8",
+          "0x035E8",
+          "0x03668",
+          "0x036A8",
+          "0x03728",
+          "0x03768",
+          "0x0E048",
+          "0x0E088",
+          "0x0E108",
+          "0x0E148",
+          "0x0E1C8",
+          "0x0E208",
+          "0x10A48",
+          "0x10A88",
+          "0x10BC8",
+          "0x10C08",
+          "0x10C48",
+          "0x10CC8",
+          "0x10D08",
+          "0x10D48"
+        ]
+      },
+      "mode": "floor_band",
+      "reason": "Bind the near-floor detail band to the longest safe horizontal collision floor, fade to identity inward and at its ends. Radius is capped in source world units and collision pins are checked on every segment. Side, underside and distant layered decoration retain identity; no closed solid is inferred.",
+      "parameters": {
+        "near_depth": 1.07295,
+        "fade_depth": 5.36475,
+        "end_fade": 4.2918
+      }
+    },
+    {
+      "prototype_id": "dream_land_left_platform",
+      "reviewed_asset_sha256": "cf71e45472c78765f24cb1e9e6275ff15956eae51976fd3fcc0c88773cb58b09",
+      "definition_sha256": "8869c11c4723d8942dfecf366bec5701d06c0ee4f88248dba63ec1f4fa334b02",
+      "collision_sha256": "429628cdee9009abf8becdd39297112dc8f079d1db3530e94cca2e9cf4af8489",
+      "source_measurement": {
+        "path": ".runtime/stage-builder/raw/GrOp.dat",
+        "sha1": "99ce0c92cef70c56c0e6d059ebd9ac8a42897da0",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 4,
+        "triangle_count": 30,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -61.3906,
+            -31.7188
+          ],
+          [
+            26.333,
+            30.1455
+          ],
+          [
+            -7.0781,
+            7.2812
+          ]
+        ],
+        "source_floor_y": 30.142099380493164,
+        "owned_roots": [
+          "0x10AC8"
+        ]
+      },
+      "mode": "thin_rails",
+      "reason": "Flat floor-only thin piece: one shared section rail normalizes the exact owned artwork depth to the logical underside while keeping the collision floor pinned. All material groups share this chart.",
+      "parameters": {
+        "artwork_depth_below_floor": 3.8090993804931657
+      }
+    },
+    {
+      "prototype_id": "dream_land_right_platform",
+      "reviewed_asset_sha256": "a68010156c8b0458f86af18cd404e637b081aa14cb6b5fa751b645cd8dfd480b",
+      "definition_sha256": "35ea3580a89a2b9172c2076ea8b900b5b072aad6628158d6321f2a6881578bfe",
+      "collision_sha256": "85a1d8a607c94afc08559c25b36b7a6800d356ac5ac3f15bf83a21f8aece0904",
+      "source_measurement": {
+        "path": ".runtime/stage-builder/raw/GrOp.dat",
+        "sha1": "99ce0c92cef70c56c0e6d059ebd9ac8a42897da0",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 4,
+        "triangle_count": 30,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            31.7031,
+            63.0781
+          ],
+          [
+            26.3799,
+            30.1924
+          ],
+          [
+            -7.0781,
+            7.2812
+          ]
+        ],
+        "source_floor_y": 30.24250030517578,
+        "owned_roots": [
+          "0x10B48"
+        ]
+      },
+      "mode": "thin_rails",
+      "reason": "Flat floor-only thin piece: one shared section rail normalizes the exact owned artwork depth to the logical underside while keeping the collision floor pinned. All material groups share this chart.",
+      "parameters": {
+        "artwork_depth_below_floor": 3.862600305175782
+      }
+    },
+    {
+      "prototype_id": "dream_land_terrain",
+      "reviewed_asset_sha256": "c10e29638639ae8b2aa95b4e57ef19a585a233bd032d0729f3ffeee94cf5afc8",
+      "definition_sha256": "edb2d5107d1299338e6f6fde56665f23ae687bfd86733f9f6956fd1829cbcd57",
+      "collision_sha256": "1cd306756767ee85283993106204455c9b946b6e91ec724bf0fe7dbd3bbdc2a6",
+      "source_measurement": {
+        "path": ".runtime/stage-builder/raw/GrOp.dat",
+        "sha1": "99ce0c92cef70c56c0e6d059ebd9ac8a42897da0",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 33,
+        "triangle_count": 138,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -108.3125,
+            108.3125
+          ],
+          [
+            -35.7969,
+            127.2031
+          ],
+          [
+            -92.2344,
+            51.3594
+          ]
+        ],
+        "source_floor_y": null,
+        "owned_roots": [
+          "0x02128",
+          "0x02168",
+          "0x021A8",
+          "0x021E8",
+          "0x02228",
+          "0x023E8",
+          "0x02428",
+          "0x02468",
+          "0x024A8",
+          "0x024E8",
+          "0x02528",
+          "0x02568",
+          "0x025A8",
+          "0x10A48",
+          "0x10A88",
+          "0x10BC8",
+          "0x10C08",
+          "0x10C48",
+          "0x10CC8",
+          "0x10D08",
+          "0x10D48"
+        ]
+      },
+      "mode": "floor_band",
+      "reason": "Bind the near-floor detail band to the longest safe horizontal collision floor, fade to identity inward and at its ends. Radius is capped in source world units and collision pins are checked on every segment. Side, underside and distant layered decoration retain identity; no closed solid is inferred.",
+      "parameters": {
+        "near_depth": 1.07295,
+        "fade_depth": 5.36475,
+        "end_fade": 4.2918
+      }
+    },
+    {
+      "prototype_id": "dream_land_top_platform",
+      "reviewed_asset_sha256": "3d7040c39856b550b2e98ee4f862edfc1f8b7a2d614a207ee5c67de44dfaf78b",
+      "definition_sha256": "ca4f6f3aeb9210957587ee5e4afa981eb3799ad47c66933efdbaa70112653049",
+      "collision_sha256": "6d39b1b82a1696f1088afe6781874a937ff594140e76bc0acd196c526de98595",
+      "source_measurement": {
+        "path": ".runtime/stage-builder/raw/GrOp.dat",
+        "sha1": "99ce0c92cef70c56c0e6d059ebd9ac8a42897da0",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 4,
+        "triangle_count": 30,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -19.0156,
+            19.0156
+          ],
+          [
+            47.613,
+            51.4255
+          ],
+          [
+            -7.0781,
+            7.2812
+          ]
+        ],
+        "source_floor_y": 51.42530059814453,
+        "owned_roots": [
+          "0x10B08"
+        ]
+      },
+      "mode": "thin_rails",
+      "reason": "Flat floor-only thin piece: one shared section rail normalizes the exact owned artwork depth to the logical underside while keeping the collision floor pinned. All material groups share this chart.",
+      "parameters": {
+        "artwork_depth_below_floor": 3.8123005981445317
+      }
+    },
+    {
+      "prototype_id": "final_destination_base",
+      "reviewed_asset_sha256": "fce65bb2e7f27388c289cc38276017444cb16dc29e0344536160bc4bec9604a5",
+      "definition_sha256": "21aaaa6c3e17944fecda600d8075d77b55716d50192a7532b737c75acae6389d",
+      "collision_sha256": "c4c7f85e0ea1009c5125000264c2e7297db844649729920d42fd548d9691eb50",
+      "source_measurement": {
+        "path": ".runtime/stage-builder/raw/GrNLa.dat",
+        "sha1": "fa607d7bb7dd4072d2d3968e1e31fd458bc397f8",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 30,
+        "triangle_count": 6215,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -85.5625,
+            85.5625
+          ],
+          [
+            -139.2734,
+            0.0
+          ],
+          [
+            -85.5625,
+            85.5625
+          ]
+        ],
+        "source_floor_y": null,
+        "owned_roots": [
+          "0x0F488",
+          "0x0F4C8",
+          "0x0F508",
+          "0x0F548",
+          "0x10048",
+          "0x105C8"
+        ]
+      },
+      "mode": "floor_band",
+      "reason": "Bind the near-floor detail band to the longest safe horizontal collision floor, fade to identity inward and at its ends. Radius is capped in source world units and collision pins are checked on every segment. Side, underside and distant layered decoration retain identity; no closed solid is inferred.",
+      "parameters": {
+        "near_depth": 1.5,
+        "fade_depth": 7.5,
+        "end_fade": 6.0
+      }
+    },
+    {
+      "prototype_id": "fountain_base",
+      "reviewed_asset_sha256": "f9030dfc91f4f19c8b7d091b1b4244595cefb7806f446d7f0bee5aaf6f837ae6",
+      "definition_sha256": "9360a413cb2832feb9dcd4de88d48b9ef5942bdccb89848730d438c73b0d6e49",
+      "collision_sha256": "83333e316f6e2f2e665276330b04f4779e5d8c448e013e59658595f5aec33f73",
+      "source_measurement": {
+        "path": ".runtime/stage-builder/raw/GrIz.dat",
+        "sha1": "71a4e601dc1cf00e8b02cbfd4279a5285aacbb72",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 99,
+        "triangle_count": 7460,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -87.6875,
+            85.8906
+          ],
+          [
+            -330.0,
+            109.5
+          ],
+          [
+            -93.7031,
+            80.7812
+          ]
+        ],
+        "source_floor_y": null,
+        "owned_roots": [
+          "0xF4928",
+          "0xF4968",
+          "0xF49A8",
+          "0xF49E8",
+          "0xF4A28",
+          "0xF4A68",
+          "0xF4AE8",
+          "0xF4B28",
+          "0xF4B68",
+          "0xF4BA8",
+          "0xF4BE8",
+          "0xF4C28",
+          "0xF4CA8",
+          "0xF4CE8",
+          "0xF4D28",
+          "0xF4D68",
+          "0xF4DA8",
+          "0xF4DE8",
+          "0xF4E28",
+          "0xF4EA8",
+          "0xF4EE8",
+          "0xF4F28",
+          "0xF4F68",
+          "0xF4FA8",
+          "0xF4FE8",
+          "0xF5028",
+          "0xF5068",
+          "0xF50E8",
+          "0xF5128",
+          "0xF5168",
+          "0xF51A8",
+          "0xF51E8",
+          "0xF5228",
+          "0xF5268",
+          "0xF52E8",
+          "0xF5328",
+          "0xF5368",
+          "0xF53A8",
+          "0xF53E8",
+          "0xF5428",
+          "0xF5468",
+          "0xF54A8",
+          "0xF54E8"
+        ]
+      },
+      "mode": "floor_band",
+      "reason": "Bind the near-floor detail band to the longest safe horizontal collision floor, fade to identity inward and at its ends. Radius is capped in source world units and collision pins are checked on every segment. Side, underside and distant layered decoration retain identity; no closed solid is inferred.",
+      "parameters": {
+        "near_depth": 1.5,
+        "fade_depth": 7.5,
+        "end_fade": 6.0
+      }
+    },
+    {
+      "prototype_id": "fountain_left_platform",
+      "reviewed_asset_sha256": "280f260bf12de241aec9cd967053e2b39a2917ba404166917ab4bd718b3ba2bb",
+      "definition_sha256": "a14cc90f0b411f747dd92c25e45d6bf8d02f6c16cd03911fad09105e1f892089",
+      "collision_sha256": "4077cfa36bac0456e6b9e890110b0d2135b79b9c30848e8307f331e41a3d3d46",
+      "source_measurement": {
+        "path": ".runtime/stage-builder/raw/GrIz.dat",
+        "sha1": "71a4e601dc1cf00e8b02cbfd4279a5285aacbb72",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 3,
+        "triangle_count": 12,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -66.0,
+            -28.0
+          ],
+          [
+            -3.0,
+            0.0
+          ],
+          [
+            -6.5,
+            6.5
+          ]
+        ],
+        "source_floor_y": 0.0,
+        "owned_roots": [
+          "0xF47A8"
+        ]
+      },
+      "mode": "thin_rails",
+      "reason": "Flat floor-only thin piece: one shared section rail normalizes the exact owned artwork depth to the logical underside while keeping the collision floor pinned. All material groups share this chart.",
+      "parameters": {
+        "artwork_depth_below_floor": 3.0
+      }
+    },
+    {
+      "prototype_id": "fountain_right_platform",
+      "reviewed_asset_sha256": "280f260bf12de241aec9cd967053e2b39a2917ba404166917ab4bd718b3ba2bb",
+      "definition_sha256": "48ff25fe27703e2d5eb7b21a6a1d794c4b9e72562cd79c468fb51c7bb86750c8",
+      "collision_sha256": "4077cfa36bac0456e6b9e890110b0d2135b79b9c30848e8307f331e41a3d3d46",
+      "source_measurement": {
+        "path": ".runtime/stage-builder/raw/GrIz.dat",
+        "sha1": "71a4e601dc1cf00e8b02cbfd4279a5285aacbb72",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 3,
+        "triangle_count": 12,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            28.0,
+            66.0
+          ],
+          [
+            -3.0,
+            0.0
+          ],
+          [
+            -6.5,
+            6.5
+          ]
+        ],
+        "source_floor_y": 0.0,
+        "owned_roots": [
+          "0xF47E8"
+        ]
+      },
+      "mode": "thin_rails",
+      "reason": "Flat floor-only thin piece: one shared section rail normalizes the exact owned artwork depth to the logical underside while keeping the collision floor pinned. All material groups share this chart.",
+      "parameters": {
+        "artwork_depth_below_floor": 3.0
+      }
+    },
+    {
+      "prototype_id": "generic_left_wall",
+      "reviewed_asset_sha256": "58cfe30d74c5ca436e24e519a001c49c7c5099ac5ce5ba3804efdf43a9a701d5",
+      "definition_sha256": "4c74d842041db83289ee419a6864a4d55a5ff8e82c9f63f53db9a22e7ee5862b",
+      "collision_sha256": "c7631fd0f874b3930b727461f7e67097b4dc19b1a106d9080aa66c581ec0b268",
+      "source_measurement": {
+        "method": "generated axis-aligned primitive; no imported bevel or layered artwork",
+        "mesh_count": 0,
+        "triangle_count": 0,
+        "unsupported_mesh_count": 0
+      },
+      "mode": "identity",
+      "reason": "Generated planar primitive has no independent imported bevel or depth-related detail; logical and artwork coordinates already coincide."
+    },
+    {
+      "prototype_id": "generic_right_wall",
+      "reviewed_asset_sha256": "58cfe30d74c5ca436e24e519a001c49c7c5099ac5ce5ba3804efdf43a9a701d5",
+      "definition_sha256": "1d8305cae69448be6cd13433ebc0f732a2c7d7f75877c309924ee6bb22b7577b",
+      "collision_sha256": "6dca776325858fde7ac11fd0a8223a61b8ae66e5a064a9ed697168fbd28532a7",
+      "source_measurement": {
+        "method": "generated axis-aligned primitive; no imported bevel or layered artwork",
+        "mesh_count": 0,
+        "triangle_count": 0,
+        "unsupported_mesh_count": 0
+      },
+      "mode": "identity",
+      "reason": "Generated planar primitive has no independent imported bevel or depth-related detail; logical and artwork coordinates already coincide."
+    },
+    {
+      "prototype_id": "primitive_solid",
+      "reviewed_asset_sha256": "1135aefbf7022cfae0f5ed34c089ac2778cb2ce1c87e789cc3dfb1210a7d9d91",
+      "definition_sha256": "7232f6f9ad9406d2bc3f3b22049a5582731459d30e15b3e34ea6b902dc5f6a93",
+      "collision_sha256": "971a7e8ecdfdc03a989836f374036bc6ebb60a9fe780cdcb3c70a684d147704d",
+      "source_measurement": {
+        "method": "generated axis-aligned primitive; no imported bevel or layered artwork",
+        "mesh_count": 0,
+        "triangle_count": 0,
+        "unsupported_mesh_count": 0
+      },
+      "mode": "identity",
+      "reason": "Generated planar primitive has no independent imported bevel or depth-related detail; logical and artwork coordinates already coincide."
+    },
+    {
+      "prototype_id": "terminal_battlefield_surface_01",
+      "source_asset_sha256": "7a7a77bc81a4a641dc1a3fe36cbfed8fe4f308db5b851d883197f6c52b9b9d7a",
+      "definition_sha256": "97d146aee5214f48e44892ed1d78e10a1934d7331017f7f0805ab3fa2422f3ef",
+      "collision_sha256": "e12407163a3b6249585f9b59f36ca095a0f1ac36e582e5e24a7461ef86eebf34",
+      "source_measurement": {
+        "path": "stage-editor/components/assets/terminal/terminal_battlefield.dat",
+        "sha1": "b95654c5507a17c495e87b25057372d9b030503b",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 34,
+        "triangle_count": 7784,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -85.5,
+            85.5
+          ],
+          [
+            -50.0,
+            1.2344
+          ],
+          [
+            -36.5,
+            36.5
+          ]
+        ],
+        "source_floor_y": null,
+        "owned_roots": [
+          "0x17A298",
+          "0x17A318",
+          "0x17A514",
+          "0x17A66C",
+          "0x17A7C4",
+          "0x17A8DC",
+          "0x17A988",
+          "0x17A9C8",
+          "0x17AAC8",
+          "0x17AB08",
+          "0x17AB48"
+        ]
+      },
+      "mode": "floor_band",
+      "parameters": {
+        "near_depth": 1.875,
+        "fade_depth": 9.375,
+        "end_fade": 7.5
+      },
+      "reason": "The protected base keeps ledge and underside collision fixed. A bounded floor-detail band carries nearby top bevels with the edited floor and fades to the unchanged deep body; source collision segments remain exact pins."
+    },
+    {
+      "prototype_id": "terminal_battlefield_surface_02",
+      "source_asset_sha256": "7a7a77bc81a4a641dc1a3fe36cbfed8fe4f308db5b851d883197f6c52b9b9d7a",
+      "definition_sha256": "52b1412a8b9c2ba962ea6ad7974426d013cfcae57a064167a474c30eacb1af7c",
+      "collision_sha256": "e667d1bcebf4ced3579ed703431880eddfa44008b3893656202eebbe468dacbc",
+      "source_measurement": {
+        "path": "stage-editor/components/assets/terminal/terminal_battlefield.dat",
+        "sha1": "b95654c5507a17c495e87b25057372d9b030503b",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 6,
+        "triangle_count": 268,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -72.0,
+            -25.0
+          ],
+          [
+            28.0039,
+            34.0
+          ],
+          [
+            -13.0,
+            13.0
+          ]
+        ],
+        "source_floor_y": 34.0,
+        "owned_roots": [
+          "0x17AA08",
+          "0x17AAC8",
+          "0x17AB08",
+          "0x17AB48"
+        ]
+      },
+      "mode": "thin_rails",
+      "parameters": {
+        "artwork_depth_below_floor": 5.996099999999998
+      },
+      "reason": "The reviewed whole-stage platform owns only its slab and attached details. One common rail preserves the measured 3D slab thickness across all material groups, without moving independent scenery."
+    },
+    {
+      "prototype_id": "terminal_battlefield_surface_03",
+      "source_asset_sha256": "7a7a77bc81a4a641dc1a3fe36cbfed8fe4f308db5b851d883197f6c52b9b9d7a",
+      "definition_sha256": "199d67659f350e771882202713f7a16a312c29b5e16dba4edb22d01326adce51",
+      "collision_sha256": "e667d1bcebf4ced3579ed703431880eddfa44008b3893656202eebbe468dacbc",
+      "source_measurement": {
+        "path": "stage-editor/components/assets/terminal/terminal_battlefield.dat",
+        "sha1": "b95654c5507a17c495e87b25057372d9b030503b",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 6,
+        "triangle_count": 268,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -23.5,
+            23.4961
+          ],
+          [
+            62.0039,
+            67.9961
+          ],
+          [
+            -12.9961,
+            13.0
+          ]
+        ],
+        "source_floor_y": 68.0,
+        "owned_roots": [
+          "0x17AA88",
+          "0x17AAC8",
+          "0x17AB08",
+          "0x17AB48"
+        ]
+      },
+      "mode": "thin_rails",
+      "parameters": {
+        "artwork_depth_below_floor": 5.996099999999998
+      },
+      "reason": "The reviewed whole-stage platform owns only its slab and attached details. One common rail preserves the measured 3D slab thickness across all material groups, without moving independent scenery."
+    },
+    {
+      "prototype_id": "terminal_battlefield_surface_04",
+      "source_asset_sha256": "7a7a77bc81a4a641dc1a3fe36cbfed8fe4f308db5b851d883197f6c52b9b9d7a",
+      "definition_sha256": "fc2c77f580355bda20a09ed305309c98e03f6c30beed43f0661c932d6ff8a74e",
+      "collision_sha256": "e667d1bcebf4ced3579ed703431880eddfa44008b3893656202eebbe468dacbc",
+      "source_measurement": {
+        "path": "stage-editor/components/assets/terminal/terminal_battlefield.dat",
+        "sha1": "b95654c5507a17c495e87b25057372d9b030503b",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 6,
+        "triangle_count": 268,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            25.0,
+            72.0
+          ],
+          [
+            28.0039,
+            34.0
+          ],
+          [
+            -12.9961,
+            12.9961
+          ]
+        ],
+        "source_floor_y": 34.0,
+        "owned_roots": [
+          "0x17AA48",
+          "0x17AAC8",
+          "0x17AB08",
+          "0x17AB48"
+        ]
+      },
+      "mode": "thin_rails",
+      "parameters": {
+        "artwork_depth_below_floor": 5.996099999999998
+      },
+      "reason": "The reviewed whole-stage platform owns only its slab and attached details. One common rail preserves the measured 3D slab thickness across all material groups, without moving independent scenery."
+    },
+    {
+      "prototype_id": "terminal_gerudo_valley_surface_01",
+      "source_asset_sha256": "637d25a28db32711148bd9f9f343c03b616e7321d4d0492bda481f4187352d54",
+      "definition_sha256": "cd9effcb9dc9a9ca641c4dc1115f5cbae30a89760aeb6404d2fbf3fc0744070f",
+      "collision_sha256": "1437f9a2192d330aaa1a89290c99590420dfa27fda5e814437b7c83e7e93474c",
+      "source_measurement": {
+        "path": "stage-editor/components/assets/terminal/terminal_gerudo_valley.dat",
+        "sha1": "5a5cde47125ab90c4929fe4c7c11d79a3400c65f",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 5,
+        "triangle_count": 30,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -58.084,
+            7.54
+          ],
+          [
+            42.484,
+            47.216
+          ],
+          [
+            -25.6945,
+            20.4295
+          ]
+        ],
+        "source_floor_y": 47.2225,
+        "owned_roots": [
+          "0x513F0"
+        ]
+      },
+      "mode": "thin_rails",
+      "parameters": {
+        "artwork_depth_below_floor": 4.738499999999995
+      },
+      "reason": "The reviewed whole-stage platform owns only its slab and attached details. One common rail preserves the measured 3D slab thickness across all material groups, without moving independent scenery."
+    },
+    {
+      "prototype_id": "terminal_gerudo_valley_surface_02",
+      "source_asset_sha256": "637d25a28db32711148bd9f9f343c03b616e7321d4d0492bda481f4187352d54",
+      "definition_sha256": "04a008c13a16032647af0b012b2732a37022fe87fc456863ed812f2e2452a5d4",
+      "collision_sha256": "c7c56330593d8050c946e144be3de9ae96688d42e30690014e456687cd3bdbe0",
+      "source_measurement": {
+        "path": "stage-editor/components/assets/terminal/terminal_gerudo_valley.dat",
+        "sha1": "5a5cde47125ab90c4929fe4c7c11d79a3400c65f",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 4,
+        "triangle_count": 26,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            40.3,
+            96.044
+          ],
+          [
+            53.872,
+            58.812
+          ],
+          [
+            -25.6945,
+            20.4295
+          ]
+        ],
+        "source_floor_y": 58.8087,
+        "owned_roots": [
+          "0x513F0"
+        ]
+      },
+      "mode": "thin_rails",
+      "parameters": {
+        "artwork_depth_below_floor": 4.936700000000002
+      },
+      "reason": "The reviewed whole-stage platform owns only its slab and attached details. One common rail preserves the measured 3D slab thickness across all material groups, without moving independent scenery."
+    },
+    {
+      "prototype_id": "terminal_gerudo_valley_surface_03",
+      "source_asset_sha256": "637d25a28db32711148bd9f9f343c03b616e7321d4d0492bda481f4187352d54",
+      "definition_sha256": "01ee459e3d7389a6acfb79685a09ebb79bfc91dc25bcf085eea47dcf25b2ac7b",
+      "collision_sha256": "f06122a413ff09f8f675d552a2eed5c4f417560ffe6dc4a498ca2cefa9564aa9",
+      "source_measurement": {
+        "path": "stage-editor/components/assets/terminal/terminal_gerudo_valley.dat",
+        "sha1": "5a5cde47125ab90c4929fe4c7c11d79a3400c65f",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 4,
+        "triangle_count": 22,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -82.316,
+            -26.572
+          ],
+          [
+            75.244,
+            80.132
+          ],
+          [
+            -25.6945,
+            20.4295
+          ]
+        ],
+        "source_floor_y": 80.1287,
+        "owned_roots": [
+          "0x513F0"
+        ]
+      },
+      "mode": "thin_rails",
+      "parameters": {
+        "artwork_depth_below_floor": 4.884699999999995
+      },
+      "reason": "The reviewed whole-stage platform owns only its slab and attached details. One common rail preserves the measured 3D slab thickness across all material groups, without moving independent scenery."
+    },
+    {
+      "prototype_id": "terminal_gerudo_valley_surface_04",
+      "source_asset_sha256": "637d25a28db32711148bd9f9f343c03b616e7321d4d0492bda481f4187352d54",
+      "definition_sha256": "f9183227f464e3d4f46f92fd76d253ec6ef1fd7356ec00cefcba5858701f8863",
+      "collision_sha256": "c8d765d41466bc8046a2bd11a758538ffe565cd6da0d86c1adaf6b203ff6da34",
+      "source_measurement": {
+        "path": "stage-editor/components/assets/terminal/terminal_gerudo_valley.dat",
+        "sha1": "5a5cde47125ab90c4929fe4c7c11d79a3400c65f",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 18,
+        "triangle_count": 123,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -152.724,
+            142.168
+          ],
+          [
+            -278.2,
+            1.04
+          ],
+          [
+            -56.4785,
+            50.9535
+          ]
+        ],
+        "source_floor_y": null,
+        "owned_roots": [
+          "0x513F0"
+        ]
+      },
+      "mode": "floor_band",
+      "parameters": {
+        "near_depth": 5.0,
+        "fade_depth": 15.0,
+        "end_fade": 7.5
+      },
+      "reason": "The protected base keeps ledge and underside collision fixed. A bounded floor-detail band carries nearby top bevels with the edited floor and fades to the unchanged deep body; source collision segments remain exact pins."
+    },
+    {
+      "prototype_id": "terminal_vaporwave_surface_01",
+      "source_asset_sha256": "8c08208d34da25dc40682df23675463ee9dd42f070eeb80640c67fa3c27e9748",
+      "definition_sha256": "a144e64bb3ce9a90d9d47cfbfbeb9fb5939aa43dded8ab9e37dff401e6019a58",
+      "collision_sha256": "7d8275b965d02f310b15a6370c8510174eb90094710bb937a1eb468182dbdf1a",
+      "source_measurement": {
+        "path": "stage-editor/components/assets/terminal/terminal_vaporwave.dat",
+        "sha1": "d288be639aa57ec347e9edc1ece07c35e0be2e85",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 2,
+        "triangle_count": 300,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -85.0,
+            85.0
+          ],
+          [
+            -40.05,
+            -0.05
+          ],
+          [
+            -15.0,
+            15.0
+          ]
+        ],
+        "source_floor_y": null,
+        "owned_roots": [
+          "0xF0D74"
+        ]
+      },
+      "mode": "floor_band",
+      "parameters": {
+        "near_depth": 3.75,
+        "fade_depth": 10.0,
+        "end_fade": 7.5
+      },
+      "reason": "The protected base keeps ledge and underside collision fixed. A bounded floor-detail band carries nearby top bevels with the edited floor and fades to the unchanged deep body; source collision segments remain exact pins."
+    },
+    {
+      "prototype_id": "terminal_vaporwave_surface_02",
+      "source_asset_sha256": "8c08208d34da25dc40682df23675463ee9dd42f070eeb80640c67fa3c27e9748",
+      "definition_sha256": "5f559ec650d5b0d3bc60897ea32a6059800f7d09aff20d596d58fb7e4af654ca",
+      "collision_sha256": "ba34da35dc8b796a6c187a61025cea1ea06016503eb7f1944f370a45b648f3f4",
+      "source_measurement": {
+        "path": "stage-editor/components/assets/terminal/terminal_vaporwave.dat",
+        "sha1": "d288be639aa57ec347e9edc1ece07c35e0be2e85",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 3,
+        "triangle_count": 36,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -85.0,
+            0.0
+          ],
+          [
+            64.4,
+            68.0
+          ],
+          [
+            -15.0,
+            15.0
+          ]
+        ],
+        "source_floor_y": 68.0,
+        "owned_roots": [
+          "0xF0D74"
+        ]
+      },
+      "mode": "thin_rails",
+      "parameters": {
+        "artwork_depth_below_floor": 3.5999999999999943
+      },
+      "reason": "The reviewed whole-stage platform owns only its slab and attached details. One common rail preserves the measured 3D slab thickness across all material groups, without moving independent scenery."
+    },
+    {
+      "prototype_id": "terminal_vaporwave_surface_03",
+      "source_asset_sha256": "8c08208d34da25dc40682df23675463ee9dd42f070eeb80640c67fa3c27e9748",
+      "definition_sha256": "f658d05c10e451c235f494f525092b22c6fbe13410c9533015f41406d5946602",
+      "collision_sha256": "ba34da35dc8b796a6c187a61025cea1ea06016503eb7f1944f370a45b648f3f4",
+      "source_measurement": {
+        "path": "stage-editor/components/assets/terminal/terminal_vaporwave.dat",
+        "sha1": "d288be639aa57ec347e9edc1ece07c35e0be2e85",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 3,
+        "triangle_count": 36,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            0.0,
+            85.0
+          ],
+          [
+            30.4,
+            34.0
+          ],
+          [
+            -15.0,
+            15.0
+          ]
+        ],
+        "source_floor_y": 34.0,
+        "owned_roots": [
+          "0xF0D74"
+        ]
+      },
+      "mode": "thin_rails",
+      "parameters": {
+        "artwork_depth_below_floor": 3.6000000000000014
+      },
+      "reason": "The reviewed whole-stage platform owns only its slab and attached details. One common rail preserves the measured 3D slab thickness across all material groups, without moving independent scenery."
+    },
+    {
+      "prototype_id": "yoshis_story_base",
+      "reviewed_asset_sha256": "a85441ed25db5cc082a2221a260f301f730aed22cc2386fd3aa90400f9ef240a",
+      "definition_sha256": "f9e2bc71db27c593742ec64e6e034ec21f1008a4d5a90d0b2e37899de53ddbc3",
+      "collision_sha256": "5ceaf9effaa771f6ed772843f260bcb1a9cdaead75bbadd046736d6630d7e4a7",
+      "source_measurement": {
+        "path": ".runtime/stage-builder/raw/GrSt.dat",
+        "sha1": "bd1281ee41762f49f120318978925eb812ddbe4a",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 47,
+        "triangle_count": 3020,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -140.25,
+            140.25
+          ],
+          [
+            -300.0,
+            72.5
+          ],
+          [
+            -80.0,
+            80.5
+          ]
+        ],
+        "source_floor_y": null,
+        "owned_roots": [
+          "0x16908",
+          "0x16948"
+        ]
+      },
+      "mode": "floor_band",
+      "reason": "Bind the near-floor detail band to the longest safe horizontal collision floor, fade to identity inward and at its ends. Radius is capped in source world units and collision pins are checked on every segment. Side, underside and distant layered decoration retain identity; no closed solid is inferred.",
+      "parameters": {
+        "near_depth": 1.5,
+        "fade_depth": 7.5,
+        "end_fade": 6.0
+      }
+    },
+    {
+      "prototype_id": "yoshis_story_left_platform",
+      "reviewed_asset_sha256": "d9f45596b19400f2d66833cdd4f30ec389530cda3d5ffc741acfc466424b320c",
+      "definition_sha256": "ba9697e5609f79f13a1f1095934f7b46477db5e4d4fafb000eee829e3e8ec7bb",
+      "collision_sha256": "fb5163716f0fa64446bcec303cf0fab68f1e71bdb9ddb4279d2a8c27e14a1dd2",
+      "source_measurement": {
+        "path": ".runtime/stage-builder/raw/GrSt.dat",
+        "sha1": "bd1281ee41762f49f120318978925eb812ddbe4a",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 2,
+        "triangle_count": 47,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -85.0,
+            -40.0
+          ],
+          [
+            30.0,
+            33.5
+          ],
+          [
+            -12.0,
+            12.0
+          ]
+        ],
+        "source_floor_y": 33.5,
+        "owned_roots": [
+          "0x168C8"
+        ]
+      },
+      "mode": "thin_rails",
+      "reason": "Flat floor-only thin piece: one shared section rail normalizes the exact owned artwork depth to the logical underside while keeping the collision floor pinned. All material groups share this chart.",
+      "parameters": {
+        "artwork_depth_below_floor": 3.5
+      }
+    },
+    {
+      "prototype_id": "yoshis_story_randall",
+      "reviewed_asset_sha256": "a805cb94202774ba354ee48db636aca7e50fb8e1ed3ea60bc5b864091f9cd450",
+      "definition_sha256": "1b30b7860a5cdab485dd0d8eb5853b8b25439fcaec6add7174030e2f6c73f529",
+      "collision_sha256": "98fe19072df540a307469b7b90580d974067632fc1acbee6e4075482e130fb20",
+      "source_measurement": {
+        "path": ".runtime/stage-builder/raw/GrSt.dat",
+        "sha1": "bd1281ee41762f49f120318978925eb812ddbe4a",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 1,
+        "triangle_count": 2,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -149.75,
+            -123.75
+          ],
+          [
+            -68.0,
+            -42.0
+          ],
+          [
+            5.0,
+            5.0
+          ]
+        ],
+        "source_floor_y": null,
+        "owned_roots": [
+          "0x183C8"
+        ]
+      },
+      "mode": "identity",
+      "reason": "The artwork is one textured 2D cloud quad (four positions, two triangles, constant Z), not a thick mesh with front/back bevels. Its floor crosses the image rather than following a physical slab edge; retain its coherent 2D cage mapping instead of inventing a thickness or flattening the cloud face."
+    },
+    {
+      "prototype_id": "yoshis_story_right_platform",
+      "reviewed_asset_sha256": "1ad30383af64ae8a1c64dd86893b7797da72808bbd555cd51efb85c4a0640762",
+      "definition_sha256": "8d788c1d51bf6527fda5b4b00acda82efb9290ccad36f81a93994419ae418cbf",
+      "collision_sha256": "fb5163716f0fa64446bcec303cf0fab68f1e71bdb9ddb4279d2a8c27e14a1dd2",
+      "source_measurement": {
+        "path": ".runtime/stage-builder/raw/GrSt.dat",
+        "sha1": "bd1281ee41762f49f120318978925eb812ddbe4a",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 2,
+        "triangle_count": 47,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            40.0,
+            85.0
+          ],
+          [
+            30.0,
+            33.5
+          ],
+          [
+            -12.0,
+            12.0
+          ]
+        ],
+        "source_floor_y": 33.5,
+        "owned_roots": [
+          "0x168C8"
+        ]
+      },
+      "mode": "thin_rails",
+      "reason": "Flat floor-only thin piece: one shared section rail normalizes the exact owned artwork depth to the logical underside while keeping the collision floor pinned. All material groups share this chart.",
+      "parameters": {
+        "artwork_depth_below_floor": 3.5
+      }
+    },
+    {
+      "prototype_id": "yoshis_story_top_platform",
+      "reviewed_asset_sha256": "22d73098b80bc0be8ac03ce585f0619abcefc1d24ce37b2a1705aa67e0fd5730",
+      "definition_sha256": "e5b598b84f30f6cdb94eae47e93e71ddc801c649cc56d1e3c31a1095685a12eb",
+      "collision_sha256": "fb5163716f0fa64446bcec303cf0fab68f1e71bdb9ddb4279d2a8c27e14a1dd2",
+      "source_measurement": {
+        "path": ".runtime/stage-builder/raw/GrSt.dat",
+        "sha1": "bd1281ee41762f49f120318978925eb812ddbe4a",
+        "method": "exact owned source triangles in bind-pose world coordinates",
+        "mesh_count": 2,
+        "triangle_count": 47,
+        "unsupported_mesh_count": 0,
+        "bounds": [
+          [
+            -22.5,
+            22.5
+          ],
+          [
+            56.5,
+            60.0
+          ],
+          [
+            -12.0,
+            12.0
+          ]
+        ],
+        "source_floor_y": 60.0,
+        "owned_roots": [
+          "0x16888"
+        ]
+      },
+      "mode": "thin_rails",
+      "reason": "Flat floor-only thin piece: one shared section rail normalizes the exact owned artwork depth to the logical underside while keeping the collision floor pinned. All material groups share this chart.",
+      "parameters": {
+        "artwork_depth_below_floor": 3.5
+      }
+    }
+  ]
+}

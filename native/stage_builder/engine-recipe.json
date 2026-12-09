@@ -1,0 +1,8 @@
+{
+  "version": "0.2.0-stage-builder-preview.17",
+  "upstream": {
+    "repository": "https://github.com/999sian/melee-pc.git",
+    "commit": "0fb0af3304d3469308b5574369a6ec86f145632f",
+    "version": "0.1.0-native-mvp.5"
+  }
+}

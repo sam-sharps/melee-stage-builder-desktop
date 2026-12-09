@@ -1,0 +1,133 @@
+{
+  "name": "Battlefield New",
+  "baseStage": "battlefield",
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "battlefield",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native"
+  },
+  "components": [
+    {
+      "id": "battlefield_base_1",
+      "definitionId": "battlefield_base",
+      "transform": {
+        "x": 0,
+        "y": -25,
+        "width": 171,
+        "height": 50,
+        "rotation": 0
+      },
+      "surface": {
+        "material": "native",
+        "dropThrough": false,
+        "ledgeGrab": true
+      }
+    },
+    {
+      "id": "battlefield_left_platform_2",
+      "definitionId": "battlefield_left_platform",
+      "transform": {
+        "x": -48.5,
+        "y": 33,
+        "width": 47,
+        "height": 2,
+        "rotation": 0
+      },
+      "surface": {
+        "material": "native",
+        "dropThrough": true,
+        "ledgeGrab": false
+      },
+      "slot": "left"
+    },
+    {
+      "id": "battlefield_right_platform_3",
+      "definitionId": "battlefield_right_platform",
+      "transform": {
+        "x": 48.5,
+        "y": 33,
+        "width": 47,
+        "height": 2,
+        "rotation": 0
+      },
+      "surface": {
+        "material": "native",
+        "dropThrough": true,
+        "ledgeGrab": false
+      },
+      "slot": "right"
+    },
+    {
+      "id": "battlefield_top_platform_4",
+      "definitionId": "battlefield_top_platform",
+      "transform": {
+        "x": 0,
+        "y": 67,
+        "width": 47,
+        "height": 2,
+        "rotation": 0
+      },
+      "surface": {
+        "material": "native",
+        "dropThrough": true,
+        "ledgeGrab": false
+      },
+      "slot": "top"
+    }
+  ],
+  "blocks": [],
+  "spawnPoints": [
+    {
+      "x": -30,
+      "y": 10,
+      "player": 1
+    },
+    {
+      "x": -10,
+      "y": 10,
+      "player": 2
+    },
+    {
+      "x": 10,
+      "y": 10,
+      "player": 3
+    },
+    {
+      "x": 30,
+      "y": 10,
+      "player": 4
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": -70,
+      "y": 70
+    },
+    {
+      "x": 50,
+      "y": 70
+    },
+    {
+      "x": -30,
+      "y": 90
+    },
+    {
+      "x": 30,
+      "y": 90
+    }
+  ],
+  "blastZone": {
+    "left": -224,
+    "right": 224,
+    "top": 200,
+    "bottom": -108.8
+  },
+  "cameraBounds": {
+    "left": -160,
+    "right": 160,
+    "top": 136,
+    "bottom": -47.2
+  }
+}

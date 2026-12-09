@@ -1,0 +1,93 @@
+{
+  "timeout_seconds": 40,
+  "description": "Calibrated sibling custom-ISO probe. Uses fixed-frame START/confirm timing on TournamentMelee.iso to reach the visual Training character select, then captures a screenshot and savestate. Current scene/CSS telemetry still labels this path as title, so this probe is intentionally frame-anchored rather than event-driven.",
+  "boot": {
+    "manual_external_iso": true,
+    "iso": "../../project-archive/OLD-melee-custom-stages/stage-editor/output/TournamentMelee.iso"
+  },
+  "actions": [
+    {
+      "id": "custom_iso_title_to_training_css_inputs",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "frame": 0
+      },
+      "entries": [
+        {
+          "frame": 300,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 304,
+          "buttons": []
+        },
+        {
+          "frame": 400,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 404,
+          "buttons": []
+        },
+        {
+          "frame": 1005,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1009,
+          "buttons": []
+        },
+        {
+          "frame": 1350,
+          "sx": 0.5,
+          "sy": 1.0
+        },
+        {
+          "frame": 1362,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 1450,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1454,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "custom_iso_training_css_shot",
+      "type": "screenshot",
+      "at": {
+        "frame": 1900
+      },
+      "path": "./.runtime/artifacts/custom_iso_training_css_probe.png"
+    },
+    {
+      "id": "custom_iso_training_css_state",
+      "type": "savestate",
+      "at": {
+        "frame": 1910
+      },
+      "path": "./.runtime/artifacts/custom_iso_training_css_probe.sav"
+    },
+    {
+      "id": "custom_iso_training_css_stop",
+      "type": "stop",
+      "at": {
+        "frame": 2000
+      }
+    }
+  ]
+}

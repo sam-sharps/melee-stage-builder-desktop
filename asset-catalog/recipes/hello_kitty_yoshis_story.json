@@ -1,0 +1,25 @@
+{
+  "schema": "melee.asset-recipe/v1",
+  "source_id": "hello_kitty_yoshis_story",
+  "execution": "documentation_only; acquisition CLI never executes these steps",
+  "tools_in_code_repository": [
+    "tools/assets.py"
+  ],
+  "steps": [
+    {
+      "operation": "verify_original_inputs"
+    },
+    {
+      "operation": "byte_identical_stage_install",
+      "input": "grst",
+      "destination": "stage-editor/external-stages/hello_kitty_yoshis_story/source-dats/GrSt-HelloKitty.dat"
+    },
+    {
+      "operation": "preserve_creator_thumbnail",
+      "input": "stage_preview",
+      "destination": "stage-editor/external-stages/hello_kitty_yoshis_story/icons/hello-kitty-yoshis-story.webp"
+    }
+  ],
+  "validation": "Compare both prepared files with their SHA256 records in the pinned profile.",
+  "notes": []
+}

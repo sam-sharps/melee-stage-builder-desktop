@@ -1,0 +1,47 @@
+{
+  "schema": "melee.asset-recipe/v1",
+  "source_id": "akaneia_1_0_1",
+  "execution": "documentation_only; acquisition CLI never executes these steps",
+  "tools_in_code_repository": [
+    "tools/extract_gamecube_iso_file.py"
+  ],
+  "steps": [
+    {
+      "operation": "verify_original_inputs"
+    },
+    {
+      "operation": "extract_pinned_patch_as_data",
+      "input": "archive",
+      "output_input": "patch",
+      "method": "7z_member",
+      "archive_member": "Akaneia Builder/patch.xdelta",
+      "archive_path": "sources/akaneia_1_0_1/Akaneia.Builder.1.0.1.7z",
+      "expected_size": 244145669,
+      "expected_sha256": "005d5667dffa345bfba5f08e6849a4ff2965633584e8a3da74ceba7556204608"
+    },
+    {
+      "operation": "xdelta3_decode",
+      "base_source": "melee_ntsc_1_02",
+      "verify_patched_disc": {
+        "project_revision": "dc1b405",
+        "disc_md5": "63ea8e113e451c9369f17f7a49012412"
+      },
+      "verified_output": {
+        "disc_size": 1459978240,
+        "disc_sha256": "b1b60a188421c8d0e564fa276a4762fe67e8de271ac2e131c20f70ee715af6cd",
+        "disc_sha1": "66eaca53bb33824118345378b32cb56516d0308f",
+        "disc_md5": "63ea8e113e451c9369f17f7a49012412",
+        "decoder": "xdelta3 3.2.0"
+      }
+    },
+    {
+      "operation": "extract_iso_files",
+      "selection": "stage-editor/external-stages/catalog.json entries with matching source ID; resolve original FST name from preserved source mapping, fail on ambiguity",
+      "preserve": "Stage DAT, support archives, soundbanks, MxDt and source music; do not import donor gameplay executable."
+    }
+  ],
+  "validation": "Every prepared byte must match the selected profile before packaging. Input hashes alone do not qualify gameplay.",
+  "notes": [
+    "Prepared thumbnails and geometry exports are separately preserved, hashed inputs to the exact build profile. They are not assumed to regenerate bit-for-bit from a screenshot."
+  ]
+}

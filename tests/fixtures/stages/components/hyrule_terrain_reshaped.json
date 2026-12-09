@@ -1,0 +1,143 @@
+{
+  "name": "Hyrule Terrain Reshaped",
+  "baseStage": "final_destination",
+  "sourceManifest": {
+    "schema": "melee.stage_builder.stage_source_manifest/v1",
+    "source": "Akaneia Build Hyrule Castle 64",
+    "sourceStageId": 72,
+    "sourceFile": "/GrOHy.dat",
+    "manifest": "stage-editor/components/manifests/akaneia_hyrule64_terrain_manifest.json",
+    "conversion": "isolated-source-triangle-components"
+  },
+  "components": [
+    {
+      "id": "castle-terrain",
+      "definitionId": "akaneia_hyrule64_terrain",
+      "transform": {
+        "x": 0,
+        "y": -95,
+        "width": 230,
+        "height": 190,
+        "rotation": 0
+      },
+      "shape": {
+        "version": 1,
+        "points": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1.12
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ]
+        ],
+        "triangles": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            2,
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "id": "lower-platform",
+      "definitionId": "akaneia_hyrule64_editable_lower_platform"
+    },
+    {
+      "id": "mid-platform",
+      "definitionId": "akaneia_hyrule64_editable_mid_platform"
+    },
+    {
+      "id": "top-platform",
+      "definitionId": "akaneia_hyrule64_editable_top_platform"
+    },
+    {
+      "id": "tent-roof",
+      "definitionId": "akaneia_hyrule64_editable_tent_roof"
+    }
+  ],
+  "spawnPoints": [
+    {
+      "x": -50,
+      "y": 14,
+      "player": 1
+    },
+    {
+      "x": -20,
+      "y": 14,
+      "player": 2
+    },
+    {
+      "x": 20,
+      "y": 14,
+      "player": 3
+    },
+    {
+      "x": 50,
+      "y": 14,
+      "player": 4
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": -90,
+      "y": 88
+    },
+    {
+      "x": -15,
+      "y": 105
+    },
+    {
+      "x": 55,
+      "y": 88
+    },
+    {
+      "x": 120,
+      "y": 70
+    }
+  ],
+  "blastZone": {
+    "left": -286,
+    "right": 286,
+    "top": 260,
+    "bottom": -150
+  },
+  "cameraBounds": {
+    "left": -205,
+    "right": 205,
+    "top": 160,
+    "bottom": -88
+  },
+  "id": "hyrule_terrain_reshaped",
+  "description": "Maintained cross-host proof fixture; independent castle terrain, platforms and tent.",
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "final_destination",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native"
+  }
+}

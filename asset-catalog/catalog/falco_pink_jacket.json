@@ -1,0 +1,71 @@
+{
+  "schema": "melee.asset-source/v1",
+  "id": "falco_pink_jacket",
+  "title": "Pink Jacket 2.0",
+  "version": "20XX Hack Pack 5.0.2",
+  "dependencies": [
+    "melee_ntsc_1_02"
+  ],
+  "features": [
+    "One unchanged costume model; separate selected-player portrait"
+  ],
+  "source_urls": [
+    "https://github.com/DRGN-DRC/20XX-HACK-PACK/releases/tag/v5.0.2",
+    "https://github.com/DRGN-DRC/20XX-HACK-PACK/releases/download/v5.0.2/20XXHP.5.0.2.Creator.zip",
+    "https://github.com/DRGN-DRC/20XX-HACK-PACK/blob/master/20XXHP%20Costume%20List.xls"
+  ],
+  "credits": [
+    "??, DRGN"
+  ],
+  "permission_record": {
+    "status": "not_established",
+    "statement": "No redistribution permission is inferred from availability, attribution, successful download, or inclusion in this private catalog."
+  },
+  "inputs": [
+    {
+      "id": "archive",
+      "filename": "20XXHP.5.0.2.Creator.zip",
+      "vault_path": "sources/20xx-hack-pack/5.0.2/20XXHP.5.0.2.Creator.zip",
+      "size": 677694750,
+      "hashes": {
+        "sha256": "a0aa4958a2228de7cc9513c6014a8bb545bec7ee539cb67fb2468c10ad50e4e3"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://github.com/DRGN-DRC/20XX-HACK-PACK/releases/download/v5.0.2/20XXHP.5.0.2.Creator.zip"
+        ],
+        "source_page": "https://github.com/DRGN-DRC/20XX-HACK-PACK/releases/download/v5.0.2/20XXHP.5.0.2.Creator.zip"
+      },
+      "status": "bytes_verified_2026_10_31"
+    },
+    {
+      "id": "plfcnr_lat",
+      "filename": "PlFcNr.lat",
+      "vault_path": "sources/20xx-hack-pack/5.0.2/extracted/PlFcNr.lat",
+      "size": 243994,
+      "hashes": {
+        "sha256": "97bcd2b85063ee55ca0e1204e234dfac138779bdbaa0529fd637fd0d3798a36e"
+      },
+      "required": false,
+      "kind": "extracted_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://github.com/DRGN-DRC/20XX-HACK-PACK/releases/download/v5.0.2/20XXHP.5.0.2.Creator.zip"
+        ],
+        "source_page": "https://github.com/DRGN-DRC/20XX-HACK-PACK/releases/download/v5.0.2/20XXHP.5.0.2.Creator.zip"
+      },
+      "status": "bytes_verified_2026_10_31"
+    }
+  ],
+  "recipe": "recipes/falco_pink_jacket.json",
+  "known_gaps": [],
+  "known_derived_identities": {
+    "patch_sha256": "7f675995e000eda80cfdb340a1272b4370d8ef492cc7f576bf9bfa5e581048a5",
+    "patched_iso_md5": "d926ba5b39551f5245fd655bc1dfeb3f"
+  },
+  "evidence_date": "2026-10-31"
+}

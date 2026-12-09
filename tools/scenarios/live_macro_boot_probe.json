@@ -1,0 +1,53 @@
+{
+  "description": "Older normal-speed smoke test that presses through early title/menu frames and captures a boot screenshot.",
+  "timeout_seconds": 30,
+  "boot": {
+    "config": [
+      "Dolphin.Core.EmulationSpeed=1.0"
+    ]
+  },
+  "actions": [
+    {
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "frame": 0
+      },
+      "entries": [
+        {
+          "frame": 300,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 318,
+          "buttons": []
+        },
+        {
+          "frame": 420,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 438,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "type": "screenshot",
+      "at": {
+        "frame": 620
+      },
+      "path": "./.runtime/artifacts/live_macro_boot_probe.png"
+    },
+    {
+      "type": "stop",
+      "at": {
+        "frame": 700
+      }
+    }
+  ]
+}

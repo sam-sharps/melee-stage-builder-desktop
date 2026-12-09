@@ -1,0 +1,3851 @@
+{
+  "schema": "melee.character_skin_assets/v1",
+  "family": "animelee",
+  "source": "Animelee Complete Edition Patch1.0",
+  "source_page": "https://www.animelee.xyz/pack-downloads",
+  "assets": [
+    {
+      "id": "animelee_mr_0",
+      "pack_id": "animelee_mr",
+      "pack_name": "Animelee",
+      "fighter": 0,
+      "fighter_code": "Mr",
+      "character": "Mario",
+      "costume": 5,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "AnMrNr.dat",
+      "sha256": "5495510af1a4b78dbb9d4b9acc8a01ac8367011ba6cf88e7b0b9e524ab39ebc5",
+      "size": 332254,
+      "source_path": "stage-editor/character-skins/animelee/AnMrNr.dat",
+      "source_file": "PlMrNr.dat",
+      "retail_file": "PlMrNr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyMario5K_Share_joint",
+      "matanim_root": "PlyMario5K_Share_matanim_joint",
+      "archive_roots": [
+        "PlyMario5K_Share_joint",
+        "PlyMario5K_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_mr_0_portrait",
+        "filename": "MnAnMr.dat",
+        "sha256": "eb50172a9c69be2e7eb399b0266ede8defebfc11745c8ef66f22bf48014f10b8",
+        "source_path": "stage-editor/character-skins/animelee/MnAnMr.dat"
+      }
+    },
+    {
+      "id": "animelee_mr_1",
+      "pack_id": "animelee_mr",
+      "pack_name": "Animelee",
+      "fighter": 0,
+      "fighter_code": "Mr",
+      "character": "Mario",
+      "costume": 6,
+      "base_color": 1,
+      "color_index": 1,
+      "filename": "AnMrYe.dat",
+      "sha256": "fd0ba09fbbc4f2efeff608712c970d61d7e5717407971654316613ce150e108e",
+      "size": 332258,
+      "source_path": "stage-editor/character-skins/animelee/AnMrYe.dat",
+      "source_file": "PlMrYe.dat",
+      "retail_file": "PlMrYe.dat",
+      "theme": "animelee",
+      "joint_root": "PlyMario5KYe_Share_joint",
+      "matanim_root": "PlyMario5KYe_Share_matanim_joint",
+      "archive_roots": [
+        "PlyMario5KYe_Share_joint",
+        "PlyMario5KYe_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_mr_1_portrait",
+        "filename": "MnAnMr.dat",
+        "sha256": "eb50172a9c69be2e7eb399b0266ede8defebfc11745c8ef66f22bf48014f10b8",
+        "source_path": "stage-editor/character-skins/animelee/MnAnMr.dat"
+      }
+    },
+    {
+      "id": "animelee_mr_2",
+      "pack_id": "animelee_mr",
+      "pack_name": "Animelee",
+      "fighter": 0,
+      "fighter_code": "Mr",
+      "character": "Mario",
+      "costume": 7,
+      "base_color": 2,
+      "color_index": 2,
+      "filename": "AnMrBk.dat",
+      "sha256": "2aba2a4045fe55a2f16050abed5ed8c7b5a0b67c7d6519341083edaaf1c3c8de",
+      "size": 332258,
+      "source_path": "stage-editor/character-skins/animelee/AnMrBk.dat",
+      "source_file": "PlMrBk.dat",
+      "retail_file": "PlMrBk.dat",
+      "theme": "animelee",
+      "joint_root": "PlyMario5KBk_Share_joint",
+      "matanim_root": "PlyMario5KBk_Share_matanim_joint",
+      "archive_roots": [
+        "PlyMario5KBk_Share_joint",
+        "PlyMario5KBk_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_mr_2_portrait",
+        "filename": "MnAnMr.dat",
+        "sha256": "eb50172a9c69be2e7eb399b0266ede8defebfc11745c8ef66f22bf48014f10b8",
+        "source_path": "stage-editor/character-skins/animelee/MnAnMr.dat"
+      }
+    },
+    {
+      "id": "animelee_mr_3",
+      "pack_id": "animelee_mr",
+      "pack_name": "Animelee",
+      "fighter": 0,
+      "fighter_code": "Mr",
+      "character": "Mario",
+      "costume": 8,
+      "base_color": 3,
+      "color_index": 3,
+      "filename": "AnMrBu.dat",
+      "sha256": "d84ac5a8658c1139d9ed03f31c20a26d74bc1909bde15a01a026b34e1ce20df3",
+      "size": 332258,
+      "source_path": "stage-editor/character-skins/animelee/AnMrBu.dat",
+      "source_file": "PlMrBu.dat",
+      "retail_file": "PlMrBu.dat",
+      "theme": "animelee",
+      "joint_root": "PlyMario5KBu_Share_joint",
+      "matanim_root": "PlyMario5KBu_Share_matanim_joint",
+      "archive_roots": [
+        "PlyMario5KBu_Share_joint",
+        "PlyMario5KBu_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_mr_3_portrait",
+        "filename": "MnAnMr.dat",
+        "sha256": "eb50172a9c69be2e7eb399b0266ede8defebfc11745c8ef66f22bf48014f10b8",
+        "source_path": "stage-editor/character-skins/animelee/MnAnMr.dat"
+      }
+    },
+    {
+      "id": "animelee_mr_4",
+      "pack_id": "animelee_mr",
+      "pack_name": "Animelee",
+      "fighter": 0,
+      "fighter_code": "Mr",
+      "character": "Mario",
+      "costume": 9,
+      "base_color": 4,
+      "color_index": 4,
+      "filename": "AnMrGr.dat",
+      "sha256": "42da266ea4d915455e8f8d9a3031c3a2e8157db93b4f09c0ee68230cd41d6291",
+      "size": 332258,
+      "source_path": "stage-editor/character-skins/animelee/AnMrGr.dat",
+      "source_file": "PlMrGr.dat",
+      "retail_file": "PlMrGr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyMario5KGr_Share_joint",
+      "matanim_root": "PlyMario5KGr_Share_matanim_joint",
+      "archive_roots": [
+        "PlyMario5KGr_Share_joint",
+        "PlyMario5KGr_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_mr_4_portrait",
+        "filename": "MnAnMr.dat",
+        "sha256": "eb50172a9c69be2e7eb399b0266ede8defebfc11745c8ef66f22bf48014f10b8",
+        "source_path": "stage-editor/character-skins/animelee/MnAnMr.dat"
+      }
+    },
+    {
+      "id": "animelee_fx_0",
+      "pack_id": "animelee_fx",
+      "pack_name": "Animelee",
+      "fighter": 1,
+      "fighter_code": "Fx",
+      "character": "Fox",
+      "costume": 4,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "AnFxNr.dat",
+      "sha256": "6da4998782d48cb00211575962683bf1ff7b1d37a71aacfc481a0f73bb62ca52",
+      "size": 553130,
+      "source_path": "stage-editor/character-skins/animelee/AnFxNr.dat",
+      "source_file": "PlFxNr.dat",
+      "retail_file": "PlFxNr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyFox5K_Share_joint",
+      "matanim_root": "PlyFox5K_Share_matanim_joint",
+      "archive_roots": [
+        "PlyFox5K_Share_joint",
+        "PlyFox5K_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_fx_0_portrait",
+        "filename": "MnAnFx.dat",
+        "sha256": "7b57f90c4380342ce9eccdbb2d4905670272781ad195ed57a1b21d2b13b30696",
+        "source_path": "stage-editor/character-skins/animelee/MnAnFx.dat"
+      }
+    },
+    {
+      "id": "animelee_fx_1",
+      "pack_id": "animelee_fx",
+      "pack_name": "Animelee",
+      "fighter": 1,
+      "fighter_code": "Fx",
+      "character": "Fox",
+      "costume": 5,
+      "base_color": 1,
+      "color_index": 1,
+      "filename": "AnFxOr.dat",
+      "sha256": "0ca79ce4afb062b6871ce56a36cabc8f0e627603e9ad597e6c87574c32aed8ec",
+      "size": 553134,
+      "source_path": "stage-editor/character-skins/animelee/AnFxOr.dat",
+      "source_file": "PlFxOr.dat",
+      "retail_file": "PlFxOr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyFox5KOr_Share_joint",
+      "matanim_root": "PlyFox5KOr_Share_matanim_joint",
+      "archive_roots": [
+        "PlyFox5KOr_Share_joint",
+        "PlyFox5KOr_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_fx_1_portrait",
+        "filename": "MnAnFx.dat",
+        "sha256": "7b57f90c4380342ce9eccdbb2d4905670272781ad195ed57a1b21d2b13b30696",
+        "source_path": "stage-editor/character-skins/animelee/MnAnFx.dat"
+      }
+    },
+    {
+      "id": "animelee_fx_2",
+      "pack_id": "animelee_fx",
+      "pack_name": "Animelee",
+      "fighter": 1,
+      "fighter_code": "Fx",
+      "character": "Fox",
+      "costume": 6,
+      "base_color": 2,
+      "color_index": 2,
+      "filename": "AnFxLa.dat",
+      "sha256": "84602e41c98d076188abf46f46adf80bc52645474ca64f00064603a3054a41ab",
+      "size": 553134,
+      "source_path": "stage-editor/character-skins/animelee/AnFxLa.dat",
+      "source_file": "PlFxLa.dat",
+      "retail_file": "PlFxLa.dat",
+      "theme": "animelee",
+      "joint_root": "PlyFox5KLa_Share_joint",
+      "matanim_root": "PlyFox5KLa_Share_matanim_joint",
+      "archive_roots": [
+        "PlyFox5KLa_Share_joint",
+        "PlyFox5KLa_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_fx_2_portrait",
+        "filename": "MnAnFx.dat",
+        "sha256": "7b57f90c4380342ce9eccdbb2d4905670272781ad195ed57a1b21d2b13b30696",
+        "source_path": "stage-editor/character-skins/animelee/MnAnFx.dat"
+      }
+    },
+    {
+      "id": "animelee_fx_3",
+      "pack_id": "animelee_fx",
+      "pack_name": "Animelee",
+      "fighter": 1,
+      "fighter_code": "Fx",
+      "character": "Fox",
+      "costume": 7,
+      "base_color": 3,
+      "color_index": 3,
+      "filename": "AnFxGr.dat",
+      "sha256": "42d94c985ccd772a5c3631ad1962bb73fafe7ceba7d3002ab25732324a148dea",
+      "size": 553206,
+      "source_path": "stage-editor/character-skins/animelee/AnFxGr.dat",
+      "source_file": "PlFxGr.dat",
+      "retail_file": "PlFxGr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyFox5KGr_Share_joint",
+      "matanim_root": "PlyFox5KGr_Share_matanim_joint",
+      "archive_roots": [
+        "PlyFox5KGr_Share_joint",
+        "PlyFox5KGr_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_fx_3_portrait",
+        "filename": "MnAnFx.dat",
+        "sha256": "7b57f90c4380342ce9eccdbb2d4905670272781ad195ed57a1b21d2b13b30696",
+        "source_path": "stage-editor/character-skins/animelee/MnAnFx.dat"
+      }
+    },
+    {
+      "id": "animelee_ca_0",
+      "pack_id": "animelee_ca",
+      "pack_name": "Animelee",
+      "fighter": 2,
+      "fighter_code": "Ca",
+      "character": "Captain Falcon",
+      "costume": 12,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "AnCaNr.dat",
+      "sha256": "484b307d686756d53a1410d368569b266803d12118da502252a33598464ae32b",
+      "size": 352785,
+      "source_path": "stage-editor/character-skins/animelee/AnCaNr.dat",
+      "source_file": "PlCaNr.dat",
+      "retail_file": "PlCaNr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyCaptain5K_Share_joint",
+      "matanim_root": null,
+      "archive_roots": [
+        "PlyCaptain5K_Share_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_ca_0_portrait",
+        "filename": "MnAnCa.dat",
+        "sha256": "5fcbefa5abb2664e0d0e7170560fc2b074160aad8ff30dbc35f2e6651f1e76ce",
+        "source_path": "stage-editor/character-skins/animelee/MnAnCa.dat"
+      }
+    },
+    {
+      "id": "animelee_ca_1",
+      "pack_id": "animelee_ca",
+      "pack_name": "Animelee",
+      "fighter": 2,
+      "fighter_code": "Ca",
+      "character": "Captain Falcon",
+      "costume": 13,
+      "base_color": 1,
+      "color_index": 1,
+      "filename": "AnCaGy.dat",
+      "sha256": "45d6151a743e970f713aaed3a421477541daae27b4011b5181c59f291351fea7",
+      "size": 352787,
+      "source_path": "stage-editor/character-skins/animelee/AnCaGy.dat",
+      "source_file": "PlCaGy.dat",
+      "retail_file": "PlCaGy.dat",
+      "theme": "animelee",
+      "joint_root": "PlyCaptain5KGy_Share_joint",
+      "matanim_root": null,
+      "archive_roots": [
+        "PlyCaptain5KGy_Share_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_ca_1_portrait",
+        "filename": "MnAnCa.dat",
+        "sha256": "5fcbefa5abb2664e0d0e7170560fc2b074160aad8ff30dbc35f2e6651f1e76ce",
+        "source_path": "stage-editor/character-skins/animelee/MnAnCa.dat"
+      }
+    },
+    {
+      "id": "animelee_ca_2",
+      "pack_id": "animelee_ca",
+      "pack_name": "Animelee",
+      "fighter": 2,
+      "fighter_code": "Ca",
+      "character": "Captain Falcon",
+      "costume": 14,
+      "base_color": 2,
+      "color_index": 2,
+      "filename": "AnCaRe.dat",
+      "sha256": "66ca154a7282dafa383e8b12ae1fc7050ab93649be0cc241754a671c78489d94",
+      "size": 352787,
+      "source_path": "stage-editor/character-skins/animelee/AnCaRe.dat",
+      "source_file": "PlCaRe.usd",
+      "retail_file": "PlCaRe.dat",
+      "theme": "animelee",
+      "joint_root": "PlyCaptain5KRe_Share_joint",
+      "matanim_root": null,
+      "archive_roots": [
+        "PlyCaptain5KRe_Share_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_ca_2_portrait",
+        "filename": "MnAnCa.dat",
+        "sha256": "5fcbefa5abb2664e0d0e7170560fc2b074160aad8ff30dbc35f2e6651f1e76ce",
+        "source_path": "stage-editor/character-skins/animelee/MnAnCa.dat"
+      }
+    },
+    {
+      "id": "animelee_ca_3",
+      "pack_id": "animelee_ca",
+      "pack_name": "Animelee",
+      "fighter": 2,
+      "fighter_code": "Ca",
+      "character": "Captain Falcon",
+      "costume": 15,
+      "base_color": 3,
+      "color_index": 3,
+      "filename": "AnCaWh.dat",
+      "sha256": "52d088fb8d2bba3aba03333974ffd64adc7138e7797e63b46c79e626f024108f",
+      "size": 352787,
+      "source_path": "stage-editor/character-skins/animelee/AnCaWh.dat",
+      "source_file": "PlCaWh.dat",
+      "retail_file": "PlCaWh.dat",
+      "theme": "animelee",
+      "joint_root": "PlyCaptain5KWh_Share_joint",
+      "matanim_root": null,
+      "archive_roots": [
+        "PlyCaptain5KWh_Share_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_ca_3_portrait",
+        "filename": "MnAnCa.dat",
+        "sha256": "5fcbefa5abb2664e0d0e7170560fc2b074160aad8ff30dbc35f2e6651f1e76ce",
+        "source_path": "stage-editor/character-skins/animelee/MnAnCa.dat"
+      }
+    },
+    {
+      "id": "animelee_ca_4",
+      "pack_id": "animelee_ca",
+      "pack_name": "Animelee",
+      "fighter": 2,
+      "fighter_code": "Ca",
+      "character": "Captain Falcon",
+      "costume": 16,
+      "base_color": 4,
+      "color_index": 4,
+      "filename": "AnCaGr.dat",
+      "sha256": "8a5ab9c27d6d83865d7e61428a8bfed1fa5dc99b8eb69522df9e285ea9ae1725",
+      "size": 352787,
+      "source_path": "stage-editor/character-skins/animelee/AnCaGr.dat",
+      "source_file": "PlCaGr.dat",
+      "retail_file": "PlCaGr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyCaptain5KGr_Share_joint",
+      "matanim_root": null,
+      "archive_roots": [
+        "PlyCaptain5KGr_Share_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_ca_4_portrait",
+        "filename": "MnAnCa.dat",
+        "sha256": "5fcbefa5abb2664e0d0e7170560fc2b074160aad8ff30dbc35f2e6651f1e76ce",
+        "source_path": "stage-editor/character-skins/animelee/MnAnCa.dat"
+      }
+    },
+    {
+      "id": "animelee_ca_5",
+      "pack_id": "animelee_ca",
+      "pack_name": "Animelee",
+      "fighter": 2,
+      "fighter_code": "Ca",
+      "character": "Captain Falcon",
+      "costume": 17,
+      "base_color": 5,
+      "color_index": 5,
+      "filename": "AnCaBu.dat",
+      "sha256": "669fc4b1afaa6de5d69cd405ea8ea6cbb59c634945995cdc893edcc8e529020a",
+      "size": 352883,
+      "source_path": "stage-editor/character-skins/animelee/AnCaBu.dat",
+      "source_file": "PlCaBu.dat",
+      "retail_file": "PlCaBu.dat",
+      "theme": "animelee",
+      "joint_root": "PlyCaptain5KBu_Share_joint",
+      "matanim_root": null,
+      "archive_roots": [
+        "PlyCaptain5KBu_Share_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_ca_5_portrait",
+        "filename": "MnAnCa.dat",
+        "sha256": "5fcbefa5abb2664e0d0e7170560fc2b074160aad8ff30dbc35f2e6651f1e76ce",
+        "source_path": "stage-editor/character-skins/animelee/MnAnCa.dat"
+      }
+    },
+    {
+      "id": "animelee_dk_0",
+      "pack_id": "animelee_dk",
+      "pack_name": "Animelee",
+      "fighter": 3,
+      "fighter_code": "Dk",
+      "character": "Donkey Kong",
+      "costume": 5,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "AnDkNr.dat",
+      "sha256": "7ac4e6bc301aea51b412e950335ea1427a5953fbc29cd7a04424625d8ddb84ac",
+      "size": 389660,
+      "source_path": "stage-editor/character-skins/animelee/AnDkNr.dat",
+      "source_file": "PlDkNr.dat",
+      "retail_file": "PlDkNr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyDonkey5K_Share_joint",
+      "matanim_root": "PlyDonkey5K_Share_matanim_joint",
+      "archive_roots": [
+        "PlyDonkey5K_Share_joint",
+        "PlyDonkey5K_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_dk_0_portrait",
+        "filename": "MnAnDk.dat",
+        "sha256": "b8fee651750ffea52e368f40c2cabb1fb126f2ccc0d0b74425508934f5ae6742",
+        "source_path": "stage-editor/character-skins/animelee/MnAnDk.dat"
+      }
+    },
+    {
+      "id": "animelee_dk_1",
+      "pack_id": "animelee_dk",
+      "pack_name": "Animelee",
+      "fighter": 3,
+      "fighter_code": "Dk",
+      "character": "Donkey Kong",
+      "costume": 6,
+      "base_color": 1,
+      "color_index": 1,
+      "filename": "AnDkBk.dat",
+      "sha256": "f8376e7077625dd4979d5d33decea36e5738a6778f66191fe4a3a62f09bfc4d8",
+      "size": 389664,
+      "source_path": "stage-editor/character-skins/animelee/AnDkBk.dat",
+      "source_file": "PlDkBk.dat",
+      "retail_file": "PlDkBk.dat",
+      "theme": "animelee",
+      "joint_root": "PlyDonkey5KBk_Share_joint",
+      "matanim_root": "PlyDonkey5KBk_Share_matanim_joint",
+      "archive_roots": [
+        "PlyDonkey5KBk_Share_joint",
+        "PlyDonkey5KBk_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_dk_1_portrait",
+        "filename": "MnAnDk.dat",
+        "sha256": "b8fee651750ffea52e368f40c2cabb1fb126f2ccc0d0b74425508934f5ae6742",
+        "source_path": "stage-editor/character-skins/animelee/MnAnDk.dat"
+      }
+    },
+    {
+      "id": "animelee_dk_2",
+      "pack_id": "animelee_dk",
+      "pack_name": "Animelee",
+      "fighter": 3,
+      "fighter_code": "Dk",
+      "character": "Donkey Kong",
+      "costume": 7,
+      "base_color": 2,
+      "color_index": 2,
+      "filename": "AnDkRe.dat",
+      "sha256": "b1e3028ebccedb8c3357ce8d04fa5f49cd5128d0f0b8c6254762a387d3d30bb7",
+      "size": 389664,
+      "source_path": "stage-editor/character-skins/animelee/AnDkRe.dat",
+      "source_file": "PlDkRe.dat",
+      "retail_file": "PlDkRe.dat",
+      "theme": "animelee",
+      "joint_root": "PlyDonkey5KRe_Share_joint",
+      "matanim_root": "PlyDonkey5KRe_Share_matanim_joint",
+      "archive_roots": [
+        "PlyDonkey5KRe_Share_joint",
+        "PlyDonkey5KRe_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_dk_2_portrait",
+        "filename": "MnAnDk.dat",
+        "sha256": "b8fee651750ffea52e368f40c2cabb1fb126f2ccc0d0b74425508934f5ae6742",
+        "source_path": "stage-editor/character-skins/animelee/MnAnDk.dat"
+      }
+    },
+    {
+      "id": "animelee_dk_3",
+      "pack_id": "animelee_dk",
+      "pack_name": "Animelee",
+      "fighter": 3,
+      "fighter_code": "Dk",
+      "character": "Donkey Kong",
+      "costume": 8,
+      "base_color": 3,
+      "color_index": 3,
+      "filename": "AnDkBu.dat",
+      "sha256": "d279927ba7b0193aa0a17a96b7284a4439225679c943d53eed383580ce24b23f",
+      "size": 389664,
+      "source_path": "stage-editor/character-skins/animelee/AnDkBu.dat",
+      "source_file": "PlDkBu.dat",
+      "retail_file": "PlDkBu.dat",
+      "theme": "animelee",
+      "joint_root": "PlyDonkey5KBu_Share_joint",
+      "matanim_root": "PlyDonkey5KBu_Share_matanim_joint",
+      "archive_roots": [
+        "PlyDonkey5KBu_Share_joint",
+        "PlyDonkey5KBu_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_dk_3_portrait",
+        "filename": "MnAnDk.dat",
+        "sha256": "b8fee651750ffea52e368f40c2cabb1fb126f2ccc0d0b74425508934f5ae6742",
+        "source_path": "stage-editor/character-skins/animelee/MnAnDk.dat"
+      }
+    },
+    {
+      "id": "animelee_dk_4",
+      "pack_id": "animelee_dk",
+      "pack_name": "Animelee",
+      "fighter": 3,
+      "fighter_code": "Dk",
+      "character": "Donkey Kong",
+      "costume": 9,
+      "base_color": 4,
+      "color_index": 4,
+      "filename": "AnDkGr.dat",
+      "sha256": "3eb16161c7a1a72fcc53eb9aad35b679598abe72d040c9746442f2a70c6181f9",
+      "size": 389664,
+      "source_path": "stage-editor/character-skins/animelee/AnDkGr.dat",
+      "source_file": "PlDkGr.dat",
+      "retail_file": "PlDkGr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyDonkey5KGr_Share_joint",
+      "matanim_root": "PlyDonkey5KGr_Share_matanim_joint",
+      "archive_roots": [
+        "PlyDonkey5KGr_Share_joint",
+        "PlyDonkey5KGr_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_dk_4_portrait",
+        "filename": "MnAnDk.dat",
+        "sha256": "b8fee651750ffea52e368f40c2cabb1fb126f2ccc0d0b74425508934f5ae6742",
+        "source_path": "stage-editor/character-skins/animelee/MnAnDk.dat"
+      }
+    },
+    {
+      "id": "animelee_kb_0",
+      "pack_id": "animelee_kb",
+      "pack_name": "Animelee",
+      "fighter": 4,
+      "fighter_code": "Kb",
+      "character": "Kirby",
+      "costume": 6,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "AnKbNr.dat",
+      "sha256": "492f8e5f76ec339e2cb34f2372ceff3736c5abb604ab2f2a931234d35102bdb6",
+      "size": 424166,
+      "source_path": "stage-editor/character-skins/animelee/AnKbNr.dat",
+      "source_file": "PlKbNr.dat",
+      "retail_file": "PlKbNr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyKirby5K_Share_joint",
+      "matanim_root": "PlyKirby5K_Share_matanim_joint",
+      "archive_roots": [
+        "PlyKirby5K_Share_joint",
+        "PlyKirby5K_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_kb_0_portrait",
+        "filename": "MnAnKb.dat",
+        "sha256": "4f1f7ade8747bbf84f639faf8d85424c9784187867cadc80cd5b818a457e753b",
+        "source_path": "stage-editor/character-skins/animelee/MnAnKb.dat"
+      }
+    },
+    {
+      "id": "animelee_kb_1",
+      "pack_id": "animelee_kb",
+      "pack_name": "Animelee",
+      "fighter": 4,
+      "fighter_code": "Kb",
+      "character": "Kirby",
+      "costume": 7,
+      "base_color": 1,
+      "color_index": 1,
+      "filename": "AnKbYe.dat",
+      "sha256": "b9c70ab82aaf0ad63bb328d0b5d988ffc3a723cbd61778814c30f0e550cb249c",
+      "size": 424170,
+      "source_path": "stage-editor/character-skins/animelee/AnKbYe.dat",
+      "source_file": "PlKbYe.dat",
+      "retail_file": "PlKbYe.dat",
+      "theme": "animelee",
+      "joint_root": "PlyKirby5KYe_Share_joint",
+      "matanim_root": "PlyKirby5KYe_Share_matanim_joint",
+      "archive_roots": [
+        "PlyKirby5KYe_Share_joint",
+        "PlyKirby5KYe_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_kb_1_portrait",
+        "filename": "MnAnKb.dat",
+        "sha256": "4f1f7ade8747bbf84f639faf8d85424c9784187867cadc80cd5b818a457e753b",
+        "source_path": "stage-editor/character-skins/animelee/MnAnKb.dat"
+      }
+    },
+    {
+      "id": "animelee_kb_2",
+      "pack_id": "animelee_kb",
+      "pack_name": "Animelee",
+      "fighter": 4,
+      "fighter_code": "Kb",
+      "character": "Kirby",
+      "costume": 8,
+      "base_color": 2,
+      "color_index": 2,
+      "filename": "AnKbBu.dat",
+      "sha256": "6fb90ef673c68b62f2cdda35cb8d783f7b02b7aff11c9d17af7d2483b13e54c3",
+      "size": 424170,
+      "source_path": "stage-editor/character-skins/animelee/AnKbBu.dat",
+      "source_file": "PlKbBu.dat",
+      "retail_file": "PlKbBu.dat",
+      "theme": "animelee",
+      "joint_root": "PlyKirby5KBu_Share_joint",
+      "matanim_root": "PlyKirby5KBu_Share_matanim_joint",
+      "archive_roots": [
+        "PlyKirby5KBu_Share_joint",
+        "PlyKirby5KBu_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_kb_2_portrait",
+        "filename": "MnAnKb.dat",
+        "sha256": "4f1f7ade8747bbf84f639faf8d85424c9784187867cadc80cd5b818a457e753b",
+        "source_path": "stage-editor/character-skins/animelee/MnAnKb.dat"
+      }
+    },
+    {
+      "id": "animelee_kb_3",
+      "pack_id": "animelee_kb",
+      "pack_name": "Animelee",
+      "fighter": 4,
+      "fighter_code": "Kb",
+      "character": "Kirby",
+      "costume": 9,
+      "base_color": 3,
+      "color_index": 3,
+      "filename": "AnKbRe.dat",
+      "sha256": "a99b6470abe9ec0f1ad2cc2d9da0892d24b014c4fb458c093410d838702869d2",
+      "size": 424170,
+      "source_path": "stage-editor/character-skins/animelee/AnKbRe.dat",
+      "source_file": "PlKbRe.dat",
+      "retail_file": "PlKbRe.dat",
+      "theme": "animelee",
+      "joint_root": "PlyKirby5KRe_Share_joint",
+      "matanim_root": "PlyKirby5KRe_Share_matanim_joint",
+      "archive_roots": [
+        "PlyKirby5KRe_Share_joint",
+        "PlyKirby5KRe_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_kb_3_portrait",
+        "filename": "MnAnKb.dat",
+        "sha256": "4f1f7ade8747bbf84f639faf8d85424c9784187867cadc80cd5b818a457e753b",
+        "source_path": "stage-editor/character-skins/animelee/MnAnKb.dat"
+      }
+    },
+    {
+      "id": "animelee_kb_4",
+      "pack_id": "animelee_kb",
+      "pack_name": "Animelee",
+      "fighter": 4,
+      "fighter_code": "Kb",
+      "character": "Kirby",
+      "costume": 10,
+      "base_color": 4,
+      "color_index": 4,
+      "filename": "AnKbGr.dat",
+      "sha256": "9e2f29ca987836376e9bcd30e84e063fef335417145b371627b9c25c5d177103",
+      "size": 424170,
+      "source_path": "stage-editor/character-skins/animelee/AnKbGr.dat",
+      "source_file": "PlKbGr.dat",
+      "retail_file": "PlKbGr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyKirby5KGr_Share_joint",
+      "matanim_root": "PlyKirby5KGr_Share_matanim_joint",
+      "archive_roots": [
+        "PlyKirby5KGr_Share_joint",
+        "PlyKirby5KGr_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_kb_4_portrait",
+        "filename": "MnAnKb.dat",
+        "sha256": "4f1f7ade8747bbf84f639faf8d85424c9784187867cadc80cd5b818a457e753b",
+        "source_path": "stage-editor/character-skins/animelee/MnAnKb.dat"
+      }
+    },
+    {
+      "id": "animelee_kb_5",
+      "pack_id": "animelee_kb",
+      "pack_name": "Animelee",
+      "fighter": 4,
+      "fighter_code": "Kb",
+      "character": "Kirby",
+      "costume": 11,
+      "base_color": 5,
+      "color_index": 5,
+      "filename": "AnKbWh.dat",
+      "sha256": "6c5963d69d29de23a9f0ae32293072ed4ce9b1c992c946a75f3c651a554f24f0",
+      "size": 424170,
+      "source_path": "stage-editor/character-skins/animelee/AnKbWh.dat",
+      "source_file": "PlKbWh.dat",
+      "retail_file": "PlKbWh.dat",
+      "theme": "animelee",
+      "joint_root": "PlyKirby5KWh_Share_joint",
+      "matanim_root": "PlyKirby5KWh_Share_matanim_joint",
+      "archive_roots": [
+        "PlyKirby5KWh_Share_joint",
+        "PlyKirby5KWh_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_kb_5_portrait",
+        "filename": "MnAnKb.dat",
+        "sha256": "4f1f7ade8747bbf84f639faf8d85424c9784187867cadc80cd5b818a457e753b",
+        "source_path": "stage-editor/character-skins/animelee/MnAnKb.dat"
+      }
+    },
+    {
+      "id": "animelee_kp_0",
+      "pack_id": "animelee_kp",
+      "pack_name": "Animelee",
+      "fighter": 5,
+      "fighter_code": "Kp",
+      "character": "Bowser",
+      "costume": 4,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "AnKpNr.dat",
+      "sha256": "813e304134f2a3bb99b4c1c91d7f7837bcf7fd133de388d33358c8d32d60df01",
+      "size": 769526,
+      "source_path": "stage-editor/character-skins/animelee/AnKpNr.dat",
+      "source_file": "PlKpNr.dat",
+      "retail_file": "PlKpNr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyKoopa5K_Share_joint",
+      "matanim_root": "PlyKoopa5K_Share_matanim_joint",
+      "archive_roots": [
+        "PlyKoopa5K_Share_joint",
+        "PlyKoopa5K_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_kp_0_portrait",
+        "filename": "MnAnKp.dat",
+        "sha256": "0e9f68618d0d9b9464fc8e62ede50e63820c3f84417904479ee54b0d6ef3f16b",
+        "source_path": "stage-editor/character-skins/animelee/MnAnKp.dat"
+      }
+    },
+    {
+      "id": "animelee_kp_1",
+      "pack_id": "animelee_kp",
+      "pack_name": "Animelee",
+      "fighter": 5,
+      "fighter_code": "Kp",
+      "character": "Bowser",
+      "costume": 5,
+      "base_color": 1,
+      "color_index": 1,
+      "filename": "AnKpRe.dat",
+      "sha256": "08821a248a93bf5e93ccad74f7d7fbbf0a1b47c20a7d70a144d4f386fb2b3bcc",
+      "size": 769530,
+      "source_path": "stage-editor/character-skins/animelee/AnKpRe.dat",
+      "source_file": "PlKpRe.dat",
+      "retail_file": "PlKpRe.dat",
+      "theme": "animelee",
+      "joint_root": "PlyKoopa5KRe_Share_joint",
+      "matanim_root": "PlyKoopa5KRe_Share_matanim_joint",
+      "archive_roots": [
+        "PlyKoopa5KRe_Share_joint",
+        "PlyKoopa5KRe_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_kp_1_portrait",
+        "filename": "MnAnKp.dat",
+        "sha256": "0e9f68618d0d9b9464fc8e62ede50e63820c3f84417904479ee54b0d6ef3f16b",
+        "source_path": "stage-editor/character-skins/animelee/MnAnKp.dat"
+      }
+    },
+    {
+      "id": "animelee_kp_2",
+      "pack_id": "animelee_kp",
+      "pack_name": "Animelee",
+      "fighter": 5,
+      "fighter_code": "Kp",
+      "character": "Bowser",
+      "costume": 6,
+      "base_color": 2,
+      "color_index": 2,
+      "filename": "AnKpBu.dat",
+      "sha256": "783d83afa3e36f5d983e27adf88ea95eb2f137746e43c62addee22b72de69d5c",
+      "size": 769530,
+      "source_path": "stage-editor/character-skins/animelee/AnKpBu.dat",
+      "source_file": "PlKpBu.dat",
+      "retail_file": "PlKpBu.dat",
+      "theme": "animelee",
+      "joint_root": "PlyKoopa5KBu_Share_joint",
+      "matanim_root": "PlyKoopa5KBu_Share_matanim_joint",
+      "archive_roots": [
+        "PlyKoopa5KBu_Share_joint",
+        "PlyKoopa5KBu_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_kp_2_portrait",
+        "filename": "MnAnKp.dat",
+        "sha256": "0e9f68618d0d9b9464fc8e62ede50e63820c3f84417904479ee54b0d6ef3f16b",
+        "source_path": "stage-editor/character-skins/animelee/MnAnKp.dat"
+      }
+    },
+    {
+      "id": "animelee_kp_3",
+      "pack_id": "animelee_kp",
+      "pack_name": "Animelee",
+      "fighter": 5,
+      "fighter_code": "Kp",
+      "character": "Bowser",
+      "costume": 7,
+      "base_color": 3,
+      "color_index": 3,
+      "filename": "AnKpBk.dat",
+      "sha256": "fb55c7677ab9d7ee02e0c5364205db939cfe01748689c37feb9d7543e6c9d212",
+      "size": 769530,
+      "source_path": "stage-editor/character-skins/animelee/AnKpBk.dat",
+      "source_file": "PlKpBk.dat",
+      "retail_file": "PlKpBk.dat",
+      "theme": "animelee",
+      "joint_root": "PlyKoopa5KBk_Share_joint",
+      "matanim_root": "PlyKoopa5KBk_Share_matanim_joint",
+      "archive_roots": [
+        "PlyKoopa5KBk_Share_joint",
+        "PlyKoopa5KBk_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_kp_3_portrait",
+        "filename": "MnAnKp.dat",
+        "sha256": "0e9f68618d0d9b9464fc8e62ede50e63820c3f84417904479ee54b0d6ef3f16b",
+        "source_path": "stage-editor/character-skins/animelee/MnAnKp.dat"
+      }
+    },
+    {
+      "id": "animelee_lk_0",
+      "pack_id": "animelee_lk",
+      "pack_name": "Animelee",
+      "fighter": 6,
+      "fighter_code": "Lk",
+      "character": "Link",
+      "costume": 5,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "AnLkNr.dat",
+      "sha256": "a07a6c9d6dded564f75b1ab7d9031be6a64b60dcb3a67ba0d58f2309a676f950",
+      "size": 512156,
+      "source_path": "stage-editor/character-skins/animelee/AnLkNr.dat",
+      "source_file": "PlLkNr.dat",
+      "retail_file": "PlLkNr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyLink5K_Share_joint",
+      "matanim_root": "PlyLink5K_Share_matanim_joint",
+      "archive_roots": [
+        "PlyLink5K_Share_joint",
+        "PlyLink5K_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_lk_0_portrait",
+        "filename": "MnAnLk.dat",
+        "sha256": "d82e70a00683b9387c5c81c47efcdbf9f512f39fd89b866732b48c3efb3ef5bd",
+        "source_path": "stage-editor/character-skins/animelee/MnAnLk.dat"
+      }
+    },
+    {
+      "id": "animelee_lk_1",
+      "pack_id": "animelee_lk",
+      "pack_name": "Animelee",
+      "fighter": 6,
+      "fighter_code": "Lk",
+      "character": "Link",
+      "costume": 6,
+      "base_color": 1,
+      "color_index": 1,
+      "filename": "AnLkRe.dat",
+      "sha256": "8cf64174c48d11ecc8a3ad462c6415aa1ca51be8618864848b0bdd6dedcbf073",
+      "size": 512160,
+      "source_path": "stage-editor/character-skins/animelee/AnLkRe.dat",
+      "source_file": "PlLkRe.dat",
+      "retail_file": "PlLkRe.dat",
+      "theme": "animelee",
+      "joint_root": "PlyLink5KRe_Share_joint",
+      "matanim_root": "PlyLink5KRe_Share_matanim_joint",
+      "archive_roots": [
+        "PlyLink5KRe_Share_joint",
+        "PlyLink5KRe_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_lk_1_portrait",
+        "filename": "MnAnLk.dat",
+        "sha256": "d82e70a00683b9387c5c81c47efcdbf9f512f39fd89b866732b48c3efb3ef5bd",
+        "source_path": "stage-editor/character-skins/animelee/MnAnLk.dat"
+      }
+    },
+    {
+      "id": "animelee_lk_2",
+      "pack_id": "animelee_lk",
+      "pack_name": "Animelee",
+      "fighter": 6,
+      "fighter_code": "Lk",
+      "character": "Link",
+      "costume": 7,
+      "base_color": 2,
+      "color_index": 2,
+      "filename": "AnLkBu.dat",
+      "sha256": "4961e4ab65bff556435edb22ea608945b3aa97492aed8659082492b3b69ec68b",
+      "size": 512160,
+      "source_path": "stage-editor/character-skins/animelee/AnLkBu.dat",
+      "source_file": "PlLkBu.dat",
+      "retail_file": "PlLkBu.dat",
+      "theme": "animelee",
+      "joint_root": "PlyLink5KBu_Share_joint",
+      "matanim_root": "PlyLink5KBu_Share_matanim_joint",
+      "archive_roots": [
+        "PlyLink5KBu_Share_joint",
+        "PlyLink5KBu_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_lk_2_portrait",
+        "filename": "MnAnLk.dat",
+        "sha256": "d82e70a00683b9387c5c81c47efcdbf9f512f39fd89b866732b48c3efb3ef5bd",
+        "source_path": "stage-editor/character-skins/animelee/MnAnLk.dat"
+      }
+    },
+    {
+      "id": "animelee_lk_3",
+      "pack_id": "animelee_lk",
+      "pack_name": "Animelee",
+      "fighter": 6,
+      "fighter_code": "Lk",
+      "character": "Link",
+      "costume": 8,
+      "base_color": 3,
+      "color_index": 3,
+      "filename": "AnLkBk.dat",
+      "sha256": "45a0ab1a6e9f667d2b1a22a4b6a876cc6b20397d4d55ac5acce40be1badcadf5",
+      "size": 512160,
+      "source_path": "stage-editor/character-skins/animelee/AnLkBk.dat",
+      "source_file": "PlLkBk.dat",
+      "retail_file": "PlLkBk.dat",
+      "theme": "animelee",
+      "joint_root": "PlyLink5KBk_Share_joint",
+      "matanim_root": "PlyLink5KBk_Share_matanim_joint",
+      "archive_roots": [
+        "PlyLink5KBk_Share_joint",
+        "PlyLink5KBk_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_lk_3_portrait",
+        "filename": "MnAnLk.dat",
+        "sha256": "d82e70a00683b9387c5c81c47efcdbf9f512f39fd89b866732b48c3efb3ef5bd",
+        "source_path": "stage-editor/character-skins/animelee/MnAnLk.dat"
+      }
+    },
+    {
+      "id": "animelee_lk_4",
+      "pack_id": "animelee_lk",
+      "pack_name": "Animelee",
+      "fighter": 6,
+      "fighter_code": "Lk",
+      "character": "Link",
+      "costume": 9,
+      "base_color": 4,
+      "color_index": 4,
+      "filename": "AnLkWh.dat",
+      "sha256": "77ced3aa5c5be6ba0bbf1f44c17358423ffe2a59a376650272b43da5a82f7e3a",
+      "size": 512160,
+      "source_path": "stage-editor/character-skins/animelee/AnLkWh.dat",
+      "source_file": "PlLkWh.dat",
+      "retail_file": "PlLkWh.dat",
+      "theme": "animelee",
+      "joint_root": "PlyLink5KWh_Share_joint",
+      "matanim_root": "PlyLink5KWh_Share_matanim_joint",
+      "archive_roots": [
+        "PlyLink5KWh_Share_joint",
+        "PlyLink5KWh_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_lk_4_portrait",
+        "filename": "MnAnLk.dat",
+        "sha256": "d82e70a00683b9387c5c81c47efcdbf9f512f39fd89b866732b48c3efb3ef5bd",
+        "source_path": "stage-editor/character-skins/animelee/MnAnLk.dat"
+      }
+    },
+    {
+      "id": "animelee_sk_0",
+      "pack_id": "animelee_sk",
+      "pack_name": "Animelee",
+      "fighter": 7,
+      "fighter_code": "Sk",
+      "character": "Sheik",
+      "costume": 5,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "AnSkNr.dat",
+      "sha256": "97cacba774478876cbbf79efe00d228a575467f6336486417f24a68e29ba82b2",
+      "size": 512436,
+      "source_path": "stage-editor/character-skins/animelee/AnSkNr.dat",
+      "source_file": "PlSkNr.dat",
+      "retail_file": "PlSkNr.dat",
+      "theme": "animelee",
+      "joint_root": "PlySeak5K_Share_joint",
+      "matanim_root": "PlySeak5K_Share_matanim_joint",
+      "archive_roots": [
+        "PlySeak5K_Share_joint",
+        "PlySeak5K_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_sk_0_portrait",
+        "filename": "MnAnSk.dat",
+        "sha256": "27d5ded30763877dcc12a369da58636cdc3d2cc23a265bf10b275b0c8b36ced9",
+        "source_path": "stage-editor/character-skins/animelee/MnAnSk.dat"
+      }
+    },
+    {
+      "id": "animelee_sk_1",
+      "pack_id": "animelee_sk",
+      "pack_name": "Animelee",
+      "fighter": 7,
+      "fighter_code": "Sk",
+      "character": "Sheik",
+      "costume": 6,
+      "base_color": 1,
+      "color_index": 1,
+      "filename": "AnSkRe.dat",
+      "sha256": "0ec87e0a6bc72beaa34ec29f0285a1f07787831163a7d10fc32a88ede1495e93",
+      "size": 512440,
+      "source_path": "stage-editor/character-skins/animelee/AnSkRe.dat",
+      "source_file": "PlSkRe.dat",
+      "retail_file": "PlSkRe.dat",
+      "theme": "animelee",
+      "joint_root": "PlySeak5KRe_Share_joint",
+      "matanim_root": "PlySeak5KRe_Share_matanim_joint",
+      "archive_roots": [
+        "PlySeak5KRe_Share_joint",
+        "PlySeak5KRe_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_sk_1_portrait",
+        "filename": "MnAnSk.dat",
+        "sha256": "27d5ded30763877dcc12a369da58636cdc3d2cc23a265bf10b275b0c8b36ced9",
+        "source_path": "stage-editor/character-skins/animelee/MnAnSk.dat"
+      }
+    },
+    {
+      "id": "animelee_sk_2",
+      "pack_id": "animelee_sk",
+      "pack_name": "Animelee",
+      "fighter": 7,
+      "fighter_code": "Sk",
+      "character": "Sheik",
+      "costume": 7,
+      "base_color": 2,
+      "color_index": 2,
+      "filename": "AnSkBu.dat",
+      "sha256": "7cad6a81affa4cc47bcb7c267ec7679cc9f89c57fbbeb8f5eec3d65f82aeb1a4",
+      "size": 512440,
+      "source_path": "stage-editor/character-skins/animelee/AnSkBu.dat",
+      "source_file": "PlSkBu.dat",
+      "retail_file": "PlSkBu.dat",
+      "theme": "animelee",
+      "joint_root": "PlySeak5KBu_Share_joint",
+      "matanim_root": "PlySeak5KBu_Share_matanim_joint",
+      "archive_roots": [
+        "PlySeak5KBu_Share_joint",
+        "PlySeak5KBu_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_sk_2_portrait",
+        "filename": "MnAnSk.dat",
+        "sha256": "27d5ded30763877dcc12a369da58636cdc3d2cc23a265bf10b275b0c8b36ced9",
+        "source_path": "stage-editor/character-skins/animelee/MnAnSk.dat"
+      }
+    },
+    {
+      "id": "animelee_sk_3",
+      "pack_id": "animelee_sk",
+      "pack_name": "Animelee",
+      "fighter": 7,
+      "fighter_code": "Sk",
+      "character": "Sheik",
+      "costume": 8,
+      "base_color": 3,
+      "color_index": 3,
+      "filename": "AnSkGr.dat",
+      "sha256": "507f2f3e517578b8b265279bcab431f0574ab7adea1837b5d2aa8d17c8c032ce",
+      "size": 512440,
+      "source_path": "stage-editor/character-skins/animelee/AnSkGr.dat",
+      "source_file": "PlSkGr.dat",
+      "retail_file": "PlSkGr.dat",
+      "theme": "animelee",
+      "joint_root": "PlySeak5KGr_Share_joint",
+      "matanim_root": "PlySeak5KGr_Share_matanim_joint",
+      "archive_roots": [
+        "PlySeak5KGr_Share_joint",
+        "PlySeak5KGr_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_sk_3_portrait",
+        "filename": "MnAnSk.dat",
+        "sha256": "27d5ded30763877dcc12a369da58636cdc3d2cc23a265bf10b275b0c8b36ced9",
+        "source_path": "stage-editor/character-skins/animelee/MnAnSk.dat"
+      }
+    },
+    {
+      "id": "animelee_sk_4",
+      "pack_id": "animelee_sk",
+      "pack_name": "Animelee",
+      "fighter": 7,
+      "fighter_code": "Sk",
+      "character": "Sheik",
+      "costume": 9,
+      "base_color": 4,
+      "color_index": 4,
+      "filename": "AnSkWh.dat",
+      "sha256": "0a2a89c549d6321251251f734279bc705e8936cdb543d23c63b04e0184f96881",
+      "size": 512440,
+      "source_path": "stage-editor/character-skins/animelee/AnSkWh.dat",
+      "source_file": "PlSkWh.dat",
+      "retail_file": "PlSkWh.dat",
+      "theme": "animelee",
+      "joint_root": "PlySeak5KWh_Share_joint",
+      "matanim_root": "PlySeak5KWh_Share_matanim_joint",
+      "archive_roots": [
+        "PlySeak5KWh_Share_joint",
+        "PlySeak5KWh_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_sk_4_portrait",
+        "filename": "MnAnSk.dat",
+        "sha256": "27d5ded30763877dcc12a369da58636cdc3d2cc23a265bf10b275b0c8b36ced9",
+        "source_path": "stage-editor/character-skins/animelee/MnAnSk.dat"
+      }
+    },
+    {
+      "id": "animelee_ns_0",
+      "pack_id": "animelee_ns",
+      "pack_name": "Animelee",
+      "fighter": 8,
+      "fighter_code": "Ns",
+      "character": "Ness",
+      "costume": 4,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "AnNsNr.dat",
+      "sha256": "c66043a0a0b834ee43027df16f621f2767e170ff4957f4c10af41ddfbf98ca7c",
+      "size": 361876,
+      "source_path": "stage-editor/character-skins/animelee/AnNsNr.dat",
+      "source_file": "PlNsNr.dat",
+      "retail_file": "PlNsNr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyNess5K_Share_joint",
+      "matanim_root": "PlyNess5K_Share_matanim_joint",
+      "archive_roots": [
+        "PlyNess5K_Share_joint",
+        "PlyNess5K_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_ns_0_portrait",
+        "filename": "MnAnNs.dat",
+        "sha256": "f2a0e16e3cbf0b868a0bebbe4c30cbc638d1b074e366532d078337050ef7462c",
+        "source_path": "stage-editor/character-skins/animelee/MnAnNs.dat"
+      }
+    },
+    {
+      "id": "animelee_ns_1",
+      "pack_id": "animelee_ns",
+      "pack_name": "Animelee",
+      "fighter": 8,
+      "fighter_code": "Ns",
+      "character": "Ness",
+      "costume": 5,
+      "base_color": 1,
+      "color_index": 1,
+      "filename": "AnNsYe.dat",
+      "sha256": "c0d8acc06ec993aa5acab36052c150bbacab8c3bc479270e22b8afd30177f579",
+      "size": 361880,
+      "source_path": "stage-editor/character-skins/animelee/AnNsYe.dat",
+      "source_file": "PlNsYe.dat",
+      "retail_file": "PlNsYe.dat",
+      "theme": "animelee",
+      "joint_root": "PlyNess5KYe_Share_joint",
+      "matanim_root": "PlyNess5KYe_Share_matanim_joint",
+      "archive_roots": [
+        "PlyNess5KYe_Share_joint",
+        "PlyNess5KYe_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_ns_1_portrait",
+        "filename": "MnAnNs.dat",
+        "sha256": "f2a0e16e3cbf0b868a0bebbe4c30cbc638d1b074e366532d078337050ef7462c",
+        "source_path": "stage-editor/character-skins/animelee/MnAnNs.dat"
+      }
+    },
+    {
+      "id": "animelee_ns_2",
+      "pack_id": "animelee_ns",
+      "pack_name": "Animelee",
+      "fighter": 8,
+      "fighter_code": "Ns",
+      "character": "Ness",
+      "costume": 6,
+      "base_color": 2,
+      "color_index": 2,
+      "filename": "AnNsBu.dat",
+      "sha256": "bc856e97db468aeb808abc2a6fa721ed07a9a475baae2915b567f780c47df6a2",
+      "size": 361880,
+      "source_path": "stage-editor/character-skins/animelee/AnNsBu.dat",
+      "source_file": "PlNsBu.dat",
+      "retail_file": "PlNsBu.dat",
+      "theme": "animelee",
+      "joint_root": "PlyNess5KBu_Share_joint",
+      "matanim_root": "PlyNess5KBu_Share_matanim_joint",
+      "archive_roots": [
+        "PlyNess5KBu_Share_joint",
+        "PlyNess5KBu_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_ns_2_portrait",
+        "filename": "MnAnNs.dat",
+        "sha256": "f2a0e16e3cbf0b868a0bebbe4c30cbc638d1b074e366532d078337050ef7462c",
+        "source_path": "stage-editor/character-skins/animelee/MnAnNs.dat"
+      }
+    },
+    {
+      "id": "animelee_ns_3",
+      "pack_id": "animelee_ns",
+      "pack_name": "Animelee",
+      "fighter": 8,
+      "fighter_code": "Ns",
+      "character": "Ness",
+      "costume": 7,
+      "base_color": 3,
+      "color_index": 3,
+      "filename": "AnNsGr.dat",
+      "sha256": "bd3bd510c6b72ffa29a53e9697c29c0e2e42079c8bbb0965ada27cdac8e4db59",
+      "size": 361880,
+      "source_path": "stage-editor/character-skins/animelee/AnNsGr.dat",
+      "source_file": "PlNsGr.dat",
+      "retail_file": "PlNsGr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyNess5KGr_Share_joint",
+      "matanim_root": "PlyNess5KGr_Share_matanim_joint",
+      "archive_roots": [
+        "PlyNess5KGr_Share_joint",
+        "PlyNess5KGr_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_ns_3_portrait",
+        "filename": "MnAnNs.dat",
+        "sha256": "f2a0e16e3cbf0b868a0bebbe4c30cbc638d1b074e366532d078337050ef7462c",
+        "source_path": "stage-editor/character-skins/animelee/MnAnNs.dat"
+      }
+    },
+    {
+      "id": "animelee_pe_0",
+      "pack_id": "animelee_pe",
+      "pack_name": "Animelee",
+      "fighter": 9,
+      "fighter_code": "Pe",
+      "character": "Peach",
+      "costume": 5,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "AnPeNr.dat",
+      "sha256": "8ec761603b9509c07dad16c0bb746660b52cc1b3b344ad43a6c07868deea9bfc",
+      "size": 557730,
+      "source_path": "stage-editor/character-skins/animelee/AnPeNr.dat",
+      "source_file": "PlPeNr.dat",
+      "retail_file": "PlPeNr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyPeach5K_Share_joint",
+      "matanim_root": "PlyPeach5K_Share_matanim_joint",
+      "archive_roots": [
+        "PlyPeach5K_Share_joint",
+        "PlyPeach5K_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_pe_0_portrait",
+        "filename": "MnAnPe.dat",
+        "sha256": "5eccc6d2a5c395b95d5739170125997ba932b01fa9fa7463c9f97e3691f5accf",
+        "source_path": "stage-editor/character-skins/animelee/MnAnPe.dat"
+      }
+    },
+    {
+      "id": "animelee_pe_1",
+      "pack_id": "animelee_pe",
+      "pack_name": "Animelee",
+      "fighter": 9,
+      "fighter_code": "Pe",
+      "character": "Peach",
+      "costume": 6,
+      "base_color": 1,
+      "color_index": 1,
+      "filename": "AnPeYe.dat",
+      "sha256": "c78692ca1bc72c4c3cd79c12aedf14cfe2eddccd2738e02534b5f046eb9de14e",
+      "size": 529122,
+      "source_path": "stage-editor/character-skins/animelee/AnPeYe.dat",
+      "source_file": "PlPeYe.dat",
+      "retail_file": "PlPeYe.dat",
+      "theme": "animelee",
+      "joint_root": "PlyPeach5KYe_Share_joint",
+      "matanim_root": "PlyPeach5KYe_Share_matanim_joint",
+      "archive_roots": [
+        "PlyPeach5KYe_Share_joint",
+        "PlyPeach5KYe_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_pe_1_portrait",
+        "filename": "MnAnPe.dat",
+        "sha256": "5eccc6d2a5c395b95d5739170125997ba932b01fa9fa7463c9f97e3691f5accf",
+        "source_path": "stage-editor/character-skins/animelee/MnAnPe.dat"
+      }
+    },
+    {
+      "id": "animelee_pe_2",
+      "pack_id": "animelee_pe",
+      "pack_name": "Animelee",
+      "fighter": 9,
+      "fighter_code": "Pe",
+      "character": "Peach",
+      "costume": 7,
+      "base_color": 2,
+      "color_index": 2,
+      "filename": "AnPeWh.dat",
+      "sha256": "056556cfdef4f00ebba075fa122b13396f1457e638d0afaf0ebf21046559899a",
+      "size": 557734,
+      "source_path": "stage-editor/character-skins/animelee/AnPeWh.dat",
+      "source_file": "PlPeWh.dat",
+      "retail_file": "PlPeWh.dat",
+      "theme": "animelee",
+      "joint_root": "PlyPeach5KWh_Share_joint",
+      "matanim_root": "PlyPeach5KWh_Share_matanim_joint",
+      "archive_roots": [
+        "PlyPeach5KWh_Share_joint",
+        "PlyPeach5KWh_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_pe_2_portrait",
+        "filename": "MnAnPe.dat",
+        "sha256": "5eccc6d2a5c395b95d5739170125997ba932b01fa9fa7463c9f97e3691f5accf",
+        "source_path": "stage-editor/character-skins/animelee/MnAnPe.dat"
+      }
+    },
+    {
+      "id": "animelee_pe_3",
+      "pack_id": "animelee_pe",
+      "pack_name": "Animelee",
+      "fighter": 9,
+      "fighter_code": "Pe",
+      "character": "Peach",
+      "costume": 8,
+      "base_color": 3,
+      "color_index": 3,
+      "filename": "AnPeBu.dat",
+      "sha256": "1eb776efc725673c0fe729489ce59155ae5fa4d1e4fb30bbefa2dacf1450ef7e",
+      "size": 557734,
+      "source_path": "stage-editor/character-skins/animelee/AnPeBu.dat",
+      "source_file": "PlPeBu.dat",
+      "retail_file": "PlPeBu.dat",
+      "theme": "animelee",
+      "joint_root": "PlyPeach5KBu_Share_joint",
+      "matanim_root": "PlyPeach5KBu_Share_matanim_joint",
+      "archive_roots": [
+        "PlyPeach5KBu_Share_joint",
+        "PlyPeach5KBu_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_pe_3_portrait",
+        "filename": "MnAnPe.dat",
+        "sha256": "5eccc6d2a5c395b95d5739170125997ba932b01fa9fa7463c9f97e3691f5accf",
+        "source_path": "stage-editor/character-skins/animelee/MnAnPe.dat"
+      }
+    },
+    {
+      "id": "animelee_pe_4",
+      "pack_id": "animelee_pe",
+      "pack_name": "Animelee",
+      "fighter": 9,
+      "fighter_code": "Pe",
+      "character": "Peach",
+      "costume": 9,
+      "base_color": 4,
+      "color_index": 4,
+      "filename": "AnPeGr.dat",
+      "sha256": "88e1be398198811bf537d39f175ece59776684971fcb2f4b89576b286cd87993",
+      "size": 557734,
+      "source_path": "stage-editor/character-skins/animelee/AnPeGr.dat",
+      "source_file": "PlPeGr.dat",
+      "retail_file": "PlPeGr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyPeach5KGr_Share_joint",
+      "matanim_root": "PlyPeach5KGr_Share_matanim_joint",
+      "archive_roots": [
+        "PlyPeach5KGr_Share_joint",
+        "PlyPeach5KGr_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_pe_4_portrait",
+        "filename": "MnAnPe.dat",
+        "sha256": "5eccc6d2a5c395b95d5739170125997ba932b01fa9fa7463c9f97e3691f5accf",
+        "source_path": "stage-editor/character-skins/animelee/MnAnPe.dat"
+      }
+    },
+    {
+      "id": "animelee_pp_0",
+      "pack_id": "animelee_pp",
+      "pack_name": "Animelee",
+      "fighter": 10,
+      "fighter_code": "Pp",
+      "character": "Popo",
+      "costume": 4,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "AnPpNr.dat",
+      "sha256": "d7801273d02a34029f43a213a67428ca997a6f27f84d5a9ccaaf4c035ed356c0",
+      "size": 211756,
+      "source_path": "stage-editor/character-skins/animelee/AnPpNr.dat",
+      "source_file": "PlPpNr.dat",
+      "retail_file": "PlPpNr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyPopo5K_Share_joint",
+      "matanim_root": "PlyPopo5K_Share_matanim_joint",
+      "archive_roots": [
+        "PlyPopo5K_Share_joint",
+        "PlyPopo5K_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_pp_0_portrait",
+        "filename": "MnAnPp.dat",
+        "sha256": "3b5aa8d485db007b0f43b0095e229b08fbba1f7c8d91d38ce608a4e19d31196a",
+        "source_path": "stage-editor/character-skins/animelee/MnAnPp.dat"
+      }
+    },
+    {
+      "id": "animelee_pp_1",
+      "pack_id": "animelee_pp",
+      "pack_name": "Animelee",
+      "fighter": 10,
+      "fighter_code": "Pp",
+      "character": "Popo",
+      "costume": 5,
+      "base_color": 1,
+      "color_index": 1,
+      "filename": "AnPpGr.dat",
+      "sha256": "36e93c20d6a52a5527a9f2924b41a10f2f1df73fb444b2ffc64022bee59672c3",
+      "size": 211760,
+      "source_path": "stage-editor/character-skins/animelee/AnPpGr.dat",
+      "source_file": "PlPpGr.dat",
+      "retail_file": "PlPpGr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyPopo5KGr_Share_joint",
+      "matanim_root": "PlyPopo5KGr_Share_matanim_joint",
+      "archive_roots": [
+        "PlyPopo5KGr_Share_joint",
+        "PlyPopo5KGr_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_pp_1_portrait",
+        "filename": "MnAnPp.dat",
+        "sha256": "3b5aa8d485db007b0f43b0095e229b08fbba1f7c8d91d38ce608a4e19d31196a",
+        "source_path": "stage-editor/character-skins/animelee/MnAnPp.dat"
+      }
+    },
+    {
+      "id": "animelee_pp_2",
+      "pack_id": "animelee_pp",
+      "pack_name": "Animelee",
+      "fighter": 10,
+      "fighter_code": "Pp",
+      "character": "Popo",
+      "costume": 6,
+      "base_color": 2,
+      "color_index": 2,
+      "filename": "AnPpOr.dat",
+      "sha256": "da9d26a8fb4c543a0d0262ff63acafd84c3a36e4aa0b26fdfc137d057a3fa3e0",
+      "size": 211760,
+      "source_path": "stage-editor/character-skins/animelee/AnPpOr.dat",
+      "source_file": "PlPpOr.dat",
+      "retail_file": "PlPpOr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyPopo5KOr_Share_joint",
+      "matanim_root": "PlyPopo5KOr_Share_matanim_joint",
+      "archive_roots": [
+        "PlyPopo5KOr_Share_joint",
+        "PlyPopo5KOr_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_pp_2_portrait",
+        "filename": "MnAnPp.dat",
+        "sha256": "3b5aa8d485db007b0f43b0095e229b08fbba1f7c8d91d38ce608a4e19d31196a",
+        "source_path": "stage-editor/character-skins/animelee/MnAnPp.dat"
+      }
+    },
+    {
+      "id": "animelee_pp_3",
+      "pack_id": "animelee_pp",
+      "pack_name": "Animelee",
+      "fighter": 10,
+      "fighter_code": "Pp",
+      "character": "Popo",
+      "costume": 7,
+      "base_color": 3,
+      "color_index": 3,
+      "filename": "AnPpRe.dat",
+      "sha256": "55ec517ff88b84844c805fca3d01b068b5220583043b37cc8780bb8a90ce3f06",
+      "size": 211760,
+      "source_path": "stage-editor/character-skins/animelee/AnPpRe.dat",
+      "source_file": "PlPpRe.dat",
+      "retail_file": "PlPpRe.dat",
+      "theme": "animelee",
+      "joint_root": "PlyPopo5KRe_Share_joint",
+      "matanim_root": "PlyPopo5KRe_Share_matanim_joint",
+      "archive_roots": [
+        "PlyPopo5KRe_Share_joint",
+        "PlyPopo5KRe_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_pp_3_portrait",
+        "filename": "MnAnPp.dat",
+        "sha256": "3b5aa8d485db007b0f43b0095e229b08fbba1f7c8d91d38ce608a4e19d31196a",
+        "source_path": "stage-editor/character-skins/animelee/MnAnPp.dat"
+      }
+    },
+    {
+      "id": "animelee_nn_0",
+      "pack_id": "animelee_nn",
+      "pack_name": "Animelee",
+      "fighter": 11,
+      "fighter_code": "Nn",
+      "character": "Nana",
+      "costume": 4,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "AnNnNr.dat",
+      "sha256": "e418515b714535ea3a01f3c329fad7d14a2e640608e37d5013b754c6e5cef1c1",
+      "size": 211756,
+      "source_path": "stage-editor/character-skins/animelee/AnNnNr.dat",
+      "source_file": "PlNnNr.dat",
+      "retail_file": "PlNnNr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyNana5K_Share_joint",
+      "matanim_root": "PlyNana5K_Share_matanim_joint",
+      "archive_roots": [
+        "PlyNana5K_Share_joint",
+        "PlyNana5K_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_nn_0_portrait",
+        "filename": "MnAnNn.dat",
+        "sha256": "9ce45f3d9aa2ecbca52d0338160f1997dcd777a66ae89ad3839aaf11e146a328",
+        "source_path": "stage-editor/character-skins/animelee/MnAnNn.dat"
+      }
+    },
+    {
+      "id": "animelee_nn_1",
+      "pack_id": "animelee_nn",
+      "pack_name": "Animelee",
+      "fighter": 11,
+      "fighter_code": "Nn",
+      "character": "Nana",
+      "costume": 5,
+      "base_color": 1,
+      "color_index": 1,
+      "filename": "AnNnYe.dat",
+      "sha256": "b6c39ce300fe857404c028e5224577ac945a5cfa96ab07e2913f3fd5d65bcffa",
+      "size": 211760,
+      "source_path": "stage-editor/character-skins/animelee/AnNnYe.dat",
+      "source_file": "PlNnYe.dat",
+      "retail_file": "PlNnYe.dat",
+      "theme": "animelee",
+      "joint_root": "PlyNana5KYe_Share_joint",
+      "matanim_root": "PlyNana5KYe_Share_matanim_joint",
+      "archive_roots": [
+        "PlyNana5KYe_Share_joint",
+        "PlyNana5KYe_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_nn_1_portrait",
+        "filename": "MnAnNn.dat",
+        "sha256": "9ce45f3d9aa2ecbca52d0338160f1997dcd777a66ae89ad3839aaf11e146a328",
+        "source_path": "stage-editor/character-skins/animelee/MnAnNn.dat"
+      }
+    },
+    {
+      "id": "animelee_nn_2",
+      "pack_id": "animelee_nn",
+      "pack_name": "Animelee",
+      "fighter": 11,
+      "fighter_code": "Nn",
+      "character": "Nana",
+      "costume": 6,
+      "base_color": 2,
+      "color_index": 2,
+      "filename": "AnNnAq.dat",
+      "sha256": "9dddc3f87cfb3cedd126cd3137142756b43acf8e8a94e4bf3d1f6b7e22243f83",
+      "size": 211760,
+      "source_path": "stage-editor/character-skins/animelee/AnNnAq.dat",
+      "source_file": "PlNnAq.dat",
+      "retail_file": "PlNnAq.dat",
+      "theme": "animelee",
+      "joint_root": "PlyNana5KAq_Share_joint",
+      "matanim_root": "PlyNana5KAq_Share_matanim_joint",
+      "archive_roots": [
+        "PlyNana5KAq_Share_joint",
+        "PlyNana5KAq_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_nn_2_portrait",
+        "filename": "MnAnNn.dat",
+        "sha256": "9ce45f3d9aa2ecbca52d0338160f1997dcd777a66ae89ad3839aaf11e146a328",
+        "source_path": "stage-editor/character-skins/animelee/MnAnNn.dat"
+      }
+    },
+    {
+      "id": "animelee_nn_3",
+      "pack_id": "animelee_nn",
+      "pack_name": "Animelee",
+      "fighter": 11,
+      "fighter_code": "Nn",
+      "character": "Nana",
+      "costume": 7,
+      "base_color": 3,
+      "color_index": 3,
+      "filename": "AnNnWh.dat",
+      "sha256": "f04d202b6894861ffd66f8eb2229a8f1ff2823abb9f42cf849ccfa9c994f406b",
+      "size": 211760,
+      "source_path": "stage-editor/character-skins/animelee/AnNnWh.dat",
+      "source_file": "PlNnWh.dat",
+      "retail_file": "PlNnWh.dat",
+      "theme": "animelee",
+      "joint_root": "PlyNana5KWh_Share_joint",
+      "matanim_root": "PlyNana5KWh_Share_matanim_joint",
+      "archive_roots": [
+        "PlyNana5KWh_Share_joint",
+        "PlyNana5KWh_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_nn_3_portrait",
+        "filename": "MnAnNn.dat",
+        "sha256": "9ce45f3d9aa2ecbca52d0338160f1997dcd777a66ae89ad3839aaf11e146a328",
+        "source_path": "stage-editor/character-skins/animelee/MnAnNn.dat"
+      }
+    },
+    {
+      "id": "animelee_pk_0",
+      "pack_id": "animelee_pk",
+      "pack_name": "Animelee",
+      "fighter": 12,
+      "fighter_code": "Pk",
+      "character": "Pikachu",
+      "costume": 4,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "AnPkNr.dat",
+      "sha256": "d92de6023f720c41ca258022d37390d8155105ee72d43b7c67f8a5588e6b9586",
+      "size": 393046,
+      "source_path": "stage-editor/character-skins/animelee/AnPkNr.dat",
+      "source_file": "PlPkNr.dat",
+      "retail_file": "PlPkNr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyPikachu5K_Share_joint",
+      "matanim_root": "PlyPikachu5K_Share_matanim_joint",
+      "archive_roots": [
+        "PlyPikachu5K_Share_joint",
+        "PlyPikachu5K_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_pk_0_portrait",
+        "filename": "MnAnPk.dat",
+        "sha256": "f29c7c3124138541693383e66e33237ab1cd162525549d9fa0c0444452a3e76a",
+        "source_path": "stage-editor/character-skins/animelee/MnAnPk.dat"
+      }
+    },
+    {
+      "id": "animelee_pk_1",
+      "pack_id": "animelee_pk",
+      "pack_name": "Animelee",
+      "fighter": 12,
+      "fighter_code": "Pk",
+      "character": "Pikachu",
+      "costume": 5,
+      "base_color": 1,
+      "color_index": 1,
+      "filename": "AnPkRe.dat",
+      "sha256": "27b1ee1208a411545e2e6f2dbb39ada036be3db022a0d40628fa504fb63ef1e7",
+      "size": 409654,
+      "source_path": "stage-editor/character-skins/animelee/AnPkRe.dat",
+      "source_file": "PlPkRe.dat",
+      "retail_file": "PlPkRe.dat",
+      "theme": "animelee",
+      "joint_root": "PlyPikachu5KRe_Share_joint",
+      "matanim_root": "PlyPikachu5KRe_Share_matanim_joint",
+      "archive_roots": [
+        "PlyPikachu5KRe_Share_joint",
+        "PlyPikachu5KRe_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_pk_1_portrait",
+        "filename": "MnAnPk.dat",
+        "sha256": "f29c7c3124138541693383e66e33237ab1cd162525549d9fa0c0444452a3e76a",
+        "source_path": "stage-editor/character-skins/animelee/MnAnPk.dat"
+      }
+    },
+    {
+      "id": "animelee_pk_2",
+      "pack_id": "animelee_pk",
+      "pack_name": "Animelee",
+      "fighter": 12,
+      "fighter_code": "Pk",
+      "character": "Pikachu",
+      "costume": 6,
+      "base_color": 2,
+      "color_index": 2,
+      "filename": "AnPkBu.dat",
+      "sha256": "708487fc599d3f82b9e2910af2b0ff4f7296bf1dd7d8d2275b2647516487024d",
+      "size": 441834,
+      "source_path": "stage-editor/character-skins/animelee/AnPkBu.dat",
+      "source_file": "PlPkBu.dat",
+      "retail_file": "PlPkBu.dat",
+      "theme": "animelee",
+      "joint_root": "PlyPikachu5KBu_Share_joint",
+      "matanim_root": "PlyPikachu5KBu_Share_matanim_joint",
+      "archive_roots": [
+        "PlyPikachu5KBu_Share_joint",
+        "PlyPikachu5KBu_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_pk_2_portrait",
+        "filename": "MnAnPk.dat",
+        "sha256": "f29c7c3124138541693383e66e33237ab1cd162525549d9fa0c0444452a3e76a",
+        "source_path": "stage-editor/character-skins/animelee/MnAnPk.dat"
+      }
+    },
+    {
+      "id": "animelee_pk_3",
+      "pack_id": "animelee_pk",
+      "pack_name": "Animelee",
+      "fighter": 12,
+      "fighter_code": "Pk",
+      "character": "Pikachu",
+      "costume": 7,
+      "base_color": 3,
+      "color_index": 3,
+      "filename": "AnPkGr.dat",
+      "sha256": "600f55c11f125ff5a52e5dacabb4522c1aa00f971762243db09312450fc23fb7",
+      "size": 410802,
+      "source_path": "stage-editor/character-skins/animelee/AnPkGr.dat",
+      "source_file": "PlPkGr.dat",
+      "retail_file": "PlPkGr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyPikachu5KGr_Share_joint",
+      "matanim_root": "PlyPikachu5KGr_Share_matanim_joint",
+      "archive_roots": [
+        "PlyPikachu5KGr_Share_joint",
+        "PlyPikachu5KGr_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_pk_3_portrait",
+        "filename": "MnAnPk.dat",
+        "sha256": "f29c7c3124138541693383e66e33237ab1cd162525549d9fa0c0444452a3e76a",
+        "source_path": "stage-editor/character-skins/animelee/MnAnPk.dat"
+      }
+    },
+    {
+      "id": "animelee_ss_0",
+      "pack_id": "animelee_ss",
+      "pack_name": "Animelee",
+      "fighter": 13,
+      "fighter_code": "Ss",
+      "character": "Samus",
+      "costume": 5,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "AnSsNr.dat",
+      "sha256": "5f55d29cb07eb4280014cb4e7e9838d19b5395a8b8409b542282e554fca4d879",
+      "size": 576507,
+      "source_path": "stage-editor/character-skins/animelee/AnSsNr.dat",
+      "source_file": "PlSsNr.dat",
+      "retail_file": "PlSsNr.dat",
+      "theme": "animelee",
+      "joint_root": "PlySamus5K_Share_joint",
+      "matanim_root": null,
+      "archive_roots": [
+        "PlySamus5K_Share_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_ss_0_portrait",
+        "filename": "MnAnSs.dat",
+        "sha256": "87f831a729b999f1b67bcd7b72657f67ce118b2eeb25947ae9ebafdf59bf4871",
+        "source_path": "stage-editor/character-skins/animelee/MnAnSs.dat"
+      }
+    },
+    {
+      "id": "animelee_ss_1",
+      "pack_id": "animelee_ss",
+      "pack_name": "Animelee",
+      "fighter": 13,
+      "fighter_code": "Ss",
+      "character": "Samus",
+      "costume": 6,
+      "base_color": 1,
+      "color_index": 1,
+      "filename": "AnSsPi.dat",
+      "sha256": "84d4e68fe044fc4970760eb6abef4ad429db57f928066a304297b67bea26745a",
+      "size": 576509,
+      "source_path": "stage-editor/character-skins/animelee/AnSsPi.dat",
+      "source_file": "PlSsPi.dat",
+      "retail_file": "PlSsPi.dat",
+      "theme": "animelee",
+      "joint_root": "PlySamus5KPi_Share_joint",
+      "matanim_root": null,
+      "archive_roots": [
+        "PlySamus5KPi_Share_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_ss_1_portrait",
+        "filename": "MnAnSs.dat",
+        "sha256": "87f831a729b999f1b67bcd7b72657f67ce118b2eeb25947ae9ebafdf59bf4871",
+        "source_path": "stage-editor/character-skins/animelee/MnAnSs.dat"
+      }
+    },
+    {
+      "id": "animelee_ss_2",
+      "pack_id": "animelee_ss",
+      "pack_name": "Animelee",
+      "fighter": 13,
+      "fighter_code": "Ss",
+      "character": "Samus",
+      "costume": 7,
+      "base_color": 2,
+      "color_index": 2,
+      "filename": "AnSsBk.dat",
+      "sha256": "99dd2b47a60fba06c7641c66beee50e2a77e1277ca33901757ef10c15665045b",
+      "size": 576509,
+      "source_path": "stage-editor/character-skins/animelee/AnSsBk.dat",
+      "source_file": "PlSsBk.dat",
+      "retail_file": "PlSsBk.dat",
+      "theme": "animelee",
+      "joint_root": "PlySamus5KBk_Share_joint",
+      "matanim_root": null,
+      "archive_roots": [
+        "PlySamus5KBk_Share_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_ss_2_portrait",
+        "filename": "MnAnSs.dat",
+        "sha256": "87f831a729b999f1b67bcd7b72657f67ce118b2eeb25947ae9ebafdf59bf4871",
+        "source_path": "stage-editor/character-skins/animelee/MnAnSs.dat"
+      }
+    },
+    {
+      "id": "animelee_ss_3",
+      "pack_id": "animelee_ss",
+      "pack_name": "Animelee",
+      "fighter": 13,
+      "fighter_code": "Ss",
+      "character": "Samus",
+      "costume": 8,
+      "base_color": 3,
+      "color_index": 3,
+      "filename": "AnSsGr.dat",
+      "sha256": "6af9e6126a3a16800e4d8f37069e1fdc01266ee98a4a10e161a9100dea7c2d7b",
+      "size": 576509,
+      "source_path": "stage-editor/character-skins/animelee/AnSsGr.dat",
+      "source_file": "PlSsGr.dat",
+      "retail_file": "PlSsGr.dat",
+      "theme": "animelee",
+      "joint_root": "PlySamus5KGr_Share_joint",
+      "matanim_root": null,
+      "archive_roots": [
+        "PlySamus5KGr_Share_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_ss_3_portrait",
+        "filename": "MnAnSs.dat",
+        "sha256": "87f831a729b999f1b67bcd7b72657f67ce118b2eeb25947ae9ebafdf59bf4871",
+        "source_path": "stage-editor/character-skins/animelee/MnAnSs.dat"
+      }
+    },
+    {
+      "id": "animelee_ss_4",
+      "pack_id": "animelee_ss",
+      "pack_name": "Animelee",
+      "fighter": 13,
+      "fighter_code": "Ss",
+      "character": "Samus",
+      "costume": 9,
+      "base_color": 4,
+      "color_index": 4,
+      "filename": "AnSsLa.dat",
+      "sha256": "a2139438be4e4ebde40db016793973e0b14ad9f48b126f61ed03379b9a99e444",
+      "size": 576509,
+      "source_path": "stage-editor/character-skins/animelee/AnSsLa.dat",
+      "source_file": "PlSsLa.dat",
+      "retail_file": "PlSsLa.dat",
+      "theme": "animelee",
+      "joint_root": "PlySamus5KLa_Share_joint",
+      "matanim_root": null,
+      "archive_roots": [
+        "PlySamus5KLa_Share_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_ss_4_portrait",
+        "filename": "MnAnSs.dat",
+        "sha256": "87f831a729b999f1b67bcd7b72657f67ce118b2eeb25947ae9ebafdf59bf4871",
+        "source_path": "stage-editor/character-skins/animelee/MnAnSs.dat"
+      }
+    },
+    {
+      "id": "animelee_ys_0",
+      "pack_id": "animelee_ys",
+      "pack_name": "Animelee",
+      "fighter": 14,
+      "fighter_code": "Ys",
+      "character": "Yoshi",
+      "costume": 6,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "AnYsNr.dat",
+      "sha256": "a390e516ffebfb8e94b96a6af204dc634eaad3bd563b5e05d94c17a66d4684da",
+      "size": 413366,
+      "source_path": "stage-editor/character-skins/animelee/AnYsNr.dat",
+      "source_file": "PlYsNr.dat",
+      "retail_file": "PlYsNr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyYoshi5K_Share_joint",
+      "matanim_root": "PlyYoshi5K_Share_matanim_joint",
+      "archive_roots": [
+        "PlyYoshi5K_Share_joint",
+        "PlyYoshi5K_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_ys_0_portrait",
+        "filename": "MnAnYs.dat",
+        "sha256": "598d5707f4c72eb3cca62e05587374635b32c7fde4d56cb38d05ab21e4fc35a6",
+        "source_path": "stage-editor/character-skins/animelee/MnAnYs.dat"
+      }
+    },
+    {
+      "id": "animelee_ys_1",
+      "pack_id": "animelee_ys",
+      "pack_name": "Animelee",
+      "fighter": 14,
+      "fighter_code": "Ys",
+      "character": "Yoshi",
+      "costume": 7,
+      "base_color": 1,
+      "color_index": 1,
+      "filename": "AnYsRe.dat",
+      "sha256": "25ee23e15cee5111170d6574449d8b44ca69f6bff313bfcac24be00c6b5e209c",
+      "size": 413370,
+      "source_path": "stage-editor/character-skins/animelee/AnYsRe.dat",
+      "source_file": "PlYsRe.dat",
+      "retail_file": "PlYsRe.dat",
+      "theme": "animelee",
+      "joint_root": "PlyYoshi5KRe_Share_joint",
+      "matanim_root": "PlyYoshi5KRe_Share_matanim_joint",
+      "archive_roots": [
+        "PlyYoshi5KRe_Share_joint",
+        "PlyYoshi5KRe_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_ys_1_portrait",
+        "filename": "MnAnYs.dat",
+        "sha256": "598d5707f4c72eb3cca62e05587374635b32c7fde4d56cb38d05ab21e4fc35a6",
+        "source_path": "stage-editor/character-skins/animelee/MnAnYs.dat"
+      }
+    },
+    {
+      "id": "animelee_ys_2",
+      "pack_id": "animelee_ys",
+      "pack_name": "Animelee",
+      "fighter": 14,
+      "fighter_code": "Ys",
+      "character": "Yoshi",
+      "costume": 8,
+      "base_color": 2,
+      "color_index": 2,
+      "filename": "AnYsBu.dat",
+      "sha256": "e6836ba684d6c9b1314a264c42ebb6f918b63b1b1d22e5cfb3d1b88dbddc9b09",
+      "size": 413370,
+      "source_path": "stage-editor/character-skins/animelee/AnYsBu.dat",
+      "source_file": "PlYsBu.dat",
+      "retail_file": "PlYsBu.dat",
+      "theme": "animelee",
+      "joint_root": "PlyYoshi5KBu_Share_joint",
+      "matanim_root": "PlyYoshi5KBu_Share_matanim_joint",
+      "archive_roots": [
+        "PlyYoshi5KBu_Share_joint",
+        "PlyYoshi5KBu_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_ys_2_portrait",
+        "filename": "MnAnYs.dat",
+        "sha256": "598d5707f4c72eb3cca62e05587374635b32c7fde4d56cb38d05ab21e4fc35a6",
+        "source_path": "stage-editor/character-skins/animelee/MnAnYs.dat"
+      }
+    },
+    {
+      "id": "animelee_ys_3",
+      "pack_id": "animelee_ys",
+      "pack_name": "Animelee",
+      "fighter": 14,
+      "fighter_code": "Ys",
+      "character": "Yoshi",
+      "costume": 9,
+      "base_color": 3,
+      "color_index": 3,
+      "filename": "AnYsYe.dat",
+      "sha256": "5459e8e7dd1299a67f457cee270527da92be094e54002600561f7936d57fa85c",
+      "size": 413370,
+      "source_path": "stage-editor/character-skins/animelee/AnYsYe.dat",
+      "source_file": "PlYsYe.dat",
+      "retail_file": "PlYsYe.dat",
+      "theme": "animelee",
+      "joint_root": "PlyYoshi5KYe_Share_joint",
+      "matanim_root": "PlyYoshi5KYe_Share_matanim_joint",
+      "archive_roots": [
+        "PlyYoshi5KYe_Share_joint",
+        "PlyYoshi5KYe_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_ys_3_portrait",
+        "filename": "MnAnYs.dat",
+        "sha256": "598d5707f4c72eb3cca62e05587374635b32c7fde4d56cb38d05ab21e4fc35a6",
+        "source_path": "stage-editor/character-skins/animelee/MnAnYs.dat"
+      }
+    },
+    {
+      "id": "animelee_ys_4",
+      "pack_id": "animelee_ys",
+      "pack_name": "Animelee",
+      "fighter": 14,
+      "fighter_code": "Ys",
+      "character": "Yoshi",
+      "costume": 10,
+      "base_color": 4,
+      "color_index": 4,
+      "filename": "AnYsPi.dat",
+      "sha256": "4c4e0f8e5d1deb5e420553bc1e131d396739ca300679979f51a802266d252515",
+      "size": 413370,
+      "source_path": "stage-editor/character-skins/animelee/AnYsPi.dat",
+      "source_file": "PlYsPi.dat",
+      "retail_file": "PlYsPi.dat",
+      "theme": "animelee",
+      "joint_root": "PlyYoshi5KPi_Share_joint",
+      "matanim_root": "PlyYoshi5KPi_Share_matanim_joint",
+      "archive_roots": [
+        "PlyYoshi5KPi_Share_joint",
+        "PlyYoshi5KPi_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_ys_4_portrait",
+        "filename": "MnAnYs.dat",
+        "sha256": "598d5707f4c72eb3cca62e05587374635b32c7fde4d56cb38d05ab21e4fc35a6",
+        "source_path": "stage-editor/character-skins/animelee/MnAnYs.dat"
+      }
+    },
+    {
+      "id": "animelee_ys_5",
+      "pack_id": "animelee_ys",
+      "pack_name": "Animelee",
+      "fighter": 14,
+      "fighter_code": "Ys",
+      "character": "Yoshi",
+      "costume": 11,
+      "base_color": 5,
+      "color_index": 5,
+      "filename": "AnYsAq.dat",
+      "sha256": "c466c543cf4874116aa361929e0c567791e32ba589d768d59b85e99f03473955",
+      "size": 413370,
+      "source_path": "stage-editor/character-skins/animelee/AnYsAq.dat",
+      "source_file": "PlYsAq.dat",
+      "retail_file": "PlYsAq.dat",
+      "theme": "animelee",
+      "joint_root": "PlyYoshi5KAq_Share_joint",
+      "matanim_root": "PlyYoshi5KAq_Share_matanim_joint",
+      "archive_roots": [
+        "PlyYoshi5KAq_Share_joint",
+        "PlyYoshi5KAq_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_ys_5_portrait",
+        "filename": "MnAnYs.dat",
+        "sha256": "598d5707f4c72eb3cca62e05587374635b32c7fde4d56cb38d05ab21e4fc35a6",
+        "source_path": "stage-editor/character-skins/animelee/MnAnYs.dat"
+      }
+    },
+    {
+      "id": "animelee_pr_0",
+      "pack_id": "animelee_pr",
+      "pack_name": "Animelee",
+      "fighter": 15,
+      "fighter_code": "Pr",
+      "character": "Jigglypuff",
+      "costume": 5,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "AnPrNr.dat",
+      "sha256": "b3047741448755e2ffc79f3ee3af35c50632c6d035d97ec28e78d155e307f8a6",
+      "size": 251218,
+      "source_path": "stage-editor/character-skins/animelee/AnPrNr.dat",
+      "source_file": "PlPrNr.dat",
+      "retail_file": "PlPrNr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyPurin5K_Share_joint",
+      "matanim_root": "PlyPurin5K_Share_matanim_joint",
+      "archive_roots": [
+        "PlyPurin5K_Share_joint",
+        "PlyPurin5K_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_pr_0_portrait",
+        "filename": "MnAnPr.dat",
+        "sha256": "07f6db39f49131a887e1dc698baf3d5ed85244611671d9fb8c56d7662c30ac13",
+        "source_path": "stage-editor/character-skins/animelee/MnAnPr.dat"
+      }
+    },
+    {
+      "id": "animelee_pr_1",
+      "pack_id": "animelee_pr",
+      "pack_name": "Animelee",
+      "fighter": 15,
+      "fighter_code": "Pr",
+      "character": "Jigglypuff",
+      "costume": 6,
+      "base_color": 1,
+      "color_index": 1,
+      "filename": "AnPrRe.dat",
+      "sha256": "c229cdc9ddf1d96e8bbb46c6c7165e1e8c062ee2f72e1b8874ba8a4c5e26ec90",
+      "size": 275847,
+      "source_path": "stage-editor/character-skins/animelee/AnPrRe.dat",
+      "source_file": "PlPrRe.dat",
+      "retail_file": "PlPrRe.dat",
+      "theme": "animelee",
+      "joint_root": "PlyPurin5KRe_Share_joint",
+      "matanim_root": "PlyPurin5KRe_Share_matanim_joint",
+      "archive_roots": [
+        "PlyPurin5KRe_Share_joint",
+        "PlyPurin5KRe_Share_matanim_joint",
+        "PlyPurinReHat_TopN_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_pr_1_portrait",
+        "filename": "MnAnPr.dat",
+        "sha256": "07f6db39f49131a887e1dc698baf3d5ed85244611671d9fb8c56d7662c30ac13",
+        "source_path": "stage-editor/character-skins/animelee/MnAnPr.dat"
+      }
+    },
+    {
+      "id": "animelee_pr_2",
+      "pack_id": "animelee_pr",
+      "pack_name": "Animelee",
+      "fighter": 15,
+      "fighter_code": "Pr",
+      "character": "Jigglypuff",
+      "costume": 7,
+      "base_color": 2,
+      "color_index": 2,
+      "filename": "AnPrBu.dat",
+      "sha256": "557751c3e78be1991971fb44eb127ddc8db6a8a354d3a1077c9a34f9c1d9a069",
+      "size": 270923,
+      "source_path": "stage-editor/character-skins/animelee/AnPrBu.dat",
+      "source_file": "PlPrBu.dat",
+      "retail_file": "PlPrBu.dat",
+      "theme": "animelee",
+      "joint_root": "PlyPurin5KBu_Share_joint",
+      "matanim_root": "PlyPurin5KBu_Share_matanim_joint",
+      "archive_roots": [
+        "PlyPurin5KBu_Share_joint",
+        "PlyPurin5KBu_Share_matanim_joint",
+        "PlyPurinBuHat_TopN_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_pr_2_portrait",
+        "filename": "MnAnPr.dat",
+        "sha256": "07f6db39f49131a887e1dc698baf3d5ed85244611671d9fb8c56d7662c30ac13",
+        "source_path": "stage-editor/character-skins/animelee/MnAnPr.dat"
+      }
+    },
+    {
+      "id": "animelee_pr_3",
+      "pack_id": "animelee_pr",
+      "pack_name": "Animelee",
+      "fighter": 15,
+      "fighter_code": "Pr",
+      "character": "Jigglypuff",
+      "costume": 8,
+      "base_color": 3,
+      "color_index": 3,
+      "filename": "AnPrGr.dat",
+      "sha256": "bbd6c4578603929d4283c776bd8e1859e80171f3d671f8fe286ef47bb127fd79",
+      "size": 281175,
+      "source_path": "stage-editor/character-skins/animelee/AnPrGr.dat",
+      "source_file": "PlPrGr.dat",
+      "retail_file": "PlPrGr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyPurin5KGr_Share_joint",
+      "matanim_root": "PlyPurin5KGr_Share_matanim_joint",
+      "archive_roots": [
+        "PlyPurin5KGr_Share_joint",
+        "PlyPurin5KGr_Share_matanim_joint",
+        "PlyPurinGrHat_TopN_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_pr_3_portrait",
+        "filename": "MnAnPr.dat",
+        "sha256": "07f6db39f49131a887e1dc698baf3d5ed85244611671d9fb8c56d7662c30ac13",
+        "source_path": "stage-editor/character-skins/animelee/MnAnPr.dat"
+      }
+    },
+    {
+      "id": "animelee_pr_4",
+      "pack_id": "animelee_pr",
+      "pack_name": "Animelee",
+      "fighter": 15,
+      "fighter_code": "Pr",
+      "character": "Jigglypuff",
+      "costume": 9,
+      "base_color": 4,
+      "color_index": 4,
+      "filename": "AnPrYe.dat",
+      "sha256": "778c52848da78649d9eb5fee4dd203cdc4e6e0d84e7a14243c6f996b5fc57f89",
+      "size": 259891,
+      "source_path": "stage-editor/character-skins/animelee/AnPrYe.dat",
+      "source_file": "PlPrYe.dat",
+      "retail_file": "PlPrYe.dat",
+      "theme": "animelee",
+      "joint_root": "PlyPurin5KYe_Share_joint",
+      "matanim_root": "PlyPurin5KYe_Share_matanim_joint",
+      "archive_roots": [
+        "PlyPurin5KYe_Share_joint",
+        "PlyPurin5KYe_Share_matanim_joint",
+        "PlyPurinYeHat_TopN_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_pr_4_portrait",
+        "filename": "MnAnPr.dat",
+        "sha256": "07f6db39f49131a887e1dc698baf3d5ed85244611671d9fb8c56d7662c30ac13",
+        "source_path": "stage-editor/character-skins/animelee/MnAnPr.dat"
+      }
+    },
+    {
+      "id": "animelee_mt_0",
+      "pack_id": "animelee_mt",
+      "pack_name": "Animelee",
+      "fighter": 16,
+      "fighter_code": "Mt",
+      "character": "Mewtwo",
+      "costume": 4,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "AnMtNr.dat",
+      "sha256": "52e9f25a1d4310bca5fc5644ffe31591d86ccc5b29525ec77b52dd0540b244a7",
+      "size": 300224,
+      "source_path": "stage-editor/character-skins/animelee/AnMtNr.dat",
+      "source_file": "PlMtNr.dat",
+      "retail_file": "PlMtNr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyMewtwo5K_Share_joint",
+      "matanim_root": "PlyMewtwo5K_Share_matanim_joint",
+      "archive_roots": [
+        "PlyMewtwo5K_Share_joint",
+        "PlyMewtwo5K_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_mt_0_portrait",
+        "filename": "MnAnMt.dat",
+        "sha256": "8b7b132421d7bd3be1f2f6af32b77912ef9a92e55866a9d56bff35b45bf6f02b",
+        "source_path": "stage-editor/character-skins/animelee/MnAnMt.dat"
+      }
+    },
+    {
+      "id": "animelee_mt_1",
+      "pack_id": "animelee_mt",
+      "pack_name": "Animelee",
+      "fighter": 16,
+      "fighter_code": "Mt",
+      "character": "Mewtwo",
+      "costume": 5,
+      "base_color": 1,
+      "color_index": 1,
+      "filename": "AnMtRe.dat",
+      "sha256": "6e0245eac3093ef278c5e46808e43e39b17a7b6c6fa65c8818de6dbfa5279eaa",
+      "size": 300228,
+      "source_path": "stage-editor/character-skins/animelee/AnMtRe.dat",
+      "source_file": "PlMtRe.dat",
+      "retail_file": "PlMtRe.dat",
+      "theme": "animelee",
+      "joint_root": "PlyMewtwo5KRe_Share_joint",
+      "matanim_root": "PlyMewtwo5KRe_Share_matanim_joint",
+      "archive_roots": [
+        "PlyMewtwo5KRe_Share_joint",
+        "PlyMewtwo5KRe_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_mt_1_portrait",
+        "filename": "MnAnMt.dat",
+        "sha256": "8b7b132421d7bd3be1f2f6af32b77912ef9a92e55866a9d56bff35b45bf6f02b",
+        "source_path": "stage-editor/character-skins/animelee/MnAnMt.dat"
+      }
+    },
+    {
+      "id": "animelee_mt_2",
+      "pack_id": "animelee_mt",
+      "pack_name": "Animelee",
+      "fighter": 16,
+      "fighter_code": "Mt",
+      "character": "Mewtwo",
+      "costume": 6,
+      "base_color": 2,
+      "color_index": 2,
+      "filename": "AnMtBu.dat",
+      "sha256": "a2646ffbbdeda43a64a5d7356a66b672da09b2684812cb4bd6d17b1fe4a514cf",
+      "size": 300228,
+      "source_path": "stage-editor/character-skins/animelee/AnMtBu.dat",
+      "source_file": "PlMtBu.dat",
+      "retail_file": "PlMtBu.dat",
+      "theme": "animelee",
+      "joint_root": "PlyMewtwo5KBu_Share_joint",
+      "matanim_root": "PlyMewtwo5KBu_Share_matanim_joint",
+      "archive_roots": [
+        "PlyMewtwo5KBu_Share_joint",
+        "PlyMewtwo5KBu_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_mt_2_portrait",
+        "filename": "MnAnMt.dat",
+        "sha256": "8b7b132421d7bd3be1f2f6af32b77912ef9a92e55866a9d56bff35b45bf6f02b",
+        "source_path": "stage-editor/character-skins/animelee/MnAnMt.dat"
+      }
+    },
+    {
+      "id": "animelee_mt_3",
+      "pack_id": "animelee_mt",
+      "pack_name": "Animelee",
+      "fighter": 16,
+      "fighter_code": "Mt",
+      "character": "Mewtwo",
+      "costume": 7,
+      "base_color": 3,
+      "color_index": 3,
+      "filename": "AnMtGr.dat",
+      "sha256": "962a960aee4aadccb6d4cb9211ec4cd915f0c337b6adb749ba04965419d24d9d",
+      "size": 300228,
+      "source_path": "stage-editor/character-skins/animelee/AnMtGr.dat",
+      "source_file": "PlMtGr.dat",
+      "retail_file": "PlMtGr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyMewtwo5KGr_Share_joint",
+      "matanim_root": "PlyMewtwo5KGr_Share_matanim_joint",
+      "archive_roots": [
+        "PlyMewtwo5KGr_Share_joint",
+        "PlyMewtwo5KGr_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_mt_3_portrait",
+        "filename": "MnAnMt.dat",
+        "sha256": "8b7b132421d7bd3be1f2f6af32b77912ef9a92e55866a9d56bff35b45bf6f02b",
+        "source_path": "stage-editor/character-skins/animelee/MnAnMt.dat"
+      }
+    },
+    {
+      "id": "animelee_lg_0",
+      "pack_id": "animelee_lg",
+      "pack_name": "Animelee",
+      "fighter": 17,
+      "fighter_code": "Lg",
+      "character": "Luigi",
+      "costume": 4,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "AnLgNr.dat",
+      "sha256": "39c7ff0b8d68dc217c963c01024680b3bb8ffd5702775c001edbeb4a1b4f4427",
+      "size": 277766,
+      "source_path": "stage-editor/character-skins/animelee/AnLgNr.dat",
+      "source_file": "PlLgNr.dat",
+      "retail_file": "PlLgNr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyLuigi5K_Share_joint",
+      "matanim_root": "PlyLuigi5K_Share_matanim_joint",
+      "archive_roots": [
+        "PlyLuigi5K_Share_joint",
+        "PlyLuigi5K_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_lg_0_portrait",
+        "filename": "MnAnLg.dat",
+        "sha256": "25510dac3bb5a6c6353d9b71de25ecab0419de31fac5750b7e1fa5c1c5967848",
+        "source_path": "stage-editor/character-skins/animelee/MnAnLg.dat"
+      }
+    },
+    {
+      "id": "animelee_lg_1",
+      "pack_id": "animelee_lg",
+      "pack_name": "Animelee",
+      "fighter": 17,
+      "fighter_code": "Lg",
+      "character": "Luigi",
+      "costume": 5,
+      "base_color": 1,
+      "color_index": 1,
+      "filename": "AnLgWh.dat",
+      "sha256": "eab9c05a46afc016b2da4316189d4ec70efb9a77be3a411816a7ea616e403d79",
+      "size": 277770,
+      "source_path": "stage-editor/character-skins/animelee/AnLgWh.dat",
+      "source_file": "PlLgWh.dat",
+      "retail_file": "PlLgWh.dat",
+      "theme": "animelee",
+      "joint_root": "PlyLuigi5KWh_Share_joint",
+      "matanim_root": "PlyLuigi5KWh_Share_matanim_joint",
+      "archive_roots": [
+        "PlyLuigi5KWh_Share_joint",
+        "PlyLuigi5KWh_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_lg_1_portrait",
+        "filename": "MnAnLg.dat",
+        "sha256": "25510dac3bb5a6c6353d9b71de25ecab0419de31fac5750b7e1fa5c1c5967848",
+        "source_path": "stage-editor/character-skins/animelee/MnAnLg.dat"
+      }
+    },
+    {
+      "id": "animelee_lg_2",
+      "pack_id": "animelee_lg",
+      "pack_name": "Animelee",
+      "fighter": 17,
+      "fighter_code": "Lg",
+      "character": "Luigi",
+      "costume": 6,
+      "base_color": 2,
+      "color_index": 2,
+      "filename": "AnLgAq.dat",
+      "sha256": "3c2a064f085685d3767d30a7bba3a3ef6b772ee7693b287f6b02cd1b0ebe812a",
+      "size": 277890,
+      "source_path": "stage-editor/character-skins/animelee/AnLgAq.dat",
+      "source_file": "PlLgAq.dat",
+      "retail_file": "PlLgAq.dat",
+      "theme": "animelee",
+      "joint_root": "PlyLuigi5KAq_Share_joint",
+      "matanim_root": "PlyLuigi5KAq_Share_matanim_joint",
+      "archive_roots": [
+        "PlyLuigi5KAq_Share_joint",
+        "PlyLuigi5KAq_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_lg_2_portrait",
+        "filename": "MnAnLg.dat",
+        "sha256": "25510dac3bb5a6c6353d9b71de25ecab0419de31fac5750b7e1fa5c1c5967848",
+        "source_path": "stage-editor/character-skins/animelee/MnAnLg.dat"
+      }
+    },
+    {
+      "id": "animelee_lg_3",
+      "pack_id": "animelee_lg",
+      "pack_name": "Animelee",
+      "fighter": 17,
+      "fighter_code": "Lg",
+      "character": "Luigi",
+      "costume": 7,
+      "base_color": 3,
+      "color_index": 3,
+      "filename": "AnLgPi.dat",
+      "sha256": "43e238f95f14a80557d7f3d669f57c162da988e821157288863a6111fe09c368",
+      "size": 277770,
+      "source_path": "stage-editor/character-skins/animelee/AnLgPi.dat",
+      "source_file": "PlLgPi.dat",
+      "retail_file": "PlLgPi.dat",
+      "theme": "animelee",
+      "joint_root": "PlyLuigi5KPi_Share_joint",
+      "matanim_root": "PlyLuigi5KPi_Share_matanim_joint",
+      "archive_roots": [
+        "PlyLuigi5KPi_Share_joint",
+        "PlyLuigi5KPi_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_lg_3_portrait",
+        "filename": "MnAnLg.dat",
+        "sha256": "25510dac3bb5a6c6353d9b71de25ecab0419de31fac5750b7e1fa5c1c5967848",
+        "source_path": "stage-editor/character-skins/animelee/MnAnLg.dat"
+      }
+    },
+    {
+      "id": "animelee_ms_0",
+      "pack_id": "animelee_ms",
+      "pack_name": "Animelee",
+      "fighter": 18,
+      "fighter_code": "Ms",
+      "character": "Marth",
+      "costume": 7,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "AnMsNr.dat",
+      "sha256": "8a585574615544e59c7b7ae50f871b8efb3d2d67c4118dea5e42b15129287ad2",
+      "size": 471788,
+      "source_path": "stage-editor/character-skins/animelee/AnMsNr.dat",
+      "source_file": "PlMsNr.dat",
+      "retail_file": "PlMsNr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyMars5K_Share_joint",
+      "matanim_root": "PlyMars5K_Share_matanim_joint",
+      "archive_roots": [
+        "PlyMars5K_Share_joint",
+        "PlyMars5K_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_ms_0_portrait",
+        "filename": "MnAnMs.dat",
+        "sha256": "1c40c1920b54280a7d9b39043815506bebf5ce2e4fbad1abc4634aa78486aea3",
+        "source_path": "stage-editor/character-skins/animelee/MnAnMs.dat"
+      }
+    },
+    {
+      "id": "animelee_ms_1",
+      "pack_id": "animelee_ms",
+      "pack_name": "Animelee",
+      "fighter": 18,
+      "fighter_code": "Ms",
+      "character": "Marth",
+      "costume": 8,
+      "base_color": 1,
+      "color_index": 1,
+      "filename": "AnMsRe.dat",
+      "sha256": "aff837b92099aeef19537d959d2b05e8a3b1638357772eb59bc48fed359500b6",
+      "size": 471792,
+      "source_path": "stage-editor/character-skins/animelee/AnMsRe.dat",
+      "source_file": "PlMsRe.dat",
+      "retail_file": "PlMsRe.dat",
+      "theme": "animelee",
+      "joint_root": "PlyMars5KRe_Share_joint",
+      "matanim_root": "PlyMars5KRe_Share_matanim_joint",
+      "archive_roots": [
+        "PlyMars5KRe_Share_joint",
+        "PlyMars5KRe_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_ms_1_portrait",
+        "filename": "MnAnMs.dat",
+        "sha256": "1c40c1920b54280a7d9b39043815506bebf5ce2e4fbad1abc4634aa78486aea3",
+        "source_path": "stage-editor/character-skins/animelee/MnAnMs.dat"
+      }
+    },
+    {
+      "id": "animelee_ms_2",
+      "pack_id": "animelee_ms",
+      "pack_name": "Animelee",
+      "fighter": 18,
+      "fighter_code": "Ms",
+      "character": "Marth",
+      "costume": 9,
+      "base_color": 2,
+      "color_index": 2,
+      "filename": "AnMsGr.dat",
+      "sha256": "2372f66f21411974461d98a1f2bd8eb9a9c3ba7a754f075a8eff29acfe1514f3",
+      "size": 471792,
+      "source_path": "stage-editor/character-skins/animelee/AnMsGr.dat",
+      "source_file": "PlMsGr.dat",
+      "retail_file": "PlMsGr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyMars5KGr_Share_joint",
+      "matanim_root": "PlyMars5KGr_Share_matanim_joint",
+      "archive_roots": [
+        "PlyMars5KGr_Share_joint",
+        "PlyMars5KGr_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_ms_2_portrait",
+        "filename": "MnAnMs.dat",
+        "sha256": "1c40c1920b54280a7d9b39043815506bebf5ce2e4fbad1abc4634aa78486aea3",
+        "source_path": "stage-editor/character-skins/animelee/MnAnMs.dat"
+      }
+    },
+    {
+      "id": "animelee_ms_3",
+      "pack_id": "animelee_ms",
+      "pack_name": "Animelee",
+      "fighter": 18,
+      "fighter_code": "Ms",
+      "character": "Marth",
+      "costume": 10,
+      "base_color": 3,
+      "color_index": 3,
+      "filename": "AnMsBk.dat",
+      "sha256": "529701a6ff40a47d9ad98dc442e70ce7c3f51c6302e87d0abf67717a3ffc59c8",
+      "size": 471792,
+      "source_path": "stage-editor/character-skins/animelee/AnMsBk.dat",
+      "source_file": "PlMsBk.dat",
+      "retail_file": "PlMsBk.dat",
+      "theme": "animelee",
+      "joint_root": "PlyMars5KBk_Share_joint",
+      "matanim_root": "PlyMars5KBk_Share_matanim_joint",
+      "archive_roots": [
+        "PlyMars5KBk_Share_joint",
+        "PlyMars5KBk_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_ms_3_portrait",
+        "filename": "MnAnMs.dat",
+        "sha256": "1c40c1920b54280a7d9b39043815506bebf5ce2e4fbad1abc4634aa78486aea3",
+        "source_path": "stage-editor/character-skins/animelee/MnAnMs.dat"
+      }
+    },
+    {
+      "id": "animelee_ms_4",
+      "pack_id": "animelee_ms",
+      "pack_name": "Animelee",
+      "fighter": 18,
+      "fighter_code": "Ms",
+      "character": "Marth",
+      "costume": 11,
+      "base_color": 4,
+      "color_index": 4,
+      "filename": "AnMsWh.dat",
+      "sha256": "c346a24e2de9ea999477d74b3aec8a63cfc9e1638cc8a680ccd42a2fe23dd1b0",
+      "size": 471792,
+      "source_path": "stage-editor/character-skins/animelee/AnMsWh.dat",
+      "source_file": "PlMsWh.dat",
+      "retail_file": "PlMsWh.dat",
+      "theme": "animelee",
+      "joint_root": "PlyMars5KWh_Share_joint",
+      "matanim_root": "PlyMars5KWh_Share_matanim_joint",
+      "archive_roots": [
+        "PlyMars5KWh_Share_joint",
+        "PlyMars5KWh_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_ms_4_portrait",
+        "filename": "MnAnMs.dat",
+        "sha256": "1c40c1920b54280a7d9b39043815506bebf5ce2e4fbad1abc4634aa78486aea3",
+        "source_path": "stage-editor/character-skins/animelee/MnAnMs.dat"
+      }
+    },
+    {
+      "id": "animelee_zd_0",
+      "pack_id": "animelee_zd",
+      "pack_name": "Animelee",
+      "fighter": 19,
+      "fighter_code": "Zd",
+      "character": "Zelda",
+      "costume": 5,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "AnZdNr.dat",
+      "sha256": "93336c9a113d8778f8a9b637d2b464714c2ede9f9b749d09dbf8d7f9035b2f2d",
+      "size": 424034,
+      "source_path": "stage-editor/character-skins/animelee/AnZdNr.dat",
+      "source_file": "PlZdNr.dat",
+      "retail_file": "PlZdNr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyZelda5K_Share_joint",
+      "matanim_root": "PlyZelda5K_Share_matanim_joint",
+      "archive_roots": [
+        "PlyZelda5K_Share_joint",
+        "PlyZelda5K_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_zd_0_portrait",
+        "filename": "MnAnZd.dat",
+        "sha256": "76d64ac57992a9059885947e90464c46377494713cbca7c1e06c2a7fcf2f5694",
+        "source_path": "stage-editor/character-skins/animelee/MnAnZd.dat"
+      }
+    },
+    {
+      "id": "animelee_zd_1",
+      "pack_id": "animelee_zd",
+      "pack_name": "Animelee",
+      "fighter": 19,
+      "fighter_code": "Zd",
+      "character": "Zelda",
+      "costume": 6,
+      "base_color": 1,
+      "color_index": 1,
+      "filename": "AnZdRe.dat",
+      "sha256": "1efc895723996ef8c5180b892573607a04e3761225d77490447e60b79fff9571",
+      "size": 424038,
+      "source_path": "stage-editor/character-skins/animelee/AnZdRe.dat",
+      "source_file": "PlZdRe.dat",
+      "retail_file": "PlZdRe.dat",
+      "theme": "animelee",
+      "joint_root": "PlyZelda5KRe_Share_joint",
+      "matanim_root": "PlyZelda5KRe_Share_matanim_joint",
+      "archive_roots": [
+        "PlyZelda5KRe_Share_joint",
+        "PlyZelda5KRe_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_zd_1_portrait",
+        "filename": "MnAnZd.dat",
+        "sha256": "76d64ac57992a9059885947e90464c46377494713cbca7c1e06c2a7fcf2f5694",
+        "source_path": "stage-editor/character-skins/animelee/MnAnZd.dat"
+      }
+    },
+    {
+      "id": "animelee_zd_2",
+      "pack_id": "animelee_zd",
+      "pack_name": "Animelee",
+      "fighter": 19,
+      "fighter_code": "Zd",
+      "character": "Zelda",
+      "costume": 7,
+      "base_color": 2,
+      "color_index": 2,
+      "filename": "AnZdBu.dat",
+      "sha256": "865c3bec105dc1eeb0b6576a70671b6d9d5488423009c2a67bc693eacdce038f",
+      "size": 424038,
+      "source_path": "stage-editor/character-skins/animelee/AnZdBu.dat",
+      "source_file": "PlZdBu.dat",
+      "retail_file": "PlZdBu.dat",
+      "theme": "animelee",
+      "joint_root": "PlyZelda5KBu_Share_joint",
+      "matanim_root": "PlyZelda5KBu_Share_matanim_joint",
+      "archive_roots": [
+        "PlyZelda5KBu_Share_joint",
+        "PlyZelda5KBu_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_zd_2_portrait",
+        "filename": "MnAnZd.dat",
+        "sha256": "76d64ac57992a9059885947e90464c46377494713cbca7c1e06c2a7fcf2f5694",
+        "source_path": "stage-editor/character-skins/animelee/MnAnZd.dat"
+      }
+    },
+    {
+      "id": "animelee_zd_3",
+      "pack_id": "animelee_zd",
+      "pack_name": "Animelee",
+      "fighter": 19,
+      "fighter_code": "Zd",
+      "character": "Zelda",
+      "costume": 8,
+      "base_color": 3,
+      "color_index": 3,
+      "filename": "AnZdGr.dat",
+      "sha256": "7dc4d6b3837538a429280fc66e9fbcad58dbc4e21e7f9f2ed76410aa91869c42",
+      "size": 424038,
+      "source_path": "stage-editor/character-skins/animelee/AnZdGr.dat",
+      "source_file": "PlZdGr.dat",
+      "retail_file": "PlZdGr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyZelda5KGr_Share_joint",
+      "matanim_root": "PlyZelda5KGr_Share_matanim_joint",
+      "archive_roots": [
+        "PlyZelda5KGr_Share_joint",
+        "PlyZelda5KGr_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_zd_3_portrait",
+        "filename": "MnAnZd.dat",
+        "sha256": "76d64ac57992a9059885947e90464c46377494713cbca7c1e06c2a7fcf2f5694",
+        "source_path": "stage-editor/character-skins/animelee/MnAnZd.dat"
+      }
+    },
+    {
+      "id": "animelee_zd_4",
+      "pack_id": "animelee_zd",
+      "pack_name": "Animelee",
+      "fighter": 19,
+      "fighter_code": "Zd",
+      "character": "Zelda",
+      "costume": 9,
+      "base_color": 4,
+      "color_index": 4,
+      "filename": "AnZdWh.dat",
+      "sha256": "acd8550bf23be9c2ef8e3aaf7ed752afb99f7207a07c1ea336600785c1b361b1",
+      "size": 424038,
+      "source_path": "stage-editor/character-skins/animelee/AnZdWh.dat",
+      "source_file": "PlZdWh.dat",
+      "retail_file": "PlZdWh.dat",
+      "theme": "animelee",
+      "joint_root": "PlyZelda5KWh_Share_joint",
+      "matanim_root": "PlyZelda5KWh_Share_matanim_joint",
+      "archive_roots": [
+        "PlyZelda5KWh_Share_joint",
+        "PlyZelda5KWh_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_zd_4_portrait",
+        "filename": "MnAnZd.dat",
+        "sha256": "76d64ac57992a9059885947e90464c46377494713cbca7c1e06c2a7fcf2f5694",
+        "source_path": "stage-editor/character-skins/animelee/MnAnZd.dat"
+      }
+    },
+    {
+      "id": "animelee_cl_0",
+      "pack_id": "animelee_cl",
+      "pack_name": "Animelee",
+      "fighter": 20,
+      "fighter_code": "Cl",
+      "character": "Young Link",
+      "costume": 5,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "AnClNr.dat",
+      "sha256": "034e94df15736783f37d6b15e5dd5cad9d6d424f8212d00f1a1f6f4f38d9b968",
+      "size": 506918,
+      "source_path": "stage-editor/character-skins/animelee/AnClNr.dat",
+      "source_file": "PlClNr.dat",
+      "retail_file": "PlClNr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyClink5K_Share_joint",
+      "matanim_root": "PlyClink5K_Share_matanim_joint",
+      "archive_roots": [
+        "PlyClink5K_Share_joint",
+        "PlyClink5K_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_cl_0_portrait",
+        "filename": "MnAnCl.dat",
+        "sha256": "ae5c7c96951b10d24e460e3196dc48267c78b0f7a3c9e8a8a1ce06d279fe11ed",
+        "source_path": "stage-editor/character-skins/animelee/MnAnCl.dat"
+      }
+    },
+    {
+      "id": "animelee_cl_1",
+      "pack_id": "animelee_cl",
+      "pack_name": "Animelee",
+      "fighter": 20,
+      "fighter_code": "Cl",
+      "character": "Young Link",
+      "costume": 6,
+      "base_color": 1,
+      "color_index": 1,
+      "filename": "AnClRe.dat",
+      "sha256": "3282e7e758f446f077b53c52fffa9668ae3bc46a2824ec086aba9efa94e87b94",
+      "size": 506922,
+      "source_path": "stage-editor/character-skins/animelee/AnClRe.dat",
+      "source_file": "PlClRe.dat",
+      "retail_file": "PlClRe.dat",
+      "theme": "animelee",
+      "joint_root": "PlyClink5KRe_Share_joint",
+      "matanim_root": "PlyClink5KRe_Share_matanim_joint",
+      "archive_roots": [
+        "PlyClink5KRe_Share_joint",
+        "PlyClink5KRe_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_cl_1_portrait",
+        "filename": "MnAnCl.dat",
+        "sha256": "ae5c7c96951b10d24e460e3196dc48267c78b0f7a3c9e8a8a1ce06d279fe11ed",
+        "source_path": "stage-editor/character-skins/animelee/MnAnCl.dat"
+      }
+    },
+    {
+      "id": "animelee_cl_2",
+      "pack_id": "animelee_cl",
+      "pack_name": "Animelee",
+      "fighter": 20,
+      "fighter_code": "Cl",
+      "character": "Young Link",
+      "costume": 7,
+      "base_color": 2,
+      "color_index": 2,
+      "filename": "AnClBu.dat",
+      "sha256": "ed59f9677d63934cc2347ba924d441927da55b8eacaeeb21aaffae60f246e165",
+      "size": 506922,
+      "source_path": "stage-editor/character-skins/animelee/AnClBu.dat",
+      "source_file": "PlClBu.dat",
+      "retail_file": "PlClBu.dat",
+      "theme": "animelee",
+      "joint_root": "PlyClink5KBu_Share_joint",
+      "matanim_root": "PlyClink5KBu_Share_matanim_joint",
+      "archive_roots": [
+        "PlyClink5KBu_Share_joint",
+        "PlyClink5KBu_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_cl_2_portrait",
+        "filename": "MnAnCl.dat",
+        "sha256": "ae5c7c96951b10d24e460e3196dc48267c78b0f7a3c9e8a8a1ce06d279fe11ed",
+        "source_path": "stage-editor/character-skins/animelee/MnAnCl.dat"
+      }
+    },
+    {
+      "id": "animelee_cl_3",
+      "pack_id": "animelee_cl",
+      "pack_name": "Animelee",
+      "fighter": 20,
+      "fighter_code": "Cl",
+      "character": "Young Link",
+      "costume": 8,
+      "base_color": 3,
+      "color_index": 3,
+      "filename": "AnClWh.dat",
+      "sha256": "88d1a66bf1f684dc7453eaf5ab9d6ea94c35e647a771f58de07ec4a021f3337b",
+      "size": 506922,
+      "source_path": "stage-editor/character-skins/animelee/AnClWh.dat",
+      "source_file": "PlClWh.dat",
+      "retail_file": "PlClWh.dat",
+      "theme": "animelee",
+      "joint_root": "PlyClink5KWh_Share_joint",
+      "matanim_root": "PlyClink5KWh_Share_matanim_joint",
+      "archive_roots": [
+        "PlyClink5KWh_Share_joint",
+        "PlyClink5KWh_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_cl_3_portrait",
+        "filename": "MnAnCl.dat",
+        "sha256": "ae5c7c96951b10d24e460e3196dc48267c78b0f7a3c9e8a8a1ce06d279fe11ed",
+        "source_path": "stage-editor/character-skins/animelee/MnAnCl.dat"
+      }
+    },
+    {
+      "id": "animelee_cl_4",
+      "pack_id": "animelee_cl",
+      "pack_name": "Animelee",
+      "fighter": 20,
+      "fighter_code": "Cl",
+      "character": "Young Link",
+      "costume": 9,
+      "base_color": 4,
+      "color_index": 4,
+      "filename": "AnClBk.dat",
+      "sha256": "1664e835140d7e211b70e3c260dcb421483f40469c7c04258ad7e5d346d687fa",
+      "size": 506922,
+      "source_path": "stage-editor/character-skins/animelee/AnClBk.dat",
+      "source_file": "PlClBk.dat",
+      "retail_file": "PlClBk.dat",
+      "theme": "animelee",
+      "joint_root": "PlyClink5KBk_Share_joint",
+      "matanim_root": "PlyClink5KBk_Share_matanim_joint",
+      "archive_roots": [
+        "PlyClink5KBk_Share_joint",
+        "PlyClink5KBk_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_cl_4_portrait",
+        "filename": "MnAnCl.dat",
+        "sha256": "ae5c7c96951b10d24e460e3196dc48267c78b0f7a3c9e8a8a1ce06d279fe11ed",
+        "source_path": "stage-editor/character-skins/animelee/MnAnCl.dat"
+      }
+    },
+    {
+      "id": "animelee_dr_0",
+      "pack_id": "animelee_dr",
+      "pack_name": "Animelee",
+      "fighter": 21,
+      "fighter_code": "Dr",
+      "character": "Dr. Mario",
+      "costume": 5,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "AnDrNr.dat",
+      "sha256": "18ed4c7e8f5fd670e4af65246852d1490365ef41cac2177dd248fa5545402a52",
+      "size": 354438,
+      "source_path": "stage-editor/character-skins/animelee/AnDrNr.dat",
+      "source_file": "PlDrNr.dat",
+      "retail_file": "PlDrNr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyDrmario5K_Share_joint",
+      "matanim_root": "PlyDrmario5K_Share_matanim_joint",
+      "archive_roots": [
+        "PlyDrmario5K_Share_joint",
+        "PlyDrmario5K_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_dr_0_portrait",
+        "filename": "MnAnDr.dat",
+        "sha256": "2a07572ed99d384ad3dee5a0607f0989db819af531d5069a37abec030a3643ab",
+        "source_path": "stage-editor/character-skins/animelee/MnAnDr.dat"
+      }
+    },
+    {
+      "id": "animelee_dr_1",
+      "pack_id": "animelee_dr",
+      "pack_name": "Animelee",
+      "fighter": 21,
+      "fighter_code": "Dr",
+      "character": "Dr. Mario",
+      "costume": 6,
+      "base_color": 1,
+      "color_index": 1,
+      "filename": "AnDrRe.dat",
+      "sha256": "3d5db90da0fec46bd8375d4687176ec840b16a8e1e8064f6462844547b6220ff",
+      "size": 354442,
+      "source_path": "stage-editor/character-skins/animelee/AnDrRe.dat",
+      "source_file": "PlDrRe.dat",
+      "retail_file": "PlDrRe.dat",
+      "theme": "animelee",
+      "joint_root": "PlyDrmario5KRe_Share_joint",
+      "matanim_root": "PlyDrmario5KRe_Share_matanim_joint",
+      "archive_roots": [
+        "PlyDrmario5KRe_Share_joint",
+        "PlyDrmario5KRe_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_dr_1_portrait",
+        "filename": "MnAnDr.dat",
+        "sha256": "2a07572ed99d384ad3dee5a0607f0989db819af531d5069a37abec030a3643ab",
+        "source_path": "stage-editor/character-skins/animelee/MnAnDr.dat"
+      }
+    },
+    {
+      "id": "animelee_dr_2",
+      "pack_id": "animelee_dr",
+      "pack_name": "Animelee",
+      "fighter": 21,
+      "fighter_code": "Dr",
+      "character": "Dr. Mario",
+      "costume": 7,
+      "base_color": 2,
+      "color_index": 2,
+      "filename": "AnDrBu.dat",
+      "sha256": "abda2f3fac5d94307aed0d8f412d1bdfa664bc21a7ef45d578ee07340291530c",
+      "size": 354442,
+      "source_path": "stage-editor/character-skins/animelee/AnDrBu.dat",
+      "source_file": "PlDrBu.dat",
+      "retail_file": "PlDrBu.dat",
+      "theme": "animelee",
+      "joint_root": "PlyDrmario5KBu_Share_joint",
+      "matanim_root": "PlyDrmario5KBu_Share_matanim_joint",
+      "archive_roots": [
+        "PlyDrmario5KBu_Share_joint",
+        "PlyDrmario5KBu_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_dr_2_portrait",
+        "filename": "MnAnDr.dat",
+        "sha256": "2a07572ed99d384ad3dee5a0607f0989db819af531d5069a37abec030a3643ab",
+        "source_path": "stage-editor/character-skins/animelee/MnAnDr.dat"
+      }
+    },
+    {
+      "id": "animelee_dr_3",
+      "pack_id": "animelee_dr",
+      "pack_name": "Animelee",
+      "fighter": 21,
+      "fighter_code": "Dr",
+      "character": "Dr. Mario",
+      "costume": 8,
+      "base_color": 3,
+      "color_index": 3,
+      "filename": "AnDrGr.dat",
+      "sha256": "e3a680086f8dca90e8ceb46281a3120973d9f40926fb69287e1955873180cbea",
+      "size": 354442,
+      "source_path": "stage-editor/character-skins/animelee/AnDrGr.dat",
+      "source_file": "PlDrGr.dat",
+      "retail_file": "PlDrGr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyDrmario5KGr_Share_joint",
+      "matanim_root": "PlyDrmario5KGr_Share_matanim_joint",
+      "archive_roots": [
+        "PlyDrmario5KGr_Share_joint",
+        "PlyDrmario5KGr_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_dr_3_portrait",
+        "filename": "MnAnDr.dat",
+        "sha256": "2a07572ed99d384ad3dee5a0607f0989db819af531d5069a37abec030a3643ab",
+        "source_path": "stage-editor/character-skins/animelee/MnAnDr.dat"
+      }
+    },
+    {
+      "id": "animelee_dr_4",
+      "pack_id": "animelee_dr",
+      "pack_name": "Animelee",
+      "fighter": 21,
+      "fighter_code": "Dr",
+      "character": "Dr. Mario",
+      "costume": 9,
+      "base_color": 4,
+      "color_index": 4,
+      "filename": "AnDrBk.dat",
+      "sha256": "3b24bedb06797130af99fd836ba2bfa0ca5334a582d374d00a9f04d4fce2d024",
+      "size": 354442,
+      "source_path": "stage-editor/character-skins/animelee/AnDrBk.dat",
+      "source_file": "PlDrBk.dat",
+      "retail_file": "PlDrBk.dat",
+      "theme": "animelee",
+      "joint_root": "PlyDrmario5KBk_Share_joint",
+      "matanim_root": "PlyDrmario5KBk_Share_matanim_joint",
+      "archive_roots": [
+        "PlyDrmario5KBk_Share_joint",
+        "PlyDrmario5KBk_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_dr_4_portrait",
+        "filename": "MnAnDr.dat",
+        "sha256": "2a07572ed99d384ad3dee5a0607f0989db819af531d5069a37abec030a3643ab",
+        "source_path": "stage-editor/character-skins/animelee/MnAnDr.dat"
+      }
+    },
+    {
+      "id": "animelee_fc_0",
+      "pack_id": "animelee_fc",
+      "pack_name": "Animelee",
+      "fighter": 22,
+      "fighter_code": "Fc",
+      "character": "Falco",
+      "costume": 5,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "AnFcNr.dat",
+      "sha256": "e90dc24d3c5b0c49317e6290eb6aa41d147eac66694b6c407d19fb5694039b08",
+      "size": 289066,
+      "source_path": "stage-editor/character-skins/animelee/AnFcNr.dat",
+      "source_file": "PlFcNr.dat",
+      "retail_file": "PlFcNr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyFalco5K_Share_joint",
+      "matanim_root": "PlyFalco5K_Share_matanim_joint",
+      "archive_roots": [
+        "PlyFalco5K_Share_joint",
+        "PlyFalco5K_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_fc_0_portrait",
+        "filename": "MnAnFc.dat",
+        "sha256": "e5d0049219ebafac0bbba4b228f77ec71ba7954245ad8dcc8af409aaefc8354e",
+        "source_path": "stage-editor/character-skins/animelee/MnAnFc.dat"
+      }
+    },
+    {
+      "id": "animelee_fc_1",
+      "pack_id": "animelee_fc",
+      "pack_name": "Animelee",
+      "fighter": 22,
+      "fighter_code": "Fc",
+      "character": "Falco",
+      "costume": 6,
+      "base_color": 1,
+      "color_index": 1,
+      "filename": "AnFcRe.dat",
+      "sha256": "818e99a7e40bc613799a8453356632e9cad1dc5ad688e3e9906ace1327098c97",
+      "size": 289070,
+      "source_path": "stage-editor/character-skins/animelee/AnFcRe.dat",
+      "source_file": "PlFcRe.dat",
+      "retail_file": "PlFcRe.dat",
+      "theme": "animelee",
+      "joint_root": "PlyFalco5KRe_Share_joint",
+      "matanim_root": "PlyFalco5KRe_Share_matanim_joint",
+      "archive_roots": [
+        "PlyFalco5KRe_Share_joint",
+        "PlyFalco5KRe_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_fc_1_portrait",
+        "filename": "MnAnFc.dat",
+        "sha256": "e5d0049219ebafac0bbba4b228f77ec71ba7954245ad8dcc8af409aaefc8354e",
+        "source_path": "stage-editor/character-skins/animelee/MnAnFc.dat"
+      }
+    },
+    {
+      "id": "animelee_fc_2",
+      "pack_id": "animelee_fc",
+      "pack_name": "Animelee",
+      "fighter": 22,
+      "fighter_code": "Fc",
+      "character": "Falco",
+      "costume": 7,
+      "base_color": 2,
+      "color_index": 2,
+      "filename": "AnFcBu.dat",
+      "sha256": "288fa71883ca659df151bd09ea610e6fcc496a06ab1b505b69001b095dfec58f",
+      "size": 289070,
+      "source_path": "stage-editor/character-skins/animelee/AnFcBu.dat",
+      "source_file": "PlFcBu.dat",
+      "retail_file": "PlFcBu.dat",
+      "theme": "animelee",
+      "joint_root": "PlyFalco5KBu_Share_joint",
+      "matanim_root": "PlyFalco5KBu_Share_matanim_joint",
+      "archive_roots": [
+        "PlyFalco5KBu_Share_joint",
+        "PlyFalco5KBu_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_fc_2_portrait",
+        "filename": "MnAnFc.dat",
+        "sha256": "e5d0049219ebafac0bbba4b228f77ec71ba7954245ad8dcc8af409aaefc8354e",
+        "source_path": "stage-editor/character-skins/animelee/MnAnFc.dat"
+      }
+    },
+    {
+      "id": "animelee_fc_3",
+      "pack_id": "animelee_fc",
+      "pack_name": "Animelee",
+      "fighter": 22,
+      "fighter_code": "Fc",
+      "character": "Falco",
+      "costume": 8,
+      "base_color": 3,
+      "color_index": 3,
+      "filename": "AnFcGr.dat",
+      "sha256": "cab5ea9820f52dba8827c561b5785de95330c1a4894c7ac358ef7b7f2c2614a4",
+      "size": 289070,
+      "source_path": "stage-editor/character-skins/animelee/AnFcGr.dat",
+      "source_file": "PlFcGr.dat",
+      "retail_file": "PlFcGr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyFalco5KGr_Share_joint",
+      "matanim_root": "PlyFalco5KGr_Share_matanim_joint",
+      "archive_roots": [
+        "PlyFalco5KGr_Share_joint",
+        "PlyFalco5KGr_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_fc_3_portrait",
+        "filename": "MnAnFc.dat",
+        "sha256": "e5d0049219ebafac0bbba4b228f77ec71ba7954245ad8dcc8af409aaefc8354e",
+        "source_path": "stage-editor/character-skins/animelee/MnAnFc.dat"
+      }
+    },
+    {
+      "id": "animelee_pc_0",
+      "pack_id": "animelee_pc",
+      "pack_name": "Animelee",
+      "fighter": 23,
+      "fighter_code": "Pc",
+      "character": "Pichu",
+      "costume": 4,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "AnPcNr.dat",
+      "sha256": "6bcd92ca129ebeedc2eb65705158eb6e78419ab8136b63ca283e970063a0ef0d",
+      "size": 226682,
+      "source_path": "stage-editor/character-skins/animelee/AnPcNr.dat",
+      "source_file": "PlPcNr.dat",
+      "retail_file": "PlPcNr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyPichu5K_Share_joint",
+      "matanim_root": "PlyPichu5K_Share_matanim_joint",
+      "archive_roots": [
+        "PlyPichu5K_Share_joint",
+        "PlyPichu5K_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_pc_0_portrait",
+        "filename": "MnAnPc.dat",
+        "sha256": "13d70fb1e40105d1f36c5a6010fbc5afe1f788f91ba8e892fa1d642186d8413d",
+        "source_path": "stage-editor/character-skins/animelee/MnAnPc.dat"
+      }
+    },
+    {
+      "id": "animelee_pc_1",
+      "pack_id": "animelee_pc",
+      "pack_name": "Animelee",
+      "fighter": 23,
+      "fighter_code": "Pc",
+      "character": "Pichu",
+      "costume": 5,
+      "base_color": 1,
+      "color_index": 1,
+      "filename": "AnPcRe.dat",
+      "sha256": "977d0712eb8c5e30c5deea91485eb0fd35c8769c07bd5b966394c19fb3cda034",
+      "size": 265810,
+      "source_path": "stage-editor/character-skins/animelee/AnPcRe.dat",
+      "source_file": "PlPcRe.dat",
+      "retail_file": "PlPcRe.dat",
+      "theme": "animelee",
+      "joint_root": "PlyPichu5KRe_Share_joint",
+      "matanim_root": "PlyPichu5KRe_Share_matanim_joint",
+      "archive_roots": [
+        "PlyPichu5KRe_Share_joint",
+        "PlyPichu5KRe_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_pc_1_portrait",
+        "filename": "MnAnPc.dat",
+        "sha256": "13d70fb1e40105d1f36c5a6010fbc5afe1f788f91ba8e892fa1d642186d8413d",
+        "source_path": "stage-editor/character-skins/animelee/MnAnPc.dat"
+      }
+    },
+    {
+      "id": "animelee_pc_2",
+      "pack_id": "animelee_pc",
+      "pack_name": "Animelee",
+      "fighter": 23,
+      "fighter_code": "Pc",
+      "character": "Pichu",
+      "costume": 6,
+      "base_color": 2,
+      "color_index": 2,
+      "filename": "AnPcBu.dat",
+      "sha256": "51a5900840e3188de5aa14de0ca1364a36d1c8122234b75805aaf7c7e9267deb",
+      "size": 280746,
+      "source_path": "stage-editor/character-skins/animelee/AnPcBu.dat",
+      "source_file": "PlPcBu.dat",
+      "retail_file": "PlPcBu.dat",
+      "theme": "animelee",
+      "joint_root": "PlyPichu5KBu_Share_joint",
+      "matanim_root": "PlyPichu5KBu_Share_matanim_joint",
+      "archive_roots": [
+        "PlyPichu5KBu_Share_joint",
+        "PlyPichu5KBu_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_pc_2_portrait",
+        "filename": "MnAnPc.dat",
+        "sha256": "13d70fb1e40105d1f36c5a6010fbc5afe1f788f91ba8e892fa1d642186d8413d",
+        "source_path": "stage-editor/character-skins/animelee/MnAnPc.dat"
+      }
+    },
+    {
+      "id": "animelee_pc_3",
+      "pack_id": "animelee_pc",
+      "pack_name": "Animelee",
+      "fighter": 23,
+      "fighter_code": "Pc",
+      "character": "Pichu",
+      "costume": 7,
+      "base_color": 3,
+      "color_index": 3,
+      "filename": "AnPcGr.dat",
+      "sha256": "b269ca0e3629c506dfd4458a4547a5f4d639abad9e990851faa3f68342b61af8",
+      "size": 277190,
+      "source_path": "stage-editor/character-skins/animelee/AnPcGr.dat",
+      "source_file": "PlPcGr.dat",
+      "retail_file": "PlPcGr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyPichu5KGr_Share_joint",
+      "matanim_root": "PlyPichu5KGr_Share_matanim_joint",
+      "archive_roots": [
+        "PlyPichu5KGr_Share_joint",
+        "PlyPichu5KGr_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_pc_3_portrait",
+        "filename": "MnAnPc.dat",
+        "sha256": "13d70fb1e40105d1f36c5a6010fbc5afe1f788f91ba8e892fa1d642186d8413d",
+        "source_path": "stage-editor/character-skins/animelee/MnAnPc.dat"
+      }
+    },
+    {
+      "id": "animelee_gn_0",
+      "pack_id": "animelee_gn",
+      "pack_name": "Animelee",
+      "fighter": 25,
+      "fighter_code": "Gn",
+      "character": "Ganondorf",
+      "costume": 5,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "AnGnNr.dat",
+      "sha256": "f70a2476ab88e95ee37d919cde849b8646ea93cb401f769ff26970c92da4e0cb",
+      "size": 450755,
+      "source_path": "stage-editor/character-skins/animelee/AnGnNr.dat",
+      "source_file": "PlGnNr.dat",
+      "retail_file": "PlGnNr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyGanon5K_Share_joint",
+      "matanim_root": null,
+      "archive_roots": [
+        "PlyGanon5K_Share_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_gn_0_portrait",
+        "filename": "MnAnGn.dat",
+        "sha256": "749a55ca08174d16086ed9f534330147021e43a9960bf647e6ffbe07b23f0804",
+        "source_path": "stage-editor/character-skins/animelee/MnAnGn.dat"
+      }
+    },
+    {
+      "id": "animelee_gn_1",
+      "pack_id": "animelee_gn",
+      "pack_name": "Animelee",
+      "fighter": 25,
+      "fighter_code": "Gn",
+      "character": "Ganondorf",
+      "costume": 6,
+      "base_color": 1,
+      "color_index": 1,
+      "filename": "AnGnRe.dat",
+      "sha256": "5b29bf7bc10200680f2bde94b2e985abae1ffc3de5300f3831c5b72f306263b1",
+      "size": 450757,
+      "source_path": "stage-editor/character-skins/animelee/AnGnRe.dat",
+      "source_file": "PlGnRe.dat",
+      "retail_file": "PlGnRe.dat",
+      "theme": "animelee",
+      "joint_root": "PlyGanon5KRe_Share_joint",
+      "matanim_root": null,
+      "archive_roots": [
+        "PlyGanon5KRe_Share_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_gn_1_portrait",
+        "filename": "MnAnGn.dat",
+        "sha256": "749a55ca08174d16086ed9f534330147021e43a9960bf647e6ffbe07b23f0804",
+        "source_path": "stage-editor/character-skins/animelee/MnAnGn.dat"
+      }
+    },
+    {
+      "id": "animelee_gn_2",
+      "pack_id": "animelee_gn",
+      "pack_name": "Animelee",
+      "fighter": 25,
+      "fighter_code": "Gn",
+      "character": "Ganondorf",
+      "costume": 7,
+      "base_color": 2,
+      "color_index": 2,
+      "filename": "AnGnBu.dat",
+      "sha256": "c8ece3ae6103ad0ce2e3569268eaf6463bd8ad657df819f25d7642cce942c5a0",
+      "size": 450913,
+      "source_path": "stage-editor/character-skins/animelee/AnGnBu.dat",
+      "source_file": "PlGnBu.dat",
+      "retail_file": "PlGnBu.dat",
+      "theme": "animelee",
+      "joint_root": "PlyGanon5KBu_Share_joint",
+      "matanim_root": null,
+      "archive_roots": [
+        "PlyGanon5KBu_Share_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_gn_2_portrait",
+        "filename": "MnAnGn.dat",
+        "sha256": "749a55ca08174d16086ed9f534330147021e43a9960bf647e6ffbe07b23f0804",
+        "source_path": "stage-editor/character-skins/animelee/MnAnGn.dat"
+      }
+    },
+    {
+      "id": "animelee_gn_3",
+      "pack_id": "animelee_gn",
+      "pack_name": "Animelee",
+      "fighter": 25,
+      "fighter_code": "Gn",
+      "character": "Ganondorf",
+      "costume": 8,
+      "base_color": 3,
+      "color_index": 3,
+      "filename": "AnGnGr.dat",
+      "sha256": "d5635be315be46af46e3ba6127ee0358501f0f18ec29fe8fae2478dda331f1f2",
+      "size": 450757,
+      "source_path": "stage-editor/character-skins/animelee/AnGnGr.dat",
+      "source_file": "PlGnGr.dat",
+      "retail_file": "PlGnGr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyGanon5KGr_Share_joint",
+      "matanim_root": null,
+      "archive_roots": [
+        "PlyGanon5KGr_Share_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_gn_3_portrait",
+        "filename": "MnAnGn.dat",
+        "sha256": "749a55ca08174d16086ed9f534330147021e43a9960bf647e6ffbe07b23f0804",
+        "source_path": "stage-editor/character-skins/animelee/MnAnGn.dat"
+      }
+    },
+    {
+      "id": "animelee_gn_4",
+      "pack_id": "animelee_gn",
+      "pack_name": "Animelee",
+      "fighter": 25,
+      "fighter_code": "Gn",
+      "character": "Ganondorf",
+      "costume": 9,
+      "base_color": 4,
+      "color_index": 4,
+      "filename": "AnGnLa.dat",
+      "sha256": "b1a89a50190b574e3c9c9c60567bbc88813a5033a1bc82bb828d66b7b2ee62e6",
+      "size": 450757,
+      "source_path": "stage-editor/character-skins/animelee/AnGnLa.dat",
+      "source_file": "PlGnLa.dat",
+      "retail_file": "PlGnLa.dat",
+      "theme": "animelee",
+      "joint_root": "PlyGanon5KLa_Share_joint",
+      "matanim_root": null,
+      "archive_roots": [
+        "PlyGanon5KLa_Share_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_gn_4_portrait",
+        "filename": "MnAnGn.dat",
+        "sha256": "749a55ca08174d16086ed9f534330147021e43a9960bf647e6ffbe07b23f0804",
+        "source_path": "stage-editor/character-skins/animelee/MnAnGn.dat"
+      }
+    },
+    {
+      "id": "animelee_fe_0",
+      "pack_id": "animelee_fe",
+      "pack_name": "Animelee",
+      "fighter": 26,
+      "fighter_code": "Fe",
+      "character": "Roy",
+      "costume": 5,
+      "base_color": 0,
+      "color_index": 0,
+      "filename": "AnFeNr.dat",
+      "sha256": "eeb41642bf34b8a166cee31fc3fd67197baff634e33cd1a99a70d2d240c534ee",
+      "size": 474532,
+      "source_path": "stage-editor/character-skins/animelee/AnFeNr.dat",
+      "source_file": "PlFeNr.dat",
+      "retail_file": "PlFeNr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyEmblem5K_Share_joint",
+      "matanim_root": "PlyEmblem5K_Share_matanim_joint",
+      "archive_roots": [
+        "PlyEmblem5K_Share_joint",
+        "PlyEmblem5K_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_fe_0_portrait",
+        "filename": "MnAnFe.dat",
+        "sha256": "bc5ed51c1cf06bbd4d515e7c283bf86831cd0fdc39ad4e5df98b9fb4d80513e5",
+        "source_path": "stage-editor/character-skins/animelee/MnAnFe.dat"
+      }
+    },
+    {
+      "id": "animelee_fe_1",
+      "pack_id": "animelee_fe",
+      "pack_name": "Animelee",
+      "fighter": 26,
+      "fighter_code": "Fe",
+      "character": "Roy",
+      "costume": 6,
+      "base_color": 1,
+      "color_index": 1,
+      "filename": "AnFeRe.dat",
+      "sha256": "a551a4c13caa17def48323bdaa142384e99094af3385dce469600b9c017ec37b",
+      "size": 474536,
+      "source_path": "stage-editor/character-skins/animelee/AnFeRe.dat",
+      "source_file": "PlFeRe.dat",
+      "retail_file": "PlFeRe.dat",
+      "theme": "animelee",
+      "joint_root": "PlyEmblem5KRe_Share_joint",
+      "matanim_root": "PlyEmblem5KRe_Share_matanim_joint",
+      "archive_roots": [
+        "PlyEmblem5KRe_Share_joint",
+        "PlyEmblem5KRe_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_fe_1_portrait",
+        "filename": "MnAnFe.dat",
+        "sha256": "bc5ed51c1cf06bbd4d515e7c283bf86831cd0fdc39ad4e5df98b9fb4d80513e5",
+        "source_path": "stage-editor/character-skins/animelee/MnAnFe.dat"
+      }
+    },
+    {
+      "id": "animelee_fe_2",
+      "pack_id": "animelee_fe",
+      "pack_name": "Animelee",
+      "fighter": 26,
+      "fighter_code": "Fe",
+      "character": "Roy",
+      "costume": 7,
+      "base_color": 2,
+      "color_index": 2,
+      "filename": "AnFeBu.dat",
+      "sha256": "39d7e6744ca3f0e13da5162850ef93d14c8e8017ee7ff4d6e9fc7e76fcb2e76d",
+      "size": 474536,
+      "source_path": "stage-editor/character-skins/animelee/AnFeBu.dat",
+      "source_file": "PlFeBu.dat",
+      "retail_file": "PlFeBu.dat",
+      "theme": "animelee",
+      "joint_root": "PlyEmblem5KBu_Share_joint",
+      "matanim_root": "PlyEmblem5KBu_Share_matanim_joint",
+      "archive_roots": [
+        "PlyEmblem5KBu_Share_joint",
+        "PlyEmblem5KBu_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_fe_2_portrait",
+        "filename": "MnAnFe.dat",
+        "sha256": "bc5ed51c1cf06bbd4d515e7c283bf86831cd0fdc39ad4e5df98b9fb4d80513e5",
+        "source_path": "stage-editor/character-skins/animelee/MnAnFe.dat"
+      }
+    },
+    {
+      "id": "animelee_fe_3",
+      "pack_id": "animelee_fe",
+      "pack_name": "Animelee",
+      "fighter": 26,
+      "fighter_code": "Fe",
+      "character": "Roy",
+      "costume": 8,
+      "base_color": 3,
+      "color_index": 3,
+      "filename": "AnFeGr.dat",
+      "sha256": "88d9d733c9d637c5dd0128d055f3f1e76e7591dbb7c84ce48a015e8ecc94f327",
+      "size": 474536,
+      "source_path": "stage-editor/character-skins/animelee/AnFeGr.dat",
+      "source_file": "PlFeGr.dat",
+      "retail_file": "PlFeGr.dat",
+      "theme": "animelee",
+      "joint_root": "PlyEmblem5KGr_Share_joint",
+      "matanim_root": "PlyEmblem5KGr_Share_matanim_joint",
+      "archive_roots": [
+        "PlyEmblem5KGr_Share_joint",
+        "PlyEmblem5KGr_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_fe_3_portrait",
+        "filename": "MnAnFe.dat",
+        "sha256": "bc5ed51c1cf06bbd4d515e7c283bf86831cd0fdc39ad4e5df98b9fb4d80513e5",
+        "source_path": "stage-editor/character-skins/animelee/MnAnFe.dat"
+      }
+    },
+    {
+      "id": "animelee_fe_4",
+      "pack_id": "animelee_fe",
+      "pack_name": "Animelee",
+      "fighter": 26,
+      "fighter_code": "Fe",
+      "character": "Roy",
+      "costume": 9,
+      "base_color": 4,
+      "color_index": 4,
+      "filename": "AnFeYe.dat",
+      "sha256": "2bf3a1078d0b5809d25ee1a9c0d86f5bfd5a5c35817a21f8a6be12e75634a90e",
+      "size": 474536,
+      "source_path": "stage-editor/character-skins/animelee/AnFeYe.dat",
+      "source_file": "PlFeYe.dat",
+      "retail_file": "PlFeYe.dat",
+      "theme": "animelee",
+      "joint_root": "PlyEmblem5KYe_Share_joint",
+      "matanim_root": "PlyEmblem5KYe_Share_matanim_joint",
+      "archive_roots": [
+        "PlyEmblem5KYe_Share_joint",
+        "PlyEmblem5KYe_Share_matanim_joint"
+      ],
+      "portrait": {
+        "symbol": "animelee_fe_4_portrait",
+        "filename": "MnAnFe.dat",
+        "sha256": "bc5ed51c1cf06bbd4d515e7c283bf86831cd0fdc39ad4e5df98b9fb4d80513e5",
+        "source_path": "stage-editor/character-skins/animelee/MnAnFe.dat"
+      }
+    }
+  ],
+  "unchanged": [
+    {
+      "fighter": 24,
+      "character": "Mr. Game & Watch",
+      "colors": 4,
+      "reason": "CE retains exact retail model and runtime colors"
+    }
+  ],
+  "portraits_status": "Source CSS archive extracted; per-fighter authored portrait extraction in progress",
+  "runtime_status": "Source assets only; no current-runtime qualification yet",
+  "portrait_archives": [
+    {
+      "filename": "MnAnCa.dat",
+      "sha256": "5fcbefa5abb2664e0d0e7170560fc2b074160aad8ff30dbc35f2e6651f1e76ce",
+      "source_path": "stage-editor/character-skins/animelee/MnAnCa.dat"
+    },
+    {
+      "filename": "MnAnCl.dat",
+      "sha256": "ae5c7c96951b10d24e460e3196dc48267c78b0f7a3c9e8a8a1ce06d279fe11ed",
+      "source_path": "stage-editor/character-skins/animelee/MnAnCl.dat"
+    },
+    {
+      "filename": "MnAnDk.dat",
+      "sha256": "b8fee651750ffea52e368f40c2cabb1fb126f2ccc0d0b74425508934f5ae6742",
+      "source_path": "stage-editor/character-skins/animelee/MnAnDk.dat"
+    },
+    {
+      "filename": "MnAnDr.dat",
+      "sha256": "2a07572ed99d384ad3dee5a0607f0989db819af531d5069a37abec030a3643ab",
+      "source_path": "stage-editor/character-skins/animelee/MnAnDr.dat"
+    },
+    {
+      "filename": "MnAnFc.dat",
+      "sha256": "e5d0049219ebafac0bbba4b228f77ec71ba7954245ad8dcc8af409aaefc8354e",
+      "source_path": "stage-editor/character-skins/animelee/MnAnFc.dat"
+    },
+    {
+      "filename": "MnAnFe.dat",
+      "sha256": "bc5ed51c1cf06bbd4d515e7c283bf86831cd0fdc39ad4e5df98b9fb4d80513e5",
+      "source_path": "stage-editor/character-skins/animelee/MnAnFe.dat"
+    },
+    {
+      "filename": "MnAnFx.dat",
+      "sha256": "7b57f90c4380342ce9eccdbb2d4905670272781ad195ed57a1b21d2b13b30696",
+      "source_path": "stage-editor/character-skins/animelee/MnAnFx.dat"
+    },
+    {
+      "filename": "MnAnGn.dat",
+      "sha256": "749a55ca08174d16086ed9f534330147021e43a9960bf647e6ffbe07b23f0804",
+      "source_path": "stage-editor/character-skins/animelee/MnAnGn.dat"
+    },
+    {
+      "filename": "MnAnKb.dat",
+      "sha256": "4f1f7ade8747bbf84f639faf8d85424c9784187867cadc80cd5b818a457e753b",
+      "source_path": "stage-editor/character-skins/animelee/MnAnKb.dat"
+    },
+    {
+      "filename": "MnAnKp.dat",
+      "sha256": "0e9f68618d0d9b9464fc8e62ede50e63820c3f84417904479ee54b0d6ef3f16b",
+      "source_path": "stage-editor/character-skins/animelee/MnAnKp.dat"
+    },
+    {
+      "filename": "MnAnLg.dat",
+      "sha256": "25510dac3bb5a6c6353d9b71de25ecab0419de31fac5750b7e1fa5c1c5967848",
+      "source_path": "stage-editor/character-skins/animelee/MnAnLg.dat"
+    },
+    {
+      "filename": "MnAnLk.dat",
+      "sha256": "d82e70a00683b9387c5c81c47efcdbf9f512f39fd89b866732b48c3efb3ef5bd",
+      "source_path": "stage-editor/character-skins/animelee/MnAnLk.dat"
+    },
+    {
+      "filename": "MnAnMr.dat",
+      "sha256": "eb50172a9c69be2e7eb399b0266ede8defebfc11745c8ef66f22bf48014f10b8",
+      "source_path": "stage-editor/character-skins/animelee/MnAnMr.dat"
+    },
+    {
+      "filename": "MnAnMs.dat",
+      "sha256": "1c40c1920b54280a7d9b39043815506bebf5ce2e4fbad1abc4634aa78486aea3",
+      "source_path": "stage-editor/character-skins/animelee/MnAnMs.dat"
+    },
+    {
+      "filename": "MnAnMt.dat",
+      "sha256": "8b7b132421d7bd3be1f2f6af32b77912ef9a92e55866a9d56bff35b45bf6f02b",
+      "source_path": "stage-editor/character-skins/animelee/MnAnMt.dat"
+    },
+    {
+      "filename": "MnAnNn.dat",
+      "sha256": "9ce45f3d9aa2ecbca52d0338160f1997dcd777a66ae89ad3839aaf11e146a328",
+      "source_path": "stage-editor/character-skins/animelee/MnAnNn.dat"
+    },
+    {
+      "filename": "MnAnNs.dat",
+      "sha256": "f2a0e16e3cbf0b868a0bebbe4c30cbc638d1b074e366532d078337050ef7462c",
+      "source_path": "stage-editor/character-skins/animelee/MnAnNs.dat"
+    },
+    {
+      "filename": "MnAnPc.dat",
+      "sha256": "13d70fb1e40105d1f36c5a6010fbc5afe1f788f91ba8e892fa1d642186d8413d",
+      "source_path": "stage-editor/character-skins/animelee/MnAnPc.dat"
+    },
+    {
+      "filename": "MnAnPe.dat",
+      "sha256": "5eccc6d2a5c395b95d5739170125997ba932b01fa9fa7463c9f97e3691f5accf",
+      "source_path": "stage-editor/character-skins/animelee/MnAnPe.dat"
+    },
+    {
+      "filename": "MnAnPk.dat",
+      "sha256": "f29c7c3124138541693383e66e33237ab1cd162525549d9fa0c0444452a3e76a",
+      "source_path": "stage-editor/character-skins/animelee/MnAnPk.dat"
+    },
+    {
+      "filename": "MnAnPp.dat",
+      "sha256": "3b5aa8d485db007b0f43b0095e229b08fbba1f7c8d91d38ce608a4e19d31196a",
+      "source_path": "stage-editor/character-skins/animelee/MnAnPp.dat"
+    },
+    {
+      "filename": "MnAnPr.dat",
+      "sha256": "07f6db39f49131a887e1dc698baf3d5ed85244611671d9fb8c56d7662c30ac13",
+      "source_path": "stage-editor/character-skins/animelee/MnAnPr.dat"
+    },
+    {
+      "filename": "MnAnSk.dat",
+      "sha256": "27d5ded30763877dcc12a369da58636cdc3d2cc23a265bf10b275b0c8b36ced9",
+      "source_path": "stage-editor/character-skins/animelee/MnAnSk.dat"
+    },
+    {
+      "filename": "MnAnSs.dat",
+      "sha256": "87f831a729b999f1b67bcd7b72657f67ce118b2eeb25947ae9ebafdf59bf4871",
+      "source_path": "stage-editor/character-skins/animelee/MnAnSs.dat"
+    },
+    {
+      "filename": "MnAnYs.dat",
+      "sha256": "598d5707f4c72eb3cca62e05587374635b32c7fde4d56cb38d05ab21e4fc35a6",
+      "source_path": "stage-editor/character-skins/animelee/MnAnYs.dat"
+    },
+    {
+      "filename": "MnAnZd.dat",
+      "sha256": "76d64ac57992a9059885947e90464c46377494713cbca7c1e06c2a7fcf2f5694",
+      "source_path": "stage-editor/character-skins/animelee/MnAnZd.dat"
+    }
+  ],
+  "support_assets": [
+    {
+      "filename": "AnKbCpCa.dat",
+      "sha256": "c32fd0166847d643dd3c366abfe038caaebb51e63e479710ad0bcf108da008a0",
+      "size": 27023,
+      "source_path": "stage-editor/character-skins/animelee/AnKbCpCa.dat",
+      "source_file": "PlKbCpCa.dat",
+      "root": "ftDataKirbyCopyCaptain",
+      "purpose": "Optional per-Animelee-Kirby hat visual source; never overwrite Original global copy archives or article registration",
+      "theme": "animelee"
+    },
+    {
+      "filename": "AnKbCpCl.dat",
+      "sha256": "0195f08034d3d05665b4264e43764cf2625c879c82bf827d26512f4014bdca89",
+      "size": 41969,
+      "source_path": "stage-editor/character-skins/animelee/AnKbCpCl.dat",
+      "source_file": "PlKbCpCl.dat",
+      "root": "ftDataKirbyCopyClink",
+      "purpose": "Optional per-Animelee-Kirby hat visual source; never overwrite Original global copy archives or article registration",
+      "theme": "animelee"
+    }
+  ],
+  "portrait_format": "ci8_rgb5a3_pair_v1"
+}

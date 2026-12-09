@@ -1,0 +1,319 @@
+{
+  "timeout_seconds": 120,
+  "description": "Boot the exact external ACE Arena Ferox stage from the current package manifest, require every declared map object and the four-PObj foreground floor model to exist in the render tree, teleport fighters onto both lower decks, and capture contact screenshots for visual review.",
+  "manifest_stage_targets": {
+    "arena_ferox": {
+      "manifest": "./.runtime/artifacts/meta_stage_decomp_main_dol.iso.manifest.json",
+      "selector": {
+        "external_stage_id": "ace_build_arena_ferox"
+      }
+    }
+  },
+  "assertions": [
+    {
+      "id": "arena_ferox_exact_match_survives",
+      "type": "match_survival",
+      "scene_key": "vs_match",
+      "manifest_stage": "arena_ferox",
+      "require_stage_identity_latched": true,
+      "min_match_rows": 300,
+      "min_player_rows": 10,
+      "expected_actor_binding_miss_count": 0,
+      "required_player_ports": [
+        1,
+        2
+      ],
+      "max_abs_position": 2000
+    },
+    {
+      "id": "arena_ferox_p1_left_lower_deck_contact",
+      "type": "player_state_window",
+      "scene_key": "vs_match",
+      "manifest_stage": "arena_ferox",
+      "require_stage_identity_latched": true,
+      "require_match_identity_stable": true,
+      "port": 1,
+      "start_after_match_frames": 460,
+      "frame_window": 360,
+      "ground_or_air_key": "ground",
+      "floor_index": 1,
+      "floor_material": 1,
+      "x": -40,
+      "x_tolerance": 10,
+      "y": 0,
+      "y_tolerance": 8,
+      "min_rows": 8,
+      "min_consecutive_rows": 8,
+      "min_matched_span_frames": 60,
+      "max_frame_gap": 20,
+      "max_abs_position": 2000
+    },
+    {
+      "id": "arena_ferox_p2_right_lower_deck_contact",
+      "type": "player_state_window",
+      "scene_key": "vs_match",
+      "manifest_stage": "arena_ferox",
+      "require_stage_identity_latched": true,
+      "require_match_identity_stable": true,
+      "port": 2,
+      "start_after_match_frames": 480,
+      "frame_window": 360,
+      "ground_or_air_key": "ground",
+      "floor_index": 1,
+      "floor_material": 1,
+      "x": 40,
+      "x_tolerance": 10,
+      "y": 0,
+      "y_tolerance": 8,
+      "min_rows": 8,
+      "min_consecutive_rows": 8,
+      "min_matched_span_frames": 60,
+      "max_frame_gap": 20,
+      "max_abs_position": 2000
+    },
+    {
+      "id": "arena_ferox_complete_visual_tree",
+      "type": "external_stage_visual",
+      "scene_key": "vs_match",
+      "min_rows": 2,
+      "min_total_visible_pobj_count": 28,
+      "required_maps": [
+        {
+          "map_id": 0,
+          "min_visible_pobj_count": 0
+        },
+        {
+          "map_id": 1,
+          "min_visible_pobj_count": 7
+        },
+        {
+          "map_id": 2,
+          "min_visible_pobj_count": 17
+        },
+        {
+          "map_id": 3,
+          "min_visible_pobj_count": 4
+        },
+        {
+          "map_id": 4,
+          "min_visible_pobj_count": 0
+        },
+        {
+          "map_id": 5,
+          "min_visible_pobj_count": 0
+        },
+        {
+          "map_id": 6,
+          "min_visible_pobj_count": 0
+        },
+        {
+          "map_id": 7,
+          "min_visible_pobj_count": 0
+        }
+      ]
+    },
+    {
+      "id": "arena_ferox_left_lower_deck_visual_contact",
+      "type": "stage_landing_visual",
+      "probe_port": 1,
+      "targets": [
+        {
+          "name": "arena_ferox_left_lower_deck",
+          "screenshot": "./.runtime/artifacts/arena-ferox-lower-floor-canary/left-lower-deck-contact.png",
+          "scene_key": "vs_match",
+          "screenshot_action_id": "arena_ferox_left_lower_deck_contact_screenshot",
+          "teleport_action_id": "arena_ferox_drop_p1_left_lower_deck",
+          "x": -40,
+          "x_tolerance": 12,
+          "surface_y": 0,
+          "expected_floor": 1,
+          "expected_material": 1,
+          "block_type": "source_floor",
+          "surface_id": "ace_build_arena_ferox_lower_left_deck",
+          "expect_grounded": true,
+          "require_training_hud": false,
+          "require_visible_support": false
+        }
+      ]
+    },
+    {
+      "id": "arena_ferox_right_lower_deck_visual_contact",
+      "type": "stage_landing_visual",
+      "probe_port": 2,
+      "targets": [
+        {
+          "name": "arena_ferox_right_lower_deck",
+          "screenshot": "./.runtime/artifacts/arena-ferox-lower-floor-canary/right-lower-deck-contact.png",
+          "scene_key": "vs_match",
+          "screenshot_action_id": "arena_ferox_right_lower_deck_contact_screenshot",
+          "teleport_action_id": "arena_ferox_drop_p2_right_lower_deck",
+          "x": 40,
+          "x_tolerance": 12,
+          "surface_y": 0,
+          "expected_floor": 1,
+          "expected_material": 1,
+          "block_type": "source_floor",
+          "surface_id": "ace_build_arena_ferox_lower_right_deck",
+          "expect_grounded": true,
+          "require_training_hud": false,
+          "require_visible_support": false
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "select_vs_css_p1_fox",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 107, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "select_vs_css_p2_falco",
+      "type": "script",
+      "pad": 2,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 102, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "arena_ferox_force_vs_stage_select",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "vs_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 16
+      },
+      "entries": [
+        {"frame": 0, "buttons": ["START"]},
+        {"frame": 8, "buttons": []}
+      ]
+    },
+    {
+      "id": "arena_ferox_force_stage_slot",
+      "type": "guest_write",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "lockout": 0
+        },
+        "after_frames": 90
+      },
+      "manifest_stage_select": "arena_ferox"
+    },
+    {
+      "id": "arena_ferox_drop_p1_left_lower_deck",
+      "type": "fighter_teleport",
+      "manifest_stage": "arena_ferox",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "vs_match",
+          "stage_identity_latched": true
+        },
+        "after_frames": 420
+      },
+      "port": 1,
+      "x": -40,
+      "y": 35,
+      "set_air": true,
+      "clear_velocity": true
+    },
+    {
+      "id": "arena_ferox_drop_p2_right_lower_deck",
+      "type": "fighter_teleport",
+      "manifest_stage": "arena_ferox",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "vs_match",
+          "stage_identity_latched": true
+        },
+        "after_frames": 440
+      },
+      "port": 2,
+      "x": 40,
+      "y": 35,
+      "set_air": true,
+      "clear_velocity": true
+    },
+    {
+      "id": "arena_ferox_left_lower_deck_contact_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "fighter.teleported",
+        "where": {
+          "action_id": "arena_ferox_drop_p1_left_lower_deck",
+          "port": 1
+        },
+        "after_frames": 90
+      },
+      "path": "./.runtime/artifacts/arena-ferox-lower-floor-canary/left-lower-deck-contact.png"
+    },
+    {
+      "id": "arena_ferox_right_lower_deck_contact_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "fighter.teleported",
+        "where": {
+          "action_id": "arena_ferox_drop_p2_right_lower_deck",
+          "port": 2
+        },
+        "after_frames": 90
+      },
+      "path": "./.runtime/artifacts/arena-ferox-lower-floor-canary/right-lower-deck-contact.png"
+    },
+    {
+      "id": "arena_ferox_stop_after_lower_deck_screenshots",
+      "type": "stop",
+      "at": {
+        "kind": "screenshot.saved",
+        "after_frames": 60
+      }
+    },
+    {
+      "id": "arena_ferox_timeout_stop",
+      "type": "stop",
+      "at": {
+        "frame": 7200
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+/* Melee Stage Builder: design tokens.
+   The web partner of the in-game stage editor. Ink panels, white text, amber for the
+   selected thing and the primary action, cyan for information, purple rules.
+   Every color, radius, size, font, and shadow in the other stylesheets comes from
+   here. Component stylesheets never introduce literal colors. */
+:root {
+  color-scheme: dark;
+
+  /* surfaces */
+  --ink: #070c10;
+  --panel: #0c1319;
+  --panel-2: #121b23;
+  --panel-3: #18232c;
+  --line: #1c2731;
+  --line-strong: #2b3a47;
+
+  /* text */
+  --text: #f2f7f4;
+  --muted: #a5b9bc;
+  --faint: #5e7076;
+
+  /* meaning (the in-game palette) */
+  --amber: #ffd447;
+  --cyan: #7eefea;
+  --green: #66d68b;
+  --red: #ec6465;
+  --purple: #9878cb;
+  --keycap: #c8d1d3;
+
+  /* washes for fills behind meaning colors */
+  --amber-wash: rgba(255, 212, 71, 0.14);
+  --cyan-wash: rgba(126, 239, 234, 0.12);
+  --green-wash: rgba(102, 214, 139, 0.14);
+  --red-wash: rgba(236, 100, 101, 0.14);
+  --purple-wash: rgba(152, 120, 203, 0.18);
+  --scrim: rgba(7, 12, 16, 0.72);
+
+  /* elevation: hairlines on sheets, shadows only on floating layers */
+  --shadow-pop: 0 1px 0 rgba(0, 0, 0, 0.6), 0 14px 36px rgba(0, 0, 0, 0.55);
+  --ring: 0 0 0 2px var(--amber);
+  --keycap-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.25);
+
+  /* type */
+  --display: "Chakra Petch", "Avenir Next", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --pixel: "Silkscreen", var(--mono);
+  --tracking: 0.08em;
+  --fs-2xs: 10px;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-lg: 15px;
+  --fs-xl: 18px;
+  --fs-2xl: 24px;
+  --fs-3xl: 32px;
+
+  /* shape and size */
+  --radius: 2px;
+  --radius-input: 3px;
+  --radius-pill: 999px;
+  --control-h: 30px;
+  --control-h-sm: 24px;
+  --bar-h: 48px;
+  --prompt-h: 34px;
+  --rail-w: 272px;
+  --inspector-w: 304px;
+  --packs-rail-w: 232px;
+  --build-dock-w: 320px;
+
+  /* motion */
+  --t-fast: 120ms;
+  --t-pop: 160ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0ms;
+    --t-pop: 0ms;
+  }
+}

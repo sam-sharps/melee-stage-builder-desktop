@@ -1,0 +1,354 @@
+{
+  "schema": "melee.stage_builder.source_stage_project/v1",
+  "name": "Peach's Castle 64",
+  "baseStage": "battlefield",
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "battlefield",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native",
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "akaneia_peachs_castle_64",
+      "sourceDat": "stage-editor/external-stages/akaneia/peachs_castle_64/GrOPc.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    }
+  },
+  "sourceManifest": {
+    "manifest": "stage-editor/components/manifests/akaneia_peachs_castle_64_manifest.json",
+    "source": {
+      "project": "Akaneia Build 1.0.1",
+      "projectRevision": "dc1b405",
+      "stage": "Peach's Castle 64",
+      "stageId": "akaneia_peachs_castle_64",
+      "file": "/GrOPc.dat",
+      "sourceDat": "stage-editor/external-stages/akaneia/peachs_castle_64/GrOPc.dat",
+      "size": 304451,
+      "sha1": "52f4369ff715c888f3ddde8590459c05abb074a9",
+      "md5": "79fd10dc3c9df5a45d366a6cb21481c9",
+      "opaqueFallbackId": "akaneia_peachs_castle_64"
+    },
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_partial",
+      "label": "Static coverage partial",
+      "editableVisualCoverage": 0.9677,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "1 of 31 source visual groups require the opaque fallback",
+        "source animation is represented by bind-pose meshes only",
+        "source runtime callbacks are not imported"
+      ]
+    },
+    "warnings": [
+      "The inventory decodes source DObj meshes for constrained component authoring; runtime callbacks are not imported.",
+      "Source model descriptors contain animation data; static mesh components preserve their bind-pose visuals only.",
+      "The unchanged opaque source stage remains available and is the parity fallback for source callbacks, hazards, and items.",
+      "Runtime function roots are intentionally not imported into editable components: grFunction, itFunction",
+      "1 skinned, envelope, or shape-animated mesh groups remain on the opaque fallback; editable components use the remaining static source meshes."
+    ],
+    "landmarks": {
+      "schema": "melee.stage_builder.source_stage_landmarks/v1",
+      "parser": "map_head_desc0_child_chain",
+      "fields": {
+        "spawnPoints": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "dataOffsets": [
+            "0x45A50",
+            "0x45A90",
+            "0x45AD0",
+            "0x45B10"
+          ]
+        },
+        "respawnPoints": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "dataOffsets": [
+            "0x45B50",
+            "0x45B90",
+            "0x45BD0",
+            "0x45C10"
+          ]
+        },
+        "blastZone": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            3,
+            4
+          ],
+          "dataOffsets": [
+            "0x459D0",
+            "0x45A10"
+          ]
+        },
+        "cameraBounds": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            1,
+            2
+          ],
+          "dataOffsets": [
+            "0x45950",
+            "0x45990"
+          ]
+        }
+      },
+      "fallbacks": [],
+      "warnings": []
+    }
+  },
+  "importedStage": {
+    "assetId": "akaneia_peachs_castle_64",
+    "sourceDat": "stage-editor/external-stages/akaneia/peachs_castle_64/GrOPc.dat",
+    "visualInventory": "stage-editor/components/assets/akaneia_peachs_castle_64_visuals.json",
+    "preserveSourceVisuals": true,
+    "sourceEnvironmentRoots": [
+      "map_plit"
+    ],
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "akaneia_peachs_castle_64",
+      "sourceDat": "stage-editor/external-stages/akaneia/peachs_castle_64/GrOPc.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    },
+    "opaqueFallbackId": "akaneia_peachs_castle_64",
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_partial",
+      "label": "Static coverage partial",
+      "editableVisualCoverage": 0.9677,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "1 of 31 source visual groups require the opaque fallback",
+        "source animation is represented by bind-pose meshes only",
+        "source runtime callbacks are not imported"
+      ]
+    },
+    "capabilities": {
+      "locked_visual_collision": true,
+      "static_source_meshes": true,
+      "complete_static_source_mesh_coverage": false,
+      "collision_editing": true,
+      "cross_stage_reuse": false,
+      "source_animations": false,
+      "source_runtime_callbacks": false,
+      "opaque_fallback": true
+    }
+  },
+  "components": [
+    {
+      "id": "akaneia_peachs_castle_64_surface_01:source",
+      "definitionId": "akaneia_peachs_castle_64_surface_01",
+      "transform": {
+        "x": 3.96,
+        "y": 46.134,
+        "width": 138.6,
+        "height": 11.418,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "akaneia_peachs_castle_64_surface_02:source",
+      "definitionId": "akaneia_peachs_castle_64_surface_02",
+      "transform": {
+        "x": 0.0,
+        "y": -6.6825,
+        "width": 77.22,
+        "height": 47.025,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "akaneia_peachs_castle_64_surface_03:source",
+      "definitionId": "akaneia_peachs_castle_64_surface_03",
+      "transform": {
+        "x": 0.644,
+        "y": 4.194,
+        "width": 154.716,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "akaneia_peachs_castle_64_scenery_01:source",
+      "definitionId": "akaneia_peachs_castle_64_scenery_01",
+      "transform": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 693.0,
+        "height": 531.3124,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "akaneia_peachs_castle_64_scenery_02:source",
+      "definitionId": "akaneia_peachs_castle_64_scenery_02",
+      "transform": {
+        "x": 0.0,
+        "y": 80.2207,
+        "width": 219.2656,
+        "height": 27.832,
+        "rotation": 0.0
+      }
+    }
+  ],
+  "blocks": [],
+  "landmarkProvenance": {
+    "schema": "melee.stage_builder.source_stage_landmarks/v1",
+    "parser": "map_head_desc0_child_chain",
+    "fields": {
+      "spawnPoints": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "dataOffsets": [
+          "0x45A50",
+          "0x45A90",
+          "0x45AD0",
+          "0x45B10"
+        ]
+      },
+      "respawnPoints": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "dataOffsets": [
+          "0x45B50",
+          "0x45B90",
+          "0x45BD0",
+          "0x45C10"
+        ]
+      },
+      "blastZone": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          3,
+          4
+        ],
+        "dataOffsets": [
+          "0x459D0",
+          "0x45A10"
+        ]
+      },
+      "cameraBounds": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          1,
+          2
+        ],
+        "dataOffsets": [
+          "0x45950",
+          "0x45990"
+        ]
+      }
+    },
+    "fallbacks": [],
+    "warnings": []
+  },
+  "spawnPoints": [
+    {
+      "x": 0.0,
+      "y": 80.0
+    },
+    {
+      "x": -45.0,
+      "y": 80.0
+    },
+    {
+      "x": 45.0,
+      "y": 80.0
+    },
+    {
+      "x": -30.0,
+      "y": 35.0
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": 30.0,
+      "y": 35.0
+    },
+    {
+      "x": -27.819,
+      "y": 49.995
+    },
+    {
+      "x": 25.113,
+      "y": 51.678
+    },
+    {
+      "x": -14.454,
+      "y": 21.582
+    }
+  ],
+  "blastZone": {
+    "left": -230.0,
+    "right": 230.0,
+    "top": 240.0,
+    "bottom": -90.0
+  },
+  "cameraBounds": {
+    "left": -160.0,
+    "right": 160.0,
+    "top": 158.0,
+    "bottom": -42.9
+  }
+}

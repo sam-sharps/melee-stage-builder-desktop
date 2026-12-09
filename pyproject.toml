@@ -1,0 +1,24 @@
+[project]
+name = "melee-stage-builder"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "ninja>=1.11",
+    "pillow>=12.2.0",
+]
+
+[dependency-groups]
+dev = [
+    "playwright>=1.60.0",
+    "pytest>=9.0.3",
+]
+
+[tool.pytest.ini_options]
+addopts = ["--strict-markers", "--strict-config"]
+pythonpath = ["."]
+testpaths = ["tests", "native/tests"]
+markers = [
+    "browser: browser-backed UI tests; skipped when Playwright browsers are unavailable",
+    "private_assets: tests requiring raw assets extracted from a private Melee ISO",
+    "slow: measured expensive host checks, excluded only by the fast test profile",
+]

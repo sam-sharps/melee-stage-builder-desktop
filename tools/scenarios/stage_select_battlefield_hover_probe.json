@@ -1,0 +1,56 @@
+{
+  "timeout_seconds": 20,
+  "description": "Load the stable Training SSS fixture, reproduce the old calibrated Battlefield-style upward nudge from the default no-hover cursor, and capture the first resulting stage hover. Run with --load-state ./.runtime/artifacts/title_to_training_sss_stage_select_ready_probe.sav.",
+  "actions": [
+    {
+      "id": "nudge_like_old_training_script",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "savestate.loaded",
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.5,
+          "sy": 1.0
+        },
+        {
+          "frame": 3,
+          "sx": 0.5,
+          "sy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "battlefield_style_hover_shot",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "training_sss",
+          "ready": true,
+          "slot_kind": "stage"
+        },
+        "occurrence": 1,
+        "after_frames": 4
+      },
+      "path": "./.runtime/artifacts/stage_select_battlefield_hover_probe.png"
+    },
+    {
+      "id": "battlefield_style_hover_stop",
+      "type": "stop",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "training_sss",
+          "ready": true,
+          "slot_kind": "stage"
+        },
+        "occurrence": 1,
+        "after_frames": 10
+      }
+    }
+  ]
+}

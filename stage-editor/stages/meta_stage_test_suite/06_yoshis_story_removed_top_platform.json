@@ -1,0 +1,88 @@
+{
+  "baseStage": "yoshis_story",
+  "blast_zone": {
+    "left": -175.7,
+    "right": 173.6,
+    "top": 168,
+    "bottom": -91
+  },
+  "blocks": [
+    {
+      "dropThrough": false,
+      "height": 195.0,
+      "ledgeGrab": true,
+      "material": "native",
+      "rotation": 0.0,
+      "type": "yoshis_story_base",
+      "width": 160.0,
+      "x": 0.0,
+      "y": -97.5
+    },
+    {
+      "dropThrough": true,
+      "height": 2,
+      "ledgeGrab": false,
+      "material": "wood",
+      "rotation": 0,
+      "type": "yoshis_story_left_platform",
+      "width": 45,
+      "x": -62.5,
+      "y": 32.5
+    },
+    {
+      "dropThrough": true,
+      "height": 2,
+      "ledgeGrab": false,
+      "material": "wood",
+      "rotation": 0,
+      "type": "yoshis_story_right_platform",
+      "width": 45,
+      "x": 62.5,
+      "y": 32.5
+    }
+  ],
+  "camera_bounds": {
+    "left": -126,
+    "right": 125.3,
+    "top": 118.3,
+    "bottom": -49.7
+  },
+  "id": "yoshis_story_removed_top_platform",
+  "name": "YS Removed Top",
+  "respawns": [
+    {
+      "x": -53,
+      "y": 20
+    },
+    {
+      "x": 53,
+      "y": 20
+    },
+    {
+      "x": -32,
+      "y": 90
+    },
+    {
+      "x": 32,
+      "y": 90
+    }
+  ],
+  "spawns": [
+    {
+      "x": -30,
+      "y": 10
+    },
+    {
+      "x": -10,
+      "y": 10
+    },
+    {
+      "x": 10,
+      "y": 10
+    },
+    {
+      "x": 30,
+      "y": 10
+    }
+  ]
+}

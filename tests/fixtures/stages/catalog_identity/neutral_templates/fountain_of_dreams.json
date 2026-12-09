@@ -1,0 +1,115 @@
+{
+  "name": "Fountain of Dreams",
+  "baseStage": "fountain_of_dreams",
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "fountain_of_dreams",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native"
+  },
+  "components": [
+    {
+      "id": "fountain_base_1",
+      "definitionId": "fountain_base",
+      "transform": {
+        "x": 0,
+        "y": -164.53884,
+        "width": 168.9268,
+        "height": 330.74109,
+        "rotation": 0
+      },
+      "surface": {
+        "material": "native",
+        "dropThrough": false,
+        "ledgeGrab": true
+      }
+    },
+    {
+      "id": "fountain_left_platform_2",
+      "definitionId": "fountain_left_platform",
+      "transform": {
+        "x": -49,
+        "y": 25,
+        "width": 38,
+        "height": 2,
+        "rotation": 0
+      },
+      "surface": {
+        "material": "native",
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "fountain_right_platform_3",
+      "definitionId": "fountain_right_platform",
+      "transform": {
+        "x": 49,
+        "y": 25,
+        "width": 38,
+        "height": 2,
+        "rotation": 0
+      },
+      "surface": {
+        "material": "native",
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    }
+  ],
+  "blocks": [],
+  "spawnPoints": [
+    {
+      "x": -28,
+      "y": 10,
+      "player": 1
+    },
+    {
+      "x": -8,
+      "y": 10,
+      "player": 2
+    },
+    {
+      "x": 12,
+      "y": 10,
+      "player": 3
+    },
+    {
+      "x": 30,
+      "y": 10,
+      "player": 4
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": 35,
+      "y": 180
+    },
+    {
+      "x": -35,
+      "y": 180
+    },
+    {
+      "x": 55,
+      "y": 19.7
+    },
+    {
+      "x": -55,
+      "y": 19.7
+    }
+  ],
+  "blastZone": {
+    "left": -198.75,
+    "right": 198.75,
+    "top": 202.5,
+    "bottom": -146.25
+  },
+  "cameraBounds": {
+    "left": -123.75,
+    "right": 123.75,
+    "top": 112.5,
+    "bottom": -84.75
+  },
+  "id": "neutral_template_fountain_of_dreams"
+}

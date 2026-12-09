@@ -1,0 +1,42 @@
+{
+  "schema": "melee.terminal-stage-patch/v1",
+  "filename": "stage-builder-terminal-v2-assets-v1.xdelta",
+  "size": 78490564,
+  "sha256": "5211677b3ef5a468080f77faa8bd7b5466c37baddd59ceba889eafb76c7515c0",
+  "urls": [],
+  "stream_sha256": "a19f388ff4ab91453792fbe0f1ac4c9edb5c81620ab0a7da176d49e87927fdec",
+  "members": [
+    {
+      "member": "MxDt.dat",
+      "output": "stage-editor/external-stages/terminal_v2/MxDt.dat"
+    },
+    {
+      "member": "audio/Battlefield - Super Smash Flash 2 Music Extended.hps",
+      "output": "stage-editor/external-stages/terminal_v2/audio/Battlefield - Super Smash Flash 2 Music Extended.hps"
+    },
+    {
+      "member": "audio/Gerudo Valley (3DS).hps",
+      "output": "stage-editor/external-stages/terminal_v2/audio/Gerudo Valley (3DS).hps"
+    },
+    {
+      "member": "audio/Gerudo Valley (SR).hps",
+      "output": "stage-editor/external-stages/terminal_v2/audio/Gerudo Valley (SR).hps"
+    },
+    {
+      "member": "audio/Shploink Overdose.hps",
+      "output": "stage-editor/external-stages/terminal_v2/audio/Shploink Overdose.hps"
+    },
+    {
+      "member": "GrGv.dat",
+      "output": "stage-editor/external-stages/terminal_v2/source-dats/GrGv.dat"
+    },
+    {
+      "member": "GrNBa.dat",
+      "output": "stage-editor/external-stages/terminal_v2/source-dats/GrNBa.dat"
+    },
+    {
+      "member": "GrVw.dat",
+      "output": "stage-editor/external-stages/terminal_v2/source-dats/GrVw.dat"
+    }
+  ]
+}

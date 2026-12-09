@@ -1,0 +1,191 @@
+{
+  "timeout_seconds": 70,
+  "description": "Boot the stage-builder demo ISO, enter the generated stage, then use native fighter teleports to drop P1 onto each generated floor surface while recording video and contact telemetry.",
+  "actions": [
+    {
+      "id": "stage_builder_collision_title_to_training_sss_prefix",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "frame": 0
+      },
+      "entries": [
+        {
+          "frame": 300,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 304,
+          "buttons": []
+        },
+        {
+          "frame": 400,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 404,
+          "buttons": []
+        },
+        {
+          "frame": 700,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 704,
+          "buttons": []
+        },
+        {
+          "frame": 750,
+          "sx": 0.5,
+          "sy": 1.0
+        },
+        {
+          "frame": 760,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 770,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 774,
+          "buttons": []
+        },
+        {
+          "frame": 950,
+          "sx": 0.0,
+          "sy": 1.0
+        },
+        {
+          "frame": 990,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 1000,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 1007,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 1008,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 1011,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 1015,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1019,
+          "buttons": []
+        },
+        {
+          "frame": 1100,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 1104,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "stage_builder_collision_video_start",
+      "type": "video_start",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "stage_identity_latched": true
+        }
+      },
+      "path": "./.runtime/artifacts/legacy_single_stage_collision_teleport.avi",
+      "format": "avi",
+      "mode": "ffmpeg"
+    },
+    {
+      "id": "stage_builder_collision_land_left_platform",
+      "type": "fighter_teleport",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "stage_identity_latched": true
+        },
+        "after_frames": 330
+      },
+      "port": 1,
+      "x": -57,
+      "y": 62
+    },
+    {
+      "id": "stage_builder_collision_land_right_platform",
+      "type": "fighter_teleport",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "stage_identity_latched": true
+        },
+        "after_frames": 150
+      },
+      "port": 2,
+      "x": 62,
+      "y": 61
+    },
+    {
+      "id": "stage_builder_collision_video_stop",
+      "type": "video_stop",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "stage_identity_latched": true
+        },
+        "after_frames": 1320
+      }
+    },
+    {
+      "id": "stage_builder_collision_stop",
+      "type": "stop",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "stage_identity_latched": true
+        },
+        "after_frames": 1350
+      }
+    },
+    {
+      "id": "stage_builder_collision_timeout_stop",
+      "type": "stop",
+      "at": {
+        "frame": 4500
+      }
+    }
+  ]
+}

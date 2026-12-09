@@ -1,0 +1,140 @@
+{
+  "schema": "melee.asset-source/v1",
+  "id": "akaneia_1_0_1",
+  "title": "Akaneia Build",
+  "version": "1.0.1",
+  "dependencies": [
+    "melee_ntsc_1_02"
+  ],
+  "features": [
+    "9 playable stages; music, soundbanks and stage component references"
+  ],
+  "source_urls": [
+    "https://github.com/akaneia/akaneia-build",
+    "https://github.com/akaneia/akaneia-build/releases/tag/1.0.1",
+    "https://github.com/akaneia/akaneia-build/releases/download/1.0.1/Akaneia.Builder.1.0.1.7z"
+  ],
+  "credits": [
+    "Akaneia team"
+  ],
+  "permission_record": {
+    "status": "not_established",
+    "statement": "No redistribution permission is inferred from availability, attribution, successful download, or inclusion in this private catalog."
+  },
+  "inputs": [
+    {
+      "id": "archive",
+      "filename": "Akaneia.Builder.1.0.1.7z",
+      "vault_path": "sources/akaneia_1_0_1/Akaneia.Builder.1.0.1.7z",
+      "size": 246177787,
+      "hashes": {
+        "sha256": "7d46ce47b27272a369150cb105f4cb3b046b2e7790d233595ff4537ef442919f",
+        "sha1": "462deb033b095cac6bf0086e469edc184b10ae85",
+        "md5": "08f5794cac46117184ccfbf9cd30b06e"
+      },
+      "required": true,
+      "kind": "original_input",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://github.com/akaneia/akaneia-build/releases/tag/1.0.1",
+          "https://github.com/akaneia/akaneia-build/releases/download/1.0.1/Akaneia.Builder.1.0.1.7z"
+        ]
+      },
+      "status": "bytes_verified_2026_10_31"
+    },
+    {
+      "id": "patch",
+      "filename": "patch.xdelta",
+      "vault_path": "sources/akaneia_1_0_1/patch.xdelta",
+      "size": 244145669,
+      "hashes": {
+        "sha256": "005d5667dffa345bfba5f08e6849a4ff2965633584e8a3da74ceba7556204608",
+        "sha1": "c72b9869795e15f8807da3a7cc543208ceed8f18",
+        "md5": "1566eba2cc44b04b6a8bf4ca94f37ed7"
+      },
+      "required": false,
+      "kind": "extracted_patch",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://github.com/akaneia/akaneia-build/releases/tag/1.0.1"
+        ]
+      },
+      "status": "bytes_verified_2026_10_31",
+      "derived_from_input": "archive",
+      "extraction": {
+        "method": "7z_member",
+        "archive_member": "Akaneia Builder/patch.xdelta",
+        "archive_path": "sources/akaneia_1_0_1/Akaneia.Builder.1.0.1.7z"
+      }
+    }
+  ],
+  "recipe": "recipes/akaneia_1_0_1.json",
+  "known_gaps": [],
+  "known_derived_identities": {
+    "disc_size": 1459978240,
+    "disc_sha256": "b1b60a188421c8d0e564fa276a4762fe67e8de271ac2e131c20f70ee715af6cd",
+    "disc_sha1": "66eaca53bb33824118345378b32cb56516d0308f",
+    "disc_md5": "63ea8e113e451c9369f17f7a49012412",
+    "decoder": "xdelta3 3.2.0"
+  },
+  "stage_entries": [
+    {
+      "id": "akaneia_hyrule_castle_64",
+      "name": "Hyrule Castle 64",
+      "playable": true
+    },
+    {
+      "id": "akaneia_saturn_valley",
+      "name": "Saturn Valley",
+      "playable": true
+    },
+    {
+      "id": "akaneia_saffron_city_64",
+      "name": "Saffron City 64",
+      "playable": true
+    },
+    {
+      "id": "akaneia_village",
+      "name": "Village",
+      "playable": true
+    },
+    {
+      "id": "akaneia_peachs_castle_64",
+      "name": "Peach's Castle 64",
+      "playable": true
+    },
+    {
+      "id": "akaneia_metal_cavern",
+      "name": "Metal Cavern",
+      "playable": true
+    },
+    {
+      "id": "akaneia_delfino_plaza",
+      "name": "Delfino Plaza",
+      "playable": true
+    },
+    {
+      "id": "akaneia_sector_z",
+      "name": "Sector Z",
+      "playable": true
+    },
+    {
+      "id": "akaneia_planet_zebes_64",
+      "name": "Planet Zebes 64",
+      "playable": true
+    },
+    {
+      "id": "akaneia_gamecube",
+      "name": "Gamecube",
+      "playable": true
+    },
+    {
+      "id": "akaneia_fichina",
+      "name": "Fichina",
+      "playable": true
+    }
+  ],
+  "evidence_date": "2026-10-31"
+}

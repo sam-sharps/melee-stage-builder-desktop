@@ -1,0 +1,126 @@
+{
+  "id": "dream_land_original",
+  "name": "Dream Land 64 Original",
+  "baseStage": "dream_land",
+  "blocks": [],
+  "spawns": [
+    {
+      "x": -28,
+      "y": 12
+    },
+    {
+      "x": -8,
+      "y": 12
+    },
+    {
+      "x": 12,
+      "y": 12
+    },
+    {
+      "x": 30,
+      "y": 12
+    }
+  ],
+  "respawns": [
+    {
+      "x": -56.5,
+      "y": 20.22
+    },
+    {
+      "x": -36.5,
+      "y": 20.22
+    },
+    {
+      "x": 36.5,
+      "y": 20.22
+    },
+    {
+      "x": 58.5,
+      "y": 20.22
+    }
+  ],
+  "blast_zone": {
+    "left": -255,
+    "right": 255,
+    "top": 250,
+    "bottom": -123
+  },
+  "camera_bounds": {
+    "left": -165,
+    "right": 165,
+    "top": 190,
+    "bottom": -81
+  },
+  "metaStageTemplate": "dream_land",
+  "description": "Static editable meta-stage original used for UI/runtime parity testing.",
+  "components": [
+    {
+      "id": "dream_land_base_0",
+      "definitionId": "dream_land_terrain",
+      "transform": {
+        "x": 0.0,
+        "y": -17.8737,
+        "width": 154.5426,
+        "height": 35.765,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "dropThrough": false,
+        "ledgeGrab": true
+      }
+    },
+    {
+      "id": "dream_land_left_platform_1",
+      "definitionId": "dream_land_left_platform",
+      "transform": {
+        "x": -46.56,
+        "y": 29.14,
+        "width": 29.67,
+        "height": 2,
+        "rotation": 0
+      },
+      "surface": {
+        "material": "native",
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "dream_land_right_platform_2",
+      "definitionId": "dream_land_right_platform",
+      "transform": {
+        "x": 47.39,
+        "y": 29.24,
+        "width": 31.37,
+        "height": 2,
+        "rotation": 0
+      },
+      "surface": {
+        "material": "native",
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "dream_land_top_platform_3",
+      "definitionId": "dream_land_top_platform",
+      "transform": {
+        "x": 0,
+        "y": 50.43,
+        "width": 38.04,
+        "height": 2,
+        "rotation": 0
+      },
+      "surface": {
+        "material": "native",
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "dream_land_whispy",
+      "definitionId": "dream_land_whispy"
+    }
+  ]
+}

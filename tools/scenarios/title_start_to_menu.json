@@ -1,0 +1,55 @@
+{
+  "description": "Event-driven smoke test that starts from the title scene, presses through to the main menu, and captures it.",
+  "timeout_seconds": 120,
+  "actions": [
+    {
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "event": "scene.title",
+        "after_frames": 60
+      },
+      "steps": [
+        {
+          "tap": [
+            "START"
+          ],
+          "frames": 18
+        },
+        {
+          "wait": 120
+        },
+        {
+          "tap": [
+            "START"
+          ],
+          "frames": 18
+        },
+        {
+          "wait": 120
+        },
+        {
+          "tap": [
+            "START"
+          ],
+          "frames": 18
+        }
+      ]
+    },
+    {
+      "type": "screenshot",
+      "at": {
+        "event": "scene.menu",
+        "after_frames": 30
+      },
+      "path": "./.runtime/artifacts/main_menu.png"
+    },
+    {
+      "type": "stop",
+      "at": {
+        "event": "scene.menu",
+        "after_frames": 90
+      }
+    }
+  ]
+}

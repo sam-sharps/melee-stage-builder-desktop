@@ -1,0 +1,834 @@
+{
+  "schema": "melee.mex_stage_catalog/v1",
+  "source": {
+    "path": "stage-editor/external-stages/beyond_melee_1_1_1/MxDt.dat",
+    "size": 183600,
+    "sha1": "9593d65111f9a05f2f56d215af2e32927a59c3d2",
+    "md5": "840fd6a285cbcadb69ae8733ae339a45"
+  },
+  "mex": {
+    "versionMajor": 1,
+    "versionMinor": 0,
+    "flags": 0,
+    "internalStageCount": 100,
+    "externalStageCount": 313,
+    "firstCustomInternalId": 71
+  },
+  "stages": [
+    {
+      "internalId": 71,
+      "declaredInternalId": 71,
+      "name": "Volleyball",
+      "fileName": "/GrMVb.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149726312,
+        "onUnknown1": 2149726308,
+        "onStageLoad": 2149726424,
+        "onStageGo": 2149726428,
+        "onUnknown2": 2149726464,
+        "onUnknown3": 2149727032,
+        "onUnknown4": 2149727040
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 19888,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrMVb.dat",
+        "size": 913697,
+        "sha1": "5d66a0cd962fd535cbaa3d1479d3eaf452fa1a94",
+        "md5": "7f01ddf0c5b9bdcf9113b3bb4263e1a8",
+        "available": true,
+        "fstPath": "/GrMVb.dat"
+      }
+    },
+    {
+      "internalId": 72,
+      "declaredInternalId": 72,
+      "name": "Smashville",
+      "fileName": "/GrSv.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149710948,
+        "onUnknown1": 2149710944,
+        "onStageLoad": 2149711060,
+        "onStageGo": 2149711064,
+        "onUnknown2": 2149711100,
+        "onUnknown3": 2149711668,
+        "onUnknown4": 2149711676
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 19808,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrSv.dat",
+        "size": 1219532,
+        "sha1": "c1d0d44f87cc1139b8ef5e017284d6760de80cd9",
+        "md5": "75ea86a54919616e55c9221544e89c94",
+        "available": true,
+        "fstPath": "/GrSv.dat"
+      }
+    },
+    {
+      "internalId": 73,
+      "declaredInternalId": 73,
+      "name": "Sprout Tower",
+      "fileName": "/GrBst.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149723776,
+        "onUnknown1": 2149723772,
+        "onStageLoad": 2149723888,
+        "onStageGo": 2149723892,
+        "onUnknown2": 2149723928,
+        "onUnknown3": 2149724496,
+        "onUnknown4": 2149724504
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 19728,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrBst.dat",
+        "size": 1858573,
+        "sha1": "0733c1be70029deb60721f23e3bed2d9a559e1ed",
+        "md5": "b0f624f7cd6ed22f62582ec368fa0233",
+        "available": true,
+        "fstPath": "/GrBst.dat"
+      }
+    },
+    {
+      "internalId": 74,
+      "declaredInternalId": 74,
+      "name": "Fountain of Dreams (C)",
+      "fileName": "/GrIz_clone.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149726312,
+        "onUnknown1": 2149726308,
+        "onStageLoad": 2149726424,
+        "onStageGo": 2149726428,
+        "onUnknown2": 2149726464,
+        "onUnknown3": 2149727032,
+        "onUnknown4": 2149727040
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 19648,
+      "movingCollisionPointer": 147928,
+      "movingCollisionPointCount": 3,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrIz_clone.dat",
+        "size": 1077736,
+        "sha1": "08e1eb0671aad394d42183fa660aeab02605bc5c",
+        "md5": "e990ce38d85361130d38cce4b5e36148",
+        "available": true,
+        "fstPath": "/GrIz_clone.dat"
+      }
+    },
+    {
+      "internalId": 75,
+      "declaredInternalId": 75,
+      "name": "Flipperfield",
+      "fileName": "/GrFlipper.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149726312,
+        "onUnknown1": 2149726308,
+        "onStageLoad": 2149726424,
+        "onStageGo": 2149726428,
+        "onUnknown2": 2149726464,
+        "onUnknown3": 2149727032,
+        "onUnknown4": 2149727040
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 19568,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrFlipper.dat",
+        "size": 652817,
+        "sha1": "2eeeef576c0c0699439ded7cd811381b8b084031",
+        "md5": "ee551c1b3a274089c2cced4db7e6a94e",
+        "available": true,
+        "fstPath": "/GrFlipper.dat"
+      }
+    },
+    {
+      "internalId": 76,
+      "declaredInternalId": 76,
+      "name": "Brinstar Lab",
+      "fileName": "/GrNfLb.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149710948,
+        "onUnknown1": 2149710944,
+        "onStageLoad": 2149711060,
+        "onStageGo": 2149711064,
+        "onUnknown2": 2149711100,
+        "onUnknown3": 2149711668,
+        "onUnknown4": 2149711676
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 19488,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrNfLb.dat",
+        "size": 439475,
+        "sha1": "9cda1d25a12693e8e522563e3bb1ec6d2306fc4d",
+        "md5": "e4f899022618455c10fbd5944402fcbd",
+        "available": true,
+        "fstPath": "/GrNfLb.dat"
+      }
+    },
+    {
+      "internalId": 77,
+      "declaredInternalId": 77,
+      "name": "Metal Cavern",
+      "fileName": "/GrCav.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149710948,
+        "onUnknown1": 2149710944,
+        "onStageLoad": 2149711060,
+        "onStageGo": 2149711064,
+        "onUnknown2": 2149711100,
+        "onUnknown3": 2149711668,
+        "onUnknown4": 2149711676
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 19408,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrCav.dat",
+        "size": 1384895,
+        "sha1": "d48bae8bd0091577e5441872fff6a11f4554c4c5",
+        "md5": "d020e9987c74bc6e3bf7e88526913ee6",
+        "available": true,
+        "fstPath": "/GrCav.dat"
+      }
+    },
+    {
+      "internalId": 78,
+      "declaredInternalId": 78,
+      "name": "Mute",
+      "fileName": "/GrMcTt.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149710948,
+        "onUnknown1": 2149710944,
+        "onStageLoad": 2149711060,
+        "onStageGo": 2149711064,
+        "onUnknown2": 2149711100,
+        "onUnknown3": 2149711668,
+        "onUnknown4": 2149711676
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 19328,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrMcTt.dat",
+        "size": 928987,
+        "sha1": "1b44f9bf97bace06a449785c7f50e4dae8652219",
+        "md5": "bc6a3cbada0bb0be816acd7448a5acc3",
+        "available": true,
+        "fstPath": "/GrMcTt.dat"
+      }
+    },
+    {
+      "internalId": 79,
+      "declaredInternalId": 79,
+      "name": "Kongo Falls",
+      "fileName": "/GrKon.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149710948,
+        "onUnknown1": 2149710944,
+        "onStageLoad": 2149711060,
+        "onStageGo": 2149711064,
+        "onUnknown2": 2149711100,
+        "onUnknown3": 2149711668,
+        "onUnknown4": 2149711676
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 19248,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrKon.dat",
+        "size": 531199,
+        "sha1": "35ca23a827ec23571402e459f5cf3c040d0d8295",
+        "md5": "e104d1c3cee11cfcfbe40575e26a9f2d",
+        "available": true,
+        "fstPath": "/GrKon.dat"
+      }
+    },
+    {
+      "internalId": 80,
+      "declaredInternalId": 80,
+      "name": "Town Greens",
+      "fileName": "/GrTgC.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149659748,
+        "onUnknown1": 2149659736,
+        "onStageLoad": 2149659892,
+        "onStageGo": 2149659896,
+        "onUnknown2": 2149659932,
+        "onUnknown3": 2149674596,
+        "onUnknown4": 2149674604
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 19108,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrTgC.dat",
+        "size": 917400,
+        "sha1": "59ce40cf09b194b4c4c5c0fb1b06cee361a90a85",
+        "md5": "ab3eaad840b499df71e2a3dab4f7bf4e",
+        "available": true,
+        "fstPath": "/GrTgC.dat"
+      }
+    },
+    {
+      "internalId": 81,
+      "declaredInternalId": 81,
+      "name": "Kongo Jungle 64",
+      "fileName": "/GrKSf.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149710948,
+        "onUnknown1": 2149710944,
+        "onStageLoad": 2149711060,
+        "onStageGo": 2149711064,
+        "onUnknown2": 2149711100,
+        "onUnknown3": 2149711668,
+        "onUnknown4": 2149711676
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 19028,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrKSf.dat",
+        "size": 1376847,
+        "sha1": "ad727d68eaddd1327e02d1f688374ac3131a08ae",
+        "md5": "51b3337adec7424acfba786ee693ee4e",
+        "available": true,
+        "fstPath": "/GrKSf.dat"
+      }
+    },
+    {
+      "internalId": 82,
+      "declaredInternalId": 82,
+      "name": "Poké Float Stadium 2",
+      "fileName": "/GrPFs.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149726312,
+        "onUnknown1": 2149726308,
+        "onStageLoad": 2149726424,
+        "onStageGo": 2149726428,
+        "onUnknown2": 2149726464,
+        "onUnknown3": 2149727032,
+        "onUnknown4": 2149727040
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 18948,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrPFs.dat",
+        "size": 344936,
+        "sha1": "31ab4f5ed43afe07547e4730406b5e9c6b6ba0ef",
+        "md5": "b6b1ef14e4767311d42a77c53b1d9c94",
+        "available": true,
+        "fstPath": "/GrPFs.dat"
+      }
+    },
+    {
+      "internalId": 83,
+      "declaredInternalId": 83,
+      "name": "Rainbow Ride",
+      "fileName": "/GrNRc.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149710948,
+        "onUnknown1": 2149710944,
+        "onStageLoad": 2149711060,
+        "onStageGo": 2149711064,
+        "onUnknown2": 2149711100,
+        "onUnknown3": 2149711668,
+        "onUnknown4": 2149711676
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 18868,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrNRc.dat",
+        "size": 447943,
+        "sha1": "e436d0a9edcb86aca45e1a9e2214bda8ba104783",
+        "md5": "47748c51cd30384f4550999f993767ad",
+        "available": true,
+        "fstPath": "/GrNRc.dat"
+      }
+    },
+    {
+      "internalId": 84,
+      "declaredInternalId": 84,
+      "name": "Yoshi's Island Zone",
+      "fileName": "/GrYHz.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149710948,
+        "onUnknown1": 2149710944,
+        "onStageLoad": 2149711060,
+        "onStageGo": 2149711064,
+        "onUnknown2": 2149711100,
+        "onUnknown3": 2149711668,
+        "onUnknown4": 2149711676
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 18788,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrYHz.dat",
+        "size": 736263,
+        "sha1": "47804b911a00db9d5a9172bc7bc9c38b3356b5d9",
+        "md5": "3d93d7d45b8daa829f1b7963266f7c5a",
+        "available": true,
+        "fstPath": "/GrYHz.dat"
+      }
+    },
+    {
+      "internalId": 85,
+      "declaredInternalId": 85,
+      "name": "Wasteland",
+      "fileName": "/GrOpSmog.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149726312,
+        "onUnknown1": 2149726308,
+        "onStageLoad": 2149726424,
+        "onStageGo": 2149726428,
+        "onUnknown2": 2149726464,
+        "onUnknown3": 2149727032,
+        "onUnknown4": 2149727040
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 18708,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrOpSmog.dat",
+        "size": 953776,
+        "sha1": "4b918d90634c24c24ff9a1c58e2303067b390864",
+        "md5": "c4965233485c2918da6abcf460c973cc",
+        "available": true,
+        "fstPath": "/GrOpSmog.dat"
+      }
+    },
+    {
+      "internalId": 86,
+      "declaredInternalId": 86,
+      "name": "Baby Bowser's Castle",
+      "fileName": "/GrPsYoshi.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149726312,
+        "onUnknown1": 2149726308,
+        "onStageLoad": 2149726424,
+        "onStageGo": 2149726428,
+        "onUnknown2": 2149726464,
+        "onUnknown3": 2149727032,
+        "onUnknown4": 2149727040
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 18628,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrPsYoshi.dat",
+        "size": 342040,
+        "sha1": "38f77983d2e90e35c822d8dd9a78bbdf48105f0f",
+        "md5": "ec0bd934e39560549530f58542b04af6",
+        "available": true,
+        "fstPath": "/GrPsYoshi.dat"
+      }
+    },
+    {
+      "internalId": 87,
+      "declaredInternalId": 87,
+      "name": "BMFD",
+      "fileName": "/GrBMFD.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149726312,
+        "onUnknown1": 2149726308,
+        "onStageLoad": 2149726424,
+        "onStageGo": 2149726428,
+        "onUnknown2": 2149726464,
+        "onUnknown3": 2149727032,
+        "onUnknown4": 2149727040
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 18548,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrBMFD.dat",
+        "size": 907636,
+        "sha1": "d9b2d57243b556b242e50cca1b69d5fd3ef8c573",
+        "md5": "47cec99bb55350836855416982d6e088",
+        "available": true,
+        "fstPath": "/GrBMFD.dat"
+      }
+    },
+    {
+      "internalId": 88,
+      "declaredInternalId": 88,
+      "name": "BMBF",
+      "fileName": "/GrBMBF.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149712428,
+        "onUnknown1": 2149712424,
+        "onStageLoad": 2149712540,
+        "onStageGo": 2149712544,
+        "onUnknown2": 2149712580,
+        "onUnknown3": 2149713148,
+        "onUnknown4": 2149713156
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 18468,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrBMBF.dat",
+        "size": 1205331,
+        "sha1": "ee83b9d8dd95d6436ebb07febd4ca4e40e07fb52",
+        "md5": "5fb2c80a5e75755c6ca4b5a4b2ac040c",
+        "available": true,
+        "fstPath": "/GrBMBF.dat"
+      }
+    },
+    {
+      "internalId": 89,
+      "declaredInternalId": 89,
+      "name": "Dual Zone",
+      "fileName": "/GrDual.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149726312,
+        "onUnknown1": 2149726308,
+        "onStageLoad": 2149726424,
+        "onStageGo": 2149726428,
+        "onUnknown2": 2149726464,
+        "onUnknown3": 2149727032,
+        "onUnknown4": 2149727040
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 18388,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrDual.dat",
+        "size": 115448,
+        "sha1": "9efb03e1aae80f8c45efa6791dfb265bd773ddad",
+        "md5": "d7be88d0a0b1149c34b2cbb27ff1653a",
+        "available": true,
+        "fstPath": "/GrDual.dat"
+      }
+    },
+    {
+      "internalId": 90,
+      "declaredInternalId": 90,
+      "name": "Stadium-ville",
+      "fileName": "/GrSv2.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149726312,
+        "onUnknown1": 2149726308,
+        "onStageLoad": 2149726424,
+        "onStageGo": 2149726428,
+        "onUnknown2": 2149726464,
+        "onUnknown3": 2149727032,
+        "onUnknown4": 2149727040
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 18308,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrSv2.dat",
+        "size": 428744,
+        "sha1": "1b8d5f9ed570e8e9e9a7f8e3cfd050bbb96e13a2",
+        "md5": "cf1f8914aeee2c733a28908be00eb2a1",
+        "available": true,
+        "fstPath": "/GrSv2.dat"
+      }
+    },
+    {
+      "internalId": 91,
+      "declaredInternalId": 91,
+      "name": "Crystal FoD",
+      "fileName": "/GrIz2.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149726312,
+        "onUnknown1": 2149726308,
+        "onStageLoad": 2149726424,
+        "onStageGo": 2149726428,
+        "onUnknown2": 2149726464,
+        "onUnknown3": 2149727032,
+        "onUnknown4": 2149727040
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 18228,
+      "movingCollisionPointer": 149048,
+      "movingCollisionPointCount": 3,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrIz2.dat",
+        "size": 279772,
+        "sha1": "8a8c7d13e331a768599c93a600dfacf5715f4b96",
+        "md5": "358774526abb3491660762c1038734da",
+        "available": true,
+        "fstPath": "/GrIz2.dat"
+      }
+    },
+    {
+      "internalId": 92,
+      "declaredInternalId": 92,
+      "name": "Yoshi's Story (C)",
+      "fileName": "/GrSt2.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149462064,
+        "onUnknown1": 2149462060,
+        "onStageLoad": 2149462184,
+        "onStageGo": 2149462188,
+        "onUnknown2": 2149462224,
+        "onUnknown3": 2149463760,
+        "onUnknown4": 2149463768
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 18148,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrSt2.dat",
+        "size": 870815,
+        "sha1": "fc2cdd23601f4444f89b7649e5e53950624f07fa",
+        "md5": "f7d745e6f10ef65c7ef0f7e33e5fb50f",
+        "available": true,
+        "fstPath": "/GrSt2.dat"
+      }
+    },
+    {
+      "internalId": 93,
+      "declaredInternalId": 93,
+      "name": "Treasure Hunt",
+      "fileName": "/GrTh.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149726312,
+        "onUnknown1": 2149726308,
+        "onStageLoad": 2149726424,
+        "onStageGo": 2149726428,
+        "onUnknown2": 2149726464,
+        "onUnknown3": 2149727032,
+        "onUnknown4": 2149727040
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 18068,
+      "movingCollisionPointer": 149196,
+      "movingCollisionPointCount": 4,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrTh.dat",
+        "size": 979536,
+        "sha1": "23c5265a93221e68f88bc33b8303be6d2dc94ce3",
+        "md5": "726ac1eadf5083f92399dee32103b375",
+        "available": true,
+        "fstPath": "/GrTh.dat"
+      }
+    },
+    {
+      "internalId": 94,
+      "declaredInternalId": 94,
+      "name": "Realgam Colosseum",
+      "fileName": "/GrColosseum.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149726312,
+        "onUnknown1": 2149726308,
+        "onStageLoad": 2149726424,
+        "onStageGo": 2149726428,
+        "onUnknown2": 2149726464,
+        "onUnknown3": 2149727032,
+        "onUnknown4": 2149727040
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 17988,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrColosseum.dat",
+        "size": 1340524,
+        "sha1": "b552076c7e850f11b8d371bfaa78515cb1f1039d",
+        "md5": "a2c62b121d9cc4cea44c61194cf54147",
+        "available": true,
+        "fstPath": "/GrColosseum.dat"
+      }
+    },
+    {
+      "internalId": 95,
+      "declaredInternalId": 95,
+      "name": "Vapor Story",
+      "fileName": "/GrVpSt.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149462064,
+        "onUnknown1": 2149462060,
+        "onStageLoad": 2149462184,
+        "onStageGo": 2149462188,
+        "onUnknown2": 2149462224,
+        "onUnknown3": 2149463760,
+        "onUnknown4": 2149463768
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 17908,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrVpSt.dat",
+        "size": 1761199,
+        "sha1": "a55d769f6dbe513204e39057adfda60d50e72398",
+        "md5": "2c8535579565fd82ba1b45d4bf18986e",
+        "available": true,
+        "fstPath": "/GrVpSt.dat"
+      }
+    },
+    {
+      "internalId": 96,
+      "declaredInternalId": 96,
+      "name": "Diet FD",
+      "fileName": "/GrNLa_diet.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149689152,
+        "onUnknown1": 2149688864,
+        "onStageLoad": 2149689284,
+        "onStageGo": 2149689288,
+        "onUnknown2": 2149689324,
+        "onUnknown3": 2149697344,
+        "onUnknown4": 2149697352
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 17688,
+      "movingCollisionPointer": 149424,
+      "movingCollisionPointCount": 1,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrNLa_diet.dat",
+        "size": 59223,
+        "sha1": "48910f88eb4a473ebabddc02e1c67a95ebc5d4db",
+        "md5": "366a39f04aaab08680d9982ce1a57ae1",
+        "available": true,
+        "fstPath": "/GrNLa_diet.dat"
+      }
+    },
+    {
+      "internalId": 97,
+      "declaredInternalId": 97,
+      "name": "Diet BF",
+      "fileName": "/GrNBa_diet.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149712428,
+        "onUnknown1": 2149712424,
+        "onStageLoad": 2149712540,
+        "onStageGo": 2149712544,
+        "onUnknown2": 2149712580,
+        "onUnknown3": 2149713148,
+        "onUnknown4": 2149713156
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 17608,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrNBa_diet.dat",
+        "size": 337287,
+        "sha1": "aef6004c41f22424a1e85f17f894a3b483fef416",
+        "md5": "290b09fbb34117125c525f6af216343d",
+        "available": true,
+        "fstPath": "/GrNBa_diet.dat"
+      }
+    },
+    {
+      "internalId": 98,
+      "declaredInternalId": 98,
+      "name": "Diet PS",
+      "fileName": "/GrPs_diet.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149726312,
+        "onUnknown1": 2149726308,
+        "onStageLoad": 2149726424,
+        "onStageGo": 2149726428,
+        "onUnknown2": 2149726464,
+        "onUnknown3": 2149727032,
+        "onUnknown4": 2149727040
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 17528,
+      "movingCollisionPointer": 0,
+      "movingCollisionPointCount": 0,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrPs_diet.dat",
+        "size": 392672,
+        "sha1": "ef9c0e520638a7e75584152a913197c392c14b3d",
+        "md5": "a04f0cf12137ad853c504dc1dd8fa13d",
+        "available": true,
+        "fstPath": "/GrPs_diet.dat"
+      }
+    },
+    {
+      "internalId": 99,
+      "declaredInternalId": 99,
+      "name": "Galacta Battleground",
+      "fileName": "/GrIzGalaxy.dat",
+      "classification": "custom",
+      "callbacks": {
+        "onStageInit": 2149726312,
+        "onUnknown1": 2149726308,
+        "onStageLoad": 2149726424,
+        "onStageGo": 2149726428,
+        "onUnknown2": 2149726464,
+        "onUnknown3": 2149727032,
+        "onUnknown4": 2149727040
+      },
+      "hasExecutableCallbacks": true,
+      "mapGobjFunctions": 17448,
+      "movingCollisionPointer": 149636,
+      "movingCollisionPointCount": 3,
+      "directoryFile": {
+        "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats/GrIzGalaxy.dat",
+        "size": 1551200,
+        "sha1": "3dab0bf1e799880e25e0bddd096b678b2f0f660a",
+        "md5": "ef0673ac631c8512dcf131edbeea0c12",
+        "available": true,
+        "fstPath": "/GrIzGalaxy.dat"
+      }
+    }
+  ],
+  "stageDirectory": {
+    "path": "stage-editor/external-stages/beyond_melee_1_1_1/source-dats"
+  }
+}

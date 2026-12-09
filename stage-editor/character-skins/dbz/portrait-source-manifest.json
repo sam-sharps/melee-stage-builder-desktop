@@ -1,0 +1,671 @@
+{
+  "preparation": "Renders of unchanged source models; quantized to 256-color CI8/RGB5A3 for bounded CSS memory. Previews decode emitted bytes.",
+  "records": [
+    {
+      "asset_id": "dbz_fx_goku_nr",
+      "symbol": "dbz_fx_goku_0_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fx_goku_nr.png",
+      "source_sha256": "01c065939f64a8a7edb80e50b8cdb2bc000aa744c9c6ee49c33c645018e15b0d",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fx_goku_nr.png",
+      "index_sha256": "d0deb45d7ca8c05c9619abbe82aa38364a5af09d478ecf3b1a2ad78ed4049195",
+      "palette_sha256": "7841ce87de49fad9277fe92d77a13307f855f9c3103c40cc83f5a8612affc2bd"
+    },
+    {
+      "asset_id": "dbz_fx_goku_or",
+      "symbol": "dbz_fx_goku_1_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fx_goku_or.png",
+      "source_sha256": "f4e7b099c0a98a84c4c8f6b64b59f46675d07c6020ee90601a12528467c1e710",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fx_goku_or.png",
+      "index_sha256": "bc5d69e681395fc72b847aea423cab06d63590b02166abe8da973c6eaf017c89",
+      "palette_sha256": "e2195329c67a794ac8e970dcda49d3e6a0c53e9f3393244c8a46bd63ec8cdb16"
+    },
+    {
+      "asset_id": "dbz_fx_goku_la",
+      "symbol": "dbz_fx_goku_2_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fx_goku_la.png",
+      "source_sha256": "801e11f31cd495e15f389fb9bcabc23b41a4e9c8a2eca14901f2fb4c283899be",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fx_goku_la.png",
+      "index_sha256": "45c07ffdaa0874c12f253dd5242850db4d569c619af8e04473b8e5f9f7994904",
+      "palette_sha256": "d8173c11d29007e2043a772c634e3d8f004f514771151452d58074072d0ef573"
+    },
+    {
+      "asset_id": "dbz_fx_goku_gr",
+      "symbol": "dbz_fx_goku_3_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fx_goku_gr.png",
+      "source_sha256": "6b1bd2c53bad10859275939534110491acdd7afc172fcf05847c39b3329427d3",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fx_goku_gr.png",
+      "index_sha256": "23a34e02e810b86887e964be6b5ae08a1413b78258bc59b7396780f18346bd9b",
+      "palette_sha256": "8fc9cd49f898e223ed786b251ef10b6956e3e6f2fe70e80ad05c3fabcf4770b2"
+    },
+    {
+      "asset_id": "dbz_fx_goku_halo_nr",
+      "symbol": "dbz_fx_goku_halo_0_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fx_goku_halo_nr.png",
+      "source_sha256": "e9726537952f00231951d443df8b10763002e332753b3f6c896dfd532b60b6d2",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fx_goku_halo_nr.png",
+      "index_sha256": "c30dc262a7ffd8e161ed00c351e2ed8f6fccffd3dd69fe2ecf2806ee2575e118",
+      "palette_sha256": "aaff772f88f2c5ef5179977606df4d0b74f1037280155bd579439d518a5fecb1"
+    },
+    {
+      "asset_id": "dbz_fx_goku_halo_or",
+      "symbol": "dbz_fx_goku_halo_1_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fx_goku_halo_or.png",
+      "source_sha256": "69d50e7f7dee76d619ed95a89d316363c6ea4c381c0749c0abae2a3351561fa3",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fx_goku_halo_or.png",
+      "index_sha256": "4981396f102bae70f405f1f041f07e739a3fe7f342f079094cfb77dee75225b0",
+      "palette_sha256": "7f8ded0b32e5ba426cb00617c4f5a0c388434ec6c63c524663b15ae42d826d64"
+    },
+    {
+      "asset_id": "dbz_fx_goku_halo_la",
+      "symbol": "dbz_fx_goku_halo_2_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fx_goku_halo_la.png",
+      "source_sha256": "f3e46ab2b9f823e93cebb647b83b97716561a71e484a2506365eee36cc32cc12",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fx_goku_halo_la.png",
+      "index_sha256": "e16e71e52224aa98036ba2c4ff6d741f102883bf60c01f08d05a32021d50c03c",
+      "palette_sha256": "c5d85d611ad16b7d194201947f84b61a245989e063483f889884bc158448c851"
+    },
+    {
+      "asset_id": "dbz_fx_goku_halo_gr",
+      "symbol": "dbz_fx_goku_halo_3_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fx_goku_halo_gr.png",
+      "source_sha256": "cb21b1c2217723d4510b38a21cb2f59961602e4a26596a4306f01b09b8f57704",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fx_goku_halo_gr.png",
+      "index_sha256": "56327834bba99522fd81d9c812898cfbd2d181872cdfcf0e5a87f1900464a402",
+      "palette_sha256": "91d9b859d5bd2829a687788cf8c3079c7b70c0b4956955f2bdef226c3122f44d"
+    },
+    {
+      "asset_id": "dbz_fx_vegito_nr",
+      "symbol": "dbz_fx_vegito_0_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fx_vegito_nr.png",
+      "source_sha256": "f1f8dbc3667fcdd7ad62bfc94170834fa71d2d88f6bf00f8a69a1ccf81546420",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fx_vegito_nr.png",
+      "index_sha256": "1ba3269624227f114ad6adc7b1780f5531b42929141b202c2fdfb3a11153b2d0",
+      "palette_sha256": "c1c4a064ee084d2f9988b28f033db57fc93f34e68730e29f055243e19f31b734"
+    },
+    {
+      "asset_id": "dbz_fx_vegito_or",
+      "symbol": "dbz_fx_vegito_1_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fx_vegito_or.png",
+      "source_sha256": "f1f8dbc3667fcdd7ad62bfc94170834fa71d2d88f6bf00f8a69a1ccf81546420",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fx_vegito_or.png",
+      "index_sha256": "1ba3269624227f114ad6adc7b1780f5531b42929141b202c2fdfb3a11153b2d0",
+      "palette_sha256": "c1c4a064ee084d2f9988b28f033db57fc93f34e68730e29f055243e19f31b734"
+    },
+    {
+      "asset_id": "dbz_fx_vegito_la",
+      "symbol": "dbz_fx_vegito_2_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fx_vegito_la.png",
+      "source_sha256": "f1f8dbc3667fcdd7ad62bfc94170834fa71d2d88f6bf00f8a69a1ccf81546420",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fx_vegito_la.png",
+      "index_sha256": "1ba3269624227f114ad6adc7b1780f5531b42929141b202c2fdfb3a11153b2d0",
+      "palette_sha256": "c1c4a064ee084d2f9988b28f033db57fc93f34e68730e29f055243e19f31b734"
+    },
+    {
+      "asset_id": "dbz_fx_vegito_gr",
+      "symbol": "dbz_fx_vegito_3_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fx_vegito_gr.png",
+      "source_sha256": "f1f8dbc3667fcdd7ad62bfc94170834fa71d2d88f6bf00f8a69a1ccf81546420",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fx_vegito_gr.png",
+      "index_sha256": "1ba3269624227f114ad6adc7b1780f5531b42929141b202c2fdfb3a11153b2d0",
+      "palette_sha256": "c1c4a064ee084d2f9988b28f033db57fc93f34e68730e29f055243e19f31b734"
+    },
+    {
+      "asset_id": "dbz_fx_vegito_halo_nr",
+      "symbol": "dbz_fx_vegito_halo_0_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fx_vegito_halo_nr.png",
+      "source_sha256": "dbe2a162ad9424f375b3281609bb19e316a34dcff653f631294f71145c1a8788",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fx_vegito_halo_nr.png",
+      "index_sha256": "5a7bfed1e7967b03a668b9d040b6ad7e6447d6495e221e1a768e0d5b0034fb8e",
+      "palette_sha256": "71408bb2e85abc9649220c9f2aa5a8ee190357d70876c8acbc4bf90dea077bae"
+    },
+    {
+      "asset_id": "dbz_fx_vegito_halo_or",
+      "symbol": "dbz_fx_vegito_halo_1_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fx_vegito_halo_or.png",
+      "source_sha256": "dbe2a162ad9424f375b3281609bb19e316a34dcff653f631294f71145c1a8788",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fx_vegito_halo_or.png",
+      "index_sha256": "5a7bfed1e7967b03a668b9d040b6ad7e6447d6495e221e1a768e0d5b0034fb8e",
+      "palette_sha256": "71408bb2e85abc9649220c9f2aa5a8ee190357d70876c8acbc4bf90dea077bae"
+    },
+    {
+      "asset_id": "dbz_fx_vegito_halo_la",
+      "symbol": "dbz_fx_vegito_halo_2_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fx_vegito_halo_la.png",
+      "source_sha256": "dbe2a162ad9424f375b3281609bb19e316a34dcff653f631294f71145c1a8788",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fx_vegito_halo_la.png",
+      "index_sha256": "5a7bfed1e7967b03a668b9d040b6ad7e6447d6495e221e1a768e0d5b0034fb8e",
+      "palette_sha256": "71408bb2e85abc9649220c9f2aa5a8ee190357d70876c8acbc4bf90dea077bae"
+    },
+    {
+      "asset_id": "dbz_fx_vegito_halo_gr",
+      "symbol": "dbz_fx_vegito_halo_3_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fx_vegito_halo_gr.png",
+      "source_sha256": "dbe2a162ad9424f375b3281609bb19e316a34dcff653f631294f71145c1a8788",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fx_vegito_halo_gr.png",
+      "index_sha256": "5a7bfed1e7967b03a668b9d040b6ad7e6447d6495e221e1a768e0d5b0034fb8e",
+      "palette_sha256": "71408bb2e85abc9649220c9f2aa5a8ee190357d70876c8acbc4bf90dea077bae"
+    },
+    {
+      "asset_id": "dbz_fx_black_nr",
+      "symbol": "dbz_fx_black_0_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fx_black_nr.png",
+      "source_sha256": "a040e404a22f3f018e65774927d9057306c6e1bf1c6d4c98af98644281ab2db3",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fx_black_nr.png",
+      "index_sha256": "6b8bc4cb8772dd09401f2160a9c55dfcdceb2bb1f439b06ecfd776adee6c10a1",
+      "palette_sha256": "011d70aac22bb923be52bd1d540a05f99fac184906aa01cae7bbba8cb5f268f5"
+    },
+    {
+      "asset_id": "dbz_fx_black_or",
+      "symbol": "dbz_fx_black_1_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fx_black_or.png",
+      "source_sha256": "a040e404a22f3f018e65774927d9057306c6e1bf1c6d4c98af98644281ab2db3",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fx_black_or.png",
+      "index_sha256": "6b8bc4cb8772dd09401f2160a9c55dfcdceb2bb1f439b06ecfd776adee6c10a1",
+      "palette_sha256": "011d70aac22bb923be52bd1d540a05f99fac184906aa01cae7bbba8cb5f268f5"
+    },
+    {
+      "asset_id": "dbz_fx_black_la",
+      "symbol": "dbz_fx_black_2_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fx_black_la.png",
+      "source_sha256": "a040e404a22f3f018e65774927d9057306c6e1bf1c6d4c98af98644281ab2db3",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fx_black_la.png",
+      "index_sha256": "6b8bc4cb8772dd09401f2160a9c55dfcdceb2bb1f439b06ecfd776adee6c10a1",
+      "palette_sha256": "011d70aac22bb923be52bd1d540a05f99fac184906aa01cae7bbba8cb5f268f5"
+    },
+    {
+      "asset_id": "dbz_fx_black_gr",
+      "symbol": "dbz_fx_black_3_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fx_black_gr.png",
+      "source_sha256": "a040e404a22f3f018e65774927d9057306c6e1bf1c6d4c98af98644281ab2db3",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fx_black_gr.png",
+      "index_sha256": "6b8bc4cb8772dd09401f2160a9c55dfcdceb2bb1f439b06ecfd776adee6c10a1",
+      "palette_sha256": "011d70aac22bb923be52bd1d540a05f99fac184906aa01cae7bbba8cb5f268f5"
+    },
+    {
+      "asset_id": "dbz_fx_black_halo_nr",
+      "symbol": "dbz_fx_black_halo_0_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fx_black_halo_nr.png",
+      "source_sha256": "94a36901ce750c23c99328515d1847028f0d478ad6c820765f4f967daa3f67ca",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fx_black_halo_nr.png",
+      "index_sha256": "35a7ad214be69594503249f400a3c7b0f6a7ebc777f2e31ca56c49a22098d777",
+      "palette_sha256": "6271face0c50e3d026f0220413a616a29e89b177e11dc1df6d083851999b5c59"
+    },
+    {
+      "asset_id": "dbz_fx_black_halo_or",
+      "symbol": "dbz_fx_black_halo_1_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fx_black_halo_or.png",
+      "source_sha256": "94a36901ce750c23c99328515d1847028f0d478ad6c820765f4f967daa3f67ca",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fx_black_halo_or.png",
+      "index_sha256": "35a7ad214be69594503249f400a3c7b0f6a7ebc777f2e31ca56c49a22098d777",
+      "palette_sha256": "6271face0c50e3d026f0220413a616a29e89b177e11dc1df6d083851999b5c59"
+    },
+    {
+      "asset_id": "dbz_fx_black_halo_la",
+      "symbol": "dbz_fx_black_halo_2_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fx_black_halo_la.png",
+      "source_sha256": "94a36901ce750c23c99328515d1847028f0d478ad6c820765f4f967daa3f67ca",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fx_black_halo_la.png",
+      "index_sha256": "35a7ad214be69594503249f400a3c7b0f6a7ebc777f2e31ca56c49a22098d777",
+      "palette_sha256": "6271face0c50e3d026f0220413a616a29e89b177e11dc1df6d083851999b5c59"
+    },
+    {
+      "asset_id": "dbz_fx_black_halo_gr",
+      "symbol": "dbz_fx_black_halo_3_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fx_black_halo_gr.png",
+      "source_sha256": "94a36901ce750c23c99328515d1847028f0d478ad6c820765f4f967daa3f67ca",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fx_black_halo_gr.png",
+      "index_sha256": "35a7ad214be69594503249f400a3c7b0f6a7ebc777f2e31ca56c49a22098d777",
+      "palette_sha256": "6271face0c50e3d026f0220413a616a29e89b177e11dc1df6d083851999b5c59"
+    },
+    {
+      "asset_id": "dbz_fc_vegeta_nr",
+      "symbol": "dbz_fc_vegeta_0_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fc_vegeta_nr.png",
+      "source_sha256": "8e45b5f705fbae448cc1b042e672081c2c922228c06d6922487367b4390391d0",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fc_vegeta_nr.png",
+      "index_sha256": "58ca95a3d7db19dea81e783dd31cf1d42363fbb64002edf52e982e1186acddc4",
+      "palette_sha256": "a728dd38834655f3a497663549a0751e965ec16c74d337946115723473979bc1"
+    },
+    {
+      "asset_id": "dbz_fc_vegeta_re",
+      "symbol": "dbz_fc_vegeta_1_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fc_vegeta_re.png",
+      "source_sha256": "a7a58bbf2949e4db4645c780b6e82e519d19b9c2e4bcccbf5f3a4d9534e788eb",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fc_vegeta_re.png",
+      "index_sha256": "d4dfeb7e67719cb75ed3aeb612118cd5051b410f342e70d8ef7d8b797cfa6a97",
+      "palette_sha256": "2c42bec8cc599205b732ed8e3c8b871afa9817635ab95406230f59c05dfe4630"
+    },
+    {
+      "asset_id": "dbz_fc_vegeta_bu",
+      "symbol": "dbz_fc_vegeta_2_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fc_vegeta_bu.png",
+      "source_sha256": "769d2feb1694418b6732cafdb48ffc4a54d4491655a63c757a2c72c98be66d72",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fc_vegeta_bu.png",
+      "index_sha256": "4af120d09e3bda372bcf6072e21f366415ef5e36bda5acd432940d922cad77bc",
+      "palette_sha256": "112133dbe319c0e17cd260fe30b31a7e5da45434de68d8d920e0a78af0f4ebd5"
+    },
+    {
+      "asset_id": "dbz_fc_vegeta_gr",
+      "symbol": "dbz_fc_vegeta_3_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fc_vegeta_gr.png",
+      "source_sha256": "e929a4a5b626af141391efe548affb3334f110287a410840dd98ae8a6f3d0154",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fc_vegeta_gr.png",
+      "index_sha256": "0d8fdd9870d11f4f986c5a536a5b35d7c3ae4945463d09d61e027b7e6783a289",
+      "palette_sha256": "f2ab64f32e60355f03049e9c16a350858eae925124ba376bd92efb48987c872c"
+    },
+    {
+      "asset_id": "dbz_fc_scouter_nr",
+      "symbol": "dbz_fc_scouter_0_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fc_scouter_nr.png",
+      "source_sha256": "2fead558d0b984d973cfdfbcf1f87ff0c22fa986a69a11f28091d1b62b77ffb0",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fc_scouter_nr.png",
+      "index_sha256": "fb2cc90940b13d710e1fb4e2668aa7d36775a9c1f6af79088053799920a0672a",
+      "palette_sha256": "5b3ada230eb059cbee39d8afadab78c500d8546c0226b36c5308d89ceca8ee38"
+    },
+    {
+      "asset_id": "dbz_fc_scouter_re",
+      "symbol": "dbz_fc_scouter_1_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fc_scouter_re.png",
+      "source_sha256": "693b91450862717a88a33d622c125a3222aebb90f3aa474b623ba94bfc89a47e",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fc_scouter_re.png",
+      "index_sha256": "152bca80e0472ebfc12aa00a27ce5862c9e238ae7de83905d19abc278dac2d02",
+      "palette_sha256": "2dadfcaca5b8a55765b8d3b143612e88ce67b167ee1ce7bcccac24a426d8fee3"
+    },
+    {
+      "asset_id": "dbz_fc_scouter_bu",
+      "symbol": "dbz_fc_scouter_2_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fc_scouter_bu.png",
+      "source_sha256": "e5b37a0893740595f998dc2b8d1555183f2b58004b02bcde9ed688426238f26b",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fc_scouter_bu.png",
+      "index_sha256": "40edb4affe2e3af5893edc1ceea2cb0914feb88f21a1701c964c23c681a732ff",
+      "palette_sha256": "441277e0b6a673480acbaf0e9c38faace0d67d99ca7f2ecdcb042a15b6079dc0"
+    },
+    {
+      "asset_id": "dbz_fc_scouter_gr",
+      "symbol": "dbz_fc_scouter_3_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_fc_scouter_gr.png",
+      "source_sha256": "1901f4356a7406d94e81bd3e9cb90e11b7cfac6239377f27edf895d78caecf85",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_fc_scouter_gr.png",
+      "index_sha256": "b8be7b0eef09367be959a9024f149aa1cdb2e07896936b131704a5584421207b",
+      "palette_sha256": "de81a7ffedfc2ce903b6a539b642f0a4be1fb7646ffbd445a1ed35fd9eb29fa6"
+    },
+    {
+      "asset_id": "dbz_ms_trunks_nr",
+      "symbol": "dbz_ms_trunks_0_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ms_trunks_nr.png",
+      "source_sha256": "95b5c5634e0ab27061cb2a8f29864d23543a43bc258f94ccf4a94c5664b5beea",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ms_trunks_nr.png",
+      "index_sha256": "b39672952c6e26a96570ce8ab8587bbc020847053b301c6b4f78678881194abb",
+      "palette_sha256": "c75f747623a503e05e0613db172c1d248a93acaba1cdf3c2e460edf3d925c096"
+    },
+    {
+      "asset_id": "dbz_ms_trunks_re",
+      "symbol": "dbz_ms_trunks_1_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ms_trunks_re.png",
+      "source_sha256": "d90b09efe831138e3fde65c4c54ac0fd37d95f77b886fa5120eb3ff084c15737",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ms_trunks_re.png",
+      "index_sha256": "839ed2a3d588f91b925926b4b944b1d31b09a5dee8dbb105c78ea78d487d8ac4",
+      "palette_sha256": "c0d985c4d8572acd5b9863f931b8d3091c12c2e30efd6ba376ff4546b3e29a24"
+    },
+    {
+      "asset_id": "dbz_ms_trunks_gr",
+      "symbol": "dbz_ms_trunks_2_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ms_trunks_gr.png",
+      "source_sha256": "e4cc079192052a9a589f8033eeec4d5a8593efd6b39d6859ec396a6b986f0592",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ms_trunks_gr.png",
+      "index_sha256": "d520dee18c5377ace5dca4a7aba6e042eeea62dd2ef1d7f07064a665cf0cb152",
+      "palette_sha256": "9b49bad52d46ffe4f221a632f2c010c2a2af783153600e45f1942a33c5048248"
+    },
+    {
+      "asset_id": "dbz_ms_trunks_bk",
+      "symbol": "dbz_ms_trunks_3_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ms_trunks_bk.png",
+      "source_sha256": "32739f7ecffad40b646a5630a027a1fa65fb9cc949cc9acb761a512db95ed989",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ms_trunks_bk.png",
+      "index_sha256": "1270d60beb415d46750995608ccc90ea2470a9916d5f9c0426c7ee26d866b35c",
+      "palette_sha256": "0e914ea065e20a017e2dd5bb8a2eaf82006de1cf9f5400158113b9fc1e2e000b"
+    },
+    {
+      "asset_id": "dbz_ms_trunks_wh",
+      "symbol": "dbz_ms_trunks_4_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ms_trunks_wh.png",
+      "source_sha256": "3c75e657e86715365bc497ba5bb4560bf7774db9325e19e1cf8482ef6d338905",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ms_trunks_wh.png",
+      "index_sha256": "bbca3c6805dc9f6744d26f51819141cbdadbf9bf1ad7d9d8c0fea98c96198318",
+      "palette_sha256": "18b44c93b776c40036a8f3c84f3af9719feea6dae9cff0db7e473c942819a876"
+    },
+    {
+      "asset_id": "dbz_sk_android18_nr",
+      "symbol": "dbz_sk_android18_0_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_sk_android18_nr.png",
+      "source_sha256": "b20912f039407cc9d64e1f816e7f2b3a7b055507d04f687f7eb6fcc746b05cca",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_sk_android18_nr.png",
+      "index_sha256": "a22dfba3fdae493039a12b4e29cd6dbd40a23d74d7cac76b011d4958c52f86df",
+      "palette_sha256": "2a638fb821f25609feeec6c02314e1ea84786279762c82b586afdaeac7684959"
+    },
+    {
+      "asset_id": "dbz_sk_android18_re",
+      "symbol": "dbz_sk_android18_1_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_sk_android18_re.png",
+      "source_sha256": "23c432f798cfd02a273f40da25dacf5252c8a85488785d82014e5220acd9737a",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_sk_android18_re.png",
+      "index_sha256": "913fa7069cca1c8136d044801d1e7c63fd6c997921680ae76d9ffef5738dd585",
+      "palette_sha256": "6d82dffc81b37d4b808990f032294965152adabceb06ac5bbe179c87d37643bf"
+    },
+    {
+      "asset_id": "dbz_sk_android18_bu",
+      "symbol": "dbz_sk_android18_2_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_sk_android18_bu.png",
+      "source_sha256": "e4ec46cdf1a977df9afa48172d40c4a6a9739591f987cae38eb426e1e622caa0",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_sk_android18_bu.png",
+      "index_sha256": "2b1ead810af354833f3874f4245fd89e1834ce4db979459a137faa85dd5058d4",
+      "palette_sha256": "af469353e4e1f7c79b4ce35fa2e71d0cdabb4f84ef0c54d2ca249a7841cb4144"
+    },
+    {
+      "asset_id": "dbz_sk_android18_gr",
+      "symbol": "dbz_sk_android18_3_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_sk_android18_gr.png",
+      "source_sha256": "48e05cb438099f36b427a6cd3823db6e1180b7821b41036ea7ff28a4168e85ca",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_sk_android18_gr.png",
+      "index_sha256": "1bb4ab7b3778874c75d1ff23377055f5de3769b6b4dcd43232eb7b8e6c0b39d0",
+      "palette_sha256": "f522504d5be61ae5260ca7814fa050c470c04af8e4d9440604ec7993df01fc3d"
+    },
+    {
+      "asset_id": "dbz_sk_android18_wh",
+      "symbol": "dbz_sk_android18_4_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_sk_android18_wh.png",
+      "source_sha256": "da340d94399c103af5018c5f0b3ea07f063872157fd2a796f04fac2e33e67b62",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_sk_android18_wh.png",
+      "index_sha256": "129370023aacd0ceec36b3c88d4ec76a65db030c5ef7499fb50ec8af04eecc04",
+      "palette_sha256": "f010fb55dfc8c8341ed9ef7f5d5cfafad7a9e2b2d3bcbe4ee03dc6347c40b771"
+    },
+    {
+      "asset_id": "dbz_ca_goku_nr",
+      "symbol": "dbz_ca_goku_0_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ca_goku_nr.png",
+      "source_sha256": "d6c23dbcf27b7432f2301d52d353d86d95dafea5430a94411b74ad180b24e154",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ca_goku_nr.png",
+      "index_sha256": "2f8292ba42d09010873550cfa27acab3353cfecaaab8507a6d44afa7a6ed58c1",
+      "palette_sha256": "ce098b3378186f661b0082994ead3212491386dc00c09e46837d44daacd39552"
+    },
+    {
+      "asset_id": "dbz_ca_goku_gy",
+      "symbol": "dbz_ca_goku_1_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ca_goku_gy.png",
+      "source_sha256": "756e33e4d15ebdbf8e8c50cb5a4d20b216cf6ee0e5d67559449a5cfab8654aee",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ca_goku_gy.png",
+      "index_sha256": "6808bcca9591fb9fff5ea9a681f905d70357cc820a88b61f2ad19eb3f81af917",
+      "palette_sha256": "32bdb92e3f5e51da6dc828ffddbafbcb36676682db6c0e301d58831301b5f2b3"
+    },
+    {
+      "asset_id": "dbz_ca_goku_re",
+      "symbol": "dbz_ca_goku_2_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ca_goku_re.png",
+      "source_sha256": "fc22d31e61663cdca35dbc36456a7b5d091f5fb86c82348369c11be9e3150882",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ca_goku_re.png",
+      "index_sha256": "95c0d45b186bb11f4c7a244f06d89560a5b137f1c271f92b780a2f60b6a152a7",
+      "palette_sha256": "931f78f93342ebe2affe7ce009319836f1207e87b861e2cd5aab5157d8a3a22d"
+    },
+    {
+      "asset_id": "dbz_ca_goku_wh",
+      "symbol": "dbz_ca_goku_3_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ca_goku_wh.png",
+      "source_sha256": "0131d41716ea385e99bb2b266adfe614baa0f86f287fd956359e15dd5a68dc31",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ca_goku_wh.png",
+      "index_sha256": "2cd3d387f239996a4078ffdd0ba24bbc7beae8d0b39537353007dae1314c37e3",
+      "palette_sha256": "7882a0c2bb732aaac7b15b77cfc196b690a5661febfc5c7472841431315ffd42"
+    },
+    {
+      "asset_id": "dbz_ca_goku_gr",
+      "symbol": "dbz_ca_goku_4_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ca_goku_gr.png",
+      "source_sha256": "f00ea5ab94d017d5d808a330e081e7d2a579288c7da4ca9b882cf23371bc14b7",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ca_goku_gr.png",
+      "index_sha256": "ed499b38c874768dc2937da60dfc6d7f10bcc9f19dc4a71c44819f887c468622",
+      "palette_sha256": "77ce1d3be32a24fdca88695da8eb0e12055fe206741816066abc8e9aa79e59bf"
+    },
+    {
+      "asset_id": "dbz_ca_goku_bu",
+      "symbol": "dbz_ca_goku_5_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ca_goku_bu.png",
+      "source_sha256": "ba0f1dc76efcc4d569b18e9bc84c688b834f58d01fe1877bc0484fabd8d4729c",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ca_goku_bu.png",
+      "index_sha256": "4ccb333df0cfcb45a38a628bc74f68003011ebbe8d0601cf0c166df46a6615bb",
+      "palette_sha256": "10063d98f2635d9f19c04fbdaee6bf3ea7c80bf4951cbe3a800ff5e0a58d5da1"
+    },
+    {
+      "asset_id": "dbz_ca_drip_nr",
+      "symbol": "dbz_ca_drip_0_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ca_drip_nr.png",
+      "source_sha256": "cb53a99bfa675a36b8dccbd721e6a9c3015967125a9e5b604abc877a47646fe8",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ca_drip_nr.png",
+      "index_sha256": "93d9795a3443878f822ccda3ea9412a1a0d1ba0bdc7d8b38baf1d447d2de4066",
+      "palette_sha256": "b24db9b330e019f8e4486294e5df487e8c3b53bb57234fd01ee94e3e405e1bbd"
+    },
+    {
+      "asset_id": "dbz_ca_drip_gy",
+      "symbol": "dbz_ca_drip_1_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ca_drip_gy.png",
+      "source_sha256": "cb53a99bfa675a36b8dccbd721e6a9c3015967125a9e5b604abc877a47646fe8",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ca_drip_gy.png",
+      "index_sha256": "93d9795a3443878f822ccda3ea9412a1a0d1ba0bdc7d8b38baf1d447d2de4066",
+      "palette_sha256": "b24db9b330e019f8e4486294e5df487e8c3b53bb57234fd01ee94e3e405e1bbd"
+    },
+    {
+      "asset_id": "dbz_ca_drip_re",
+      "symbol": "dbz_ca_drip_2_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ca_drip_re.png",
+      "source_sha256": "cb53a99bfa675a36b8dccbd721e6a9c3015967125a9e5b604abc877a47646fe8",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ca_drip_re.png",
+      "index_sha256": "93d9795a3443878f822ccda3ea9412a1a0d1ba0bdc7d8b38baf1d447d2de4066",
+      "palette_sha256": "b24db9b330e019f8e4486294e5df487e8c3b53bb57234fd01ee94e3e405e1bbd"
+    },
+    {
+      "asset_id": "dbz_ca_drip_wh",
+      "symbol": "dbz_ca_drip_3_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ca_drip_wh.png",
+      "source_sha256": "cb53a99bfa675a36b8dccbd721e6a9c3015967125a9e5b604abc877a47646fe8",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ca_drip_wh.png",
+      "index_sha256": "93d9795a3443878f822ccda3ea9412a1a0d1ba0bdc7d8b38baf1d447d2de4066",
+      "palette_sha256": "b24db9b330e019f8e4486294e5df487e8c3b53bb57234fd01ee94e3e405e1bbd"
+    },
+    {
+      "asset_id": "dbz_ca_drip_gr",
+      "symbol": "dbz_ca_drip_4_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ca_drip_gr.png",
+      "source_sha256": "cb53a99bfa675a36b8dccbd721e6a9c3015967125a9e5b604abc877a47646fe8",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ca_drip_gr.png",
+      "index_sha256": "93d9795a3443878f822ccda3ea9412a1a0d1ba0bdc7d8b38baf1d447d2de4066",
+      "palette_sha256": "b24db9b330e019f8e4486294e5df487e8c3b53bb57234fd01ee94e3e405e1bbd"
+    },
+    {
+      "asset_id": "dbz_ca_drip_bu",
+      "symbol": "dbz_ca_drip_5_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ca_drip_bu.png",
+      "source_sha256": "cb53a99bfa675a36b8dccbd721e6a9c3015967125a9e5b604abc877a47646fe8",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ca_drip_bu.png",
+      "index_sha256": "93d9795a3443878f822ccda3ea9412a1a0d1ba0bdc7d8b38baf1d447d2de4066",
+      "palette_sha256": "b24db9b330e019f8e4486294e5df487e8c3b53bb57234fd01ee94e3e405e1bbd"
+    },
+    {
+      "asset_id": "dbz_ca_goku_halo_nr",
+      "symbol": "dbz_ca_goku_halo_0_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ca_goku_halo_nr.png",
+      "source_sha256": "f9f3ea437f5f028a99000158434fd67ebee43d3413cea77d4f04d635a5fb0c8c",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ca_goku_halo_nr.png",
+      "index_sha256": "52ee660144358699bdf4e92a12322eaff0c16be024b3e6ddc610c509872eaf67",
+      "palette_sha256": "88271077b5f64232a51b2e47d1e2280723ba07c115411c4f9a404689abb1ca7c"
+    },
+    {
+      "asset_id": "dbz_ca_goku_halo_gy",
+      "symbol": "dbz_ca_goku_halo_1_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ca_goku_halo_gy.png",
+      "source_sha256": "fbe08558e636d54449c9ceec14dc564d029fbfcfdb57e9d004f9b84a703ba2eb",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ca_goku_halo_gy.png",
+      "index_sha256": "0f54af56b676f3deff9b8337d5272c2897fbb0ea80da61c17971664cf0431bf6",
+      "palette_sha256": "e00aa48f2a622132efece43656297f3f206411eef63916c153d8b5a850660d1e"
+    },
+    {
+      "asset_id": "dbz_ca_goku_halo_re",
+      "symbol": "dbz_ca_goku_halo_2_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ca_goku_halo_re.png",
+      "source_sha256": "7f5382eb8a4e7e40a1f20bdc80e626edc7de3f05bd4591216d0335f6ea0f2c31",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ca_goku_halo_re.png",
+      "index_sha256": "35fb1afaf54b85498699f1a15f0db1bc89a5f48867f64f69db3066e6bdeda621",
+      "palette_sha256": "bd8d6b913679ca98f4c50c14be6401ce6b938ba70e0852b54e07f367e3827c07"
+    },
+    {
+      "asset_id": "dbz_ca_goku_halo_wh",
+      "symbol": "dbz_ca_goku_halo_3_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ca_goku_halo_wh.png",
+      "source_sha256": "d65cc06ca359990f0e01d69852a8efb24c6fe46165b0e6683f8eb78ac60c36c1",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ca_goku_halo_wh.png",
+      "index_sha256": "97de49bc05afdc10649790d4b383c5dadc14ae00b1f05ac2b0a8cd80ab5735e2",
+      "palette_sha256": "c226d459d7a2f3fd52c8eab8ab028cc0a1dc8e362abf0fc498d9391ff72f5578"
+    },
+    {
+      "asset_id": "dbz_ca_goku_halo_gr",
+      "symbol": "dbz_ca_goku_halo_4_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ca_goku_halo_gr.png",
+      "source_sha256": "3aac175181d7ca4efed546afc414dc4e6a085b136bbfb9a166a9bdda7f99b5b2",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ca_goku_halo_gr.png",
+      "index_sha256": "5e9043437b21ba49602839bda412210ad87f4d922caac5b35a535a545afede0c",
+      "palette_sha256": "4fdbd788c392cbdfef26d1749eaa8d70d860c4b539aa26ad543bb5eb3bc1f6f4"
+    },
+    {
+      "asset_id": "dbz_ca_goku_halo_bu",
+      "symbol": "dbz_ca_goku_halo_5_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ca_goku_halo_bu.png",
+      "source_sha256": "13674613e4991928c6c73451a912bae6321fdb9e7d3b6f8b8bb79b3016d532bf",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ca_goku_halo_bu.png",
+      "index_sha256": "30a391c606be5f303e7e4ebb573e62e0520c2a08596c3be1d3d6a5da53caf1e7",
+      "palette_sha256": "96f67ddd3504e3501844e8dade99b8893ed0d71f7ceff3a7b00c63f18541df3e"
+    },
+    {
+      "asset_id": "dbz_gn_piccolo_nr",
+      "symbol": "dbz_gn_piccolo_0_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_gn_piccolo_nr.png",
+      "source_sha256": "6754d8558ed65c5be59c009cc4bdcc4a266d95fbeda71e70e81ace5dd789239f",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_gn_piccolo_nr.png",
+      "index_sha256": "c76b1bc52c551d2c5b585c995f7349f0fa620a584e8501d7091d45c3d2bde53b",
+      "palette_sha256": "0e8666f4d9ca62ce471724db598f1c6ef0f4e00d291af5417972dc0b3e2837ae"
+    },
+    {
+      "asset_id": "dbz_gn_piccolo_re",
+      "symbol": "dbz_gn_piccolo_1_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_gn_piccolo_re.png",
+      "source_sha256": "be5415fbce8f2898fcb5b475a424ce22b3217314ed5fe47a955513e0cb31a70e",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_gn_piccolo_re.png",
+      "index_sha256": "124d1a2f22c4922a401e1ac87e63825e52dc3fae808070994ec392524d2f6e1e",
+      "palette_sha256": "0faac2c76f7e5a790758f1044738c88813b6d58a63bdaa61c5471744d5301708"
+    },
+    {
+      "asset_id": "dbz_gn_piccolo_bu",
+      "symbol": "dbz_gn_piccolo_2_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_gn_piccolo_bu.png",
+      "source_sha256": "9279673ff80fad3fc252814dd4a427db561108ea1ce65f79f8dd183fd30eb2c2",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_gn_piccolo_bu.png",
+      "index_sha256": "5d62a565746c971e1ea03ff1e08606c410d88a4163188284c20cafc216346f33",
+      "palette_sha256": "5ef124ad29556cc1487cb8e51ef1772b2c8cf3f1436f83d70ea42e6bf298b402"
+    },
+    {
+      "asset_id": "dbz_gn_piccolo_gr",
+      "symbol": "dbz_gn_piccolo_3_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_gn_piccolo_gr.png",
+      "source_sha256": "f7c5dcaa671df98306a2076d7f9cb4b3afd0e65003cc6919f94068622c61cb3b",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_gn_piccolo_gr.png",
+      "index_sha256": "7ac3a6b060e9db67147d2081693d137278da9766d8f4f57e6b88f536bfd9513a",
+      "palette_sha256": "635af2fdcb80b9680b9ae80a6a308df1a503ff36271c78ad157431b21a4b5213"
+    },
+    {
+      "asset_id": "dbz_gn_postboy_la",
+      "symbol": "dbz_gn_postboy_4_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_gn_postboy_la.png",
+      "source_sha256": "5e7c1b2edbffcab314a73e192854ce696c309d382ff918fe8254db9c76ddf6bd",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_gn_postboy_la.png",
+      "index_sha256": "5134127b2460637fadb031450b457cd167ab3b5ef24edc23d7dcac911fbcb335",
+      "palette_sha256": "6b3277b05afe7009afda393c8295a47195208358cb18e30e64ea4ce450324394"
+    },
+    {
+      "asset_id": "dbz_pr_buu_nr",
+      "symbol": "dbz_pr_buu_0_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_pr_buu_nr.png",
+      "source_sha256": "76956e079a87b00fbe817ffc4b79bd37bb9d9928e5f27eb16680284ea463d2a1",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_pr_buu_nr.png",
+      "index_sha256": "75c7d5d05b57141f7bc2a7dcd48551f30c6c90e2b53fc9f1ada52c197d037198",
+      "palette_sha256": "966fcb334865b9fd3820c44855e7a2877f166ae8ab8a82000eab40fa6fa24e8f"
+    },
+    {
+      "asset_id": "dbz_pr_buu_re",
+      "symbol": "dbz_pr_buu_1_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_pr_buu_re.png",
+      "source_sha256": "fadd2f05d1fd90f30835e0308ff3547b01ba8d5860d8f12c5eb2440b70cee245",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_pr_buu_re.png",
+      "index_sha256": "17f838551d5110536214d2f25a58ad73090fcff6224b9483c86203d4cb02b271",
+      "palette_sha256": "1ebcd024127f4e5d67b11ed2ef14c5f7fa4cf4e283762395c8f792bdfb5bf0a1"
+    },
+    {
+      "asset_id": "dbz_pr_buu_bu",
+      "symbol": "dbz_pr_buu_2_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_pr_buu_bu.png",
+      "source_sha256": "fde4c0f127a1a521f9de82a70819e01bc2deef2b166106c77c0de174f0e5388f",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_pr_buu_bu.png",
+      "index_sha256": "19184c21259836ad9e2fe8b7e89ba24efe1d1d09091be0a3921f86f1f8a4283d",
+      "palette_sha256": "d04d5096ab39d1fd38489ef962ade8ebfdcac3d58c6e4f75449691343825b50d"
+    },
+    {
+      "asset_id": "dbz_pr_buu_gr",
+      "symbol": "dbz_pr_buu_3_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_pr_buu_gr.png",
+      "source_sha256": "4e69d1174940a914717bc081bcb2d74d24abe81ef2e0bd3c6c9dcd12cacc6828",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_pr_buu_gr.png",
+      "index_sha256": "f496e1518a67c3d212b89b0b339c46d50e0c34cd9c404e4f817483b51112d1d8",
+      "palette_sha256": "f312c12e0b9e9c6a3a0d9e0693b7fda5be9571de3dc381be532c689ce4ff00a4"
+    },
+    {
+      "asset_id": "dbz_pr_buu_ye",
+      "symbol": "dbz_pr_buu_4_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_pr_buu_ye.png",
+      "source_sha256": "6fd84d8b86e6910a9fb091942c7b6208c5472a127612e73bf4a4377aad64cb5d",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_pr_buu_ye.png",
+      "index_sha256": "bc780f3800f3c230f99dcd01595b57824966f951d05678d6390e6a06f35b388e",
+      "palette_sha256": "296b748dd49cbbed6673d690a04d2726d95b8c054dc1903a70453a923feaa5ad"
+    },
+    {
+      "asset_id": "dbz_ns_kidgoku_nr",
+      "symbol": "dbz_ns_kidgoku_0_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ns_kidgoku_nr.png",
+      "source_sha256": "d16e156f567d2deec2404e40f4bca2b4c23a2bd243680158d514a584a1cdffa0",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ns_kidgoku_nr.png",
+      "index_sha256": "8984a0ea02993173eec6af87ead61533de245c4b3a9a3e1b67c85d528e2c25cb",
+      "palette_sha256": "d2b81a682feb2da13a520532b8df0226937475fde865af448c8cb3e7b81f1c63"
+    },
+    {
+      "asset_id": "dbz_ns_kidgoku_ye",
+      "symbol": "dbz_ns_kidgoku_1_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ns_kidgoku_ye.png",
+      "source_sha256": "df920f219d10a647f27034a46f343c14ac1290030960803a5b432e0d5173a425",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ns_kidgoku_ye.png",
+      "index_sha256": "b4df184744d18134a43d3619171fcc820e4b63471b517df3765dd4a7f6f1e827",
+      "palette_sha256": "5b4eebdc39559c856bc4dac34bd95de8d857984d0ff74b5f459673a07c1a28dd"
+    },
+    {
+      "asset_id": "dbz_ns_kidgoku_bu",
+      "symbol": "dbz_ns_kidgoku_2_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ns_kidgoku_bu.png",
+      "source_sha256": "b7ce3fcc393f29a3201ee9e5f49fdd33ea0778988a7f835bc77928340da1b6df",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ns_kidgoku_bu.png",
+      "index_sha256": "e5f1f3d45108984eb4abf23bc57e53662177a3d48f34bbbf9d8a7a4afd1194e3",
+      "palette_sha256": "27cbd5007d51887048c9fdff2a97da4f95996c0fb89cb5de2fe5910f78fe77a3"
+    },
+    {
+      "asset_id": "dbz_ns_kidgoku_gr",
+      "symbol": "dbz_ns_kidgoku_3_portrait",
+      "source_path": "stage-editor/character-skins/dbz/portraits/generated/dbz_ns_kidgoku_gr.png",
+      "source_sha256": "ff3794ed58e2c145365f297c47a92dd194ebddce613661f283d82ca82778a6ca",
+      "preview_path": "stage-editor/character-skins/dbz/portraits/previews/dbz_ns_kidgoku_gr.png",
+      "index_sha256": "1af3b30b3c0c125b7d686cf97493b129ff342af2a3b6258fbf7518ca447a322c",
+      "palette_sha256": "f368a3bdfa6976e82868db62ff9a5e82ec02c0eeb337d989fb9d904ad3020d3a"
+    }
+  ]
+}

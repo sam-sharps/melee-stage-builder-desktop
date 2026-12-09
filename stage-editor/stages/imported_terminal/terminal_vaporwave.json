@@ -1,0 +1,320 @@
+{
+  "schema": "melee.stage_builder.source_stage_project/v1",
+  "name": "Vaporwave",
+  "baseStage": "battlefield",
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "battlefield",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native",
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "terminal_vaporwave",
+      "sourceDat": "stage-editor/components/assets/terminal/terminal_vaporwave.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    }
+  },
+  "sourceManifest": {
+    "manifest": "stage-editor/components/manifests/terminal_vaporwave_manifest.json",
+    "source": {
+      "project": "Super Smash Bros. Terminal V2",
+      "projectRevision": "v2",
+      "stage": "Vaporwave",
+      "stageId": "terminal_vaporwave",
+      "file": "/GrVw.dat",
+      "sourceDat": "stage-editor/components/assets/terminal/terminal_vaporwave.dat",
+      "size": 995431,
+      "sha1": "d288be639aa57ec347e9edc1ece07c35e0be2e85",
+      "md5": "786c7522e326392b8f3c5bc2d89e1063",
+      "opaqueFallbackId": "terminal_vaporwave",
+      "originalSource": {
+        "path": "stage-editor/external-stages/terminal_v2/source-dats/GrVw.dat",
+        "sha1": "89ec455ff0fa98005b5141ae48384f28640e8a21",
+        "worldScale": 0.8
+      },
+      "geometryCoordinates": {
+        "hostStage": "battlefield",
+        "hostWorldScale": 0.8,
+        "sourceToHostLocal": 1.0
+      }
+    },
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_complete",
+      "label": "Static coverage complete",
+      "editableVisualCoverage": 1.0,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "Complete visible source scene frozen at its bind pose; source joint/material animation and callbacks are not imported."
+      ]
+    },
+    "warnings": [
+      "Complete visible source scene frozen at its bind pose; source joint/material animation and callbacks are not imported.",
+      "The unchanged opaque source stage remains available and is the parity fallback for source callbacks, hazards, and items."
+    ],
+    "landmarks": {
+      "schema": "melee.stage_builder.source_stage_landmarks/v1",
+      "parser": "map_head_point_ids_world_space",
+      "fields": {
+        "spawnPoints": {
+          "source": "map_head_point_ids_world_space",
+          "sourcePointIds": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fallback": false,
+          "description": "Exact native point map with original world scale."
+        },
+        "respawnPoints": {
+          "source": "map_head_point_ids_world_space",
+          "sourcePointIds": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "fallback": false,
+          "description": "Exact native point map with original world scale."
+        },
+        "blastZone": {
+          "source": "map_head_point_ids_world_space",
+          "sourcePointIds": [
+            151,
+            152
+          ],
+          "fallback": false,
+          "description": "Exact native point map with original world scale."
+        },
+        "cameraBounds": {
+          "source": "map_head_point_ids_world_space",
+          "sourcePointIds": [
+            149,
+            150
+          ],
+          "fallback": false,
+          "description": "Exact native point map with original world scale."
+        }
+      },
+      "fallbacks": [],
+      "warnings": []
+    }
+  },
+  "importedStage": {
+    "assetId": "terminal_vaporwave",
+    "sourceDat": "stage-editor/components/assets/terminal/terminal_vaporwave.dat",
+    "visualInventory": "stage-editor/components/assets/terminal_vaporwave_visuals.json",
+    "preserveSourceVisuals": true,
+    "sourceEnvironmentRoots": [
+      "map_plit"
+    ],
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "terminal_vaporwave",
+      "sourceDat": "stage-editor/components/assets/terminal/terminal_vaporwave.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    },
+    "opaqueFallbackId": "terminal_vaporwave",
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_complete",
+      "label": "Static coverage complete",
+      "editableVisualCoverage": 1.0,
+      "collisionGroupCoverage": 1.0,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "Complete visible source scene frozen at its bind pose; source joint/material animation and callbacks are not imported."
+      ]
+    },
+    "capabilities": {
+      "locked_visual_collision": true,
+      "static_source_meshes": true,
+      "complete_static_source_mesh_coverage": true,
+      "collision_editing": true,
+      "cross_stage_reuse": false,
+      "source_animations": false,
+      "source_runtime_callbacks": false,
+      "opaque_fallback": true
+    }
+  },
+  "components": [
+    {
+      "id": "terminal_vaporwave_surface_01:source",
+      "definitionId": "terminal_vaporwave_surface_01",
+      "transform": {
+        "x": 0.0,
+        "y": -20.0475,
+        "width": 170.0,
+        "height": 40.005,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": true
+      }
+    },
+    {
+      "id": "terminal_vaporwave_surface_02:source",
+      "definitionId": "terminal_vaporwave_surface_02",
+      "transform": {
+        "x": -42.5,
+        "y": 68.0,
+        "width": 85.0,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "terminal_vaporwave_surface_03:source",
+      "definitionId": "terminal_vaporwave_surface_03",
+      "transform": {
+        "x": 42.5,
+        "y": 34.0,
+        "width": 85.0,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "terminal_vaporwave_scenery_04:source",
+      "definitionId": "terminal_vaporwave_scenery_04",
+      "transform": {
+        "x": 77.7812,
+        "y": 0.0,
+        "width": 2863.5625,
+        "height": 1499.875,
+        "rotation": 0.0
+      }
+    }
+  ],
+  "blocks": [],
+  "landmarkProvenance": {
+    "schema": "melee.stage_builder.source_stage_landmarks/v1",
+    "parser": "map_head_point_ids_world_space",
+    "fields": {
+      "spawnPoints": {
+        "source": "map_head_point_ids_world_space",
+        "sourcePointIds": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "fallback": false,
+        "description": "Exact native point map with original world scale."
+      },
+      "respawnPoints": {
+        "source": "map_head_point_ids_world_space",
+        "sourcePointIds": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "fallback": false,
+        "description": "Exact native point map with original world scale."
+      },
+      "blastZone": {
+        "source": "map_head_point_ids_world_space",
+        "sourcePointIds": [
+          151,
+          152
+        ],
+        "fallback": false,
+        "description": "Exact native point map with original world scale."
+      },
+      "cameraBounds": {
+        "source": "map_head_point_ids_world_space",
+        "sourcePointIds": [
+          149,
+          150
+        ],
+        "fallback": false,
+        "description": "Exact native point map with original world scale."
+      }
+    },
+    "fallbacks": [],
+    "warnings": []
+  },
+  "spawnPoints": [
+    {
+      "x": -34.0,
+      "y": 6.4
+    },
+    {
+      "x": 34.0,
+      "y": 6.4
+    },
+    {
+      "x": 34.0,
+      "y": 33.6
+    },
+    {
+      "x": -34.0,
+      "y": 60.8
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": 12.8,
+      "y": 80.0
+    },
+    {
+      "x": -40.0,
+      "y": 80.0
+    },
+    {
+      "x": 40.0,
+      "y": 80.0
+    },
+    {
+      "x": -12.0,
+      "y": 80.0
+    }
+  ],
+  "blastZone": {
+    "left": -204.0,
+    "right": 204.0,
+    "top": 184.0,
+    "bottom": -112.0
+  },
+  "cameraBounds": {
+    "left": -140.0,
+    "right": 140.0,
+    "top": 120.0,
+    "bottom": -64.0
+  },
+  "music": [
+    {
+      "track": "terminal:139:shploink_overdose",
+      "weight": 50
+    }
+  ]
+}

@@ -1,0 +1,576 @@
+{
+  "boot": {
+    "iso": ".runtime/artifacts/meta_stage_decomp_main_dol.iso",
+    "fresh_stage_editor_card": false,
+    "visual_keepalive_interval_frames": 300,
+    "config": [
+      "Dolphin.DSP.DumpAudio=True"
+    ]
+  },
+  "timeout_seconds": 160,
+  "description": "Fresh isolated card. Only SSS cursor uses the documented snap request; music, preview, persistence, copies and play use controller input. Seed each dependent lane from its preceding saved-card artifact. PCM dumping stays host-muted.",
+  "actions": [
+    {
+      "id": "select_vs_css_p1_fox",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.0,
+          "sy": 1.0,
+          "buttons": []
+        },
+        {
+          "frame": 90,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 98,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 107,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 120,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 131,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 140,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 148,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "select_vs_css_p2_falco",
+      "type": "script",
+      "pad": 2,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.0,
+          "sy": 1.0,
+          "buttons": []
+        },
+        {
+          "frame": 90,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 98,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 102,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 120,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 131,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 140,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 148,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "library_css_start-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "vs_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 16
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "cold-cursor",
+      "type": "guest_write",
+      "writes": [
+        {
+          "symbol": "grCustomStageSssCursorSnapRequest",
+          "size": 1,
+          "value": 13
+        }
+      ],
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_sss"
+        },
+        "after_frames": 120
+      }
+    },
+    {
+      "id": "cold-sss",
+      "type": "screenshot",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_sss"
+        },
+        "after_frames": 240
+      },
+      "path": ".runtime/artifacts/stage-music-2026-10-03/proof/cold-sss.png"
+    },
+    {
+      "id": "cold-open-manager-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-music-2026-10-03/proof/cold-sss.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Y",
+            "B"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "cold-manager",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-music-2026-10-03/proof/cold-sss.png"
+        },
+        "after_frames": 360
+      },
+      "path": ".runtime/artifacts/stage-music-2026-10-03/proof/cold-manager.png"
+    },
+    {
+      "id": "cold-open-music-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-music-2026-10-03/proof/cold-manager.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "D_DOWN"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        },
+        {
+          "frame": 24,
+          "buttons": [
+            "D_DOWN"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 32,
+          "buttons": []
+        },
+        {
+          "frame": 48,
+          "buttons": [
+            "D_DOWN"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 56,
+          "buttons": []
+        },
+        {
+          "frame": 72,
+          "buttons": [
+            "D_DOWN"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 80,
+          "buttons": []
+        },
+        {
+          "frame": 96,
+          "buttons": [
+            "A"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 104,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "cold-music",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-music-2026-10-03/proof/cold-manager.png"
+        },
+        "after_frames": 360
+      },
+      "path": ".runtime/artifacts/stage-music-2026-10-03/proof/cold-music.png"
+    },
+    {
+      "id": "cold-cancel-draft-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-music-2026-10-03/proof/cold-music.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "A"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "cold-draft-removed",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-music-2026-10-03/proof/cold-music.png"
+        },
+        "after_frames": 360
+      },
+      "path": ".runtime/artifacts/stage-music-2026-10-03/proof/cold-draft-removed.png"
+    },
+    {
+      "id": "cold-cancel-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-music-2026-10-03/proof/cold-draft-removed.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "B"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "cold-canceled",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-music-2026-10-03/proof/cold-draft-removed.png"
+        },
+        "after_frames": 600
+      },
+      "path": ".runtime/artifacts/stage-music-2026-10-03/proof/cold-canceled.png"
+    },
+    {
+      "id": "cold-reopen-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-music-2026-10-03/proof/cold-canceled.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "A"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "cold-restored",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-music-2026-10-03/proof/cold-canceled.png"
+        },
+        "after_frames": 360
+      },
+      "path": ".runtime/artifacts/stage-music-2026-10-03/proof/cold-restored.png"
+    },
+    {
+      "id": "cold-cancel-for-play-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-music-2026-10-03/proof/cold-restored.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "B"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "cold-closed",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-music-2026-10-03/proof/cold-restored.png"
+        },
+        "after_frames": 600
+      },
+      "path": ".runtime/artifacts/stage-music-2026-10-03/proof/cold-closed.png"
+    },
+    {
+      "id": "cold-close-manager-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-music-2026-10-03/proof/cold-closed.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "B"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "cold-selected",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-music-2026-10-03/proof/cold-closed.png"
+        },
+        "after_frames": 360
+      },
+      "path": ".runtime/artifacts/stage-music-2026-10-03/proof/cold-selected.png"
+    },
+    {
+      "id": "cold-play-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-music-2026-10-03/proof/cold-selected.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "A"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "cold-playing",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "vs_match",
+          "stage_identity_latched": true
+        },
+        "after_frames": 180
+      },
+      "path": ".runtime/artifacts/stage-music-2026-10-03/proof/cold-playing.png"
+    },
+    {
+      "id": "cold-stop",
+      "type": "stop",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-music-2026-10-03/proof/cold-playing.png"
+        },
+        "after_frames": 80
+      }
+    },
+    {
+      "id": "cold-failsafe",
+      "type": "stop",
+      "at": {
+        "frame": 20000
+      }
+    }
+  ]
+}

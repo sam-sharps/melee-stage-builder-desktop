@@ -1,0 +1,109 @@
+{
+  "timeout_seconds": 90,
+  "description": "Boot the Path Platform Lab stage, record video, and leave enough match frames for stage_platform.state telemetry to prove a multi-point path platform loops through authored waypoints.",
+  "assertions": [
+    {
+      "id": "path_platform_runtime",
+      "type": "moving_platform_runtime",
+      "min_rows": 8,
+      "min_y_span": 25,
+      "min_path_points": 4,
+      "require_player_contact": true,
+      "require_bidirectional_axis": "either"
+    }
+  ],
+  "actions": [
+    {
+      "id": "path_platform_title_to_training_sss_prefix",
+      "type": "script",
+      "pad": 1,
+      "at": { "frame": 0 },
+      "entries": [
+        { "frame": 300, "buttons": ["START"] },
+        { "frame": 304, "buttons": [] },
+        { "frame": 400, "buttons": ["START"] },
+        { "frame": 404, "buttons": [] },
+        { "frame": 700, "buttons": ["A"] },
+        { "frame": 704, "buttons": [] },
+        { "frame": 750, "sx": 0.5, "sy": 1.0 },
+        { "frame": 760, "sx": 0.5, "sy": 0.5 },
+        { "frame": 770, "buttons": ["A"] },
+        { "frame": 774, "buttons": [] },
+        { "frame": 950, "sx": 0.0, "sy": 1.0 },
+        { "frame": 990, "sx": 0.5, "sy": 0.5 },
+        { "frame": 1000, "sx": 1.0, "sy": 0.5 },
+        { "frame": 1007, "sx": 0.5, "sy": 0.5 },
+        { "frame": 1008, "sx": 0.5, "sy": 0.0 },
+        { "frame": 1011, "sx": 0.5, "sy": 0.5 },
+        { "frame": 1015, "buttons": ["A"] },
+        { "frame": 1019, "buttons": [] },
+        { "frame": 1100, "buttons": ["START"] },
+        { "frame": 1104, "buttons": [] }
+      ]
+    },
+    {
+      "id": "path_platform_video_start",
+      "type": "video_start",
+      "at": {
+        "kind": "match.state",
+        "where": { "scene_key": "training_match", "stage_identity_latched": true }
+      },
+      "path": "./.runtime/artifacts/path_platform_runtime_probe.avi",
+      "format": "avi",
+      "mode": "ffmpeg"
+    },
+    {
+      "id": "path_platform_screenshot_120",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": { "scene_key": "training_match", "stage_identity_latched": true },
+        "after_frames": 120
+      },
+      "path": "./.runtime/artifacts/path_platform_runtime_120.png"
+    },
+    {
+      "id": "path_platform_screenshot_240",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": { "scene_key": "training_match", "stage_identity_latched": true },
+        "after_frames": 240
+      },
+      "path": "./.runtime/artifacts/path_platform_runtime_240.png"
+    },
+    {
+      "id": "path_platform_screenshot_360",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": { "scene_key": "training_match", "stage_identity_latched": true },
+        "after_frames": 360
+      },
+      "path": "./.runtime/artifacts/path_platform_runtime_360.png"
+    },
+    {
+      "id": "path_platform_video_stop",
+      "type": "video_stop",
+      "at": {
+        "kind": "match.state",
+        "where": { "scene_key": "training_match", "stage_identity_latched": true },
+        "after_frames": 500
+      }
+    },
+    {
+      "id": "path_platform_stop",
+      "type": "stop",
+      "at": {
+        "kind": "match.state",
+        "where": { "scene_key": "training_match", "stage_identity_latched": true },
+        "after_frames": 540
+      }
+    },
+    {
+      "id": "path_platform_timeout_stop",
+      "type": "stop",
+      "at": { "frame": 5200 }
+    }
+  ]
+}

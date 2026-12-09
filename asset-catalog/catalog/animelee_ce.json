@@ -1,0 +1,112 @@
+{
+  "schema": "melee.asset-source/v1",
+  "id": "animelee_ce",
+  "title": "Animelee Complete Edition",
+  "version": "Patch 1.0",
+  "dependencies": [
+    "melee_ntsc_1_02"
+  ],
+  "features": [
+    "6 stage skins; 123 costume archives; authored portraits; Captain and Young Link Kirby hat visuals"
+  ],
+  "source_urls": [
+    "https://www.animelee.xyz/pack-downloads",
+    "https://www.mediafire.com/file/2ztqob93nrug8yg/ANIMELEE_-_COMPLETE_EDITION_-_PATCH_1.0.zip/file"
+  ],
+  "credits": [
+    {
+      "name": "Primal",
+      "role": "Project lead"
+    },
+    {
+      "name": "Janthor",
+      "role": "Coder"
+    },
+    {
+      "name": "Shiggles",
+      "role": "Modeler"
+    },
+    {
+      "name": "TriWing",
+      "role": "Modeler / coder"
+    },
+    {
+      "name": "Jordis",
+      "role": "Musician / illustrator"
+    },
+    {
+      "name": "UnclePunch",
+      "role": "Contributor"
+    },
+    {
+      "name": "Gonko",
+      "role": "Contributor"
+    }
+  ],
+  "permission_record": {
+    "status": "upstream_statement_recorded",
+    "source_url": "https://www.animelee.xyz/pack-downloads",
+    "source": "Official pack-downloads FAQ",
+    "statement": "Allows sharing, modifying and tweaking with Animelee attribution. No additional commercial license inferred.",
+    "limitation": "This recorded project FAQ does not establish rights to all underlying game or third-party material."
+  },
+  "inputs": [
+    {
+      "id": "archive",
+      "filename": "ANIMELEE - COMPLETE EDITION - PATCH 1.0.zip",
+      "vault_path": "sources/animelee_ce/ANIMELEE - COMPLETE EDITION - PATCH 1.0.zip",
+      "size": 31549722,
+      "hashes": {
+        "sha256": "8ed24c56cbcb46a7030fd56560563b85836cd7f44fc547de23fa5aa7a1621a3c",
+        "sha1": "266e8a4c6f98304a720108cd12e8eb9f78e4ba57",
+        "md5": "3625637ab42e927c5edda09830f6e7a1"
+      },
+      "required": true,
+      "kind": "original_input",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://www.animelee.xyz/pack-downloads",
+          "https://www.mediafire.com/file/2ztqob93nrug8yg/ANIMELEE_-_COMPLETE_EDITION_-_PATCH_1.0.zip/file"
+        ]
+      },
+      "status": "bytes_verified_2026_10_31"
+    },
+    {
+      "id": "patch",
+      "filename": "ANIMELEE - COMPLETE EDITION.xdelta",
+      "vault_path": "sources/animelee_ce/ANIMELEE - COMPLETE EDITION.xdelta",
+      "size": 13882404,
+      "hashes": {
+        "sha256": "4a3fde4a2119ce57e7894de99fce640063052f051c2395168c492fcc606d5b76",
+        "sha1": "c68314b9c6464912e38e578e29189262d8ffb999",
+        "md5": "bad83439ec2fabf9dac4dd054ebe49a8"
+      },
+      "required": false,
+      "kind": "extracted_patch",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://www.animelee.xyz/pack-downloads"
+        ]
+      },
+      "status": "bytes_verified_2026_10_31",
+      "derived_from_input": "archive",
+      "extraction": {
+        "method": "zip_member",
+        "archive_member": "ANIMELEE - COMPLETE EDITION/ANIMELEE - COMPLETE EDITION.xdelta",
+        "archive_path": "sources/animelee_ce/ANIMELEE - COMPLETE EDITION - PATCH 1.0.zip"
+      }
+    }
+  ],
+  "recipe": "recipes/animelee_ce.json",
+  "known_gaps": [],
+  "known_derived_identities": {
+    "disc_size": 1434723876,
+    "disc_sha256": "77607e4624f6576f2da35584e71116809db44863ecd768c9d94c0e742da1a94d",
+    "disc_sha1": "8ef76a37c454aacdb14ce6024c36515b6e069b89",
+    "disc_md5": "1f91a05c09d65d2f20ff17551e532e76",
+    "decoder": "xdelta3 3.2.0"
+  },
+  "evidence_date": "2026-10-31"
+}

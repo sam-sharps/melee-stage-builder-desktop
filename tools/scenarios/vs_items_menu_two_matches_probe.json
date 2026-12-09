@@ -1,0 +1,1121 @@
+{
+  "description": "Verified native Item Switch regression for a US-language editor ISO built with disable_items=true, VS CSS autoboot, unselected native players, and an initialized disposable Game Data card. Each fresh boot must start with NONE frequency and all31 item rows OFF; otherwise the toggle sequence is invalid. Leave CSS via Back, open Custom Rules / Item Switch, choose VERY HIGH, toggle all31 rows ON, then commit with START. Back on CSS, explicitly choose P1 Fox and P2 Falco using controllers before native ready-gated START. The only guest write snaps the first SSS cursor to manifest stage sam_test/05_luigi_s_story. Capture exact local600/1200/1800 milestones in two separate matches, leaving the first via stock pause and L+R+A+START. The second SSS starts natively without a snap and may randomly choose a different installed stage. Do not treat repeated scene.changed or menu.ready events as new matches. Screenshots and archived item_settings.state require independent review: prove two local-frame epochs, frequency_raw4 with enabled active mask in both, and actual spawned items visibly present in both. The analyzer alone cannot identify items. This changes in-game item preferences and does not prove fresh-process settings persistence.",
+  "timeout_seconds": 190,
+  "boot": {
+    "config": [
+      "Dolphin.Core.EmulationSpeed=0.0"
+    ],
+    "visual_keepalive_interval_frames": 300
+  },
+  "manifest_stage_targets": {
+    "item_stage": {
+      "manifest": ".runtime/artifacts/meta_stage_decomp_main_dol.iso.manifest.json",
+      "selector": {
+        "stage_slug": "sam_test/05_luigi_s_story"
+      }
+    }
+  },
+  "actions": [
+    {
+      "id": "enable_items_via_menu",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "occurrence": 1,
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 1.0,
+          "sy": 1.0
+        },
+        {
+          "frame": 90,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 130,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 138,
+          "buttons": []
+        },
+        {
+          "frame": 400,
+          "buttons": [
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 404,
+          "buttons": []
+        },
+        {
+          "frame": 480,
+          "buttons": [
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 484,
+          "buttons": []
+        },
+        {
+          "frame": 560,
+          "buttons": [
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 564,
+          "buttons": []
+        },
+        {
+          "frame": 650,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 654,
+          "buttons": []
+        },
+        {
+          "frame": 820,
+          "buttons": [
+            "D_UP"
+          ]
+        },
+        {
+          "frame": 824,
+          "buttons": []
+        },
+        {
+          "frame": 900,
+          "buttons": [
+            "D_UP"
+          ]
+        },
+        {
+          "frame": 904,
+          "buttons": []
+        },
+        {
+          "frame": 1000,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1004,
+          "buttons": []
+        },
+        {
+          "frame": 1300,
+          "buttons": [
+            "D_UP"
+          ]
+        },
+        {
+          "frame": 1304,
+          "buttons": []
+        },
+        {
+          "frame": 1340,
+          "buttons": [
+            "D_RIGHT"
+          ]
+        },
+        {
+          "frame": 1344,
+          "buttons": []
+        },
+        {
+          "frame": 1380,
+          "buttons": [
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 1384,
+          "buttons": []
+        },
+        {
+          "frame": 1450,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1454,
+          "buttons": []
+        },
+        {
+          "frame": 1480,
+          "buttons": [
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 1484,
+          "buttons": []
+        },
+        {
+          "frame": 1510,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1514,
+          "buttons": []
+        },
+        {
+          "frame": 1540,
+          "buttons": [
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 1544,
+          "buttons": []
+        },
+        {
+          "frame": 1570,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1574,
+          "buttons": []
+        },
+        {
+          "frame": 1600,
+          "buttons": [
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 1604,
+          "buttons": []
+        },
+        {
+          "frame": 1630,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1634,
+          "buttons": []
+        },
+        {
+          "frame": 1660,
+          "buttons": [
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 1664,
+          "buttons": []
+        },
+        {
+          "frame": 1690,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1694,
+          "buttons": []
+        },
+        {
+          "frame": 1720,
+          "buttons": [
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 1724,
+          "buttons": []
+        },
+        {
+          "frame": 1750,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1754,
+          "buttons": []
+        },
+        {
+          "frame": 1780,
+          "buttons": [
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 1784,
+          "buttons": []
+        },
+        {
+          "frame": 1810,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1814,
+          "buttons": []
+        },
+        {
+          "frame": 1840,
+          "buttons": [
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 1844,
+          "buttons": []
+        },
+        {
+          "frame": 1870,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1874,
+          "buttons": []
+        },
+        {
+          "frame": 1900,
+          "buttons": [
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 1904,
+          "buttons": []
+        },
+        {
+          "frame": 1930,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1934,
+          "buttons": []
+        },
+        {
+          "frame": 1960,
+          "buttons": [
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 1964,
+          "buttons": []
+        },
+        {
+          "frame": 1990,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1994,
+          "buttons": []
+        },
+        {
+          "frame": 2020,
+          "buttons": [
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 2024,
+          "buttons": []
+        },
+        {
+          "frame": 2050,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 2054,
+          "buttons": []
+        },
+        {
+          "frame": 2080,
+          "buttons": [
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 2084,
+          "buttons": []
+        },
+        {
+          "frame": 2110,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 2114,
+          "buttons": []
+        },
+        {
+          "frame": 2140,
+          "buttons": [
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 2144,
+          "buttons": []
+        },
+        {
+          "frame": 2170,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 2174,
+          "buttons": []
+        },
+        {
+          "frame": 2200,
+          "buttons": [
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 2204,
+          "buttons": []
+        },
+        {
+          "frame": 2230,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 2234,
+          "buttons": []
+        },
+        {
+          "frame": 2260,
+          "buttons": [
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 2264,
+          "buttons": []
+        },
+        {
+          "frame": 2290,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 2294,
+          "buttons": []
+        },
+        {
+          "frame": 2320,
+          "buttons": [
+            "D_DOWN"
+          ]
+        },
+        {
+          "frame": 2324,
+          "buttons": []
+        },
+        {
+          "frame": 2350,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 2354,
+          "buttons": []
+        },
+        {
+          "frame": 2380,
+          "buttons": [
+            "D_RIGHT"
+          ]
+        },
+        {
+          "frame": 2384,
+          "buttons": []
+        },
+        {
+          "frame": 2410,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 2414,
+          "buttons": []
+        },
+        {
+          "frame": 2440,
+          "buttons": [
+            "D_UP"
+          ]
+        },
+        {
+          "frame": 2444,
+          "buttons": []
+        },
+        {
+          "frame": 2470,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 2474,
+          "buttons": []
+        },
+        {
+          "frame": 2500,
+          "buttons": [
+            "D_UP"
+          ]
+        },
+        {
+          "frame": 2504,
+          "buttons": []
+        },
+        {
+          "frame": 2530,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 2534,
+          "buttons": []
+        },
+        {
+          "frame": 2560,
+          "buttons": [
+            "D_UP"
+          ]
+        },
+        {
+          "frame": 2564,
+          "buttons": []
+        },
+        {
+          "frame": 2590,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 2594,
+          "buttons": []
+        },
+        {
+          "frame": 2620,
+          "buttons": [
+            "D_UP"
+          ]
+        },
+        {
+          "frame": 2624,
+          "buttons": []
+        },
+        {
+          "frame": 2650,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 2654,
+          "buttons": []
+        },
+        {
+          "frame": 2680,
+          "buttons": [
+            "D_UP"
+          ]
+        },
+        {
+          "frame": 2684,
+          "buttons": []
+        },
+        {
+          "frame": 2710,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 2714,
+          "buttons": []
+        },
+        {
+          "frame": 2740,
+          "buttons": [
+            "D_UP"
+          ]
+        },
+        {
+          "frame": 2744,
+          "buttons": []
+        },
+        {
+          "frame": 2770,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 2774,
+          "buttons": []
+        },
+        {
+          "frame": 2800,
+          "buttons": [
+            "D_UP"
+          ]
+        },
+        {
+          "frame": 2804,
+          "buttons": []
+        },
+        {
+          "frame": 2830,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 2834,
+          "buttons": []
+        },
+        {
+          "frame": 2860,
+          "buttons": [
+            "D_UP"
+          ]
+        },
+        {
+          "frame": 2864,
+          "buttons": []
+        },
+        {
+          "frame": 2890,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 2894,
+          "buttons": []
+        },
+        {
+          "frame": 2920,
+          "buttons": [
+            "D_UP"
+          ]
+        },
+        {
+          "frame": 2924,
+          "buttons": []
+        },
+        {
+          "frame": 2950,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 2954,
+          "buttons": []
+        },
+        {
+          "frame": 2980,
+          "buttons": [
+            "D_UP"
+          ]
+        },
+        {
+          "frame": 2984,
+          "buttons": []
+        },
+        {
+          "frame": 3010,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 3014,
+          "buttons": []
+        },
+        {
+          "frame": 3040,
+          "buttons": [
+            "D_UP"
+          ]
+        },
+        {
+          "frame": 3044,
+          "buttons": []
+        },
+        {
+          "frame": 3070,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 3074,
+          "buttons": []
+        },
+        {
+          "frame": 3100,
+          "buttons": [
+            "D_UP"
+          ]
+        },
+        {
+          "frame": 3104,
+          "buttons": []
+        },
+        {
+          "frame": 3130,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 3134,
+          "buttons": []
+        },
+        {
+          "frame": 3160,
+          "buttons": [
+            "D_UP"
+          ]
+        },
+        {
+          "frame": 3164,
+          "buttons": []
+        },
+        {
+          "frame": 3190,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 3194,
+          "buttons": []
+        },
+        {
+          "frame": 3220,
+          "buttons": [
+            "D_UP"
+          ]
+        },
+        {
+          "frame": 3224,
+          "buttons": []
+        },
+        {
+          "frame": 3250,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 3254,
+          "buttons": []
+        },
+        {
+          "frame": 3460,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 3464,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "item-switch-before",
+      "type": "screenshot",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "occurrence": 1,
+        "after_frames": 1320
+      },
+      "path": ".runtime/artifacts/items-menu-two-matches-proof/item-switch-before.png"
+    },
+    {
+      "id": "item-switch-very-high",
+      "type": "screenshot",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "occurrence": 1,
+        "after_frames": 1530
+      },
+      "path": ".runtime/artifacts/items-menu-two-matches-proof/item-switch-very-high.png"
+    },
+    {
+      "id": "item-switch-all-on",
+      "type": "screenshot",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "occurrence": 1,
+        "after_frames": 3490
+      },
+      "path": ".runtime/artifacts/items-menu-two-matches-proof/item-switch-all-on.png"
+    },
+    {
+      "id": "select_vs_css_p1_fox",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60,
+        "occurrence": 2
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 107, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "select_vs_css_p2_falco",
+      "type": "script",
+      "pad": 2,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60,
+        "occurrence": 2
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 102, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "css_start_1",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "vs_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 16
+      },
+      "entries": [
+        {"frame": 0, "buttons": ["START"]},
+        {"frame": 8, "buttons": []}
+      ]
+    },
+    {
+      "id": "sss_snap_1",
+      "type": "guest_write",
+      "manifest_stage_cursor_snap": "item_stage",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_sss"
+        },
+        "occurrence": 1,
+        "after_frames": 60
+      }
+    },
+    {
+      "id": "sss_start_1",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_sss"
+        },
+        "occurrence": 1,
+        "after_frames": 180
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "match_1_600",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "vs_match",
+          "match_local_frame": 600
+        },
+        "occurrence": 1
+      },
+      "path": ".runtime/artifacts/items-menu-two-matches-proof/match-1-600.png"
+    },
+    {
+      "id": "match_1_1200",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "vs_match",
+          "match_local_frame": 1200
+        },
+        "occurrence": 1
+      },
+      "path": ".runtime/artifacts/items-menu-two-matches-proof/match-1-1200.png"
+    },
+    {
+      "id": "match_1_1800",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "vs_match",
+          "match_local_frame": 1800
+        },
+        "occurrence": 1
+      },
+      "path": ".runtime/artifacts/items-menu-two-matches-proof/match-1-1800.png"
+    },
+    {
+      "id": "css_start_2",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/items-menu-two-matches-proof/returned-css.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "sss_start_2",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/items-menu-two-matches-proof/second-sss.png"
+        },
+        "after_frames": 90
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "match_2_600",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "vs_match",
+          "match_local_frame": 600
+        },
+        "occurrence": 2
+      },
+      "path": ".runtime/artifacts/items-menu-two-matches-proof/match-2-600.png"
+    },
+    {
+      "id": "match_2_1200",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "vs_match",
+          "match_local_frame": 1200
+        },
+        "occurrence": 2
+      },
+      "path": ".runtime/artifacts/items-menu-two-matches-proof/match-2-1200.png"
+    },
+    {
+      "id": "match_2_1800",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "vs_match",
+          "match_local_frame": 1800
+        },
+        "occurrence": 2
+      },
+      "path": ".runtime/artifacts/items-menu-two-matches-proof/match-2-1800.png"
+    },
+    {
+      "id": "quit_first_match",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/items-menu-two-matches-proof/match-1-1800.png"
+        },
+        "after_frames": 30
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        },
+        {
+          "frame": 40,
+          "buttons": [
+            "L",
+            "R",
+            "A",
+            "START"
+          ]
+        },
+        {
+          "frame": 48,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "returned_css",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/items-menu-two-matches-proof/match-1-1800.png"
+        },
+        "after_frames": 300
+      },
+      "path": ".runtime/artifacts/items-menu-two-matches-proof/returned-css.png"
+    },
+    {
+      "id": "second_sss",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/items-menu-two-matches-proof/returned-css.png"
+        },
+        "after_frames": 360
+      },
+      "path": ".runtime/artifacts/items-menu-two-matches-proof/second-sss.png"
+    },
+    {
+      "id": "stop_after_second_match",
+      "type": "stop",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/items-menu-two-matches-proof/match-2-1800.png"
+        },
+        "after_frames": 30
+      }
+    },
+    {
+      "id": "fallback_stop",
+      "type": "stop",
+      "at": {
+        "frame": 11200
+      }
+    }
+  ]
+}

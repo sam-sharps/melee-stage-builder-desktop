@@ -1,0 +1,419 @@
+{
+  "boot": {
+    "fresh_stage_editor_card": true
+  },
+  "timeout_seconds": 140,
+  "description": "Deterministic canary for the in-game editor's first portable palette entry: enter Sam Test's Rotated Land from the custom SSS with Y, open the picker, add picker index 0 without cycling, require the inserted Battlefield top-platform clone state, save into gameplay, then drop P1 onto that clone and capture contact/visible-support proof.",
+  "manifest_stage_targets": {
+    "editor_target": {
+      "manifest": ".runtime/artifacts/meta_stage_decomp_main_dol.iso.manifest.json",
+      "selector": {
+        "stage_slug": "sam_test/06_dream_land_64"
+      }
+    }
+  },
+  "assertions": [
+    {
+      "id": "battlefield_insert_y_entry_freezes_gameplay",
+      "type": "ingame_editor_freeze",
+      "max_request_frames_before_freeze": 180,
+      "min_observed_frames": 2,
+      "require_final_event": true
+    },
+    {
+      "id": "battlefield_insert_clone_supports_p1",
+      "type": "player_state_window",
+      "manifest_stage": "editor_target",
+      "scene_key": "vs_match",
+      "require_stage_identity_latched": true,
+      "require_match_identity_stable": true,
+      "port": 1,
+      "start_after_match_frames": 420,
+      "frame_window": 650,
+      "ground_or_air_key": "ground",
+      "floor_component_index": 4,
+      "floor_package_line_index": 6,
+      "floor_clone_slot": 0,
+      "min_rows": 5,
+      "min_consecutive_rows": 5,
+      "min_matched_span_frames": 45,
+      "max_frame_gap": 20,
+      "max_abs_position": 2000
+    },
+    {
+      "id": "battlefield_insert_contact_visual_has_support",
+      "type": "stage_landing_visual",
+      "probe_port": 1,
+      "targets": [
+        {
+          "name": "battlefield_inserted_platform",
+          "screenshot": "./.runtime/artifacts/ingame-stage-editor-battlefield-insert/battlefield-platform-contact.png",
+          "x": 0.0,
+          "surface_y": 67.0,
+          "block_type": "battlefield_top_platform",
+          "surface_id": "block:4:top",
+          "expect_grounded": true,
+          "settle_frames": 5,
+          "x_tolerance": 28.0,
+          "teleport_y": 125.0,
+          "scene_key": "vs_match",
+          "screenshot_action_id": "battlefield_insert_contact_screenshot",
+          "teleport_action_id": "battlefield_insert_drop_p1_on_clone",
+          "require_training_hud": false,
+          "require_visible_support": true,
+          "support_crop": [250, 220, 390, 282],
+          "support_expected_rgb": [
+            [122, 170, 106],
+            [150, 190, 140],
+            [90, 130, 80]
+          ],
+          "support_color_tolerance": 72.0,
+          "support_min_color_ratio": 0.04
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "select_vs_css_p1_fox",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 107, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "select_vs_css_p2_falco",
+      "type": "script",
+      "pad": 2,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 102, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "battlefield_insert_open_stage_select",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "vs_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 16
+      },
+      "entries": [
+        {"frame": 0, "buttons": ["START"]},
+        {"frame": 8, "buttons": []}
+      ]
+    },
+    {
+      "id": "battlefield_insert_snap_cursor",
+      "type": "guest_write",
+      "manifest_stage_cursor_snap": "editor_target",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_sss"
+        },
+        "after_frames": 60
+      }
+    },
+    {
+      "id": "battlefield_insert_stage_select_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "custom_stage_visibility_override_enabled": true,
+          "cursor_snap_applied": 1,
+          "selection_state": "stage_hover"
+        },
+        "after_frames": 210
+      },
+      "path": "./.runtime/artifacts/ingame-stage-editor-battlefield-insert/stage-select.png"
+    },
+    {
+      "id": "battlefield_insert_enter_stage_editor",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "custom_stage_visibility_override_enabled": true,
+          "cursor_snap_applied": 1,
+          "selection_state": "stage_hover"
+        },
+        "after_frames": 240
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": ["Y"]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "battlefield_insert_open_picker_index_0",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "edit_mode": 0,
+          "item_count": 4,
+          "selected_item": 0,
+          "entry_failure": 0,
+          "last_action": 0,
+          "workspace_active": 1,
+          "hud_live": 1
+        },
+        "after_frames": 45
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": ["X"],
+          "rt": 0.7
+        },
+        {
+          "frame": 8,
+          "buttons": [],
+          "rt": 0.0
+        }
+      ]
+    },
+    {
+      "id": "battlefield_insert_picker_index_0_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "edit_mode": 2,
+          "item_count": 4,
+          "last_action": 17
+        },
+        "after_frames": 30
+      },
+      "path": "./.runtime/artifacts/ingame-stage-editor-battlefield-insert/battlefield-picker-index-0.png"
+    },
+    {
+      "id": "battlefield_insert_add_picker_index_0",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "edit_mode": 2,
+          "item_count": 4,
+          "last_action": 17
+        },
+        "after_frames": 70
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": ["A"]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "battlefield_insert_added_clone_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "edit_mode": 0,
+          "item_count": 5,
+          "selected_item": 4,
+          "selected_is_clone": 1,
+          "selected_deleted": 0,
+          "last_action": 18,
+          "clone_wrapper_create_count": 1,
+          "clone_wrapper_destroy_count": 0,
+          "clone_slot_release_count": 0,
+          "clone_wrapper_live_count": 1
+        },
+        "after_frames": 45
+      },
+      "path": "./.runtime/artifacts/ingame-stage-editor-battlefield-insert/battlefield-platform-clone.png"
+    },
+    {
+      "id": "battlefield_insert_save_and_play",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "edit_mode": 0,
+          "item_count": 5,
+          "selected_item": 4,
+          "selected_is_clone": 1,
+          "selected_deleted": 0,
+          "last_action": 18,
+          "clone_wrapper_live_count": 1
+        },
+        "after_frames": 90
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": ["START"]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "battlefield_insert_saving_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 4,
+          "item_count": 5,
+          "entry_failure": 0,
+          "last_action": 8,
+          "card_operation": 2,
+          "card_mount_active": 1,
+          "workspace_active": 1,
+          "hud_live": 1,
+          "clone_wrapper_live_count": 1
+        },
+        "after_frames": 10
+      },
+      "path": "./.runtime/artifacts/ingame-stage-editor-battlefield-insert/saving.png"
+    },
+    {
+      "id": "battlefield_insert_playing_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 5,
+          "item_count": 5,
+          "entry_failure": 0,
+          "last_action": 8,
+          "card_result": 0,
+          "card_state": 0,
+          "card_operation": 0,
+          "card_mount_active": 0,
+          "workspace_active": 1,
+          "session_retained": 1,
+          "clone_wrapper_create_count": 1,
+          "clone_wrapper_destroy_count": 0,
+          "clone_slot_release_count": 0,
+          "clone_wrapper_live_count": 1,
+          "hud_live": 0
+        },
+        "after_frames": 180
+      },
+      "path": "./.runtime/artifacts/ingame-stage-editor-battlefield-insert/playing-with-inserted-platform.png"
+    },
+    {
+      "id": "battlefield_insert_drop_p1_on_clone",
+      "type": "fighter_teleport",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 5,
+          "item_count": 5,
+          "entry_failure": 0,
+          "last_action": 8,
+          "workspace_active": 1,
+          "session_retained": 1,
+          "clone_wrapper_live_count": 1,
+          "hud_live": 0
+        },
+        "after_frames": 180
+      },
+      "port": 1,
+      "x": 0.0,
+      "y": 125.0,
+      "set_air": true,
+      "clear_velocity": true
+    },
+    {
+      "id": "battlefield_insert_contact_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "player.state",
+        "where": {
+          "port": 1,
+          "ground_or_air_key": "ground",
+          "floor_component_index": 4,
+          "floor_package_line_index": 6,
+          "floor_clone_slot": 0
+        },
+        "after_frames": 10
+      },
+      "path": "./.runtime/artifacts/ingame-stage-editor-battlefield-insert/battlefield-platform-contact.png"
+    },
+    {
+      "id": "battlefield_insert_stop",
+      "type": "stop",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": "./.runtime/artifacts/ingame-stage-editor-battlefield-insert/battlefield-platform-contact.png"
+        },
+        "after_frames": 90
+      }
+    },
+    {
+      "id": "battlefield_insert_stop_fail_safe",
+      "type": "stop",
+      "at": {
+        "frame": 2400
+      }
+    }
+  ]
+}

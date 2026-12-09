@@ -1,0 +1,20 @@
+{
+  "melee-decomp": {
+    "url": "https://github.com/doldecomp/melee.git",
+    "branch": "master",
+    "base": "4847219d958e7500acf90fbd4233a7c02978adef",
+    "imported_fork_commit": "8f2d898bfb72f5ec4b4511305ea5e7d94e9e187a"
+  },
+  "dolphin-emu": {
+    "url": "https://github.com/dolphin-emu/dolphin.git",
+    "branch": "master",
+    "base": "49d5299f1e41930d31cc83dc28c4c583589ff674",
+    "first_custom_commit": "9ee327be6343bdfe4d78dcb109782fb46124f535",
+    "imported_fork_commit": "543f567559485faf262ba2f4a8e9fcdfa71fa96d"
+  },
+  "engine-src": {
+    "url": "https://github.com/999sian/melee-pc.git",
+    "branch": "master",
+    "base": "0fb0af3304d3469308b5574369a6ec86f145632f"
+  }
+}

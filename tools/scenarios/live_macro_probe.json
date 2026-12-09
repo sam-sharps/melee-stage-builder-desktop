@@ -1,0 +1,24 @@
+{
+  "description": "Warm-load smoke test that captures a screenshot and stops. Run with --load-state ./.runtime/artifacts/boot_to_menu_probe.sav.",
+  "timeout_seconds": 30,
+  "boot": {
+    "config": [
+      "Dolphin.Core.EmulationSpeed=1.0"
+    ]
+  },
+  "actions": [
+    {
+      "type": "screenshot",
+      "at": {
+        "frame": 240
+      },
+      "path": "./.runtime/artifacts/live_macro_probe.png"
+    },
+    {
+      "type": "stop",
+      "at": {
+        "frame": 300
+      }
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "schema": "melee.asset-source/v1",
+  "id": "marth_rengoku",
+  "title": "Rengoku over Marth",
+  "version": "pinned 2026-10-20 source",
+  "dependencies": [
+    "melee_ntsc_1_02"
+  ],
+  "features": [
+    "One unchanged costume model; separate selected-player portrait"
+  ],
+  "source_urls": [
+    "https://gamebanana.com/mods/717099",
+    "https://gamebanana.com/dl/1816178"
+  ],
+  "credits": [
+    "Dewrion"
+  ],
+  "permission_record": {
+    "status": "recorded_upstream_license",
+    "name": "Creative Commons Attribution-NonCommercial-NoDerivatives 4.0",
+    "url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "gamebanana_checklist": {
+      "yes": [
+        "Download and install this Mod"
+      ],
+      "ask": [
+        "Redistribute this Mod on other sites",
+        "Modify this Mod and distribute the modified Mod on GameBanana",
+        "Modify this Mod and distribute the modified Mod on another site",
+        "Use parts of this Mod in another Mod and distribute the Mod on GameBanana",
+        "Use parts of this Mod in another Mod and distribute the Mod on another site",
+        "Use this Mod or components of this Mod in adult/NSFW content"
+      ],
+      "no": [
+        "Use this Mod or components of this Mod commercially"
+      ]
+    },
+    "scope": "Downloaded for user-authorized local installation. No public redistribution or commercial permission inferred."
+  },
+  "inputs": [
+    {
+      "id": "archive",
+      "filename": "rengoku_marth.zip",
+      "vault_path": "sources/rengoku-over-marth-717099/2026-10-20/rengoku_marth.zip",
+      "size": 1435817,
+      "hashes": {
+        "sha256": "0855bc4f233c27df1dd353beb5582ae367b0e9d51f0e2ac59ae86d2f0a4ef946"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://gamebanana.com/dl/1816178"
+        ],
+        "source_page": "https://gamebanana.com/mods/717099"
+      },
+      "status": "bytes_verified_2026_10_31"
+    },
+    {
+      "id": "plmsnr_dat",
+      "filename": "PlMsNr.dat",
+      "vault_path": "sources/rengoku-over-marth-717099/2026-10-20/extracted/PlMsNr.dat",
+      "size": 782280,
+      "hashes": {
+        "sha256": "31898b64368d13953efa7a3ebb2564995f1147e66e0d692e5e4bb08bd7319bdb"
+      },
+      "required": false,
+      "kind": "extracted_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://gamebanana.com/dl/1816178"
+        ],
+        "source_page": "https://gamebanana.com/mods/717099"
+      },
+      "status": "bytes_verified_2026_10_31"
+    },
+    {
+      "id": "csp_png",
+      "filename": "csp.png",
+      "vault_path": "sources/rengoku-over-marth-717099/2026-10-20/extracted/csp.png",
+      "size": 26504,
+      "hashes": {
+        "sha256": "c7d526f9d7ee3633a3d6c0e0516461a10f460b252abaa0f954768a49f09348e8"
+      },
+      "required": false,
+      "kind": "extracted_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://gamebanana.com/dl/1816178"
+        ],
+        "source_page": "https://gamebanana.com/mods/717099"
+      },
+      "status": "bytes_verified_2026_10_31"
+    }
+  ],
+  "recipe": "recipes/marth_rengoku.json",
+  "known_gaps": [],
+  "evidence_date": "2026-10-31"
+}

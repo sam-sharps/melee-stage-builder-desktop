@@ -1,0 +1,51 @@
+{
+  "schema": "melee.asset-source/v1",
+  "id": "marth_levi",
+  "title": "Levi Ackerman (Attack on Titan)",
+  "version": "pinned 2026-10-20 source",
+  "dependencies": [
+    "melee_ntsc_1_02"
+  ],
+  "features": [
+    "One TriWing costume model only; no standalone CSP was supplied by mirror"
+  ],
+  "source_urls": [
+    "https://textures.gg/games/melee/packs/levi-ackerman-attack-on-titan-9558",
+    "https://assets.textures.gg/packs/aqP8pWtekeaLPeH_PNlAO/mods/JeBtGwJmoUKO-i9CoQWUH/PlMsLv.dat"
+  ],
+  "credits": [
+    "TriWing"
+  ],
+  "permission_record": {
+    "status": "not_established",
+    "name": null,
+    "scope": "User-authorized local installation. Mirror supplied no explicit license; no public redistribution or commercial permission inferred."
+  },
+  "inputs": [
+    {
+      "id": "plmslv_dat",
+      "filename": "PlMsLv.dat",
+      "vault_path": "sources/levi-ackerman-9558/2026-10-20/PlMsLv.dat",
+      "size": 1551248,
+      "hashes": {
+        "sha256": "648b2d8c8830a0bfcea1253a80adfd4e876b795f7fac82f165a7e2ca4b0449ba"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/aqP8pWtekeaLPeH_PNlAO/mods/JeBtGwJmoUKO-i9CoQWUH/PlMsLv.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/levi-ackerman-attack-on-titan-9558"
+      },
+      "status": "bytes_verified_2026_10_31"
+    }
+  ],
+  "recipe": "recipes/marth_levi.json",
+  "known_gaps": [],
+  "related_sources": [
+    "marth_levi_portrait"
+  ],
+  "evidence_date": "2026-10-31"
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "melee.asset-source/v1",
+  "id": "animelee_dbz",
+  "title": "DBZ Pack | Kame House",
+  "version": "2023-03-23",
+  "dependencies": [
+    "melee_ntsc_1_02"
+  ],
+  "features": [
+    "Standalone visual skin for final_destination; parent stage music retained"
+  ],
+  "source_urls": [
+    "https://textures.gg/games/melee/packs/dbz-pack-kame-house-26015",
+    "https://ssbmtextures.com/stages/final-destination/dbz-pack-kame-house/",
+    "https://twitter.com/VC_Primal/status/1636513697882578944"
+  ],
+  "credits": [
+    "Vancity_Primal"
+  ],
+  "permission_record": {
+    "status": "not_established",
+    "statement": "No redistribution permission is inferred from availability, attribution, successful download, or inclusion in this private catalog."
+  },
+  "inputs": [
+    {
+      "id": "grnla_kame_house_dat",
+      "filename": "GrNLa-KAME-HOUSE.dat",
+      "vault_path": "sources/kame-house-26015/2026-10-21/GrNLa-KAME-HOUSE.dat",
+      "size": 2416765,
+      "hashes": {
+        "sha256": "f6e9e90f2be0d577a5c06f1a5e5779c66fb723dbe324821bf8f17cfa10fa7914"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/ym9KRIPvro09TvVEsZ_GQ/mods/vpF8zHXV30LW_j3I7z0Ux/GrNLa-KAME-HOUSE.dat"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-kame-house-26015"
+      },
+      "status": "bytes_verified_2026_10_31"
+    },
+    {
+      "id": "kame_house_webp",
+      "filename": "kame-house.webp",
+      "vault_path": "sources/kame-house-26015/2026-10-21/kame-house.webp",
+      "size": 164144,
+      "hashes": {
+        "sha256": "638f6b559bd3909a2ba83f12c72b1176fafbbb0c1cb92615228bca5532d1e6c4"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://assets.textures.gg/packs/ym9KRIPvro09TvVEsZ_GQ/thumb_full.webp"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/dbz-pack-kame-house-26015"
+      },
+      "status": "bytes_verified_2026_10_31"
+    }
+  ],
+  "recipe": "recipes/animelee_dbz.json",
+  "known_gaps": [],
+  "evidence_date": "2026-10-31"
+}

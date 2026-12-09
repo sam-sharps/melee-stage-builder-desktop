@@ -1,0 +1,47 @@
+{
+  "schema": "melee.asset-recipe/v1",
+  "source_id": "marth_levi_portrait",
+  "execution": "documentation_only; acquisition CLI never executes these steps",
+  "tools_in_code_repository": [
+    "tools/build_character_portraits.py"
+  ],
+  "steps": [
+    {
+      "operation": "preserve_generated_original",
+      "sha256": "5a853cd4e63cd35b3b0c0207ab8cf02193435cd776a3866daad8bf88526a3708"
+    },
+    {
+      "operation": "resize_rgba",
+      "resampler": "Pillow Image.Resampling.LANCZOS",
+      "transform": {
+        "operation": "Proportional Lanczos downsample and centered transparent canvas",
+        "source_dimensions": [
+          1066,
+          1475
+        ],
+        "scaled_dimensions": [
+          136,
+          188
+        ],
+        "canvas_dimensions": [
+          136,
+          188
+        ],
+        "offset": [
+          0,
+          0
+        ],
+        "cropping": false,
+        "recoloring": false
+      },
+      "expected_output_sha256": "7d234fc88f0f32d1b681dc65b2300741ec7e1b5784d45ec53121d6bb23d5242f"
+    },
+    {
+      "operation": "build_portrait_archive",
+      "tool": "tools/build_character_portraits.py",
+      "symbol": "marth_levi_portrait"
+    }
+  ],
+  "validation": "Every prepared byte must match the selected profile before packaging. Input hashes alone do not qualify gameplay.",
+  "notes": []
+}

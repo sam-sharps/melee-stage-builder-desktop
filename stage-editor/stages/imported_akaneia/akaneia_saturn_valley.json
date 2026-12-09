@@ -1,0 +1,420 @@
+{
+  "schema": "melee.stage_builder.source_stage_project/v1",
+  "name": "Saturn Valley",
+  "baseStage": "battlefield",
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "battlefield",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native",
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "akaneia_saturn_valley",
+      "sourceDat": "stage-editor/external-stages/akaneia/saturn_valley/GrSv.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    }
+  },
+  "sourceManifest": {
+    "manifest": "stage-editor/components/manifests/akaneia_saturn_valley_manifest.json",
+    "source": {
+      "project": "Akaneia Build 1.0.1",
+      "projectRevision": "dc1b405",
+      "stage": "Saturn Valley",
+      "stageId": "akaneia_saturn_valley",
+      "file": "/GrSv.dat",
+      "sourceDat": "stage-editor/external-stages/akaneia/saturn_valley/GrSv.dat",
+      "size": 1045824,
+      "sha1": "de206ed57241c2a6fce6ec26bfde0d980a455662",
+      "md5": "ab30393d99fd4376b59f153a3df2b5d8",
+      "opaqueFallbackId": "akaneia_saturn_valley"
+    },
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_partial",
+      "label": "Static coverage partial",
+      "editableVisualCoverage": 0.9302,
+      "collisionGroupCoverage": 0.8571,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "6 of 86 source visual groups require the opaque fallback",
+        "2 animation or environment bind-pose groups are excluded from component authoring",
+        "1 of 7 collision groups were merged into nearby editable components",
+        "source animation is represented by bind-pose meshes only"
+      ]
+    },
+    "warnings": [
+      "The inventory decodes source DObj meshes for constrained component authoring; runtime callbacks are not imported.",
+      "Source model descriptors contain animation data; static mesh components preserve their bind-pose visuals only.",
+      "The unchanged opaque source stage remains available and is the parity fallback for source callbacks, hazards, and items.",
+      "4 skinned, envelope, or shape-animated mesh groups remain on the opaque fallback; editable components use the remaining static source meshes.",
+      "2 callback-controlled or out-of-envelope bind-pose mesh groups remain on the opaque fallback.",
+      "1 collision groups had no supported static visual and were explicitly merged into the nearest gameplay component; see collision_group_merges before editing those components.",
+      "This is a high-complexity decomposition; inspect component boundaries before treating it as gameplay-parity evidence."
+    ],
+    "landmarks": {
+      "schema": "melee.stage_builder.source_stage_landmarks/v1",
+      "parser": "map_head_desc0_child_chain",
+      "fields": {
+        "spawnPoints": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "dataOffsets": [
+            "0xEDF1C",
+            "0xEDF5C",
+            "0xEDF9C",
+            "0xEDFDC"
+          ]
+        },
+        "respawnPoints": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            9,
+            10,
+            11,
+            12
+          ],
+          "dataOffsets": [
+            "0xEE01C",
+            "0xEE05C",
+            "0xEE09C",
+            "0xEE0DC"
+          ]
+        },
+        "blastZone": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            3,
+            4
+          ],
+          "dataOffsets": [
+            "0xEDE9C",
+            "0xEDEDC"
+          ]
+        },
+        "cameraBounds": {
+          "source": "map_head_desc0_child_chain",
+          "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+          "sourceIndices": [
+            1,
+            2
+          ],
+          "dataOffsets": [
+            "0xEDE1C",
+            "0xEDE5C"
+          ]
+        }
+      },
+      "fallbacks": [],
+      "warnings": []
+    }
+  },
+  "importedStage": {
+    "assetId": "akaneia_saturn_valley",
+    "sourceDat": "stage-editor/external-stages/akaneia/saturn_valley/GrSv.dat",
+    "visualInventory": "stage-editor/components/assets/akaneia_saturn_valley_visuals.json",
+    "preserveSourceVisuals": true,
+    "sourceEnvironmentRoots": [
+      "map_plit"
+    ],
+    "sourceVisualEnvironment": {
+      "schema": "melee.stage_builder.source_visual_environment/v1",
+      "sourceStageId": "akaneia_saturn_valley",
+      "sourceDat": "stage-editor/external-stages/akaneia/saturn_valley/GrSv.dat",
+      "roots": [
+        "map_plit"
+      ],
+      "preserveSourceVisuals": true,
+      "replaceHostVisuals": true
+    },
+    "opaqueFallbackId": "akaneia_saturn_valley",
+    "importQuality": {
+      "schema": "melee.stage_builder.source_import_quality/v1",
+      "tier": "static_partial",
+      "label": "Static coverage partial",
+      "editableVisualCoverage": 0.9302,
+      "collisionGroupCoverage": 0.8571,
+      "sourceRuntimeParity": false,
+      "opaqueFallbackRecommended": true,
+      "reasons": [
+        "6 of 86 source visual groups require the opaque fallback",
+        "2 animation or environment bind-pose groups are excluded from component authoring",
+        "1 of 7 collision groups were merged into nearby editable components",
+        "source animation is represented by bind-pose meshes only"
+      ]
+    },
+    "capabilities": {
+      "locked_visual_collision": true,
+      "static_source_meshes": true,
+      "complete_static_source_mesh_coverage": false,
+      "collision_editing": true,
+      "cross_stage_reuse": false,
+      "source_animations": false,
+      "source_runtime_callbacks": false,
+      "opaque_fallback": true
+    }
+  },
+  "components": [
+    {
+      "id": "akaneia_saturn_valley_surface_01:source",
+      "definitionId": "akaneia_saturn_valley_surface_01",
+      "transform": {
+        "x": 45.6696,
+        "y": 31.8054,
+        "width": 15.8553,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "akaneia_saturn_valley_surface_02:source",
+      "definitionId": "akaneia_saturn_valley_surface_02",
+      "transform": {
+        "x": -135.6878,
+        "y": 20.4032,
+        "width": 170.6087,
+        "height": 40.1776,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "akaneia_saturn_valley_surface_03:source",
+      "definitionId": "akaneia_saturn_valley_surface_03",
+      "transform": {
+        "x": -30.4741,
+        "y": 20.4264,
+        "width": 167.2614,
+        "height": 40.8535,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": true,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "akaneia_saturn_valley_surface_04:source",
+      "definitionId": "akaneia_saturn_valley_surface_04",
+      "transform": {
+        "x": 92.4133,
+        "y": 40.6423,
+        "width": 84.0008,
+        "height": 3.0,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "akaneia_saturn_valley_surface_05:source",
+      "definitionId": "akaneia_saturn_valley_surface_05",
+      "transform": {
+        "x": 127.425,
+        "y": 56.3683,
+        "width": 96.19,
+        "height": 32.3731,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "akaneia_saturn_valley_surface_06:source",
+      "definitionId": "akaneia_saturn_valley_surface_06",
+      "transform": {
+        "x": 0.0591,
+        "y": 10.8788,
+        "width": 47.804,
+        "height": 41.7576,
+        "rotation": 0.0
+      },
+      "surface": {
+        "material": "native",
+        "techable": true,
+        "dropThrough": false,
+        "ledgeGrab": false
+      }
+    },
+    {
+      "id": "akaneia_saturn_valley_scenery_01:source",
+      "definitionId": "akaneia_saturn_valley_scenery_01",
+      "transform": {
+        "x": 1.4375,
+        "y": -42.3125,
+        "width": 1613.875,
+        "height": 454.0,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "akaneia_saturn_valley_scenery_02:source",
+      "definitionId": "akaneia_saturn_valley_scenery_02",
+      "transform": {
+        "x": -3.5703,
+        "y": 22.8906,
+        "width": 613.3282,
+        "height": 267.2812,
+        "rotation": 0.0
+      }
+    },
+    {
+      "id": "akaneia_saturn_valley_scenery_03:source",
+      "definitionId": "akaneia_saturn_valley_scenery_03",
+      "transform": {
+        "x": 20.625,
+        "y": -21.5938,
+        "width": 560.625,
+        "height": 195.3125,
+        "rotation": 0.0
+      }
+    }
+  ],
+  "blocks": [],
+  "landmarkProvenance": {
+    "schema": "melee.stage_builder.source_stage_landmarks/v1",
+    "parser": "map_head_desc0_child_chain",
+    "fields": {
+      "spawnPoints": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "dataOffsets": [
+          "0xEDF1C",
+          "0xEDF5C",
+          "0xEDF9C",
+          "0xEDFDC"
+        ]
+      },
+      "respawnPoints": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "dataOffsets": [
+          "0xEE01C",
+          "0xEE05C",
+          "0xEE09C",
+          "0xEE0DC"
+        ]
+      },
+      "blastZone": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          3,
+          4
+        ],
+        "dataOffsets": [
+          "0xEDE9C",
+          "0xEDEDC"
+        ]
+      },
+      "cameraBounds": {
+        "source": "map_head_desc0_child_chain",
+        "description": "Read from source-authored desc[0] JObj landmark translations; the index convention matches the stage package visual-probe parser.",
+        "sourceIndices": [
+          1,
+          2
+        ],
+        "dataOffsets": [
+          "0xEDE1C",
+          "0xEDE5C"
+        ]
+      }
+    },
+    "fallbacks": [],
+    "warnings": []
+  },
+  "spawnPoints": [
+    {
+      "x": 0.0,
+      "y": 30.0
+    },
+    {
+      "x": -60.0,
+      "y": 50.0
+    },
+    {
+      "x": 80.0,
+      "y": 52.0
+    },
+    {
+      "x": 45.0,
+      "y": 50.0
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": 29.0,
+      "y": 27.0
+    },
+    {
+      "x": -45.0,
+      "y": 50.0
+    },
+    {
+      "x": -109.0,
+      "y": 80.0
+    },
+    {
+      "x": -80.0,
+      "y": 67.0
+    }
+  ],
+  "blastZone": {
+    "left": -168.0,
+    "right": 165.0,
+    "top": 185.0,
+    "bottom": -70.0
+  },
+  "cameraBounds": {
+    "left": -130.0,
+    "right": 130.0,
+    "top": 145.0,
+    "bottom": -40.0
+  }
+}

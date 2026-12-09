@@ -1,0 +1,71 @@
+{
+  "name": "Ultimate Destination",
+  "baseStage": "final_destination",
+  "blocks": [
+    {
+      "type": "battlefield_left_platform",
+      "x": 0,
+      "y": 0,
+      "width": 171,
+      "height": 2,
+      "rotation": 0,
+      "dropThrough": true,
+      "ledgeGrab": false,
+      "material": "basic",
+      "color": "#7aaa6a",
+      "texture": "battlefield_platform"
+    }
+  ],
+  "spawnPoints": [
+    {
+      "x": -30,
+      "y": 10,
+      "player": 1
+    },
+    {
+      "x": -10,
+      "y": 10,
+      "player": 2
+    },
+    {
+      "x": 10,
+      "y": 10,
+      "player": 3
+    },
+    {
+      "x": 30,
+      "y": 10,
+      "player": 4
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": -50,
+      "y": 70
+    },
+    {
+      "x": 50,
+      "y": 70
+    },
+    {
+      "x": -25,
+      "y": 45
+    },
+    {
+      "x": 25,
+      "y": 45
+    }
+  ],
+  "blastZone": {
+    "left": -246,
+    "right": 246,
+    "top": 188,
+    "bottom": -140
+  },
+  "cameraBounds": {
+    "left": -170,
+    "right": 170,
+    "top": 114,
+    "bottom": -80
+  }
+}

@@ -1,0 +1,365 @@
+<rml>
+  <head>
+    <title>Native Melee / Settings</title>
+    <link type="text/rcss" href="launcher.rcss" />
+    <link type="text/rcss" href="port-menu.rcss" />
+  </head>
+  <body class="in-settings theme-settings port-menu">
+    <div id="frame">
+      <div id="titlebar">
+        <span id="title">Native Melee</span>
+        <span id="title-sub">/ Settings</span>
+        <span class="stripes">
+          <span />
+          <span />
+          <span />
+          <span />
+          <span />
+        </span>
+        <span id="edition">
+          <span id="menu-version">Native Melee</span>
+          <span> · F1 to close</span>
+        </span>
+      </div>
+      <div id="preferences">
+        <div id="categories">
+          <button id="resume" class="plate small back" data-desc="Close settings and return to the game.">
+            <span>Resume</span>
+          </button>
+          <button id="match-report" class="plate small" style="display: none;" data-desc="Review both players’ frame timing and connection after a match."><span>Match report</span></button>
+          <button id="tab-graphics" class="plate small" data-desc="Window size, display mode and picture settings.">
+            <span>Display</span>
+          </button>
+          <button id="tab-audio" class="plate small" data-desc="Music, sound effects and volume.">
+            <span>Sound</span>
+          </button>
+          <button id="tab-controls" class="plate small" data-desc="Controls settings.">
+            <span>Controls</span>
+          </button>
+          <button id="tab-online" class="plate small" data-desc="Current direct connection.">
+            <span>Connection</span>
+          </button>
+          <button id="menu-advanced" class="plate small" aria-expanded="false" data-desc="Show optional gameplay settings and connection diagnostics.">
+            <span id="menu-advanced-label">Advanced +</span>
+          </button>
+          <button id="tab-cheats" class="plate small advanced-category" data-desc="Optional unlocks, stage hazards and controller fixes.">
+            <span>Gameplay</span>
+          </button>
+          <button id="tab-debug" class="plate small advanced-category" data-desc="Optional connection diagnostics, input delay and latency simulation.">
+            <span>Diagnostics</span>
+          </button>
+          <button id="stop-game" class="plate small back" data-desc="End this session and return to Home to play locally or with a friend.">
+            <span>Back to Home</span>
+          </button>
+          <button id="quit-game" class="plate small back" data-desc="Quit the game and return to the desktop.">
+            <span>Quit app</span>
+          </button>
+        </div>
+        <div id="settings-content">
+          <div id="page-graphics" class="page">
+            <div class="row" data-desc="Show the frame rate at the top left of the screen."><span class="name">FPS counter</span><button id="fps" class="value">Off</button></div>
+            <div class="row" data-desc="Display mode">
+              <span class="name">Display mode</span>
+              <button id="display" class="value">Display</button>
+            </div>
+            <div class="row" data-desc="Vertical sync">
+              <span class="name">Vertical sync</span>
+              <button id="sync" class="value">VSync</button>
+            </div>
+            <div class="row" data-desc="Auto follows the window size. Applied when the menu closes.">
+              <span class="name">Internal resolution<span class="detail">Auto follows the window size. Applied when the menu closes.</span>
+              </span>
+              <div class="slider-control">
+                <input type="range" id="resolution" min="0" max="10" step="1" value="0" class="range" />
+                <span id="resolution-val" class="slider-value">Auto</span>
+              </div>
+            </div>
+            <div class="row" data-desc="Applies to fights. Menus and cutscenes keep the original aspect. Applied when the menu closes.">
+              <span class="name">Aspect ratio<span class="detail">Applies to fights. Menus and cutscenes keep the original aspect. Applied when the menu closes.</span>
+              </span>
+              <button id="aspect" class="value">Original (73:60)</button>
+            </div>
+            <div class="row" data-desc="Classic keeps 4:3 safe margins; Wide anchors damage/stocks to 16:9 edges.">
+              <span class="name">HUD layout<span class="detail">Classic keeps 4:3 safe margins; Wide anchors damage/stocks to 16:9 edges.</span>
+              </span>
+              <button id="hud-mode" class="value">Classic (4:3)</button>
+            </div>
+            <div class="row" data-desc="Anti-aliasing RESTART">
+              <span class="name">Anti-aliasing <span class="badge">RESTART</span>
+              </span>
+              <button id="aa" class="value">Anti-aliasing</button>
+            </div>
+            <div class="row" data-desc="Anisotropic filtering RESTART">
+              <span class="name">Anisotropic filtering <span class="badge">RESTART</span>
+              </span>
+              <button id="filter" class="value">Filtering</button>
+            </div>
+            <div class="row" data-desc="Off presents the frame as rendered.">
+              <span class="name">Post-processing filter<span class="detail">Off presents the frame as rendered.</span>
+              </span>
+              <button id="filter-mode" class="value">Off</button>
+            </div>
+            <div class="row" data-desc="Load replacement textures from the textures directory.">
+              <span class="name">Custom HD textures<span class="detail">Load replacement textures from the textures directory.</span>
+              </span>
+              <button id="custom-textures" class="value">Enabled</button>
+            </div>
+            <div class="row" data-desc="Graphics backend RESTART">
+              <span class="name">Graphics backend <span class="badge">RESTART</span>
+              </span>
+              <button id="backend" class="value">Auto</button>
+            </div>
+          </div>
+          <div id="page-cheats" class="page">
+            <div class="row" data-desc="Unlock all 26 characters, 11 secret stages, and All-Star mode.">
+              <span class="name">Unlock everything<span class="detail">Unlock all 26 characters, 11 secret stages, and All-Star mode.</span>
+              </span>
+              <button id="unlock-all" class="value">Off</button>
+            </div>
+            <div class="row" data-desc="Lock Pokémon Stadium in neutral mode without transformations.">
+              <span class="name">Hazardless stages<span class="detail">Lock Pokémon Stadium in neutral mode without transformations.</span>
+              </span>
+              <button id="frozen-stadium" class="value">Off</button>
+            </div>
+            <div class="row" data-desc="Unlock 360° orbital rotation and zoom distance in pause mode.">
+              <span class="name">Free camera<span class="detail">Unlock 360° orbital rotation and zoom distance in pause mode.</span>
+              </span>
+              <button id="free-camera" class="value">Normal</button>
+            </div>
+            <div class="row" data-desc="UCF 0.8x dashback and shield-drop consistency on any controller.">
+              <span class="name">Universal Controller Fix<span class="detail">UCF 0.8x dashback and shield-drop consistency on any controller.</span>
+              </span>
+              <button id="ucf" class="value">Off</button>
+            </div>
+          </div>
+          <div id="page-audio" class="page">
+            <div class="row" data-desc="Left/right or drag to adjust.">
+              <span class="name">Master volume<span class="detail">Left/right or drag to adjust.</span>
+              </span>
+              <div class="slider-control">
+                <input type="range" id="volume" min="0" max="100" step="5" value="100" class="range" />
+                <span id="volume-val" class="slider-value">100%</span>
+              </div>
+            </div>
+            <div class="row" data-desc="Background music volume.">
+              <span class="name">Music volume<span class="detail">Background music volume.</span>
+              </span>
+              <div class="slider-control">
+                <input type="range" id="music-volume" min="0" max="100" step="5" value="100" class="range" />
+                <span id="music-volume-val" class="slider-value">100%</span>
+              </div>
+            </div>
+            <div class="row" data-desc="Sound effects and combat audio volume.">
+              <span class="name">SFX volume<span class="detail">Sound effects and combat audio volume.</span>
+              </span>
+              <div class="slider-control">
+                <input type="range" id="sfx-volume" min="0" max="100" step="5" value="100" class="range" />
+                <span id="sfx-volume-val" class="slider-value">100%</span>
+              </div>
+            </div>
+            <div class="row" data-desc="Mute audio">
+              <span class="name">Mute audio</span>
+              <button id="mute" class="value">Mute</button>
+            </div>
+            <div class="row" data-desc="Stage reverb and echo.">
+              <span class="name">Reverb<span class="detail">Stage reverb and echo.</span>
+              </span>
+              <button id="reverb" class="value">On</button>
+            </div>
+            <div class="row" data-desc="Scale launcher and overlay elements.">
+              <span class="name">UI scale<span class="detail">Scale launcher and overlay elements.</span>
+              </span>
+              <div class="slider-control">
+                <input type="range" id="scale" min="75" max="150" step="25" value="100" class="range" />
+                <span id="scale-val" class="slider-value">100%</span>
+              </div>
+            </div>
+          </div>
+          <div id="page-online" class="page">
+            <p id="net-status" class="connection-status">Offline</p>
+            <p id="net-peer" class="network-help">No peer connected</p>
+            <div id="host-mapping" class="host-mapping">
+              <p id="host-mapping-state" class="host-mapping-state">Opening port with UPnP…</p>
+              <p id="host-mapping-message" class="host-mapping-message">Looking for your router…</p>
+              <div class="host-address-row"><span id="host-public-address">Public address unavailable</span><button id="host-copy-address" class="mini" data-desc="Copy your public IP address and port to share with your friend.">Copy</button></div>
+              <p id="host-mapping-help" class="host-mapping-message"></p>
+            </div>
+            <div class="row" data-desc="Open Connection options to choose a different local UDP port and host again."><span class="name">This computer's port<span id="host-local-port" class="detail">41000</span></span><button id="host-change-port" class="value action">Change port…</button></div>
+            <p id="custom-stage" class="network-help">Stages: Original Melee.</p>
+            <p class="network-help">The game continues while this menu is open during a connected session. Your controller input is held neutral until you close it.</p>
+          </div>
+        <div id="page-debug" class="page">
+          <h3>Connection diagnostics</h3>
+          <p id="health-state" class="network-help">Start a match to record its health.</p>
+          <div class="health-columns">
+            <div class="health-player"><h3>You</h3><p id="health-local-pauses">Pauses —</p><p id="health-local-rollbacks">Rollbacks —</p><p id="health-local-images">Late frames —</p><p id="health-local-work">Game work —</p><p id="health-local-input">Input history —</p><p id="health-local-probe">Internet latency —</p><p id="health-local-probe-loss">Probe results —</p></div>
+            <div class="health-player"><h3>Friend</h3><p id="health-peer-pauses">Awaiting player</p><p id="health-peer-rollbacks">—</p><p id="health-peer-images">—</p><p id="health-peer-work">—</p><p id="health-peer-input">—</p><p id="health-peer-probe">—</p><p id="health-peer-probe-loss">—</p></div>
+          </div>
+          <p id="health-peer-age" class="network-help">Other-player statistics appear after connecting.</p>
+          <div class="row" data-desc="Show separate computer, peer connection and Internet check ratings. Historical spikes remain visible for the selected time window."><span class="name">Connection quality overlay</span><button id="connection-quality-hud" class="value">Off</button></div>
+          <div class="row" data-desc="Choose a match or recent time window. Browse individual completed matches in the connection quality overlay."><span class="name">Quality history window</span><button id="quality-window" class="value">Current match</button></div>
+          <p id="quality-sample-coverage" class="network-help">Waiting for observations.</p>
+          <p id="quality-history-summary" class="network-help">No observations in this window yet.</p>
+          <p id="quality-pause-association" class="network-help">Pause associations appear when timing evidence is available.</p>
+          <div class="row" data-desc="Keep each player's pause, rollback and late-image counts visible while playing."><span class="name">Compact match counters</span><button id="match-health-hud" class="value">Off</button></div>
+          <div class="row" data-desc="Send a small public DNS query to Google 8.8.8.8 once a second while Native Melee is running. No gameplay or controller data is sent. "><span class="name">Internet check<span class="detail">Once per second</span></span><button id="google-probe" class="value">On</button></div>
+          <p class="network-help">Pauses stop the game timeline. Late frames are presentation gaps above 17.7 ms; skipped 60 Hz slots are estimates. CPU overruns measure game-thread CPU work above 16.7 ms. Slow work may also include OS or resource waits.</p>
+          <p class="network-help">Match summaries are saved with recordings. Open a section in the connection quality overlay for metric details.</p>
+
+          <div class="row" data-desc="Keep recent frame, shader and network timings for diagnosing stutters. Saved locally; nothing is uploaded."><span class="name">Flight recorder<span class="detail">Recent performance history · saved locally</span></span><button id="flight-recorder" class="value">On</button></div>
+          <div class="network-actions"><button id="mark-hitch" class="mini" data-desc="Mark this moment so it is easy to find in the recent performance history.">Mark hitch</button><button id="open-recordings" class="mini" data-desc="Open saved match reports and recent performance recordings.">Open diagnostics folder</button></div>
+          <p id="recorder-status" class="network-help">Preparing recorder…</p>
+
+          <p class="network-help">Rollback stays enabled. Menus wait for both players; fights use the host's fixed delay.</p>
+          <div class="row" data-desc="Host chooses the fight delay for the next connection. Joining uses the host's value; this does not change an active session."><span class="name">Next connection delay<span class="detail">Host setting · applies next connection</span></span><button id="net-delay" class="value">2 frames</button></div>
+          <div class="row" data-desc="Additional outgoing one-way delay on this computer. Changes apply live. Both computers' added delays sum to extra round-trip delay."><span class="name">Added one-way latency<span class="detail">Outgoing packets · changes live</span></span><div class="slider-control"><input type="range" class="range" id="net-latency" min="0" max="250" step="5" value="0" /><span id="net-latency-val" class="slider-value">0 ms</span></div></div>
+          <div class="row" data-desc="Random variation added to outgoing packet timing. Changes apply live."><span class="name">Jitter<span class="detail">Outgoing packets · changes live</span></span><div class="slider-control"><input type="range" class="range" id="net-jitter" min="0" max="100" step="5" value="0" /><span id="net-jitter-val" class="slider-value">0 ms</span></div></div>
+          <div class="network-actions"><button id="latency-off" class="mini" data-desc="Remove added delay and jitter on this computer.">Off</button><button id="latency-50" class="mini" data-desc="Add 50 ms one-way on this computer, with no jitter.">50 ms</button><button id="latency-100" class="mini" data-desc="Add 100 ms one-way on this computer, with no jitter.">100 ms</button></div>
+          <p class="network-help">Extra round-trip delay is the sum on both computers: 50 ms each adds 100 ms RTT.</p>
+          <p id="debug-status" class="connection-status">Offline</p>
+          <div class="row"><span class="name">Measured ping</span><span id="net-ping" class="readout">—</span></div>
+          <div class="row"><span class="name">Current input delay</span><span id="net-current-delay" class="readout">—</span></div>
+          <div class="row"><span class="name">Negotiated fight delay</span><span id="net-fight-delay" class="readout">—</span></div>
+          <div class="row"><span class="name">Rollbacks</span><span id="net-rollbacks" class="readout">0</span></div>
+          <div class="row"><span class="name">Maximum rollback depth</span><span id="net-depth" class="readout">0 frames</span></div>
+        </div>
+          <div id="page-controls" class="page">
+            <p id="gc-adapter-status" class="connection-status">GameCube adapter status</p>
+            <p class="network-help">Raw GameCube controllers use the original controls. The remapping rows below are for keyboards and other gamepads.</p>
+            <div class="row" data-desc="Choose a controller port or Keyboard. Select a row to change its binding.">
+              <span class="name">Remappable device<span id="pad-name" class="detail">No remappable gamepad connected.</span>
+              </span>
+              <button id="pad-port" class="value">Port 1</button>
+            </div>
+            <p id="no-pad-help" class="network-help">Connect a gamepad to this port, or choose Keyboard to change your keys.</p>
+            <div id="device-mappings">
+            <div id="pad-preset-row" class="row" data-desc="For GRAM and HayBox in USB XInput mode: Dolphin stick range, no deadzone, and 99% digital trigger threshold. Applies only to this selected gamepad.">
+              <span class="name">GRAM / HayBox (Dolphin)<span class="detail">USB XInput preset. GameCube adapters keep their original controls.</span></span>
+              <button id="pad-haybox" class="value action">Apply profile</button>
+            </div>
+            <div class="row" data-desc="-">
+              <span id="bind-name-0" class="name">-</span>
+              <button id="bind-0" class="value action">-</button>
+            </div>
+            <div class="row" data-desc="-">
+              <span id="bind-name-1" class="name">-</span>
+              <button id="bind-1" class="value action">-</button>
+            </div>
+            <div class="row" data-desc="-">
+              <span id="bind-name-2" class="name">-</span>
+              <button id="bind-2" class="value action">-</button>
+            </div>
+            <div class="row" data-desc="-">
+              <span id="bind-name-3" class="name">-</span>
+              <button id="bind-3" class="value action">-</button>
+            </div>
+            <div class="row" data-desc="-">
+              <span id="bind-name-4" class="name">-</span>
+              <button id="bind-4" class="value action">-</button>
+            </div>
+            <div class="row" data-desc="-">
+              <span id="bind-name-5" class="name">-</span>
+              <button id="bind-5" class="value action">-</button>
+            </div>
+            <div class="row" data-desc="-">
+              <span id="bind-name-6" class="name">-</span>
+              <button id="bind-6" class="value action">-</button>
+            </div>
+            <div class="row" data-desc="-">
+              <span id="bind-name-7" class="name">-</span>
+              <button id="bind-7" class="value action">-</button>
+            </div>
+            <div class="row" data-desc="-">
+              <span id="bind-name-8" class="name">-</span>
+              <button id="bind-8" class="value action">-</button>
+            </div>
+            <div class="row" data-desc="-">
+              <span id="bind-name-9" class="name">-</span>
+              <button id="bind-9" class="value action">-</button>
+            </div>
+            <div class="row" data-desc="-">
+              <span id="bind-name-10" class="name">-</span>
+              <button id="bind-10" class="value action">-</button>
+            </div>
+            <div class="row" data-desc="-">
+              <span id="bind-name-11" class="name">-</span>
+              <button id="bind-11" class="value action">-</button>
+            </div>
+            <div class="info">
+              <h2>Sticks and triggers</h2>
+            </div>
+            <div class="row" data-desc="-">
+              <span id="axis-name-0" class="name">-</span>
+              <button id="axis-0" class="value action">-</button>
+            </div>
+            <div class="row" data-desc="-">
+              <span id="axis-name-1" class="name">-</span>
+              <button id="axis-1" class="value action">-</button>
+            </div>
+            <div class="row" data-desc="-">
+              <span id="axis-name-2" class="name">-</span>
+              <button id="axis-2" class="value action">-</button>
+            </div>
+            <div class="row" data-desc="-">
+              <span id="axis-name-3" class="name">-</span>
+              <button id="axis-3" class="value action">-</button>
+            </div>
+            <div class="row" data-desc="C-stick">
+              <span id="axis-name-4" class="name">-<span class="detail">C-stick</span>
+              </span>
+              <button id="axis-4" class="value action">-</button>
+            </div>
+            <div class="row" data-desc="C-stick">
+              <span id="axis-name-5" class="name">-<span class="detail">C-stick</span>
+              </span>
+              <button id="axis-5" class="value action">-</button>
+            </div>
+            <div class="row" data-desc="C-stick">
+              <span id="axis-name-6" class="name">-<span class="detail">C-stick</span>
+              </span>
+              <button id="axis-6" class="value action">-</button>
+            </div>
+            <div class="row" data-desc="C-stick">
+              <span id="axis-name-7" class="name">-<span class="detail">C-stick</span>
+              </span>
+              <button id="axis-7" class="value action">-</button>
+            </div>
+            <div class="row" data-desc="-">
+              <span id="axis-name-8" class="name">-</span>
+              <button id="axis-8" class="value action">-</button>
+            </div>
+            <div class="row" data-desc="-">
+              <span id="axis-name-9" class="name">-</span>
+              <button id="axis-9" class="value action">-</button>
+            </div>
+            <div class="row" data-desc="Put this port back on its default mapping.">
+              <span class="name">Restore defaults<span class="detail">Put this port back on its default mapping.</span>
+              </span>
+              <button id="bind-reset" class="value action">Restore</button>
+            </div>
+            </div>
+            <div class="row" data-desc="Choose the button that opens settings on all controllers. Guide and F1 always work too.">
+              <span class="name">Menu button</span>
+              <button id="menu-binding" class="value action">Back</button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <div id="descbar">
+        <p id="menu-status">Settings save automatically. F1 or Escape returns to the game.</p>
+      </div>
+    </div>
+    <div id="hints">ARROWS / D-PAD Navigate <span>ENTER / A Select</span>
+      <span>ESC / B Back · F1 Close</span>
+      <span>BACK Opens this menu</span>
+    </div>
+    <div id="session-prompt">
+      <div id="session-dialog">
+        <h2 id="session-title">Return to Home?</h2>
+        <p id="session-message">You will return to Home. Unsaved stage edits will be lost.</p>
+        <div id="session-actions"><button id="session-cancel">Keep playing</button><button id="session-confirm">Back to Home</button></div>
+      </div>
+    </div>
+  </body>
+</rml>

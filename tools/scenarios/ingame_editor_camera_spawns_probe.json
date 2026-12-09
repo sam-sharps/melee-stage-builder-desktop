@@ -1,0 +1,1008 @@
+{
+  "description": "PRECONDITION: isolated Dolphin runtime or back up and restore both cards. Cold-boot the final Sam Test ISO and enter manifest-resolved Battlefield New through real SSS Y. Capture the piece-fitted camera, full zoom-out and reset; enter SPAWNS with L+Y, verify camera control there, move P1 initial position, select P2 and switch to respawns, move then undo/redo, START-save through mounted CARD I/O, play, stock-pause and Y+B re-enter, and revisit both edited points. Only the manifest SSS cursor is written. Require companion telemetry expectations and separate image inspection for framing/marker visibility. Same-process retention is distinct from the separate fresh-process persistence proof. No savestate.",
+  "timeout_seconds": 100,
+  "boot": {
+    "iso": ".runtime/artifacts/meta_stage_decomp_main_dol.iso",
+    "fresh_stage_editor_card": true,
+    "visual_keepalive_interval_frames": 300
+  },
+  "manifest_stage_targets": {
+    "editor_target": {
+      "manifest": ".runtime/artifacts/meta_stage_decomp_main_dol.iso.manifest.json",
+      "selector": {
+        "stage_slug": "sam_test/11_battlefield_new"
+      }
+    }
+  },
+  "actions": [
+    {
+      "id": "select_vs_css_p1_fox",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.0,
+          "sy": 1.0,
+          "buttons": []
+        },
+        {
+          "frame": 90,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 98,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 107,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 120,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 131,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 140,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 148,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "select_vs_css_p2_falco",
+      "type": "script",
+      "pad": 2,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.0,
+          "sy": 1.0,
+          "buttons": []
+        },
+        {
+          "frame": 90,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 98,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 102,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 120,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 131,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 140,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 148,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "camera_spawns_css_start",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "vs_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 16
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "camera_spawns_sss_cursor",
+      "type": "guest_write",
+      "manifest_stage_cursor_snap": "editor_target",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_sss"
+        },
+        "after_frames": 60
+      }
+    },
+    {
+      "id": "camera_spawns_sss",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "cursor_snap_applied": 1,
+          "selection_state": "stage_hover"
+        },
+        "after_frames": 120
+      },
+      "path": ".runtime/artifacts/editor-camera-spawns-proof/sss.png"
+    },
+    {
+      "id": "camera_spawns_enter_y",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/sss.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Y"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "camera_spawns_fitted",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "schema": "melee.stage_editor.state/v7",
+          "state": 3,
+          "prototype_offsets_present": true,
+          "prototype_mode": 0,
+          "selection_count": 0,
+          "help_open": 0,
+          "model_error": 0,
+          "item_count": 4,
+          "hud_live": 1,
+          "pause_owned": 1
+        },
+        "after_frames": 45
+      },
+      "path": ".runtime/artifacts/editor-camera-spawns-proof/fitted.png"
+    },
+    {
+      "id": "camera_spawns_zoom_out",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/fitted.png"
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "L",
+            "R"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0
+        },
+        {
+          "frame": 300,
+          "buttons": [
+            "L",
+            "R"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 308,
+          "buttons": [],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "camera_spawns_camera-active",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/fitted.png"
+        },
+        "after_frames": 120
+      },
+      "path": ".runtime/artifacts/editor-camera-spawns-proof/camera-active.png"
+    },
+    {
+      "id": "camera_spawns_blast-view",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/fitted.png"
+        },
+        "after_frames": 345
+      },
+      "path": ".runtime/artifacts/editor-camera-spawns-proof/blast-view.png"
+    },
+    {
+      "id": "camera_spawns_reset_camera",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/blast-view.png"
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "L",
+            "R",
+            "X"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": [],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "camera_spawns_camera-reset",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/blast-view.png"
+        },
+        "after_frames": 60
+      },
+      "path": ".runtime/artifacts/editor-camera-spawns-proof/camera-reset.png"
+    },
+    {
+      "id": "camera_spawns_enter_spawns",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/camera-reset.png"
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "L",
+            "Y"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": [],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "camera_spawns_initial-p1",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/camera-reset.png"
+        },
+        "after_frames": 60
+      },
+      "path": ".runtime/artifacts/editor-camera-spawns-proof/initial-p1.png"
+    },
+    {
+      "id": "camera_spawns_reset_in_spawns",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/initial-p1.png"
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "L",
+            "R",
+            "X"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": [],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "camera_spawns_spawn-camera-reset",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/initial-p1.png"
+        },
+        "after_frames": 60
+      },
+      "path": ".runtime/artifacts/editor-camera-spawns-proof/spawn-camera-reset.png"
+    },
+    {
+      "id": "camera_spawns_move_initial_p1",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/spawn-camera-reset.png"
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [],
+          "sx": 0.625,
+          "sy": 0.5625,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 24,
+          "buttons": [],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "camera_spawns_moved-p1",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/spawn-camera-reset.png"
+        },
+        "after_frames": 70
+      },
+      "path": ".runtime/artifacts/editor-camera-spawns-proof/moved-p1.png"
+    },
+    {
+      "id": "camera_spawns_select_p2",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/moved-p1.png"
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "D_RIGHT"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": [],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "camera_spawns_initial-p2",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/moved-p1.png"
+        },
+        "after_frames": 60
+      },
+      "path": ".runtime/artifacts/editor-camera-spawns-proof/initial-p2.png"
+    },
+    {
+      "id": "camera_spawns_toggle_respawns",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/initial-p2.png"
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Y"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": [],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "camera_spawns_respawn-p2",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/initial-p2.png"
+        },
+        "after_frames": 60
+      },
+      "path": ".runtime/artifacts/editor-camera-spawns-proof/respawn-p2.png"
+    },
+    {
+      "id": "camera_spawns_move_respawn_p2",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/respawn-p2.png"
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [],
+          "sx": 0.375,
+          "sy": 0.625,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 12,
+          "buttons": [],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "camera_spawns_moved-respawn",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/respawn-p2.png"
+        },
+        "after_frames": 70
+      },
+      "path": ".runtime/artifacts/editor-camera-spawns-proof/moved-respawn.png"
+    },
+    {
+      "id": "camera_spawns_undo_respawn",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/moved-respawn.png"
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "L",
+            "B"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": [],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "camera_spawns_undo-respawn",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/moved-respawn.png"
+        },
+        "after_frames": 60
+      },
+      "path": ".runtime/artifacts/editor-camera-spawns-proof/undo-respawn.png"
+    },
+    {
+      "id": "camera_spawns_redo_respawn",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/undo-respawn.png"
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "R",
+            "B"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": [],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "camera_spawns_redo-respawn",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/undo-respawn.png"
+        },
+        "after_frames": 60
+      },
+      "path": ".runtime/artifacts/editor-camera-spawns-proof/redo-respawn.png"
+    },
+    {
+      "id": "camera_spawns_save_and_play",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/redo-respawn.png"
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": [],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "camera_spawns_saving",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 4,
+          "last_action": 8,
+          "card_operation": 2,
+          "card_mount_active": 1
+        },
+        "after_frames": 0
+      },
+      "path": ".runtime/artifacts/editor-camera-spawns-proof/saving.png"
+    },
+    {
+      "id": "camera_spawns_playing",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 5,
+          "card_result": 0,
+          "card_state": 0,
+          "card_operation": 0,
+          "card_mount_active": 0,
+          "card_shutdown_requested": 0,
+          "workspace_active": 1,
+          "session_retained": 1,
+          "hud_live": 0,
+          "pause_owned": 0,
+          "camera_owned": 0
+        },
+        "after_frames": 300
+      },
+      "path": ".runtime/artifacts/editor-camera-spawns-proof/playing.png"
+    },
+    {
+      "id": "camera_spawns_pause",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/playing.png"
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": [],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "camera_spawns_stock-pause",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 5,
+          "workspace_active": 1,
+          "session_retained": 1,
+          "pause_owned": 0,
+          "hud_live": 0,
+          "reentry_count": 0,
+          "stock_start_pass_through_count": 1,
+          "stock_pause_probe_ready": true,
+          "stock_pauser": 0
+        },
+        "after_frames": 15
+      },
+      "path": ".runtime/artifacts/editor-camera-spawns-proof/stock-pause.png"
+    },
+    {
+      "id": "camera_spawns_reenter",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/stock-pause.png"
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Y",
+            "B"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": [],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "camera_spawns_reentry",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "prototype_mode": 0,
+          "item_count": 4,
+          "model_error": 0,
+          "workspace_active": 1,
+          "session_retained": 1,
+          "hud_live": 1,
+          "pause_owned": 1,
+          "reentry_count": 1,
+          "reentry_preserved": 1
+        },
+        "after_frames": 45
+      },
+      "path": ".runtime/artifacts/editor-camera-spawns-proof/reentry.png"
+    },
+    {
+      "id": "camera_spawns_reopen_spawns",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/reentry.png"
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "L",
+            "Y"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": [],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "camera_spawns_reentry-respawn",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/reentry.png"
+        },
+        "after_frames": 60
+      },
+      "path": ".runtime/artifacts/editor-camera-spawns-proof/reentry-respawn.png"
+    },
+    {
+      "id": "camera_spawns_reselect_initial_p1",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/reentry-respawn.png"
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "D_LEFT"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 4,
+          "buttons": [],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 12,
+          "buttons": [
+            "Y"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 20,
+          "buttons": [],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "camera_spawns_reentry-initial-p1",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/reentry-respawn.png"
+        },
+        "after_frames": 70
+      },
+      "path": ".runtime/artifacts/editor-camera-spawns-proof/reentry-initial-p1.png"
+    },
+    {
+      "id": "camera_spawns_stop",
+      "type": "stop",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/editor-camera-spawns-proof/reentry-initial-p1.png"
+        },
+        "after_frames": 20
+      }
+    },
+    {
+      "id": "camera_spawns_fail_safe",
+      "type": "stop",
+      "at": {
+        "frame": 5000
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "id": "camera_spawns_entry_freeze",
+      "type": "ingame_editor_freeze",
+      "max_request_frames_before_freeze": 180,
+      "min_observed_frames": 2,
+      "require_final_event": true
+    },
+    {
+      "id": "camera_spawns_reentry_preserved",
+      "type": "ingame_editor_reentry",
+      "minimum_reentry_count": 1
+    }
+  ]
+}

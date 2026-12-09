@@ -1,0 +1,150 @@
+/* Inspector sheets and sections. */
+
+.inspector-sheet {
+  border-top-width: 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+.inspector-sheet .title {
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inspector-section {
+  display: grid;
+  gap: 8px;
+  padding: 10px 14px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.action-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  margin-top: 10px;
+  gap: 4px;
+}
+
+.action-row .btn {
+  padding: 0 5px;
+  min-width: 0;
+  font-size: var(--fs-2xs);
+  letter-spacing: 0.04em;
+}
+
+.action-row .btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+.toggle-grid {
+  display: grid;
+  gap: 4px;
+}
+
+.traction {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 6px;
+}
+
+.traction-value {
+  text-align: center;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.path-point {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 4px;
+}
+
+.path-point .label {
+  text-align: center;
+}
+
+.motion-timing {
+  display: grid;
+  gap: 6px;
+}
+
+.motion-timing .field-inline {
+  grid-template-columns: minmax(0, 1fr) 90px;
+}
+
+.motion-timing .label {
+  text-align: left;
+}
+
+.spawn-list {
+  display: grid;
+  gap: 2px;
+}
+
+.spawn-row {
+  display: grid;
+  grid-template-columns: 26px 1fr 1fr 24px;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.spawn-row:hover {
+  background: var(--panel-2);
+}
+
+.spawn-row[aria-selected="true"] {
+  border-color: var(--line-strong);
+  background: var(--panel-2);
+  box-shadow: inset 2px 0 0 var(--amber);
+}
+
+.spawn-label {
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-align: center;
+}
+
+.spawn-row[aria-selected="true"] .spawn-label {
+  color: var(--amber);
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.track-row {
+  display: grid;
+  grid-template-columns: 1fr 56px 34px 24px 24px;
+  align-items: center;
+  gap: 4px;
+}
+
+.icon-row {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.icon-preview {
+  display: block;
+  width: 112px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--ink);
+}

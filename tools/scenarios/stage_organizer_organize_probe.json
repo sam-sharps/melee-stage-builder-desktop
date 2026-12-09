@@ -1,0 +1,795 @@
+{
+  "description": "Cold isolated-card organizer proof. Only real controller inputs change guest state. Organize requires the current 35-entry Air catalog with Battlefield first; cold uses its saved output. Organize leaves SSS with B to flush its random draft; random lanes toggle off/on with net zero writes. Random lanes use the derived disposable card with only the new copy at index25 enabled. Screenshots and card readback must be checked by verify_stage_organizer_runtime.py.",
+  "boot": {
+    "iso": ".runtime/artifacts/meta_stage_decomp_main_dol.iso",
+    "fresh_stage_editor_card": false,
+    "visual_keepalive_interval_frames": 300
+  },
+  "timeout_seconds": 180,
+  "actions": [
+    {
+      "id": "select_vs_css_p1_fox",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.0,
+          "sy": 1.0,
+          "buttons": []
+        },
+        {
+          "frame": 90,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 98,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 107,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 120,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 131,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 140,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 148,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "select_vs_css_p2_falco",
+      "type": "script",
+      "pad": 2,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.0,
+          "sy": 1.0,
+          "buttons": []
+        },
+        {
+          "frame": 90,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 98,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 102,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 120,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 131,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 140,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 148,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "start_ready_vs_css_to_custom_sss",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "vs_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "organize-position-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "lockout": 0
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 60,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 66,
+          "sx": 0.5,
+          "sy": 1.0
+        },
+        {
+          "frame": 126,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 132,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 136,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 142,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 143,
+          "sx": 0.5,
+          "sy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "organize-baseline",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "lockout": 0
+        },
+        "after_frames": 443
+      },
+      "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-baseline.png"
+    },
+    {
+      "id": "organize-grabbed-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-baseline.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "X"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "organize-grabbed",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-baseline.png"
+        },
+        "after_frames": 308
+      },
+      "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-grabbed.png"
+    },
+    {
+      "id": "organize-forward-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-grabbed.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "R"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "organize-forward",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-grabbed.png"
+        },
+        "after_frames": 308
+      },
+      "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-forward.png"
+    },
+    {
+      "id": "organize-backward-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-forward.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "L"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "organize-backward",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-forward.png"
+        },
+        "after_frames": 308
+      },
+      "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-backward.png"
+    },
+    {
+      "id": "organize-neighbor-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-backward.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "D_RIGHT"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "organize-neighbor",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-backward.png"
+        },
+        "after_frames": 308
+      },
+      "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-neighbor.png"
+    },
+    {
+      "id": "organize-canceled-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-neighbor.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "B"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "organize-canceled",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-neighbor.png"
+        },
+        "after_frames": 308
+      },
+      "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-canceled.png"
+    },
+    {
+      "id": "organize-grab-again-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-canceled.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "X"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "organize-grab-again",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-canceled.png"
+        },
+        "after_frames": 308
+      },
+      "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-grab-again.png"
+    },
+    {
+      "id": "organize-insert-preview-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-grab-again.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "R"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "organize-insert-preview",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-grab-again.png"
+        },
+        "after_frames": 308
+      },
+      "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-insert-preview.png"
+    },
+    {
+      "id": "organize-insert-saved-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-insert-preview.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "A"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "organize-insert-saved",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-insert-preview.png"
+        },
+        "after_frames": 488
+      },
+      "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-insert-saved.png"
+    },
+    {
+      "id": "organize-source-disabled-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-insert-saved.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Z"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "organize-source-disabled",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-insert-saved.png"
+        },
+        "after_frames": 488
+      },
+      "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-source-disabled.png"
+    },
+    {
+      "id": "organize-options-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-source-disabled.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Y"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "organize-options",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-source-disabled.png"
+        },
+        "after_frames": 308
+      },
+      "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-options.png"
+    },
+    {
+      "id": "organize-copy-disabled-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-options.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "A"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "organize-copy-disabled",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-options.png"
+        },
+        "after_frames": 608
+      },
+      "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-copy-disabled.png"
+    },
+    {
+      "id": "organize-copy-closed-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-copy-disabled.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "B"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "organize-copy-closed",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-copy-disabled.png"
+        },
+        "after_frames": 308
+      },
+      "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-copy-closed.png"
+    },
+    {
+      "id": "organize-copy-enabled-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-copy-closed.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Z"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "organize-copy-enabled",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-copy-closed.png"
+        },
+        "after_frames": 308
+      },
+      "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-copy-enabled.png"
+    },
+    {
+      "id": "organize-left-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-copy-enabled.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "B"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "organize-left",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-copy-enabled.png"
+        },
+        "after_frames": 728
+      },
+      "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-left.png"
+    },
+    {
+      "id": "organize-stop",
+      "type": "stop",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/organize-left.png"
+        },
+        "after_frames": 100
+      }
+    },
+    {
+      "id": "organize-failsafe",
+      "type": "stop",
+      "at": {
+        "frame": 18000
+      }
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "schema": "melee.stage_builder.curated_audio_loudness/v1",
+  "method": "FFmpeg 8.1.1 loudnorm input measurement of independent vgmstream r2117 PCM decode; integrated LUFS and true peak dBTP. Complete first pass, with separate first 30 seconds. No listening claim.",
+  "target_integrated_lufs": -12.5,
+  "maximum_true_peak_dbtp": -1.0,
+  "integrated_tolerance_lu": 0.2,
+  "runtime_gain": "Both retail and custom playback start through fn_80023ED4(path, VOL_MAX, 1); no skin-specific gain.",
+  "reference_tracks": [
+    {
+      "path": "ExTermBF.hps",
+      "sha256": "93a92fd225a7f8726cbeee90971de430a978645a3aae73e3b6ae9e3c811b83a7",
+      "loudness": {
+        "input_i": -13.17,
+        "input_tp": -0.96,
+        "input_lra": 2.2,
+        "input_thresh": -23.18
+      }
+    },
+    {
+      "path": "audio/ystory.hps",
+      "sha256": "a99e0c3b6164e6a3d0573c8b9fe87055965c7c859fc21caf1d5b351738acfb45",
+      "loudness": {
+        "input_i": -12.91,
+        "input_tp": -2.04,
+        "input_lra": 2.6,
+        "input_thresh": -22.91
+      }
+    },
+    {
+      "path": "audio/sp_end.hps",
+      "sha256": "f0430a9a87ab0c0dae3c4b1644587ff0a92fdb91e21329d429af9f7f0dea6f42",
+      "loudness": {
+        "input_i": -12.6,
+        "input_tp": -2.84,
+        "input_lra": 5.8,
+        "input_thresh": -22.62
+      }
+    },
+    {
+      "path": "audio/old_kb.hps",
+      "sha256": "578038f6b8640a0c91190101f96f411f4f4de5e925791452e6e5c5e33bc2ca4e",
+      "loudness": {
+        "input_i": -12.02,
+        "input_tp": -1.62,
+        "input_lra": 2.4,
+        "input_thresh": -22.02
+      }
+    },
+    {
+      "path": "audio/pokesta.hps",
+      "sha256": "00ff265d45dd8a72ecd1d80f192d3d32457e0990a5c93e699a42aac9e1ec5439",
+      "loudness": {
+        "input_i": -11.48,
+        "input_tp": -2.71,
+        "input_lra": 3.4,
+        "input_thresh": -21.48
+      }
+    },
+    {
+      "path": "audio/pstadium.hps",
+      "sha256": "66d873dd38973f3cf7e328365f32120648ca6f779ccd849226ff4c19e3c058f4",
+      "loudness": {
+        "input_i": -11.1,
+        "input_tp": -0.92,
+        "input_lra": 4.0,
+        "input_thresh": -21.17
+      }
+    },
+    {
+      "path": "audio/sp_zako.hps",
+      "sha256": "0841e18bc70bd6f2ca6c05fae2ef81404edc359305b5e9b5d190901c0fbfc3ad",
+      "loudness": {
+        "input_i": -15.26,
+        "input_tp": -4.58,
+        "input_lra": 3.7,
+        "input_thresh": -25.26
+      }
+    },
+    {
+      "path": "audio/izumi.hps",
+      "sha256": "b8f48d64cd62db61d01dbfd9de096115a83136ff6bef3d812ac4cffd07f574b4",
+      "loudness": {
+        "input_i": -14.57,
+        "input_tp": 0.13,
+        "input_lra": 11.4,
+        "input_thresh": -24.85
+      }
+    }
+  ],
+  "tracks": [
+    {
+      "output": "ExMangoRed.hps",
+      "output_sha256": "8b9917d3187aeb9efc15b257ec34cf9c30ae837910b4da583caf65a71905582a",
+      "before_sha256": "34d77b083c4dd619b0d4de845958426df244da3ca93a86a4047ef2f67b0248bf",
+      "before": {
+        "input_i": -18.0,
+        "input_tp": -10.6,
+        "input_lra": 3.6,
+        "input_thresh": -28.23
+      },
+      "after": {
+        "input_i": -12.5,
+        "input_tp": -5.36,
+        "input_lra": 3.6,
+        "input_thresh": -22.73
+      },
+      "first_30_seconds_before": {
+        "input_i": -17.82,
+        "input_tp": -11.65,
+        "input_lra": 10.3,
+        "input_thresh": -28.23
+      },
+      "first_30_seconds_after": {
+        "input_i": -12.32,
+        "input_tp": -6.14,
+        "input_lra": 10.3,
+        "input_thresh": -22.73
+      },
+      "gain_change_db": 5.5
+    },
+    {
+      "output": "ExMangoFFX.hps",
+      "output_sha256": "f43c7e9188434c9fc701c98bb99ad543a10bc2bdce70a7e27d58733813eb7b64",
+      "before_sha256": "30145ed975810d79965d958d05a987ff29caf97145af3a98efb4f7e0e930c45f",
+      "before": {
+        "input_i": -17.75,
+        "input_tp": -7.14,
+        "input_lra": 2.9,
+        "input_thresh": -27.8
+      },
+      "after": {
+        "input_i": -12.49,
+        "input_tp": -1.83,
+        "input_lra": 2.8,
+        "input_thresh": -22.55
+      },
+      "first_30_seconds_before": {
+        "input_i": -18.9,
+        "input_tp": -7.14,
+        "input_lra": 6.6,
+        "input_thresh": -28.99
+      },
+      "first_30_seconds_after": {
+        "input_i": -13.65,
+        "input_tp": -1.83,
+        "input_lra": 6.5,
+        "input_thresh": -23.74
+      },
+      "gain_change_db": 5.25
+    },
+    {
+      "output": "ExMangoBeat.hps",
+      "output_sha256": "262812f90e56cd8745ee11f1b2f83996c471e8358af4eeb96eed90c94edf9f6f",
+      "before_sha256": "b8018cde86031144decd782e766b63b928cf8997430e65edc66b35c1fccebd97",
+      "before": {
+        "input_i": -18.03,
+        "input_tp": -6.9,
+        "input_lra": 8.4,
+        "input_thresh": -28.13
+      },
+      "after": {
+        "input_i": -12.5,
+        "input_tp": -1.38,
+        "input_lra": 8.4,
+        "input_thresh": -22.6
+      },
+      "first_30_seconds_before": {
+        "input_i": -22.7,
+        "input_tp": -8.07,
+        "input_lra": 5.5,
+        "input_thresh": -32.73
+      },
+      "first_30_seconds_after": {
+        "input_i": -17.17,
+        "input_tp": -2.39,
+        "input_lra": 5.6,
+        "input_thresh": -27.2
+      },
+      "gain_change_db": 5.53
+    }
+  ]
+}

@@ -1,0 +1,586 @@
+{
+  "name": "Luigi's Story",
+  "baseStage": "yoshis_story",
+  "blocks": [
+    {
+      "type": "yoshis_story_base",
+      "x": 0.0,
+      "y": -97.5,
+      "width": 160.0,
+      "height": 195.0,
+      "rotation": 0,
+      "dropThrough": false,
+      "ledgeGrab": true,
+      "material": "native",
+      "traction": 1,
+      "color": "#7a6a5a",
+      "texture": "",
+      "id": "yoshis_story_base:0",
+      "techable": true,
+      "collisionSegments": [
+        {
+          "sourceLineId": 2,
+          "from": [
+            -80,
+            92.5
+          ],
+          "to": [
+            -56,
+            97.5
+          ],
+          "direction": "floor",
+          "propertyFlags": 2,
+          "sourceMaterial": 18,
+          "inheritMaterial": true,
+          "transformDirection": true,
+          "prev0": 18,
+          "next0": 3,
+          "nativeFloorSlot": 2
+        },
+        {
+          "sourceLineId": 3,
+          "from": [
+            -56,
+            97.5
+          ],
+          "to": [
+            56,
+            97.5
+          ],
+          "direction": "floor",
+          "propertyFlags": 0,
+          "sourceMaterial": 18,
+          "inheritMaterial": true,
+          "transformDirection": true,
+          "prev0": 2,
+          "next0": 6,
+          "nativeFloorSlot": 3
+        },
+        {
+          "sourceLineId": 6,
+          "from": [
+            56,
+            97.5
+          ],
+          "to": [
+            80,
+            92.5
+          ],
+          "direction": "floor",
+          "propertyFlags": 2,
+          "sourceMaterial": 18,
+          "inheritMaterial": true,
+          "transformDirection": true,
+          "prev0": 3,
+          "next0": 17,
+          "nativeFloorSlot": 6
+        },
+        {
+          "sourceLineId": 7,
+          "from": [
+            75.25,
+            53.5
+          ],
+          "to": [
+            75.25,
+            31.5
+          ],
+          "direction": "rwall",
+          "propertyFlags": 0,
+          "sourceMaterial": 18,
+          "inheritMaterial": true,
+          "transformDirection": true,
+          "prev0": 13,
+          "next0": 8
+        },
+        {
+          "sourceLineId": 8,
+          "from": [
+            75.25,
+            31.5
+          ],
+          "to": [
+            76.75,
+            30
+          ],
+          "direction": "rwall",
+          "propertyFlags": 0,
+          "sourceMaterial": 18,
+          "inheritMaterial": true,
+          "transformDirection": true,
+          "prev0": 7,
+          "next0": 11
+        },
+        {
+          "sourceLineId": 9,
+          "from": [
+            75.25,
+            80
+          ],
+          "to": [
+            75.25,
+            59
+          ],
+          "direction": "rwall",
+          "propertyFlags": 0,
+          "sourceMaterial": 18,
+          "inheritMaterial": true,
+          "transformDirection": true,
+          "prev0": 14,
+          "next0": 10
+        },
+        {
+          "sourceLineId": 10,
+          "from": [
+            75.25,
+            59
+          ],
+          "to": [
+            76.75,
+            57.5
+          ],
+          "direction": "rwall",
+          "propertyFlags": 0,
+          "sourceMaterial": 18,
+          "inheritMaterial": true,
+          "transformDirection": true,
+          "prev0": 9,
+          "next0": 12
+        },
+        {
+          "sourceLineId": 11,
+          "from": [
+            76.75,
+            30
+          ],
+          "to": [
+            76.75,
+            -97.5
+          ],
+          "direction": "rwall",
+          "propertyFlags": 0,
+          "sourceMaterial": 18,
+          "inheritMaterial": true,
+          "transformDirection": true,
+          "prev0": 8,
+          "next0": -1
+        },
+        {
+          "sourceLineId": 12,
+          "from": [
+            76.75,
+            57.5
+          ],
+          "to": [
+            76.75,
+            55
+          ],
+          "direction": "rwall",
+          "propertyFlags": 0,
+          "sourceMaterial": 18,
+          "inheritMaterial": true,
+          "transformDirection": true,
+          "prev0": 10,
+          "next0": 13
+        },
+        {
+          "sourceLineId": 13,
+          "from": [
+            76.75,
+            55
+          ],
+          "to": [
+            75.25,
+            53.5
+          ],
+          "direction": "rwall",
+          "propertyFlags": 0,
+          "sourceMaterial": 18,
+          "inheritMaterial": true,
+          "transformDirection": true,
+          "prev0": 12,
+          "next0": 7
+        },
+        {
+          "sourceLineId": 14,
+          "from": [
+            76.75,
+            82.5
+          ],
+          "to": [
+            75.25,
+            80
+          ],
+          "direction": "rwall",
+          "propertyFlags": 0,
+          "sourceMaterial": 18,
+          "inheritMaterial": true,
+          "transformDirection": true,
+          "prev0": 15,
+          "next0": 9
+        },
+        {
+          "sourceLineId": 15,
+          "from": [
+            78.5,
+            86.5
+          ],
+          "to": [
+            76.75,
+            82.5
+          ],
+          "direction": "rwall",
+          "propertyFlags": 0,
+          "sourceMaterial": 18,
+          "inheritMaterial": true,
+          "transformDirection": true,
+          "prev0": 16,
+          "next0": 14
+        },
+        {
+          "sourceLineId": 16,
+          "from": [
+            80,
+            88
+          ],
+          "to": [
+            78.5,
+            86.5
+          ],
+          "direction": "rwall",
+          "propertyFlags": 0,
+          "sourceMaterial": 18,
+          "inheritMaterial": true,
+          "transformDirection": true,
+          "prev0": 17,
+          "next0": 15
+        },
+        {
+          "sourceLineId": 17,
+          "from": [
+            80,
+            92.5
+          ],
+          "to": [
+            80,
+            88
+          ],
+          "direction": "rwall",
+          "propertyFlags": 0,
+          "sourceMaterial": 18,
+          "inheritMaterial": true,
+          "transformDirection": true,
+          "prev0": 6,
+          "next0": 16
+        },
+        {
+          "sourceLineId": 18,
+          "from": [
+            -80,
+            88
+          ],
+          "to": [
+            -80,
+            92.5
+          ],
+          "direction": "lwall",
+          "propertyFlags": 0,
+          "sourceMaterial": 18,
+          "inheritMaterial": true,
+          "transformDirection": true,
+          "prev0": 19,
+          "next0": 2
+        },
+        {
+          "sourceLineId": 19,
+          "from": [
+            -78.5,
+            86.5
+          ],
+          "to": [
+            -80,
+            88
+          ],
+          "direction": "lwall",
+          "propertyFlags": 0,
+          "sourceMaterial": 18,
+          "inheritMaterial": true,
+          "transformDirection": true,
+          "prev0": 24,
+          "next0": 18
+        },
+        {
+          "sourceLineId": 20,
+          "from": [
+            -78,
+            -97.5
+          ],
+          "to": [
+            -78,
+            30
+          ],
+          "direction": "lwall",
+          "propertyFlags": 0,
+          "sourceMaterial": 18,
+          "inheritMaterial": true,
+          "transformDirection": true,
+          "prev0": -1,
+          "next0": 21
+        },
+        {
+          "sourceLineId": 21,
+          "from": [
+            -78,
+            30
+          ],
+          "to": [
+            -75.25,
+            32.75
+          ],
+          "direction": "lwall",
+          "propertyFlags": 0,
+          "sourceMaterial": 18,
+          "inheritMaterial": true,
+          "transformDirection": true,
+          "prev0": 20,
+          "next0": 26
+        },
+        {
+          "sourceLineId": 22,
+          "from": [
+            -76.75,
+            57.5
+          ],
+          "to": [
+            -75.25,
+            59
+          ],
+          "direction": "lwall",
+          "propertyFlags": 0,
+          "sourceMaterial": 18,
+          "inheritMaterial": true,
+          "transformDirection": true,
+          "prev0": 23,
+          "next0": 28
+        },
+        {
+          "sourceLineId": 23,
+          "from": [
+            -76.75,
+            55
+          ],
+          "to": [
+            -76.75,
+            57.5
+          ],
+          "direction": "lwall",
+          "propertyFlags": 0,
+          "sourceMaterial": 18,
+          "inheritMaterial": true,
+          "transformDirection": true,
+          "prev0": 27,
+          "next0": 22
+        },
+        {
+          "sourceLineId": 24,
+          "from": [
+            -76.75,
+            82.5
+          ],
+          "to": [
+            -78.5,
+            86.5
+          ],
+          "direction": "lwall",
+          "propertyFlags": 0,
+          "sourceMaterial": 18,
+          "inheritMaterial": true,
+          "transformDirection": true,
+          "prev0": 25,
+          "next0": 19
+        },
+        {
+          "sourceLineId": 25,
+          "from": [
+            -75.25,
+            80
+          ],
+          "to": [
+            -76.75,
+            82.5
+          ],
+          "direction": "lwall",
+          "propertyFlags": 0,
+          "sourceMaterial": 18,
+          "inheritMaterial": true,
+          "transformDirection": true,
+          "prev0": 28,
+          "next0": 24
+        },
+        {
+          "sourceLineId": 26,
+          "from": [
+            -75.25,
+            32.75
+          ],
+          "to": [
+            -75.25,
+            53.5
+          ],
+          "direction": "lwall",
+          "propertyFlags": 0,
+          "sourceMaterial": 18,
+          "inheritMaterial": true,
+          "transformDirection": true,
+          "prev0": 21,
+          "next0": 27
+        },
+        {
+          "sourceLineId": 27,
+          "from": [
+            -75.25,
+            53.5
+          ],
+          "to": [
+            -76.75,
+            55
+          ],
+          "direction": "lwall",
+          "propertyFlags": 0,
+          "sourceMaterial": 18,
+          "inheritMaterial": true,
+          "transformDirection": true,
+          "prev0": 26,
+          "next0": 23
+        },
+        {
+          "sourceLineId": 28,
+          "from": [
+            -75.25,
+            59
+          ],
+          "to": [
+            -75.25,
+            80
+          ],
+          "direction": "lwall",
+          "propertyFlags": 0,
+          "sourceMaterial": 18,
+          "inheritMaterial": true,
+          "transformDirection": true,
+          "prev0": 22,
+          "next0": 25
+        }
+      ],
+      "collisionReferenceWidth": 160,
+      "collisionReferenceHeight": 195
+    },
+    {
+      "type": "yoshis_story_left_platform",
+      "x": -62.5,
+      "y": 32.5,
+      "width": 45,
+      "height": 2,
+      "rotation": 0,
+      "dropThrough": true,
+      "ledgeGrab": false,
+      "material": "ice",
+      "traction": 0.5,
+      "color": "#9a8a7a",
+      "texture": "yoshis_platform",
+      "id": "yoshis_story_left_platform:3",
+      "techable": true
+    },
+    {
+      "type": "yoshis_story_right_platform",
+      "x": 62.5,
+      "y": 32.5,
+      "width": 45,
+      "height": 2,
+      "rotation": 0,
+      "dropThrough": true,
+      "ledgeGrab": false,
+      "material": "ice",
+      "traction": 0.5,
+      "color": "#9a8a7a",
+      "texture": "yoshis_platform",
+      "id": "yoshis_story_right_platform:4",
+      "techable": true
+    },
+    {
+      "type": "yoshis_story_top_platform",
+      "x": 0,
+      "y": 59,
+      "width": 45,
+      "height": 2,
+      "rotation": 0,
+      "dropThrough": true,
+      "ledgeGrab": false,
+      "material": "ice",
+      "traction": 0.5,
+      "color": "#aa9a8a",
+      "texture": "yoshis_platform",
+      "id": "yoshis_story_top_platform:5",
+      "techable": true
+    }
+  ],
+  "spawnPoints": [
+    {
+      "x": -30,
+      "y": 10,
+      "player": 1
+    },
+    {
+      "x": -10,
+      "y": 10,
+      "player": 2
+    },
+    {
+      "x": 10,
+      "y": 10,
+      "player": 3
+    },
+    {
+      "x": 30,
+      "y": 10,
+      "player": 4
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": -53,
+      "y": 20
+    },
+    {
+      "x": 53,
+      "y": 20
+    },
+    {
+      "x": -32,
+      "y": 90
+    },
+    {
+      "x": 32,
+      "y": 90
+    }
+  ],
+  "blastZone": {
+    "left": -175.7,
+    "right": 173.6,
+    "top": 168,
+    "bottom": -91
+  },
+  "cameraBounds": {
+    "left": -126,
+    "right": 125.3,
+    "top": 118.3,
+    "bottom": -49.7
+  },
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "yoshis_story",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native"
+  }
+}

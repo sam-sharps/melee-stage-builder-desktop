@@ -1,0 +1,23 @@
+{
+  "schema": "melee.asset-recipe/v1",
+  "source_id": "night_cherry_blossom",
+  "execution": "documentation_only; acquisition CLI never executes these steps",
+  "tools_in_code_repository": [
+    "tools/extract_gamecube_iso_file.py"
+  ],
+  "steps": [
+    {
+      "operation": "verify_original_inputs"
+    },
+    {
+      "operation": "byte_identical_stage_install",
+      "mapping": "stage-editor/external-stages/catalog.json source night_cherry_blossom"
+    },
+    {
+      "operation": "preserve_creator_thumbnail",
+      "scope": "Hash-pinned creator image; not project-generated art."
+    }
+  ],
+  "validation": "Every prepared byte must match the selected profile before packaging. Input hashes alone do not qualify gameplay.",
+  "notes": []
+}

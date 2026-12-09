@@ -1,0 +1,49 @@
+{
+  "timeout_seconds": 45,
+  "description": "Cold-boot a package with VS CSS autoboot and all characters unlocked; do not pass --load-state or inject player selections. Capture the untouched CSS 180 frames after menu.ready, press START at 210 without selecting any fighter, capture again at 270, and stop at 300. Inspect character_select.state through the stop: menu_key must remain vs_css, start_enabled and start_actionable must remain false, and all four ports must retain slot_type 3 (closed) and character_name None. Visually verify the full unlocked roster and four empty player panels in both images. The harness has no native CSS-state assertion type, so action completion alone does not establish these telemetry or visual expectations.",
+  "actions": [
+    {
+      "id": "empty_css_before_start",
+      "type": "screenshot",
+      "at": {
+        "kind": "menu.ready",
+        "where": {"menu_key": "vs_css"},
+        "after_frames": 180
+      },
+      "path": "./.runtime/artifacts/vs-css-empty-roster/empty-before-start.png"
+    },
+    {
+      "id": "empty_css_press_start_without_selection",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {"menu_key": "vs_css"},
+        "after_frames": 210
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.5, "sy": 0.5, "buttons": ["START"]},
+        {"frame": 8, "buttons": []}
+      ]
+    },
+    {
+      "id": "empty_css_after_start",
+      "type": "screenshot",
+      "at": {
+        "kind": "menu.ready",
+        "where": {"menu_key": "vs_css"},
+        "after_frames": 270
+      },
+      "path": "./.runtime/artifacts/vs-css-empty-roster/empty-after-start.png"
+    },
+    {
+      "id": "empty_css_stop",
+      "type": "stop",
+      "at": {
+        "kind": "menu.ready",
+        "where": {"menu_key": "vs_css"},
+        "after_frames": 300
+      }
+    }
+  ]
+}

@@ -1,0 +1,406 @@
+{
+  "description": "Cold isolated-card organizer proof. Only real controller inputs change guest state. Organize requires the current 35-entry Air catalog with Battlefield first; cold uses its saved output. Organize leaves SSS with B to flush its random draft; random lanes toggle off/on with net zero writes. Random lanes use the derived disposable card with only the new copy at index25 enabled. Screenshots and card readback must be checked by verify_stage_organizer_runtime.py.",
+  "boot": {
+    "iso": ".runtime/artifacts/meta_stage_decomp_main_dol.iso",
+    "fresh_stage_editor_card": false,
+    "visual_keepalive_interval_frames": 300
+  },
+  "timeout_seconds": 180,
+  "actions": [
+    {
+      "id": "select_vs_css_p1_fox",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.0,
+          "sy": 1.0,
+          "buttons": []
+        },
+        {
+          "frame": 90,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 98,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 107,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 120,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 131,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 140,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 148,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "select_vs_css_p2_falco",
+      "type": "script",
+      "pad": 2,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.0,
+          "sy": 1.0,
+          "buttons": []
+        },
+        {
+          "frame": 90,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 98,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 102,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 120,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 131,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 140,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 148,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "start_ready_vs_css_to_custom_sss",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "vs_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "random_start-position-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "lockout": 0
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "R"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        },
+        {
+          "frame": 30,
+          "sx": 0.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 90,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 96,
+          "sx": 0.5,
+          "sy": 1.0
+        },
+        {
+          "frame": 156,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 162,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 171,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 177,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 178,
+          "sx": 0.5,
+          "sy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "random_start-baseline",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "lockout": 0
+        },
+        "after_frames": 478
+      },
+      "path": ".runtime/artifacts/stage-organizer-proof/screenshots/random_start-baseline.png"
+    },
+    {
+      "id": "random_start-empty-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/random_start-baseline.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Z"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "random_start-empty",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/random_start-baseline.png"
+        },
+        "after_frames": 488
+      },
+      "path": ".runtime/artifacts/stage-organizer-proof/screenshots/random_start-empty.png"
+    },
+    {
+      "id": "random_start-empty-refused-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/random_start-empty.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "random_start-empty-refused",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/random_start-empty.png"
+        },
+        "after_frames": 368
+      },
+      "path": ".runtime/artifacts/stage-organizer-proof/screenshots/random_start-empty-refused.png"
+    },
+    {
+      "id": "random_start-one-enabled-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/random_start-empty-refused.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Z"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "random_start-one-enabled",
+      "type": "screenshot",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/random_start-empty-refused.png"
+        },
+        "after_frames": 488
+      },
+      "path": ".runtime/artifacts/stage-organizer-proof/screenshots/random_start-one-enabled.png"
+    },
+    {
+      "id": "random_start-play-input",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/random_start-one-enabled.png"
+        },
+        "after_frames": 120
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ],
+          "sx": 0.5,
+          "sy": 0.5,
+          "cx": 0.5,
+          "cy": 0.5
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "random_start-playing",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "vs_match",
+          "stage_identity_latched": true
+        },
+        "after_frames": 180
+      },
+      "path": ".runtime/artifacts/stage-organizer-proof/screenshots/random_start-playing.png"
+    },
+    {
+      "id": "random_start-stop",
+      "type": "stop",
+      "at": {
+        "kind": "screenshot.saved",
+        "where": {
+          "path": ".runtime/artifacts/stage-organizer-proof/screenshots/random_start-playing.png"
+        },
+        "after_frames": 100
+      }
+    },
+    {
+      "id": "random_start-failsafe",
+      "type": "stop",
+      "at": {
+        "frame": 18000
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "melee.meta_stage_build/v1",
+  "name": "In-Game Editor All-Component Battlefield Proof",
+  "required_stage_ids": [
+    "ingame_editor_battlefield_all_components"
+  ],
+  "stages": [
+    {
+      "id": "ingame_editor_battlefield_all_components",
+      "path": "../stages/ingame_editor_battlefield_all_components.json"
+    }
+  ]
+}

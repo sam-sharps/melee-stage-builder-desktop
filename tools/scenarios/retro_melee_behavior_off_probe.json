@@ -1,0 +1,230 @@
+{
+  "description": "Exact Web UI ISO control proof: shield drop and crouch dash-back work with Retro Melee off.",
+  "timeout_seconds": 90,
+  "assertions": [
+    {
+      "id": "retro_off_shield_drop_enters_pass",
+      "type": "player_state_window",
+      "port": 1,
+      "start_after_match_frames": 380,
+      "frame_window": 80,
+      "action_state": 244,
+      "ground_or_air": 1,
+      "min_rows": 1,
+      "require_stage_identity_latched": true
+    },
+    {
+      "id": "retro_off_crouch_dashback_enters_dash",
+      "type": "player_state_window",
+      "port": 1,
+      "start_after_match_frames": 780,
+      "frame_window": 80,
+      "action_state": 20,
+      "min_rows": 1,
+      "require_stage_identity_latched": true
+    }
+  ],
+  "actions": [
+    {
+      "id": "force_vs_stage_select",
+      "type": "guest_write",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 120
+      },
+      "writes": [
+        {
+          "symbol": "gmCustomSettingsRetroMeleeEnabled",
+          "value": 0,
+          "size": 1
+        }
+      ]
+    },
+    {
+      "id": "select_vs_css_p1_fox",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 107, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "select_vs_css_p2_falco",
+      "type": "script",
+      "pad": 2,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 102, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "force_vs_stage_select_start_ready",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "vs_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 16
+      },
+      "entries": [
+        {"frame": 0, "buttons": ["START"]},
+        {"frame": 8, "buttons": []}
+      ]
+    },
+    {
+      "id": "submit_custom_stage",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "slot_index": 0,
+          "custom_stage_dat_path": "/GrCp00.dat"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        { "frame": 0, "buttons": ["START"] },
+        { "frame": 8, "buttons": [] }
+      ]
+    },
+    {
+      "id": "park_p2",
+      "type": "fighter_teleport",
+      "at": {
+        "kind": "match.state",
+        "where": { "scene_key": "vs_match", "stage_identity_latched": true },
+        "after_frames": 250
+      },
+      "port": 2,
+      "x": 70,
+      "y": 20,
+      "set_air": true,
+      "clear_velocity": true
+    },
+    {
+      "id": "teleport_p1_to_left_platform",
+      "type": "fighter_teleport",
+      "at": {
+        "kind": "match.state",
+        "where": { "scene_key": "vs_match", "stage_identity_latched": true },
+        "after_frames": 280
+      },
+      "port": 1,
+      "x": -48.5,
+      "y": 48,
+      "set_air": true,
+      "clear_velocity": true
+    },
+    {
+      "id": "attempt_shield_drop",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "fighter.teleported",
+        "where": { "action_id": "teleport_p1_to_left_platform" },
+        "after_frames": 100
+      },
+      "entries": [
+        { "frame": 0, "lt": 1.0, "buttons": ["L"], "sx": 0.5, "sy": 0.5 },
+        { "frame": 20, "lt": 1.0, "buttons": ["L"], "sx": 0.5, "sy": 0.29 },
+        { "frame": 35, "lt": 0.0, "buttons": [], "sx": 0.5, "sy": 0.5 }
+      ]
+    },
+    {
+      "id": "shield_result_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "fighter.teleported",
+        "where": { "action_id": "teleport_p1_to_left_platform" },
+        "after_frames": 145
+      },
+      "path": "./.runtime/artifacts/retro_melee_off_shield_result.png"
+    },
+    {
+      "id": "teleport_p1_to_base",
+      "type": "fighter_teleport",
+      "at": {
+        "kind": "match.state",
+        "where": { "scene_key": "vs_match", "stage_identity_latched": true },
+        "after_frames": 650
+      },
+      "port": 1,
+      "x": 0,
+      "y": 15,
+      "set_air": true,
+      "clear_velocity": true
+    },
+    {
+      "id": "attempt_crouch_dashback",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "fighter.teleported",
+        "where": { "action_id": "teleport_p1_to_base" },
+        "after_frames": 90
+      },
+      "entries": [
+        { "frame": 0, "sx": 0.5, "sy": 0.5 },
+        { "frame": 40, "sx": 0.5, "sy": 0.0 },
+        { "frame": 60, "sx": 0.0, "sy": 0.5 },
+        { "frame": 75, "sx": 0.5, "sy": 0.5 }
+      ]
+    },
+    {
+      "id": "dashback_result_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "fighter.teleported",
+        "where": { "action_id": "teleport_p1_to_base" },
+        "after_frames": 180
+      },
+      "path": "./.runtime/artifacts/retro_melee_off_dashback_result.png"
+    },
+    {
+      "id": "stop_after_behavior_proof",
+      "type": "stop",
+      "at": {
+        "kind": "match.state",
+        "where": { "scene_key": "vs_match", "stage_identity_latched": true },
+        "after_frames": 1100
+      }
+    }
+  ]
+}

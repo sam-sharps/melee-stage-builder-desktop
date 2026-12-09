@@ -1,0 +1,145 @@
+{
+  "description": "Smoke test and fixture producer that uses fixed-frame title/menu inputs, captures the main menu, and writes boot_to_menu_probe.sav.",
+  "timeout_seconds": 120,
+  "actions": [
+    {
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "frame": 0
+      },
+      "entries": [
+        {
+          "frame": 300,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 318,
+          "buttons": []
+        },
+        {
+          "frame": 420,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 438,
+          "buttons": []
+        },
+        {
+          "frame": 540,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 558,
+          "buttons": []
+        },
+        {
+          "frame": 660,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 678,
+          "buttons": []
+        },
+        {
+          "frame": 780,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 798,
+          "buttons": []
+        },
+        {
+          "frame": 900,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 918,
+          "buttons": []
+        },
+        {
+          "frame": 1020,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 1038,
+          "buttons": []
+        },
+        {
+          "frame": 1140,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 1158,
+          "buttons": []
+        },
+        {
+          "frame": 1260,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 1278,
+          "buttons": []
+        },
+        {
+          "frame": 1380,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 1398,
+          "buttons": []
+        },
+        {
+          "frame": 1500,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 1518,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "type": "screenshot",
+      "at": {
+        "frame": 1740
+      },
+      "path": "./.runtime/artifacts/boot_to_menu_probe.png"
+    },
+    {
+      "type": "savestate",
+      "at": {
+        "frame": 1740
+      },
+      "path": "./.runtime/artifacts/boot_to_menu_probe.sav"
+    },
+    {
+      "type": "stop",
+      "at": {
+        "frame": 1800
+      }
+    }
+  ]
+}

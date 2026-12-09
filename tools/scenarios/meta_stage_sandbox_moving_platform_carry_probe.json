@@ -1,0 +1,421 @@
+{
+  "timeout_seconds": 100,
+  "description": "Cold-boot the custom-stage-mod ISO, reach Training CSS, stage and expose the current golden GRCB before SSS construction, enter visible custom slot 0 for meta_sandbox, wait for the match overlay to clear, teleport P1 relative to the live moving-platform telemetry, and capture carried-player telemetry, screenshots, and video. This is the authoritative moving-platform runtime proof path and must not use an SSS savestate fixture or a vanilla carrier selection. Passing assertions do not replace manual visual inspection of the retained frames.",
+  "assertions": [
+    {
+      "id": "meta_stage_sandbox_sss_selection",
+      "type": "meta_stage_sss_selection",
+      "menu_key": "training_sss",
+      "selected_slot": 0,
+      "expected_meta_stage_index": 0,
+      "visible_count": 7,
+      "require_metadata": true,
+      "require_selected_state": true
+    },
+    {
+      "id": "meta_stage_sandbox_custom_sss_visual",
+      "type": "custom_sss_visual",
+      "screenshot": "./.runtime/artifacts/meta_stage_sandbox_custom_sss_stage_select.png",
+      "package_summary": "./.runtime/artifacts/meta-stages/meta_stage_build.summary.json",
+      "visible_count": 7,
+      "selected_slot": 0,
+      "require_telemetry": false,
+      "require_metadata_telemetry": true,
+      "require_cursor_alignment": false,
+      "require_selected_name": true,
+      "allow_hidden_slots": false,
+      "debug_overlay": "./.runtime/artifacts/meta_stage_sandbox_custom_sss_stage_select.overlay.png"
+    },
+    {
+      "id": "meta_stage_sandbox_runtime_from_sss_selection",
+      "type": "meta_stage_runtime",
+      "build_summary": "./.runtime/artifacts/meta-stages/meta_stage_build.summary.json",
+      "stage_id": "meta_sandbox",
+      "stage_index": 0,
+      "min_rows": 1,
+      "require_active": true,
+      "require_package_header_valid": true,
+      "require_collision_installed": true,
+      "expected_collision_vertex_count": 2,
+      "expected_collision_line_count": 1,
+      "expected_collision_joint_count": 1,
+      "require_binding_sample": true,
+      "require_metadata_application": true,
+      "require_motion_binding": true,
+      "min_binding_sample_count": 2
+    },
+    {
+      "id": "meta_stage_sandbox_platform_carries_player",
+      "type": "meta_stage_platform_motion",
+      "selected_stage_index": 0,
+      "motion_index": 0,
+      "component_id": "meta_sandbox/moving_platform",
+      "min_rows": 12,
+      "required_x_span": 20.0,
+      "max_y_span": 0.5,
+      "min_applied_count": 1,
+      "expected_authored_start": {
+        "x": -35.0,
+        "y": 34.0
+      },
+      "expected_authored_end": {
+        "x": 35.0,
+        "y": 34.0
+      },
+      "require_visual_alignment": true,
+      "visual_alignment_tolerance": 0.25,
+      "expected_wrapper_map_id": 6,
+      "expected_wrapper_child_index": 17,
+      "require_player_contact": true,
+      "player_port": 1,
+      "min_player_contact_rows": 4,
+      "min_player_contact_span_frames": 60,
+      "required_player_x_span": 8.0,
+      "player_contact_frame_tolerance": 180,
+      "player_min_delta": 0.05
+    }
+  ],
+  "actions": [
+    {
+      "id": "load_meta_stage_bundle_and_populate_sss",
+      "type": "meta_stage_bundle",
+      "bundle": "./.runtime/artifacts/meta-stages/meta_stage_bundle.grcb",
+      "stage_index": 0,
+      "populate_sss": true,
+      "sss_start_slot": 0,
+      "sss_physical_stage_id": 36,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "training_css",
+          "ready": true
+        },
+        "after_frames": 1
+      }
+    },
+    {
+      "id": "meta_stage_title_to_training_css",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "frame": 0
+      },
+      "entries": [
+        {
+          "frame": 300,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 304,
+          "buttons": []
+        },
+        {
+          "frame": 400,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 404,
+          "buttons": []
+        },
+        {
+          "frame": 500,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 504,
+          "buttons": []
+        },
+        {
+          "frame": 1005,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1009,
+          "buttons": []
+        },
+        {
+          "frame": 1350,
+          "sx": 0.5,
+          "sy": 1.0
+        },
+        {
+          "frame": 1362,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 1450,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1454,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "meta_stage_css_prepare_start",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "training_css",
+          "ready": true
+        },
+        "after_frames": 12
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.0,
+          "sy": 1.0
+        },
+        {
+          "frame": 40,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 50,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 57,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 58,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 61,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 65,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 69,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "start_css_to_populated_custom_sss",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "training_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 8
+      },
+      "entries": [
+        {
+          "frame": 2,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 3,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "meta_stage_sandbox_custom_sss_stage_select_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_select.custom_metadata",
+        "where": {
+          "menu_key": "training_sss",
+          "ready": true,
+          "custom_stage_visibility_override_enabled": true,
+          "visible_slot_count": 7
+        },
+        "after_frames": 0
+      },
+      "path": "./.runtime/artifacts/meta_stage_sandbox_custom_sss_stage_select.png"
+    },
+    {
+      "id": "force_meta_sandbox_from_populated_sss_slot",
+      "type": "guest_write",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "training_sss",
+          "ready": true,
+          "lockout": 0
+        },
+        "after_frames": 60
+      },
+      "writes": [
+        {
+          "symbol": "grCustomStageHarnessForceSssSlot",
+          "value": 0,
+          "size": 1
+        }
+      ]
+    },
+    {
+      "id": "normalize_lbcard_interlock_before_training_match_transition",
+      "type": "guest_write",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "training_sss",
+          "confirm": 2,
+          "start": 0
+        }
+      },
+      "writes": [
+        {
+          "symbol": "lb_80433318",
+          "offset": 0,
+          "size": 4,
+          "value": 1
+        },
+        {
+          "symbol": "lb_80433318",
+          "offset": 4,
+          "size": 4,
+          "value": 0
+        },
+        {
+          "symbol": "lb_80433318",
+          "offset": 8,
+          "size": 4,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "teleport_p1_to_live_meta_stage_platform",
+      "type": "fighter_teleport",
+      "at": {
+        "kind": "meta_stage.platform",
+        "where": {
+          "selected_stage_index": 0,
+          "motion_index": 0,
+          "component_id": "meta_sandbox/moving_platform"
+        },
+        "after_frames": 240
+      },
+      "port": 1,
+      "x": 0,
+      "y": 70,
+      "platform_motion_index": 0,
+      "platform_x_offset": 0,
+      "platform_y_offset": 22,
+      "set_air": true,
+      "clear_velocity": true
+    },
+    {
+      "id": "meta_stage_platform_carry_video_start",
+      "type": "video_start",
+      "at": {
+        "kind": "fighter.teleported",
+        "where": {
+          "action_id": "teleport_p1_to_live_meta_stage_platform",
+          "platform_resolved": true
+        },
+        "after_frames": 60
+      },
+      "path": "./.runtime/artifacts/meta_stage_sandbox_platform_carry.avi",
+      "format": "avi",
+      "mode": "ffmpeg"
+    },
+    {
+      "id": "meta_stage_platform_contact_frame_1",
+      "type": "screenshot",
+      "at": {
+        "kind": "fighter.teleported",
+        "where": {
+          "action_id": "teleport_p1_to_live_meta_stage_platform",
+          "platform_resolved": true
+        },
+        "after_frames": 120
+      },
+      "path": "./.runtime/artifacts/meta_stage_sandbox_platform_contact_1.png"
+    },
+    {
+      "id": "meta_stage_platform_contact_frame_2",
+      "type": "screenshot",
+      "at": {
+        "kind": "fighter.teleported",
+        "where": {
+          "action_id": "teleport_p1_to_live_meta_stage_platform",
+          "platform_resolved": true
+        },
+        "after_frames": 240
+      },
+      "path": "./.runtime/artifacts/meta_stage_sandbox_platform_contact_2.png"
+    },
+    {
+      "id": "meta_stage_platform_contact_frame_3",
+      "type": "screenshot",
+      "at": {
+        "kind": "fighter.teleported",
+        "where": {
+          "action_id": "teleport_p1_to_live_meta_stage_platform",
+          "platform_resolved": true
+        },
+        "after_frames": 360
+      },
+      "path": "./.runtime/artifacts/meta_stage_sandbox_platform_contact_3.png"
+    },
+    {
+      "id": "meta_stage_platform_carry_video_stop",
+      "type": "video_stop",
+      "at": {
+        "kind": "fighter.teleported",
+        "where": {
+          "action_id": "teleport_p1_to_live_meta_stage_platform",
+          "platform_resolved": true
+        },
+        "after_frames": 420
+      }
+    },
+    {
+      "id": "meta_stage_platform_carry_stop",
+      "type": "stop",
+      "at": {
+        "kind": "fighter.teleported",
+        "where": {
+          "action_id": "teleport_p1_to_live_meta_stage_platform",
+          "platform_resolved": true
+        },
+        "after_frames": 450
+      }
+    },
+    {
+      "id": "meta_stage_platform_carry_timeout_stop",
+      "type": "stop",
+      "at": {
+        "frame": 5200
+      }
+    }
+  ]
+}

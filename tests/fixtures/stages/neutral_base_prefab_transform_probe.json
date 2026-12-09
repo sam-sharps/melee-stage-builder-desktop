@@ -1,0 +1,42 @@
+{
+  "id": "neutral_base_prefab_transform_probe",
+  "name": "Rotated Battlefield Base Probe",
+  "baseStage": "battlefield",
+  "blocks": [
+    {
+      "type": "battlefield_base",
+      "x": 0,
+      "y": -18,
+      "width": 145.35,
+      "height": 55,
+      "rotation": 8,
+      "dropThrough": false,
+      "ledgeGrab": true,
+      "material": "native"
+    }
+  ],
+  "spawns": [
+    { "x": -28, "y": 24 },
+    { "x": -8, "y": 24 },
+    { "x": 12, "y": 24 },
+    { "x": 30, "y": 24 }
+  ],
+  "respawns": [
+    { "x": -55, "y": 70 },
+    { "x": 55, "y": 70 },
+    { "x": -25, "y": 90 },
+    { "x": 25, "y": 90 }
+  ],
+  "blast_zone": {
+    "left": -280,
+    "right": 280,
+    "top": 250,
+    "bottom": -136
+  },
+  "camera_bounds": {
+    "left": -200,
+    "right": 200,
+    "top": 170,
+    "bottom": -80
+  }
+}

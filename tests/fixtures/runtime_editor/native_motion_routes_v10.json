@@ -1,0 +1,133 @@
+{
+  "provenance": "Native v10 C save from runtime-route-smashville, 2026-10-04. Exact original GCI bytes compressed losslessly; controlled Motion Workshop Battlefield fixture.",
+  "source_card_sha256": "d1672b2ce93844ebc052a37fbb004fd4866e2b505dedde95d720e933bf12b8c6",
+  "card_zlib_base64": "eNrt0DtLXGEQBuDZjUIQQUEFKxHrCNF4SRPiLoiNQkDs0iTkxAtbifaCIFhaixdstBc7C1cQLPwHgilsLAVTiCyenLOLSGKVVp4HhhnmG97imyhNjr8fSGMqqSTJ9NK32aS8PF/5kSzG3wZn1q7TTDYWmiLa421aNzVdHo+WGMv3ESv56X0Us/lLRFdttfZ9q3UnXirGu8Zw1X306fDNytbzy1xb3spfsxpqrD6fNOpJZ/Ovn9EchbXq7727j5W2D9vHGwOj6939VxfDed7j5dnmv3n1zNb/z6tHNBXm8l7dzao3onT73EvnjX3e8x8oFOMhvz3tO+gpDe7Xqh2xUB65eQwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAXrUUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEj/AAsw21c=",
+  "stage": {
+    "id": "motion_parity_battlefield",
+    "name": "Motion Workshop Battlefield",
+    "baseStage": "battlefield",
+    "runtimeEditor": {
+      "componentPolicy": "all_gameplay",
+      "palette": [
+        "beyond_melee_smashville_moving_platform",
+        "yoshis_story_randall"
+      ]
+    },
+    "components": [
+      {
+        "id": "base",
+        "definitionId": "battlefield_base"
+      },
+      {
+        "id": "smashville_platform",
+        "definitionId": "beyond_melee_smashville_moving_platform",
+        "transform": {
+          "x": 0,
+          "y": 35,
+          "width": 75,
+          "height": 5.25
+        },
+        "motion": {
+          "type": "linear",
+          "period": 240,
+          "phase": 0,
+          "points": [
+            {
+              "x": -60,
+              "y": 30
+            },
+            {
+              "x": 10,
+              "y": 65
+            }
+          ]
+        }
+      },
+      {
+        "id": "randall",
+        "definitionId": "yoshis_story_randall",
+        "transform": {
+          "x": 55,
+          "y": 45,
+          "width": 25.5,
+          "height": 39
+        },
+        "motion": {
+          "type": "path",
+          "period": 360,
+          "phase": 0,
+          "points": [
+            {
+              "x": 35,
+              "y": 35
+            },
+            {
+              "x": 85,
+              "y": 35
+            },
+            {
+              "x": 85,
+              "y": 70
+            },
+            {
+              "x": 35,
+              "y": 70
+            }
+          ]
+        }
+      }
+    ],
+    "spawnPoints": [
+      {
+        "player": 1,
+        "x": -60,
+        "y": 40
+      },
+      {
+        "player": 2,
+        "x": 35,
+        "y": 10
+      },
+      {
+        "player": 3,
+        "x": 0,
+        "y": 10
+      },
+      {
+        "player": 4,
+        "x": 55,
+        "y": 10
+      }
+    ],
+    "respawnPoints": [
+      {
+        "x": -30,
+        "y": 90
+      },
+      {
+        "x": 30,
+        "y": 90
+      },
+      {
+        "x": -50,
+        "y": 90
+      },
+      {
+        "x": 50,
+        "y": 90
+      }
+    ],
+    "cameraBounds": {
+      "left": -150,
+      "right": 150,
+      "top": 120,
+      "bottom": -70
+    },
+    "blastZone": {
+      "left": -230,
+      "right": 230,
+      "top": 200,
+      "bottom": -130
+    }
+  }
+}

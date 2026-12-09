@@ -1,0 +1,130 @@
+{
+  "timeout_seconds": 45,
+  "description": "Legacy telemetry-only optional Hyrule 64 probe: load the stable Training SSS fixture, stage the compiled golden GRCB bundle with the Akaneia/Akanea N64 Hyrule Castle 64 package selected, enter a Training match through the old lbcard interlock bypass path, and verify active meta_stage.runtime telemetry for the imported component rebuild. This scenario is not visual/product proof and must not be used as Hyrule success evidence unless the in-game screenshot visibly renders the imported N64 Hyrule Castle 64 source visuals. Run with --load-state ./.runtime/artifacts/title_to_training_sss_stage_select_ready_probe.sav, a custom-stage-mod ISO, and its offsets sidecar.",
+  "assertions": [
+    {
+      "id": "meta_stage_hyrule_runtime",
+      "type": "meta_stage_runtime",
+      "build_summary": "./.runtime/artifacts/meta-stages/meta_stage_build.summary.json",
+      "stage_id": "hyrule_castle_64",
+      "stage_index": 6,
+      "min_rows": 1,
+      "require_active": true,
+      "require_package_header_valid": true,
+      "require_collision_installed": true,
+      "expected_collision_vertex_count": 20,
+      "expected_collision_line_count": 16,
+      "expected_collision_joint_count": 1,
+      "require_binding_sample": true,
+      "require_metadata_application": true,
+      "min_binding_sample_count": 4,
+      "min_visual_sample_count": 4
+    }
+  ],
+  "actions": [
+    {
+      "id": "load_meta_stage_hyrule_bundle_from_loaded_sss",
+      "type": "meta_stage_bundle",
+      "bundle": "./.runtime/artifacts/meta-stages/meta_stage_bundle.grcb",
+      "stage_index": 6,
+      "at": {
+        "kind": "savestate.loaded",
+        "after_frames": 1
+      }
+    },
+    {
+      "id": "start_from_loaded_training_sss_no_hover",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "training_sss",
+          "ready": true,
+          "slot_index": 30,
+          "slot_kind": "none",
+          "selection_state": "no_hover"
+        },
+        "after_frames": 8
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 4,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "normalize_lbcard_interlock_before_training_match_transition",
+      "type": "guest_write",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "training_sss",
+          "confirm": 2,
+          "start": 0
+        }
+      },
+      "writes": [
+        {
+          "symbol": "lb_80433318",
+          "offset": 0,
+          "size": 4,
+          "value": 1
+        },
+        {
+          "symbol": "lb_80433318",
+          "offset": 4,
+          "size": 4,
+          "value": 0
+        },
+        {
+          "symbol": "lb_80433318",
+          "offset": 8,
+          "size": 4,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "meta_stage_hyrule_runtime_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "meta_stage.runtime",
+        "where": {
+          "active": true,
+          "selected_stage_index": 6,
+          "package_header_valid": true
+        },
+        "after_frames": 60
+      },
+      "path": "./.runtime/artifacts/meta_stage_hyrule_runtime_probe.png"
+    },
+    {
+      "id": "meta_stage_hyrule_runtime_stop",
+      "type": "stop",
+      "at": {
+        "kind": "meta_stage.runtime",
+        "where": {
+          "active": true,
+          "selected_stage_index": 6,
+          "package_header_valid": true
+        },
+        "after_frames": 180
+      }
+    },
+    {
+      "id": "meta_stage_hyrule_runtime_timeout_stop",
+      "type": "stop",
+      "at": {
+        "frame": 900
+      }
+    }
+  ]
+}

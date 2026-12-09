@@ -1,0 +1,204 @@
+{
+  "schema": "melee.asset-source/v1",
+  "id": "mango_2010",
+  "title": "Mango Lucky Pride Match reconstruction",
+  "version": "2010 match / curated 2026-10-20 sources",
+  "dependencies": [
+    "melee_ntsc_1_02"
+  ],
+  "features": [
+    "Two custom stage skins; retail English Stadium scene; three locally converted music tracks"
+  ],
+  "source_urls": [
+    "https://www.youtube.com/watch?v=ZS_wtLB6ywI"
+  ],
+  "credits": [
+    "S. / Stack Smash (Giygas Destination)",
+    "S. (Neon Yoshi); BigSharkZ attribution is uncertain for this stage",
+    "warinside / BLANKFIELD (Battle with Red)",
+    "Nobuo Uematsu / SQUARE ENIX MUSIC (FFX Battle Theme)",
+    "DJ Excellence bootleg; East Clubbers vs. Ravers on Dope"
+  ],
+  "permission_record": {
+    "status": "not_established",
+    "statement": "No redistribution permission is inferred from availability, attribution, successful download, or inclusion in this private catalog."
+  },
+  "inputs": [
+    {
+      "id": "grnla_dat",
+      "filename": "GrNLa.dat",
+      "vault_path": "sources/giygas_destination/2026-10-20/GrNLa.dat",
+      "size": 611125,
+      "hashes": {
+        "sha256": "056614f8efca7b16762c7384ba829b78fc15468bc8529c9e82822550b395d097"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://textures.gg/games/melee/packs/giygas-destination-11077"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/giygas-destination-11077"
+      },
+      "status": "bytes_verified_2026_10_31"
+    },
+    {
+      "id": "grst_dat",
+      "filename": "GrSt.dat",
+      "vault_path": "sources/neon_yoshis_story/2026-10-20/GrSt.dat",
+      "size": 824648,
+      "hashes": {
+        "sha256": "db139b97d4d5931282077d53ce062e65fe9e3dc2665b565852d2741e0abba828"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://textures.gg/games/melee/packs/neon-yoshis-story-19831"
+        ],
+        "source_page": "https://textures.gg/games/melee/packs/neon-yoshis-story-19831"
+      },
+      "status": "bytes_verified_2026_10_31"
+    },
+    {
+      "id": "battle_with_red_warinside_2007_mp3",
+      "filename": "battle-with-red--warinside-2007.mp3",
+      "vault_path": "sources/battle-with-red-warinside-2007/2026-10-20/battle-with-red--warinside-2007.mp3",
+      "size": 2751929,
+      "hashes": {
+        "sha256": "6ab8ea7b8198b5fbdf8b66dbcddc277ec86a88c185fbce482db86c2566aab88e"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://blankfield.jp/music/bwr.mp3"
+        ],
+        "source_page": "https://blankfield.jp/music/bwr.mp3"
+      },
+      "status": "bytes_verified_2026_10_31"
+    },
+    {
+      "id": "ffx_battle_theme_square_enix_original_ost_webm",
+      "filename": "ffx-battle-theme--square-enix-original-ost.webm",
+      "vault_path": "sources/ffx-battle-theme-square-enix/2026-10-20/ffx-battle-theme--square-enix-original-ost.webm",
+      "size": 3550624,
+      "hashes": {
+        "sha256": "e1f3e3b714cb474020863e576829e3aa99b73bfed2654c76d8f6c232d0a88708"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://www.youtube.com/watch?v=0yuV3H-LPQw"
+        ],
+        "source_page": "https://www.youtube.com/watch?v=0yuV3H-LPQw"
+      },
+      "status": "bytes_verified_2026_10_31"
+    },
+    {
+      "id": "beat_to_wonderland_dj_excellence_bootleg_webm",
+      "filename": "beat-to-wonderland--dj-excellence-bootleg.webm",
+      "vault_path": "sources/beat-to-wonderland-dj-excellence/2026-10-20/beat-to-wonderland--dj-excellence-bootleg.webm",
+      "size": 3261035,
+      "hashes": {
+        "sha256": "0a2dbbe88608beabd4cf14e72fce0084b645d5467aa6a1d33552bb852ca04860"
+      },
+      "required": true,
+      "kind": "upstream_original",
+      "acquisition": {
+        "mode": "manual",
+        "urls": [
+          "https://www.youtube.com/watch?v=nT3-32Fmn0o"
+        ],
+        "source_page": "https://www.youtube.com/watch?v=nT3-32Fmn0o"
+      },
+      "status": "bytes_verified_2026_10_31"
+    },
+    {
+      "id": "giygas_destination_archive_webp",
+      "filename": "giygas-destination-archive.webp",
+      "vault_path": "sources/mango-pride-reference-art/2026-10-20/giygas-destination-archive.webp",
+      "size": 26878,
+      "hashes": {
+        "sha256": "c4dbe7dfc02a63d665bf377bd88d772a5dfa9dba4cc01bfbf4910aeaa80c2c86"
+      },
+      "required": true,
+      "kind": "source_reference_art",
+      "acquisition": {
+        "mode": "manual",
+        "urls": []
+      },
+      "status": "bytes_verified_2026_10_31"
+    },
+    {
+      "id": "neon_yoshis_story_original_png",
+      "filename": "neon-yoshis-story-original.png",
+      "vault_path": "sources/mango-pride-reference-art/2026-10-20/neon-yoshis-story-original.png",
+      "size": 570309,
+      "hashes": {
+        "sha256": "5e4fa034a9a54e3565a7a3f84b1b2017be17d1c402081bd6360b245d53de6d38"
+      },
+      "required": true,
+      "kind": "source_reference_art",
+      "acquisition": {
+        "mode": "manual",
+        "urls": []
+      },
+      "status": "bytes_verified_2026_10_31"
+    }
+  ],
+  "recipe": "recipes/mango_2010.json",
+  "known_gaps": [
+    "This is a reconstruction, not a recovered original mod ISO. Exact historical skin bytes are unproven. Stadium uses the retail English scene with alternate music.",
+    "Streaming services may serve different encodings later. The preserved MP3/WebM hashes, not the link alone, identify the inputs used for this build."
+  ],
+  "source_records": [
+    {
+      "id": "giygas_destination",
+      "title": "Giygas Destination",
+      "creator": "S. / Stack Smash",
+      "original_filename": "GiygasDes][GrNLa.dat",
+      "source_url": "https://textures.gg/games/melee/packs/giygas-destination-11077",
+      "original_release_url": "https://web.archive.org/web/20090905025142/http://stacksmash.cultnet.net/?p=7853",
+      "identification": "Original-labelled version; broad visual match to creator showcase and Game 4. Preserved 2021 reupload; exact historical bytes unproven. Not Redux."
+    },
+    {
+      "id": "neon_yoshis_story",
+      "title": "Neon [Nighttime] Yoshi's Story",
+      "creator": "S.",
+      "original_filename": "YoshiStNight][GrSt.dat",
+      "source_url": "https://textures.gg/games/melee/packs/neon-yoshis-story-19831",
+      "original_release_url": "https://illusorylabyrinth.wordpress.com/2010/03/14/ease-the-heart-rest-the-soul/",
+      "identification": "Original release preview matches blue/purple/pink nighttime Yoshi appearance and dark Shy Guys in Games 1 and 5. Exact archived DAT has not been rendered.",
+      "credit_caveat": "Modern archive credits BigSharkZ and S.; original BigSharkZ acknowledgment follows Winters, so attribution to BigSharkZ for Yoshi is uncertain."
+    },
+    {
+      "title": "Battle with Red",
+      "artist": "warinside / BLANKFIELD",
+      "source_url": "https://blankfield.jp/music/bwr.mp3",
+      "source_page": "https://blankfield.jp/archives/2007/12/battle-with-red.php",
+      "version": "Original artist MP3; metal arrangement of Pokemon Gold/Silver Lance/Red battle theme; MNSS2008 -Re:Throttle- entry.",
+      "identification_confidence": "High for contemporary linked track; match audio was not compared numerically. Exact removed link BvKOqJyrVYE was attributed to Fairuzons, later traced to warinside."
+    },
+    {
+      "title": "Battle Theme",
+      "artist": "Nobuo Uematsu / SQUARE ENIX MUSIC",
+      "source_url": "https://www.youtube.com/watch?v=0yuV3H-LPQw",
+      "version": "Original Final Fantasy X OST, not HD Remaster; official SQUARE ENIX MUSIC Channel upload.",
+      "identification_confidence": "High source authenticity; track identity supported by contemporary match comments, not direct match-audio comparison."
+    },
+    {
+      "title": "Beat To Wonderland (DJ Excellence Bootleg)",
+      "artist": "East Clubbers vs. Ravers on Dope; bootleg credited to DJ Excellence in contemporary match comments",
+      "source_url": "https://www.youtube.com/watch?v=nT3-32Fmn0o",
+      "version": "Surviving DJ Excellence remix upload; alternate title to the match comments.",
+      "identification_confidence": "High: four separate 10-second segments match Game 5 music numerically with consistent timing offset. Original bootleg title/artist details are from contemporary comments; source uploader is a reuploader."
+    }
+  ],
+  "evidence_date": "2026-10-31"
+}

@@ -1,0 +1,132 @@
+{
+  "timeout_seconds": 90,
+  "description": "Enable only package entry 33 (Cookie Land on SSS page 2), request Random, and require the match to use that page-2 stage.",
+  "actions": [
+    {
+      "id": "select_vs_css_p1_fox",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 107, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "select_vs_css_p2_falco",
+      "type": "script",
+      "pad": 2,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 102, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "force_vs_stage_select",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "vs_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 16
+      },
+      "entries": [
+        {"frame": 0, "buttons": ["START"]},
+        {"frame": 8, "buttons": []}
+      ]
+    },
+    {
+      "id": "enable_only_page_two_cookie_land_and_start_random",
+      "type": "guest_write",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "lockout": 0
+        },
+        "after_frames": 90
+      },
+      "writes": [
+        { "symbol": "grCustomStageHarnessRandomStageMask", "value": 0, "size": 4 },
+        { "symbol": "grCustomStageHarnessRandomStageMaskHigh", "value": 2, "size": 4 },
+        { "symbol": "mnStageSel_804D6CAE", "value": 29, "size": 1 },
+        { "symbol": "mnStageSel_804D6CAF", "value": 2, "size": 1 }
+      ]
+    },
+    {
+      "id": "capture_page_two_random_selection",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "vs_match",
+          "stage_identity_latched": true,
+          "custom_stage_sss_slot": 33
+        },
+        "after_frames": 300
+      },
+      "path": "./.runtime/artifacts/bug-repros/random-single-enabled-page-2-cookie-land.png"
+    },
+    {
+      "id": "stop_after_page_two_random_selection_proof",
+      "type": "stop",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "vs_match",
+          "stage_identity_latched": true,
+          "custom_stage_sss_slot": 33
+        },
+        "after_frames": 360
+      }
+    },
+    {
+      "id": "timeout_stop",
+      "type": "stop",
+      "at": { "frame": 5400 }
+    }
+  ],
+  "assertions": [
+    {
+      "id": "random_selection_respects_single_enabled_page_two_stage",
+      "type": "match_survival",
+      "scene_key": "vs_match",
+      "custom_stage_sss_slot": 33,
+      "require_stage_identity_latched": true,
+      "min_match_rows": 300,
+      "min_player_rows": 10,
+      "required_player_ports": [1, 2],
+      "max_abs_position": 2000
+    }
+  ]
+}

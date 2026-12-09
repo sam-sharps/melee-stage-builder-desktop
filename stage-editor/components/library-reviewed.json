@@ -1,0 +1,1493 @@
+{
+  "schema": "melee.component_library.reviewed/v1",
+  "reviewed_iso_sha1": "2ff7ddc285cb62078802bec594fc3ca303468c57",
+  "review_artifact": ".runtime/artifacts/component-library-audit-2026-10-02/manual-review.json",
+  "scope": "The initial 93 identities were controller-placed, rendered and inspected for visual ownership; their fighters were hidden in edit mode. Additional pieces carry separate per-piece review evidence and contact results. Eight additional curated terrain/character pieces carry fresh cross-host visual and gameplay evidence from the October 8 stage-character review.",
+  "backing_pool_policy": "Preserve legacy prototype definitions for saved layouts. Both Add Piece menus use this approved registry; every normal editable package includes the approved portable extensions. Binary-verified library-only package upgrades preserve saved derivatives.",
+  "pieces": [
+    {
+      "prototype_id": "primitive_solid",
+      "prototype_hash": "0x7c3866b0",
+      "category": "platforms",
+      "display_name": "Solid Surface",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/review-00/piece-000-clean.png",
+      "surface_inventory": "Single solid gray rectangle, continuous top and side faces; outline matches the box. No separate geometry.",
+      "visual_issues": [],
+      "asset_sha256": "1135aefbf7022cfae0f5ed34c089ac2778cb2ce1c87e789cc3dfb1210a7d9d91",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "battlefield_left_platform",
+      "prototype_hash": "0xdadb9e7d",
+      "category": "platforms",
+      "display_name": "Battlefield Left Platform",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/review-00/piece-001-clean.png",
+      "surface_inventory": "Single flat Battlefield purple platform with its light rim and shallow underside; art is centered on collision bounds and has no detached chunks.",
+      "visual_issues": [],
+      "asset_sha256": "dfcf1efa3a92b7750f340a721556d92b12ed9d9b7133ee714ca4b45df6f9cc1e",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "dream_land_top_platform",
+      "prototype_hash": "0x3267765d",
+      "category": "platforms",
+      "display_name": "Dream Land Top Platform",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/review-00/piece-002-clean.png",
+      "surface_inventory": "Single Dream Land golden-brown platform with a thin upper rim and clean rectangular underside; art is centered on collision bounds and no scenery is attached.",
+      "visual_issues": [],
+      "asset_sha256": "3d7040c39856b550b2e98ee4f862edfc1f8b7a2d614a207ee5c67de44dfaf78b",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "yoshis_story_left_platform",
+      "prototype_hash": "0x1269d096",
+      "category": "platforms",
+      "display_name": "Yoshi's Story Left Platform",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/review-00/piece-003-clean.png",
+      "surface_inventory": "Single Yoshi red-and-white striped shallow platform, continuous and centered; no attached scenery.",
+      "visual_issues": [],
+      "asset_sha256": "d9f45596b19400f2d66833cdd4f30ec389530cda3d5ffc741acfc466424b320c",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_diet_ps_surface_02_portable",
+      "prototype_hash": "0x80af5e21",
+      "category": "platforms",
+      "display_name": "Diet PS Surface 02 (Portable)",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/review-00/piece-004-clean.png",
+      "surface_inventory": "Single dark gray Stadium slab, shallow rectangular body with no detached objects; dashed top outline overlays much of its thin top.",
+      "visual_issues": [],
+      "asset_sha256": "568934b9cda39f32d21d533375c02ecf90244983e56b6c5f1da0b9684b9a92a9",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "fountain_left_platform",
+      "prototype_hash": "0xdb938573",
+      "category": "platforms",
+      "display_name": "Fountain of Dreams Left Platform",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/review-00/piece-005-clean.png",
+      "surface_inventory": "Single Fountain pale green/gold thin platform, centered on its shallow bounds; no attached fountain scenery.",
+      "visual_issues": [],
+      "asset_sha256": "280f260bf12de241aec9cd967053e2b39a2917ba404166917ab4bd718b3ba2bb",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "ace_build_arena_ferox_surface_03_portable",
+      "prototype_hash": "0x770de9c4",
+      "category": "platforms",
+      "display_name": "Arena Ferox Surface 03 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/review-00/piece-006-clean.png",
+      "surface_inventory": "Arena Ferox collision rectangle has a tall wooden wall, railing and diagonal braces projecting far left and below it. This is scene-coupled backdrop geometry, not a clean isolated platform.",
+      "visual_issues": [
+        "Large unowned-looking left-side scenic structure."
+      ],
+      "asset_sha256": "9749ff5f5606bb6d9c02fd2e3e3c279488e93bb4190810c0af704c4633f9c7e3",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "ace_build_scuttle_town_surface_01_portable",
+      "prototype_hash": "0xed2d2325",
+      "category": "platforms",
+      "display_name": "Scuttle Town Surface 01 (Portable)",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/native-followup/piece-007-clean.png",
+      "surface_inventory": "Single red four-scallop awning with a thin continuous upper deck. Its art is centered under the dashed floor outline; the wider recapture has no detached black quad.",
+      "visual_issues": [],
+      "asset_sha256": "9d6dd74f9d98a151588fa1a51082dd903ef90bfb0005997952dd470e94b0290b",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "akaneia_fichina_left_platform",
+      "prototype_hash": "0x75212034",
+      "category": "platforms",
+      "display_name": "Fichina Left Platform",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/pass-01/piece-008-clean.png",
+      "surface_inventory": "Only a diagonal collision line and rectangular bounds are visible. The Fichina surface has no matching visible mesh.",
+      "visual_issues": [
+        "Only a diagonal collision line and rectangular bounds are visible. The Fichina surface has no matching visible mesh."
+      ],
+      "asset_sha256": "f7ca054228b206ab6766868805b7f4feee03669aaaab7133aaea387e21b3af44",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "akaneia_hyrule64_tent_roof",
+      "prototype_hash": "0xc5178255",
+      "category": "platforms",
+      "display_name": "Hyrule 64 Tent Roof",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/pass-01/piece-009-clean.png",
+      "surface_inventory": "A tall green stone tower and gated lower structure extend far below the nominal tent-roof bounds; the advertised roof is not isolated.",
+      "visual_issues": [
+        "A tall green stone tower and gated lower structure extend far below the nominal tent-roof bounds; the advertised roof is not isolated."
+      ],
+      "asset_sha256": "3b76ba2dcaede2cd623f5eba36ca9e1de1170a0559f5a3a253b5a64fc3956551",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "akaneia_metal_cavern_surface_01_portable",
+      "prototype_hash": "0x0f76ed67",
+      "category": "platforms",
+      "display_name": "Metal Cavern Surface 01 (Portable)",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/pass-01/piece-010-clean.png",
+      "surface_inventory": "Single flat Metal Cavern slab with repeating red triangular truss underneath and thin yellow deck; centered, with no detached scenery.",
+      "visual_issues": [],
+      "asset_sha256": "94ca6a26162eb2133c5567ded885deb1f6be167adeeec8e4fc96fba9e1b7f8e5",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "akaneia_peachs_castle_64_surface_01_portable",
+      "prototype_hash": "0xc9e8521c",
+      "category": "platforms",
+      "display_name": "Peach's Castle 64 Surface 01 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/pass-01/piece-011-clean.png",
+      "surface_inventory": "Castle spire through center, long broken-looking side geometry, and a roof fragment cropped at the far right accompany the collision strip.",
+      "visual_issues": [
+        "Castle spire through center, long broken-looking side geometry, and a roof fragment cropped at the far right accompany the collision strip."
+      ],
+      "asset_sha256": "d148204e4ae49754c6fab25d1a0bc193015febe53d9ed1ea60d37bd78e3f8929",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "akaneia_planet_zebes_64_surface_02_portable",
+      "prototype_hash": "0xde784fe3",
+      "category": "platforms",
+      "display_name": "Planet Zebes 64 Surface 02 (Portable)",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/pass-01/piece-012-clean.png",
+      "surface_inventory": "Single green organic Zebes slab with rounded mottled lobes below a flat deck; all visual parts are attached and fit its footprint.",
+      "visual_issues": [],
+      "asset_sha256": "1512000a202cfc213b34caca9c6785d7eb57a4e09bf135dd6e9e3a3c921eb212",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "akaneia_saffron_city_64_west_floating_platform",
+      "prototype_hash": "0xa632b410",
+      "category": "platforms",
+      "display_name": "Saffron West Floating Platform",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/pass-01/piece-013-clean.png",
+      "surface_inventory": "Saffron mesh is visibly tilted below a horizontal collision line, with a motor/cone and ripple below; visual support and collision do not coincide.",
+      "visual_issues": [
+        "Saffron mesh is visibly tilted below a horizontal collision line, with a motor/cone and ripple below; visual support and collision do not coincide."
+      ],
+      "asset_sha256": "61650ffcff729cd48d5811ccc6954329b133d2ae3780c8edbc4e77f06b3a5ff1",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "akaneia_saturn_valley_surface_01_portable",
+      "prototype_hash": "0xddd2ebad",
+      "category": "platforms",
+      "display_name": "Saturn Valley Surface 01 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/pass-01/piece-014-clean.png",
+      "surface_inventory": "An offset rectangular sand-texture patch extends right of the small collision platform; matching intended platform art is unclear.",
+      "visual_issues": [
+        "An offset rectangular sand-texture patch extends right of the small collision platform; matching intended platform art is unclear."
+      ],
+      "asset_sha256": "174f56ca3adfd6d5d549b8d19a8804760e1d3f1f85e8889eec13a6f35f4a5602",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "akaneia_village_moving_platform",
+      "prototype_hash": "0xc563fd16",
+      "category": "platforms",
+      "display_name": "Village Moving Platform",
+      "offered": false,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/pass-01/piece-015-clean.png",
+      "surface_inventory": "Single narrow wooden Village plank with rope edge and a small centered hanging detail; no separate scene geometry.",
+      "visual_issues": [],
+      "asset_sha256": "dffa86bcffe10c800826c776f6e2a327c23235a0113a957acbfc52e27e680b40",
+      "contact_verified": false,
+      "withheld_reason": "Replaced in both Add Piece menus by the verified Smashville two-point platform. Legacy authored layouts remain supported."
+    },
+    {
+      "prototype_id": "beyond_melee_baby_bowsers_castle_surface_02_portable",
+      "prototype_hash": "0x3796aa37",
+      "category": "platforms",
+      "display_name": "Baby Bowser's Castle Surface 02 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/pass-02/piece-016-clean.png",
+      "surface_inventory": "Small platform carries a stone pillar shard above-left and disconnected orange geometry at right; scene fragments exceed its bounds.",
+      "visual_issues": [
+        "Small platform carries a stone pillar shard above-left and disconnected orange geometry at right; scene fragments exceed its bounds."
+      ],
+      "asset_sha256": "8c103af3230c2f49eedf0eca73d700413cd47e0785946dc65234f24e424be296",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_dual_zone_surface_02_portable",
+      "prototype_hash": "0x0744f485",
+      "category": "platforms",
+      "display_name": "Dual Zone Surface 02 (Portable)",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/pass-02/piece-017-clean.png",
+      "surface_inventory": "Single magenta Dual Zone platform with a flat deck and short deeper left underside, no detached pieces.",
+      "visual_issues": [],
+      "asset_sha256": "d7af06fb5c9c7513e3e0b97c47ca13db620d63f506dc1a901336d51199e4e2fc",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_kongo_falls_surface_02_portable",
+      "prototype_hash": "0xdec09ce2",
+      "category": "platforms",
+      "display_name": "Kongo Falls Surface 02 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/pass-02/piece-018-clean.png",
+      "surface_inventory": "Wood/log deck includes tall post, long diagonal ropes, and disconnected leaf or debris fragments extending far above the platform.",
+      "visual_issues": [
+        "Wood/log deck includes tall post, long diagonal ropes, and disconnected leaf or debris fragments extending far above the platform."
+      ],
+      "asset_sha256": "be7f0dfa639cae1eff68f337fda2e1c85416140fa28cd2efd30ea1dfb0faeb5d",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_kongo_jungle_64_surface_01_portable",
+      "prototype_hash": "0xf8685f39",
+      "category": "platforms",
+      "display_name": "Kongo Jungle 64 Surface 01 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/pass-02/piece-019-clean.png",
+      "surface_inventory": "Large translucent blue-gray quad and hanging vine shapes dominate the image; no clearly matching solid platform surface is visible.",
+      "visual_issues": [
+        "Large translucent blue-gray quad and hanging vine shapes dominate the image; no clearly matching solid platform surface is visible."
+      ],
+      "asset_sha256": "5912ee6537ab997bebab1a20f10cb563e0826503d999602c033549aa7d5a1b67",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_poke_float_stadium_2_surface_02_portable",
+      "prototype_hash": "0x426ed42f",
+      "category": "platforms",
+      "display_name": "Pok\u00e9 Float Stadium 2 Surface 02 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/pass-02/piece-020-clean.png",
+      "surface_inventory": "Poke Float platform emits the same stone-column and orange fragments seen on Baby Bowser, above and beside the shallow collision rectangle.",
+      "visual_issues": [
+        "Poke Float platform emits the same stone-column and orange fragments seen on Baby Bowser, above and beside the shallow collision rectangle."
+      ],
+      "asset_sha256": "1cbe535af43dd1d547f044ea61ddd333c126b0c7827c5f973f4c904e796ea72b",
+      "contact_verified": false,
+      "withheld_reason": "The upstream release removed Pok\u00e9 Float Stadium 2 and intentionally substituted Baby Bowser's Castle art. The original source data remains readable for saved stages, but is not offered as a new template or component."
+    },
+    {
+      "prototype_id": "beyond_melee_sprout_tower_surface_01_portable",
+      "prototype_hash": "0x500d1fa9",
+      "category": "platforms",
+      "display_name": "Sprout Tower Surface 01 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/pass-02/piece-021-clean.png",
+      "surface_inventory": "Large angular gold scenic shapes surround and extend above/below the Sprout Tower platform.",
+      "visual_issues": [
+        "Large angular gold scenic shapes surround and extend above/below the Sprout Tower platform."
+      ],
+      "asset_sha256": "7a8596270533140ee06344aa1bfe816e34d56ba7718325521623b364f3156149",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_vapor_story_surface_02_portable",
+      "prototype_hash": "0x49eafb83",
+      "category": "platforms",
+      "display_name": "Vapor Story Surface 02 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/pass-02/piece-022-clean.png",
+      "surface_inventory": "Vapor Story platform includes broken palm/tree-like cyan, gray and pink scenery plus floating fragments around and above it.",
+      "visual_issues": [
+        "Vapor Story platform includes broken palm/tree-like cyan, gray and pink scenery plus floating fragments around and above it."
+      ],
+      "asset_sha256": "08b7fa4855d554b88927ff8d807460ba5ab286f60b497f47447da836432cf362",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_wasteland_surface_01_portable",
+      "prototype_hash": "0x1c4e973f",
+      "category": "platforms",
+      "display_name": "Wasteland Surface 01 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/pass-02/piece-023-clean.png",
+      "surface_inventory": "Wasteland platform brings a tall orange-gray post, horizontal fencing and large brown tree/scenery fragment at right.",
+      "visual_issues": [
+        "Wasteland platform brings a tall orange-gray post, horizontal fencing and large brown tree/scenery fragment at right."
+      ],
+      "asset_sha256": "620d2786394efc1db95ccff8ecaa17f976478aa35d23798b86633b251387172e",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_yoshi_island_zone_surface_01_portable",
+      "prototype_hash": "0x074f1ffb",
+      "category": "platforms",
+      "display_name": "Yoshi's Island Zone Surface 01 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/final-03/piece-024-clean.png",
+      "surface_inventory": "Flat platform includes a large upright sand wall with leaf clusters and a disconnected green grassy strip above it.",
+      "visual_issues": [
+        "Flat platform includes a large upright sand wall with leaf clusters and a disconnected green grassy strip above it."
+      ],
+      "asset_sha256": "697c8c440b0c4ca004a771597b7f8c82215ca5da39e769850fc4956f7360da3f",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "project_rs_cookie_land_surface_02_portable",
+      "prototype_hash": "0xeb9523f9",
+      "category": "platforms",
+      "display_name": "Cookie Land Surface 02 (Portable)",
+      "offered": false,
+      "visual_verdict": "ambiguous",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/final-03/piece-025-clean.png",
+      "surface_inventory": "Cookie Land piece has a large two-tone brown/beige rectangular slab below the collision strip, with a hard vertical texture seam and appreciable overhang at both ends. Clean intended ownership is uncertain.",
+      "visual_issues": [
+        "Cookie Land piece has a large two-tone brown/beige rectangular slab below the collision strip, with a hard vertical texture seam and appreciable overhang at both ends. Clean intended ownership is uncertain."
+      ],
+      "asset_sha256": "723cb06fa909a1a50f9d80c5475b6f399b2e96330e1f2780c7684f500b0c8341",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "battlefield_base",
+      "prototype_hash": "0xdb9aa11b",
+      "category": "bases",
+      "display_name": "Battlefield Base",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/final-03/piece-026-clean.png",
+      "surface_inventory": "Battlefield base has a continuous purple deck, centered green core/orb and paired mechanical underside hands; all expected anchors move together.",
+      "visual_issues": [],
+      "asset_sha256": "fc94036db8e6fdcb2c80bdcccca82708afc1da511a70e0589a7f4afc7dc64b9d",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "dream_land_base",
+      "prototype_hash": "0x2f70a354",
+      "category": "bases",
+      "display_name": "Dream Land Base",
+      "offered": false,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/native-followup/piece-027-clean.png",
+      "surface_inventory": "Whole Dream Land island: continuous grassy top, diamond-pattern soil underside, three connected trunks with foliage canopy above. The decorative trees remain attached to the island; entire canopy and underside fit in frame. The smaller Battlefield platforms and clipped host base are below, separate from this candidate.",
+      "visual_issues": [
+        "Superseded in Add Piece by separate Dream Land Terrain and Whispy; legacy definition/backing retained for saved stages."
+      ],
+      "asset_sha256": "d2e656ee34e7dc205fc33e45d1e30819508f650c06924423f459479243c98529",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "yoshis_story_base",
+      "prototype_hash": "0x508aada0",
+      "category": "bases",
+      "display_name": "Yoshi's Story Base",
+      "offered": false,
+      "visual_verdict": "ambiguous",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/native-followup/piece-028-clean.png",
+      "surface_inventory": "Whole Yoshi clone has trees over the top collision edge, a very deep red patchwork wall and a second flat brown sheet continuing below its dashed bounds into the host Battlefield area. This isolated view does not establish that the lower sheet belongs to a clean independent base.",
+      "visual_issues": [
+        "Lower decorative sheet extends well below collision; ownership remains ambiguous."
+      ],
+      "asset_sha256": "a85441ed25db5cc082a2221a260f301f730aed22cc2386fd3aa90400f9ef240a",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "final_destination_base",
+      "prototype_hash": "0x1e94dd12",
+      "category": "bases",
+      "display_name": "Final Destination Base",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/native-followup/piece-029-clean.png",
+      "surface_inventory": "Whole Final Destination base: continuous thin pink-rimmed deck, centered dark circuit-pattern underside and central white beam effect. Entire solid base fits the dashed extent; the downward beam is decorative. Smaller Battlefield platforms and base remain separately below.",
+      "visual_issues": [],
+      "asset_sha256": "fce65bb2e7f27388c289cc38276017444cb16dc29e0344536160bc4bec9604a5",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "fountain_base",
+      "prototype_hash": "0x4a2a9865",
+      "category": "bases",
+      "display_name": "Fountain of Dreams Base",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/final-03/piece-030-clean.png",
+      "surface_inventory": "Fountain base shows its complete deck, two small towers, rounded underside bowls and narrow striped central stem. The smaller Battlefield host is visible below it. No disconnected scenery is apparent.",
+      "visual_issues": [],
+      "asset_sha256": "f9030dfc91f4f19c8b7d091b1b4244595cefb7806f446d7f0bee5aaf6f837ae6",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "generic_left_wall",
+      "prototype_hash": "0x7c21d71f",
+      "category": "walls",
+      "display_name": "Left Wall",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/final-03/piece-031-clean.png",
+      "surface_inventory": "Single narrow vertical gray wall, continuous rectangular face and collision boundary, without detached geometry.",
+      "visual_issues": [],
+      "asset_sha256": "58cfe30d74c5ca436e24e519a001c49c7c5099ac5ce5ba3804efdf43a9a701d5",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "generic_right_wall",
+      "prototype_hash": "0x638aa51d",
+      "category": "walls",
+      "display_name": "Right Wall",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/checked-04/piece-032-clean.png",
+      "surface_inventory": "Single narrow vertical gray wall, continuous face within its rectangular collision boundary.",
+      "visual_issues": [],
+      "asset_sha256": "58cfe30d74c5ca436e24e519a001c49c7c5099ac5ce5ba3804efdf43a9a701d5",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "battlefield_right_platform",
+      "prototype_hash": "0xc92c9e65",
+      "category": "platforms",
+      "display_name": "Battlefield Right Platform",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/checked-04/piece-033-clean.png",
+      "surface_inventory": "Single Battlefield purple platform, continuous top rim and shallow underside matching the outline.",
+      "visual_issues": [],
+      "asset_sha256": "1b5bcb507e0c9017f4bb933523acf7632e88c439624217b7c5675665b1aeb023",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "battlefield_top_platform",
+      "prototype_hash": "0x5957f5a3",
+      "category": "platforms",
+      "display_name": "Battlefield Top Platform",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/native-followup/piece-034-clean.png",
+      "surface_inventory": "Single wide Battlefield top platform with pale rim and continuous shallow purple underside, centered on its dashed floor bounds. No detached geometry.",
+      "visual_issues": [],
+      "asset_sha256": "1b5bcb507e0c9017f4bb933523acf7632e88c439624217b7c5675665b1aeb023",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "dream_land_left_platform",
+      "prototype_hash": "0xc2b0b31d",
+      "category": "platforms",
+      "display_name": "Dream Land Left Platform",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/native-followup/piece-035-clean.png",
+      "surface_inventory": "Single Dream Land golden-brown platform with a straight thin upper deck and clean shallow underside, centered on its dashed floor bounds. No attached scenery.",
+      "visual_issues": [],
+      "asset_sha256": "cf71e45472c78765f24cb1e9e6275ff15956eae51976fd3fcc0c88773cb58b09",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "dream_land_right_platform",
+      "prototype_hash": "0x6843280a",
+      "category": "platforms",
+      "display_name": "Dream Land Right Platform",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/checked-04/piece-036-clean.png",
+      "surface_inventory": "Single short golden-brown Dream Land platform, centered, with clean rectangular underside.",
+      "visual_issues": [],
+      "asset_sha256": "a68010156c8b0458f86af18cd404e637b081aa14cb6b5fa751b645cd8dfd480b",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "yoshis_story_right_platform",
+      "prototype_hash": "0xc2a325c4",
+      "category": "platforms",
+      "display_name": "Yoshi's Story Right Platform",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/checked-04/piece-037-clean.png",
+      "surface_inventory": "Single Yoshi red-and-white shallow platform with continuous face and no attached scenery.",
+      "visual_issues": [],
+      "asset_sha256": "1ad30383af64ae8a1c64dd86893b7797da72808bbd555cd51efb85c4a0640762",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "yoshis_story_top_platform",
+      "prototype_hash": "0xaac6ceb2",
+      "category": "platforms",
+      "display_name": "Yoshi's Story Top Platform",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/checked-04/piece-038-clean.png",
+      "surface_inventory": "Single Yoshi red-and-white shallow platform with continuous face and no attached scenery.",
+      "visual_issues": [],
+      "asset_sha256": "22d73098b80bc0be8ac03ce585f0619abcefc1d24ce37b2a1705aa67e0fd5730",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "fountain_right_platform",
+      "prototype_hash": "0xf820a84b",
+      "category": "platforms",
+      "display_name": "Fountain of Dreams Right Platform",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/checked-04/piece-039-clean.png",
+      "surface_inventory": "Single thin pale green/gold Fountain platform, clean centered shallow body.",
+      "visual_issues": [],
+      "asset_sha256": "280f260bf12de241aec9cd967053e2b39a2917ba404166917ab4bd718b3ba2bb",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "ace_build_arena_ferox_surface_01_portable",
+      "prototype_hash": "0x010e213b",
+      "category": "platforms",
+      "display_name": "Arena Ferox Surface 01 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-05/piece-040-clean.png",
+      "surface_inventory": "Arena base includes broad stone background walls and upper timber debris beyond the narrow collision footprint.",
+      "visual_issues": [
+        "Arena base includes broad stone background walls and upper timber debris beyond the narrow collision footprint."
+      ],
+      "asset_sha256": "8be9b1be6327b930e2decc61b4e2c117424230f062b519c7f7bfef04aca6de35",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "ace_build_arena_ferox_surface_02_portable",
+      "prototype_hash": "0x170d4931",
+      "category": "platforms",
+      "display_name": "Arena Ferox Surface 02 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-05/piece-041-clean.png",
+      "surface_inventory": "Platform includes a tall center pillar, a hanging triangle and a separate triangle below-left.",
+      "visual_issues": [
+        "Platform includes a tall center pillar, a hanging triangle and a separate triangle below-left."
+      ],
+      "asset_sha256": "cdf8311533ab9de7acfd1d0ad9568389dcef8aff5ab0f96cd0493fb042cb87a6",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "ace_build_arena_ferox_surface_04_portable",
+      "prototype_hash": "0x38ba0774",
+      "category": "platforms",
+      "display_name": "Arena Ferox Surface 04 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-05/piece-042-clean.png",
+      "surface_inventory": "Platform includes center pillar, three separate triangular chunks below-right and an extra right-hand wall segment.",
+      "visual_issues": [
+        "Platform includes center pillar, three separate triangular chunks below-right and an extra right-hand wall segment."
+      ],
+      "asset_sha256": "580a3941986d71ef19ebc65772c2bcb3f894dd4e1c7da09109cab3af0d81cac2",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "ace_build_arena_ferox_surface_05_portable",
+      "prototype_hash": "0x0a876c6a",
+      "category": "platforms",
+      "display_name": "Arena Ferox Surface 05 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-05/piece-043-clean.png",
+      "surface_inventory": "Large arena assembly includes foreground floor spanning beyond the image, tall left wall and rear wall/floor scenery far outside bounds.",
+      "visual_issues": [
+        "Large arena assembly includes foreground floor spanning beyond the image, tall left wall and rear wall/floor scenery far outside bounds."
+      ],
+      "asset_sha256": "3dc4f96a3e747e89a54c6d6bff065a19e02d6c56ecf922f79762c3b746ff19dc",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "ace_build_scuttle_town_surface_02_portable",
+      "prototype_hash": "0xe90136bc",
+      "category": "platforms",
+      "display_name": "Scuttle Town Surface 02 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-05/piece-044-clean.png",
+      "surface_inventory": "Scuttle awning includes a large dark trapezoid extending diagonally down-right below the red scalloped platform.",
+      "visual_issues": [
+        "Scuttle awning includes a large dark trapezoid extending diagonally down-right below the red scalloped platform."
+      ],
+      "asset_sha256": "51659ddc5b1b1305cfabf3e5c5a9d0e866df785d435d4b31fbf136d0ab343623",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "ace_build_scuttle_town_surface_03_portable",
+      "prototype_hash": "0x292f487c",
+      "category": "platforms",
+      "display_name": "Scuttle Town Surface 03 (Portable)",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-05/piece-045-clean.png",
+      "surface_inventory": "Single Scuttle red scalloped awning, clean centered top and four underside lobes without surrounding geometry.",
+      "visual_issues": [],
+      "asset_sha256": "642ff281334390b53179d2c5c09096e41da419cacbd8f656ac44a9c70d9626ed",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "ace_build_scuttle_town_surface_04_portable",
+      "prototype_hash": "0x5c3296e2",
+      "category": "platforms",
+      "display_name": "Scuttle Town Surface 04 (Portable)",
+      "offered": false,
+      "visual_verdict": "ambiguous",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-05/piece-046-clean.png",
+      "surface_inventory": "Tall door facade fills the rectangle cleanly, but this is a building partition rather than a reusable platform; its intended independent collision role remains uncertain.",
+      "visual_issues": [
+        "Tall door facade fills the rectangle cleanly, but this is a building partition rather than a reusable platform; its intended independent collision role remains uncertain."
+      ],
+      "asset_sha256": "25daa496440254532f8ba5e8b82d5ae489d208f23e2e48cc4ee6f58021b6dfb1",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "ace_build_scuttle_town_surface_05_portable",
+      "prototype_hash": "0xed339216",
+      "category": "platforms",
+      "display_name": "Scuttle Town Surface 05 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-05/piece-047-clean.png",
+      "surface_inventory": "Scuttle building chunk includes wide extra rectangular backdrop blocks above and below the bounded roof/body.",
+      "visual_issues": [
+        "Scuttle building chunk includes wide extra rectangular backdrop blocks above and below the bounded roof/body."
+      ],
+      "asset_sha256": "0e7e5c0c2eadccd00d924985d04d56a98ca0979aabe1194969340dd2543d1e1b",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "ace_build_scuttle_town_surface_06_portable",
+      "prototype_hash": "0x87975da1",
+      "category": "platforms",
+      "display_name": "Scuttle Town Surface 06 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-06/piece-048-clean.png",
+      "surface_inventory": "Narrow building column has an extra large backdrop rectangle extending above-left, plus excess wall texture below its bound.",
+      "visual_issues": [
+        "Narrow building column has an extra large backdrop rectangle extending above-left, plus excess wall texture below its bound."
+      ],
+      "asset_sha256": "ebd546a5b27741e0ac0d2af0806ebaf6686cb64e21d848f8306ae53917de1089",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "akaneia_fichina_right_platform",
+      "prototype_hash": "0xed8d635a",
+      "category": "platforms",
+      "display_name": "Fichina Right Platform",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-06/piece-049-clean.png",
+      "surface_inventory": "Fichina right shows only diagonal collision and bounds; a matching visual surface is absent.",
+      "visual_issues": [
+        "Fichina right shows only diagonal collision and bounds; a matching visual surface is absent."
+      ],
+      "asset_sha256": "e30a7ccf624976d04fbe7832d80baf93e2e111d1dc189aa4d6d6d42fc663349c",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "akaneia_fichina_top_platform",
+      "prototype_hash": "0xd68fb004",
+      "category": "platforms",
+      "display_name": "Fichina Top Platform",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-06/piece-050-clean.png",
+      "surface_inventory": "Fichina top has a shallow collision box but no discernible matching textured surface.",
+      "visual_issues": [
+        "Fichina top has a shallow collision box but no discernible matching textured surface."
+      ],
+      "asset_sha256": "16ae4f83cc004844187307dd2b260c2356c0868426a3e04f677383a35c84e0b2",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "akaneia_metal_cavern_surface_02_portable",
+      "prototype_hash": "0xa188306b",
+      "category": "platforms",
+      "display_name": "Metal Cavern Surface 02 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-06/piece-051-clean.png",
+      "surface_inventory": "Metal Cavern floor includes giant angular rock/background masses extending above and beyond its collision contour.",
+      "visual_issues": [
+        "Metal Cavern floor includes giant angular rock/background masses extending above and beyond its collision contour."
+      ],
+      "asset_sha256": "b7fb82bbd5a48474405cd2397931cfab359a29cd027d46b5d298e2baaf2f95d2",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "akaneia_peachs_castle_64_surface_02_portable",
+      "prototype_hash": "0x952c0eb9",
+      "category": "platforms",
+      "display_name": "Peach's Castle 64 Surface 02 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-06/piece-052-clean.png",
+      "surface_inventory": "Peach bridge/tower assembly has railing and shrubs, with crossed diagonal collision through a large central body; no clean independent piece ownership is established.",
+      "visual_issues": [
+        "Peach bridge/tower assembly has railing and shrubs, with crossed diagonal collision through a large central body; no clean independent piece ownership is established."
+      ],
+      "asset_sha256": "7976efc76ae1153396bcbb36222e335789acbaca50814273d3635591a395953d",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "akaneia_peachs_castle_64_surface_03_portable",
+      "prototype_hash": "0xb2b29fee",
+      "category": "platforms",
+      "display_name": "Peach's Castle 64 Surface 03 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-06/piece-053-clean.png",
+      "surface_inventory": "Thin collision platform has an offset brick strip below-right, extending beyond the frame; art and collision do not align.",
+      "visual_issues": [
+        "Thin collision platform has an offset brick strip below-right, extending beyond the frame; art and collision do not align."
+      ],
+      "asset_sha256": "8538ecae37adccf0c5ae8ef388d3b5ba496387171efa8800e6c9590795e210ae",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "akaneia_planet_zebes_64_surface_01_portable",
+      "prototype_hash": "0x6ee70f9c",
+      "category": "platforms",
+      "display_name": "Planet Zebes 64 Surface 01 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-06/piece-054-clean.png",
+      "surface_inventory": "Zebes base brings wide background cavern wall, tall temple structures and an enormous lower textured plane beyond collision bounds.",
+      "visual_issues": [
+        "Zebes base brings wide background cavern wall, tall temple structures and an enormous lower textured plane beyond collision bounds."
+      ],
+      "asset_sha256": "dc999d85d308a886c307bdd77e150719d5f5c1e67302a1bc806c560d7840c593",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "akaneia_planet_zebes_64_surface_03_portable",
+      "prototype_hash": "0x478e617e",
+      "category": "platforms",
+      "display_name": "Planet Zebes 64 Surface 03 (Portable)",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-06/piece-055-clean.png",
+      "surface_inventory": "Single wide Zebes organic slab, contiguous green/red lobed underside and a matching upper surface without extra scene geometry.",
+      "visual_issues": [],
+      "asset_sha256": "7bb0b2679c2da37d2c0ca22045350c64bfa465f8242218924c97b12eff39d2c1",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "akaneia_planet_zebes_64_surface_04_portable",
+      "prototype_hash": "0x20172c56",
+      "category": "platforms",
+      "display_name": "Planet Zebes 64 Surface 04 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-07/piece-056-clean.png",
+      "surface_inventory": "Sloped Zebes slab includes a large dark vertical cavern-background quad behind and below it.",
+      "visual_issues": [
+        "Sloped Zebes slab includes a large dark vertical cavern-background quad behind and below it."
+      ],
+      "asset_sha256": "99e42f5b1e17fb3a168094dedf687bee23cd295671f7379a11a6a2df0794c1bd",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "akaneia_saffron_city_64_upper_floating_platform",
+      "prototype_hash": "0x3a6e193d",
+      "category": "platforms",
+      "display_name": "Saffron Upper Floating Platform",
+      "offered": false,
+      "visual_verdict": "ambiguous",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-07/piece-057-clean.png",
+      "surface_inventory": "Saffron inclined platform carries a motor and broad ripple, with a visible slope/offset discrepancy between top rail and collision; clean support is uncertain.",
+      "visual_issues": [
+        "Saffron inclined platform carries a motor and broad ripple, with a visible slope/offset discrepancy between top rail and collision; clean support is uncertain."
+      ],
+      "asset_sha256": "edf4d3d777cef9b6970939e7037cd5f22707ffd6412aab98ff31dd3eb9367730",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "akaneia_saturn_valley_surface_02_portable",
+      "prototype_hash": "0x445accb9",
+      "category": "platforms",
+      "display_name": "Saturn Valley Surface 02 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-07/piece-058-clean.png",
+      "surface_inventory": "Saturn ground partition includes a much larger stepped sand/grass landscape behind and below its bounds.",
+      "visual_issues": [
+        "Saturn ground partition includes a much larger stepped sand/grass landscape behind and below its bounds."
+      ],
+      "asset_sha256": "18af66d8b033e509c3661439afa0dc67960794cb51680faf62bf0d7d6bac703f",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "akaneia_saturn_valley_surface_03_portable",
+      "prototype_hash": "0x212468d9",
+      "category": "platforms",
+      "display_name": "Saturn Valley Surface 03 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-07/piece-059-clean.png",
+      "surface_inventory": "Saturn partition includes towers, UFO, doors, distant scenery and large disconnected terrain rectangles across the image.",
+      "visual_issues": [
+        "Saturn partition includes towers, UFO, doors, distant scenery and large disconnected terrain rectangles across the image."
+      ],
+      "asset_sha256": "4c0896ddf1fa99684dad26a843302a38722693650f1a14d5c9c56558640cef57",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "akaneia_saturn_valley_surface_04_portable",
+      "prototype_hash": "0x2099ffcf",
+      "category": "platforms",
+      "display_name": "Saturn Valley Surface 04 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-07/piece-060-clean.png",
+      "surface_inventory": "Thin Saturn floor has a roof shard, small left terrain chunk and long pole; most of its collision line lacks matching visible floor.",
+      "visual_issues": [
+        "Thin Saturn floor has a roof shard, small left terrain chunk and long pole; most of its collision line lacks matching visible floor."
+      ],
+      "asset_sha256": "e460cd7ab51b5e74d46a903322aa2bda4ace07e8cf25da1cdb303b7387235d33",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "akaneia_saturn_valley_surface_05_portable",
+      "prototype_hash": "0x5e5cc8e4",
+      "category": "platforms",
+      "display_name": "Saturn Valley Surface 05 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-07/piece-061-clean.png",
+      "surface_inventory": "Saturn solid floor includes upper grassy hillside, trees, distant terrain and a large lower landscape plane outside bounds.",
+      "visual_issues": [
+        "Saturn solid floor includes upper grassy hillside, trees, distant terrain and a large lower landscape plane outside bounds."
+      ],
+      "asset_sha256": "0459376e14ebee2a305a0f4d154246a581f45071e9e6aeee0d00b9edb946859b",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "akaneia_saturn_valley_surface_06_portable",
+      "prototype_hash": "0x9910b051",
+      "category": "platforms",
+      "display_name": "Saturn Valley Surface 06 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-07/piece-062-clean.png",
+      "surface_inventory": "Curved Saturn collision arcs float above a thin flattened visual assembly, with a huge terrain backdrop below; mesh and collision are mismatched.",
+      "visual_issues": [
+        "Curved Saturn collision arcs float above a thin flattened visual assembly, with a huge terrain backdrop below; mesh and collision are mismatched."
+      ],
+      "asset_sha256": "0f99ba77275e0252a808b2fd118fa7427f71dafbef24baa4758cdf75f257274e",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "akaneia_sector_z_surface_01_portable",
+      "prototype_hash": "0x343fa371",
+      "category": "platforms",
+      "display_name": "Sector Z Surface 01 (Portable)",
+      "offered": false,
+      "visual_verdict": "ambiguous",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-07/piece-063-clean.png",
+      "surface_inventory": "Sector Z wing includes two detached turret-like chunks above its long aircraft hull; whole-scene ownership remains uncertain.",
+      "visual_issues": [
+        "Sector Z wing includes two detached turret-like chunks above its long aircraft hull; whole-scene ownership remains uncertain."
+      ],
+      "asset_sha256": "0855f6c02db5601cce6982ebea8029a86a6b12bcb989610dc75001f1664dc5a9",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "akaneia_sector_z_surface_02_portable",
+      "prototype_hash": "0x817406fb",
+      "category": "platforms",
+      "display_name": "Sector Z Surface 02 (Portable)",
+      "offered": false,
+      "visual_verdict": "ambiguous",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/review-08/piece-064-clean.png",
+      "surface_inventory": "Full gray spacecraft hull with glowing engines, nose and tail, plus jagged collision overlay over its upper contour. This is a whole ship assembly rather than a small portable platform.",
+      "visual_issues": [
+        "Whole-scene hull in Platforms; defer to a separately reviewed whole-stage template."
+      ],
+      "asset_sha256": "7a7ff15423e5e3aff3b09762f90e4efe90e83765ea265c41cc9a0269fad04605",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_baby_bowsers_castle_surface_01_portable",
+      "prototype_hash": "0xdeff76b6",
+      "category": "bases",
+      "display_name": "Baby Bowser Base",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/review-08/piece-065-clean.png",
+      "surface_inventory": "Large castle clock facade and three tall stone pillars below a flat blue top deck. The assembly is internally contiguous but includes a whole architectural base and large non-collidable clock art.",
+      "visual_issues": [],
+      "asset_sha256": "43182fd1605265d062fb27f0258bea0e348f7683231476122aacde835853086d",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_baby_bowsers_castle_surface_03_portable",
+      "prototype_hash": "0xd0e170bb",
+      "category": "platforms",
+      "display_name": "Baby Bowser's Castle Surface 03 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/review-08/piece-066-clean.png",
+      "surface_inventory": "A narrow platform brings two disconnected tall fragments: orange block below-left and a stone column above-right. They do not belong to the thin collision rectangle.",
+      "visual_issues": [
+        "Detached scenic chunks."
+      ],
+      "asset_sha256": "533da35fddc8a60afb60988304936fac4b1b3c0a1d6bbab20d64de6b115becf0",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_bmfd_surface_01_portable",
+      "prototype_hash": "0x02967ae0",
+      "category": "bases",
+      "display_name": "Beyond FD Base",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/review-08/piece-067-clean.png",
+      "surface_inventory": "Large single dark-blue triangular Final Destination-style base, continuous upper deck, broad geometric underside and small blue specks at lower-left. All main body is in frame.",
+      "visual_issues": [],
+      "asset_sha256": "06f23949a1175bbfdbc81052eb58ec301583a214007db7fda5f410a50bf11a4d",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_diet_ps_surface_01_portable",
+      "prototype_hash": "0xb5f506e0",
+      "category": "bases",
+      "display_name": "Stadium Base",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/review-08/piece-068-clean.png",
+      "surface_inventory": "Single Stadium deck with rail/rim, bowl underside, narrower middle collar and long center support to the lower collision bound. The upper deck is nearly edge-on; no detached scenery is visible.",
+      "visual_issues": [],
+      "asset_sha256": "3c8231ccb60157519fc63c64b5af9806b3caed9554053f6d88e915d6ad69d77e",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_diet_ps_surface_03_portable",
+      "prototype_hash": "0xd0c9e266",
+      "category": "platforms",
+      "display_name": "Diet PS Surface 03 (Portable)",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/review-08/piece-069-clean.png",
+      "surface_inventory": "Single shallow dark gray Stadium slab, centered on its bounds, matching the left-platform shape. No detached geometry.",
+      "visual_issues": [],
+      "asset_sha256": "7b42e152fe339675f3d492a0fc60ba89fafa41f054fd13ff072b6331b9865134",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_dual_zone_surface_01_portable",
+      "prototype_hash": "0x6e71dedb",
+      "category": "bases",
+      "display_name": "Dual Zone Base",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/review-08/piece-070-clean.png",
+      "surface_inventory": "Single broad purple architectural base with stepped underside and continuous flat deck; clean full assembly, but much larger than a platform.",
+      "visual_issues": [],
+      "asset_sha256": "5d60dd4122cf0099a6b60b9e8aaa25bb83bcb7cf648eb595da6ad498434af59a",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_dual_zone_surface_03_portable",
+      "prototype_hash": "0xfbf95273",
+      "category": "platforms",
+      "display_name": "Dual Zone Surface 03 (Portable)",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/review-08/piece-071-clean.png",
+      "surface_inventory": "Single magenta floating platform with a flat deck and centered short deeper underside. No scenery or detached chunks.",
+      "visual_issues": [],
+      "asset_sha256": "696fc41b13392720bee7bd6a8ea52e4e664814794c57c95570d5aac6c6f13316",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_kongo_falls_surface_01_portable",
+      "prototype_hash": "0x13626d75",
+      "category": "platforms",
+      "display_name": "Kongo Falls Surface 01 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-09/piece-072-clean.png",
+      "surface_inventory": "Kongo Falls base includes a full waterfall/rainbow background and tall ropes/posts crossing beyond the frame.",
+      "visual_issues": [
+        "Kongo Falls base includes a full waterfall/rainbow background and tall ropes/posts crossing beyond the frame."
+      ],
+      "asset_sha256": "b2e9a48fd0eb448deac7655deeafa84c42998822d0760c1af3e6b8ec28bba20f",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_kongo_falls_surface_03_portable",
+      "prototype_hash": "0x7bd917e1",
+      "category": "platforms",
+      "display_name": "Kongo Falls Surface 03 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-09/piece-073-clean.png",
+      "surface_inventory": "Narrow Kongo deck includes a very tall pole, vines, ropes and detached fragments above and below it.",
+      "visual_issues": [
+        "Narrow Kongo deck includes a very tall pole, vines, ropes and detached fragments above and below it."
+      ],
+      "asset_sha256": "2b8899a4fa613b227307df67ee77368c57479b633e968371602396ad811d6948",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_kongo_falls_surface_04_portable",
+      "prototype_hash": "0x828fd6a5",
+      "category": "platforms",
+      "display_name": "Kongo Falls Surface 04 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-09/piece-074-clean.png",
+      "surface_inventory": "Kongo platform includes a tall lower post, ropes and foliage fragments extending beyond the intended deck.",
+      "visual_issues": [
+        "Kongo platform includes a tall lower post, ropes and foliage fragments extending beyond the intended deck."
+      ],
+      "asset_sha256": "2ad73708f040321412d8147d127f2512b7a83ac0497dce5924e217996e49c887",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_kongo_jungle_64_surface_02_portable",
+      "prototype_hash": "0x404597ca",
+      "category": "platforms",
+      "display_name": "Kongo Jungle 64 Surface 02 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-09/piece-075-clean.png",
+      "surface_inventory": "Kongo Jungle base has separated corrugated sides and two translucent background quads above, with incomplete-looking center geometry.",
+      "visual_issues": [
+        "Kongo Jungle base has separated corrugated sides and two translucent background quads above, with incomplete-looking center geometry."
+      ],
+      "asset_sha256": "56738f7f157713400d6d300383e863db6698ddb71bd6bbb444f91f7f64175de5",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_kongo_jungle_64_surface_03_portable",
+      "prototype_hash": "0x7978c4e6",
+      "category": "platforms",
+      "display_name": "Kongo Jungle 64 Surface 03 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-09/piece-076-clean.png",
+      "surface_inventory": "Kongo Jungle platform emits offset vines and multiple large translucent quads to the right instead of a matching deck.",
+      "visual_issues": [
+        "Kongo Jungle platform emits offset vines and multiple large translucent quads to the right instead of a matching deck."
+      ],
+      "asset_sha256": "50b3e1cc1ba7fed13939ac35efcd0462f5bc8825e7054b052f4abbbb758d27b3",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_kongo_jungle_64_surface_04_portable",
+      "prototype_hash": "0x2d6ccb83",
+      "category": "platforms",
+      "display_name": "Kongo Jungle 64 Surface 04 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-09/piece-077-clean.png",
+      "surface_inventory": "Kongo Jungle platform emits offset vines and large translucent quads to the left instead of a matching deck.",
+      "visual_issues": [
+        "Kongo Jungle platform emits offset vines and large translucent quads to the left instead of a matching deck."
+      ],
+      "asset_sha256": "0f16703cd04abd9a04cf38f0d284f556a568b4d0d93e1a215dca5fa785646c62",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_poke_float_stadium_2_surface_01_portable",
+      "prototype_hash": "0x70f52d41",
+      "category": "platforms",
+      "display_name": "Pok\u00e9 Float Stadium 2 Surface 01 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-09/piece-078-clean.png",
+      "surface_inventory": "Poke Float base emits the Baby Bowser clock-and-pillars scene, including long pillars below bounds; identity/source ownership is not trustworthy.",
+      "visual_issues": [
+        "Poke Float base emits the Baby Bowser clock-and-pillars scene, including long pillars below bounds; identity/source ownership is not trustworthy."
+      ],
+      "asset_sha256": "1fa997dcf5e33f09feac73ad93b5132ef129ce299b08bcea0e1355912b0d0b93",
+      "contact_verified": false,
+      "withheld_reason": "The upstream release removed Pok\u00e9 Float Stadium 2 and intentionally substituted Baby Bowser's Castle art. The original source data remains readable for saved stages, but is not offered as a new template or component."
+    },
+    {
+      "prototype_id": "beyond_melee_poke_float_stadium_2_surface_03_portable",
+      "prototype_hash": "0x220383b5",
+      "category": "platforms",
+      "display_name": "Pok\u00e9 Float Stadium 2 Surface 03 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-09/piece-079-clean.png",
+      "surface_inventory": "Poke Float small platform emits stone-column and orange fragments detached from its shallow bounds.",
+      "visual_issues": [
+        "Poke Float small platform emits stone-column and orange fragments detached from its shallow bounds."
+      ],
+      "asset_sha256": "aec16c0205113b82f7d0d0010fcd099e7e201f3d46803431b7092fa179a6e3b2",
+      "contact_verified": false,
+      "withheld_reason": "The upstream release removed Pok\u00e9 Float Stadium 2 and intentionally substituted Baby Bowser's Castle art. The original source data remains readable for saved stages, but is not offered as a new template or component."
+    },
+    {
+      "prototype_id": "beyond_melee_sprout_tower_surface_02_portable",
+      "prototype_hash": "0xf597319c",
+      "category": "platforms",
+      "display_name": "Sprout Tower Surface 02 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-10/piece-080-clean.png",
+      "surface_inventory": "Sprout Tower platform has disconnected large gold angular ornaments above, below and beside the collision strip.",
+      "visual_issues": [
+        "Sprout Tower platform has disconnected large gold angular ornaments above, below and beside the collision strip."
+      ],
+      "asset_sha256": "e558e72931777dea9b639d746fbbaf40170aedb94a978fbd3a11ad347b5b13fe",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_sprout_tower_surface_03_portable",
+      "prototype_hash": "0x2bfc3745",
+      "category": "platforms",
+      "display_name": "Sprout Tower Surface 03 (Portable)",
+      "offered": false,
+      "visual_verdict": "ambiguous",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-10/piece-081-clean.png",
+      "surface_inventory": "Sprout Tower base is a wood lattice box with vines; disconnected-looking gold slivers protrude along the roof. Completeness is uncertain.",
+      "visual_issues": [
+        "Sprout Tower base is a wood lattice box with vines; disconnected-looking gold slivers protrude along the roof. Completeness is uncertain."
+      ],
+      "asset_sha256": "ed982793795db0168ce70ae7c502163c11072cc5e134f66fb54c88cd626d2303",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_vapor_story_surface_01_portable",
+      "prototype_hash": "0x6e5bfe91",
+      "category": "platforms",
+      "display_name": "Vapor Story Surface 01 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-10/piece-082-clean.png",
+      "surface_inventory": "Small Vapor platform has a tall slanted cyan tree/pillar fragment along its left edge, with no matching clean deck.",
+      "visual_issues": [
+        "Small Vapor platform has a tall slanted cyan tree/pillar fragment along its left edge, with no matching clean deck."
+      ],
+      "asset_sha256": "2f343ae44dd716b7dfd0ffaf2b3b23d23bd5eedc84520b45dd83ad3da575c4c5",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_vapor_story_surface_03_portable",
+      "prototype_hash": "0xd99ccbbe",
+      "category": "platforms",
+      "display_name": "Vapor Story Surface 03 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-10/piece-083-clean.png",
+      "surface_inventory": "Vapor base has a rounded cyan-lit deep body and tiny cut-off scenery fragments across its top; the separate platform partitions contain the missing tree parts.",
+      "visual_issues": [
+        "Vapor base has a rounded cyan-lit deep body and tiny cut-off scenery fragments across its top; the separate platform partitions contain the missing tree parts."
+      ],
+      "asset_sha256": "43fefc0af5433bd7f85923ec0be1403511b05ffc7d143e6083a49c36e48048c0",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_vapor_story_surface_04_portable",
+      "prototype_hash": "0xa191aea9",
+      "category": "platforms",
+      "display_name": "Vapor Story Surface 04 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-10/piece-084-clean.png",
+      "surface_inventory": "Vapor platform emits large detached pink/purple palm leaves below both ends.",
+      "visual_issues": [
+        "Vapor platform emits large detached pink/purple palm leaves below both ends."
+      ],
+      "asset_sha256": "e33515c1164ba5b0b2dd4a186a2da492248d9f8fcabfffc84d36ebd22fe0d985",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_vapor_story_surface_05_portable",
+      "prototype_hash": "0x7450045e",
+      "category": "platforms",
+      "display_name": "Vapor Story Surface 05 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-10/piece-085-clean.png",
+      "surface_inventory": "Vapor platform emits a cyan/gray palm/tree assembly wrapping around it with disconnected fragments above-right.",
+      "visual_issues": [
+        "Vapor platform emits a cyan/gray palm/tree assembly wrapping around it with disconnected fragments above-right."
+      ],
+      "asset_sha256": "054ca2ac5a5e3af86060dc6663428e7ac96838309dbe8c13fb4e2f14f951ac50",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_wasteland_surface_02_portable",
+      "prototype_hash": "0x6197576c",
+      "category": "platforms",
+      "display_name": "Wasteland Surface 02 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-10/piece-086-clean.png",
+      "surface_inventory": "Wasteland platform includes a tall orange/gray post and fence segments below extending beyond its footprint.",
+      "visual_issues": [
+        "Wasteland platform includes a tall orange/gray post and fence segments below extending beyond its footprint."
+      ],
+      "asset_sha256": "4f755ac8f2b16e67b6e4ccf792b34ea9106b6cc898b08c0007cbc3fff3f96deb",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_wasteland_surface_03_portable",
+      "prototype_hash": "0xd58a22d2",
+      "category": "platforms",
+      "display_name": "Wasteland Surface 03 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-10/piece-087-clean.png",
+      "surface_inventory": "Wasteland platform has a large brown rock fragment only under the left half, leaving the collision strip without a matching continuous deck.",
+      "visual_issues": [
+        "Wasteland platform has a large brown rock fragment only under the left half, leaving the collision strip without a matching continuous deck."
+      ],
+      "asset_sha256": "e6b7ecff495ac617fda7e6ab70e6618dd9ac6ce74d5d1ee3acda29fc68fede41",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_wasteland_surface_04_portable",
+      "prototype_hash": "0x64ae17ba",
+      "category": "bases",
+      "display_name": "Wasteland Base",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-11/piece-088-clean.png",
+      "surface_inventory": "Wasteland whole base has a continuous broad earth slab, flat grassless top, centered mound and attached rear fence/posts. No detached background planes are visible.",
+      "visual_issues": [],
+      "asset_sha256": "10c4fea72cb587f25efc8e774d9ebe49cbce1c0cd5988072ca2f03b6f0203a25",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "beyond_melee_yoshi_island_zone_surface_02_portable",
+      "prototype_hash": "0x80942bcf",
+      "category": "platforms",
+      "display_name": "Yoshi's Island Zone Surface 02 (Portable)",
+      "offered": false,
+      "visual_verdict": "fails",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-11/piece-089-clean.png",
+      "surface_inventory": "Yoshi Island Zone whole base includes unbounded terrain strips, greenery and a detached blue polka-dot column outside its main body.",
+      "visual_issues": [
+        "Yoshi Island Zone whole base includes unbounded terrain strips, greenery and a detached blue polka-dot column outside its main body."
+      ],
+      "asset_sha256": "95bd62cf0506e5ffb673516384b5a03c6fe12f78f55d9b4eef005631fc918659",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "project_rs_cookie_land_surface_01_portable",
+      "prototype_hash": "0xed3716ec",
+      "category": "platforms",
+      "display_name": "Cookie Land Surface 01 (Portable)",
+      "offered": false,
+      "visual_verdict": "ambiguous",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-11/piece-090-clean.png",
+      "surface_inventory": "Cookie base is a tall cylindrical wall continuing below its collision bounds and out of frame, with an additional small side fragment.",
+      "visual_issues": [
+        "Cookie base is a tall cylindrical wall continuing below its collision bounds and out of frame, with an additional small side fragment."
+      ],
+      "asset_sha256": "04596ec83aa4b92676c29f057bd07a2f91837c325bd72121658e6b37c73a3ecd",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "project_rs_cookie_land_surface_03_portable",
+      "prototype_hash": "0x664f2f71",
+      "category": "platforms",
+      "display_name": "Cookie Land Surface 03 (Portable)",
+      "offered": false,
+      "visual_verdict": "ambiguous",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-11/piece-091-clean.png",
+      "surface_inventory": "Cookie platform has a two-tone rectangular slab extending beyond the collision and triangular fragments below the center; intended ownership is uncertain.",
+      "visual_issues": [
+        "Cookie platform has a two-tone rectangular slab extending beyond the collision and triangular fragments below the center; intended ownership is uncertain."
+      ],
+      "asset_sha256": "18c164e9ed2297ef6de79b159c78006e22156f47c71c34452671194f72bfecc8",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "project_rs_cookie_land_surface_04_portable",
+      "prototype_hash": "0xb2e3fadc",
+      "category": "platforms",
+      "display_name": "Cookie Land Surface 04 (Portable)",
+      "offered": false,
+      "visual_verdict": "ambiguous",
+      "image": ".runtime/artifacts/component-library-audit-2026-10-02/complete-11/piece-092-clean.png",
+      "surface_inventory": "Cookie platform has a two-tone oversized rectangular slab with small disconnected-looking underside triangles; intended ownership is uncertain.",
+      "visual_issues": [
+        "Cookie platform has a two-tone oversized rectangular slab with small disconnected-looking underside triangles; intended ownership is uncertain."
+      ],
+      "asset_sha256": "46b83ea0247fbc8a4a59aeb7bed357ce5950bea86adbb239e347e1ea22a522f2",
+      "contact_verified": false
+    },
+    {
+      "prototype_id": "yoshis_story_randall",
+      "prototype_hash": "0x6cd0c100",
+      "category": "platforms",
+      "display_name": "Randall the Cloud",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/randall-fixed/screenshots/randall-carry-300.png",
+      "surface_inventory": "One isolated white and blue smiling cloud with no other Yoshi scenery. Fox has both boots directly on its upper surface above the clean Battlefield base at two path positions.",
+      "visual_issues": [],
+      "asset_sha256": "a805cb94202774ba354ee48db636aca7e50fb8e1ed3ea60bc5b864091f9cd450",
+      "contact_verified": true,
+      "reviewed_iso_sha1": "f83572d33520b98fa93827c3e87ecc5a4bfd919e",
+      "review_artifact": ".runtime/artifacts/randall-fixed/battlefield-visual-review.json"
+    },
+    {
+      "prototype_id": "beyond_melee_smashville_moving_platform",
+      "prototype_hash": "0xd9135de0",
+      "category": "platforms",
+      "display_name": "Smashville Moving Platform",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/component-motion-parity-2026-10-04/delivery-carry-0/screenshots/moving-pieces-300.png",
+      "surface_inventory": "One isolated Smashville deck and its attached underside/rollers. Fox feet visibly meet its upper deck on Battlefield and Final Destination, with geometry scaled 1.5x and diagonal movement. No source-stage scenery is attached.",
+      "visual_issues": [],
+      "asset_sha256": "db29abea8cf38ee734b7f411381fbaa09b4e959a19ba0fd9a420cc71ad084d8b",
+      "contact_verified": true,
+      "reviewed_iso_sha1": "84ba35cbfb8c67e7e343073433b4ea80527af09d",
+      "review_artifact": ".runtime/artifacts/component-motion-parity-2026-10-04/delivery-carry-0/visual-review.json",
+      "cross_host_artifacts": [
+        ".runtime/artifacts/component-motion-parity-2026-10-04/delivery-carry-0/carry-analysis.json",
+        ".runtime/artifacts/component-motion-parity-2026-10-04/delivery-carry-1/carry-analysis.json"
+      ],
+      "review_scope": "Portable mesh ownership and visible fighter support at 1.5x scale on Battlefield and Final Destination; repeated arbitrary-2D ping-pong motion is checked separately in carry telemetry. Native host-base colors were compared with fresh retail captures; no full artistic parity claim after arbitrary base transforms."
+    },
+    {
+      "prototype_id": "akaneia_hyrule64_terrain",
+      "prototype_hash": "0x4e563876",
+      "category": "bases",
+      "display_name": "Hyrule Castle Terrain",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/stage-actors-2026-10-08/hyrule-contact/contact-akaneia_hyrule64_terrain.png",
+      "report": ".runtime/artifacts/stage-actors-2026-10-08/hyrule-contact/verified.json",
+      "surface_inventory": "Complete connected castle terrain and attached castle scenery, owning 145 of 206 source triangles. The three platforms and tent roof own separate disjoint geometry. A reshaped sloping floor visibly supports the fighter on a Final Destination host.",
+      "visual_issues": [],
+      "asset_sha256": "13bc92087d49b6f2c64b9b53390efe1ce5d16e88321aa84f4abd2a9cf222c06e",
+      "contact_verified": true
+    },
+    {
+      "prototype_id": "akaneia_hyrule64_editable_lower_platform",
+      "prototype_hash": "0x3f244b57",
+      "category": "platforms",
+      "display_name": "Hyrule 64 Lower Platform",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/stage-actors-2026-10-08/hyrule-contact/contact-akaneia_hyrule64_editable_lower_platform.png",
+      "report": ".runtime/artifacts/stage-actors-2026-10-08/hyrule-contact/verified.json",
+      "surface_inventory": "One isolated lower castle ledge with its stone top and underside; disjoint exact source triangles, visibly supporting the fighter after independent translation, scale, rotation and reshape.",
+      "visual_issues": [],
+      "asset_sha256": "1177a276508058660e9218dd5da99e8e26313a3c85a72b16947b9782d05c443a",
+      "contact_verified": true
+    },
+    {
+      "prototype_id": "akaneia_hyrule64_editable_mid_platform",
+      "prototype_hash": "0xff591e5d",
+      "category": "platforms",
+      "display_name": "Hyrule 64 Mid Platform",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/stage-actors-2026-10-08/hyrule-contact/contact-akaneia_hyrule64_editable_mid_platform.png",
+      "report": ".runtime/artifacts/stage-actors-2026-10-08/hyrule-contact/verified.json",
+      "surface_inventory": "One isolated middle castle ledge with its stone top and underside; disjoint exact source triangles, visibly supporting the fighter after independent translation, scale, rotation and reshape.",
+      "visual_issues": [],
+      "asset_sha256": "0a528b9f92901bba9fd97eb500b44378807514e611eca4d4beab27011667bc25",
+      "contact_verified": true
+    },
+    {
+      "prototype_id": "akaneia_hyrule64_editable_top_platform",
+      "prototype_hash": "0x159076a6",
+      "category": "platforms",
+      "display_name": "Hyrule 64 Top Platform",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/stage-actors-2026-10-08/hyrule-contact/contact-akaneia_hyrule64_editable_top_platform.png",
+      "report": ".runtime/artifacts/stage-actors-2026-10-08/hyrule-contact/verified.json",
+      "surface_inventory": "One isolated upper castle ledge with its stone top and underside; disjoint exact source triangles, visibly supporting the fighter after independent translation, scale, rotation and reshape.",
+      "visual_issues": [],
+      "asset_sha256": "12abec649489c85ce00cee6b04b5d7ec6c2760e18c62ef2a788d4f683ba61da9",
+      "contact_verified": true
+    },
+    {
+      "prototype_id": "akaneia_hyrule64_editable_tent_roof",
+      "prototype_hash": "0xdedd15e1",
+      "category": "platforms",
+      "display_name": "Hyrule 64 Tent Roof",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/stage-actors-2026-10-08/hyrule-contact/contact-akaneia_hyrule64_editable_tent_roof.png",
+      "report": ".runtime/artifacts/stage-actors-2026-10-08/hyrule-contact/verified.json",
+      "surface_inventory": "One isolated green tent roof with its own four collision segments; disjoint exact source triangles, visibly supporting the fighter after independent translation, scale, rotation and reshape.",
+      "visual_issues": [],
+      "asset_sha256": "3b76ba2dcaede2cd623f5eba36ca9e1de1170a0559f5a3a253b5a64fc3956551",
+      "contact_verified": true
+    },
+    {
+      "prototype_id": "dream_land_terrain",
+      "prototype_hash": "0x1ba74f7a",
+      "category": "bases",
+      "display_name": "Dream Land Terrain",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/stage-actors-2026-10-08/catalog-b/screenshots/02-actor_review_final_destination-contact.png",
+      "report": ".runtime/artifacts/stage-actors-2026-10-08/catalog-b/report.json",
+      "surface_inventory": "Dream Land ground and surrounding forest scenery, excluding Whispy trunk, face and actor canopy. All eight native terrain collision segments and 33 selected meshes are retained; fighters visibly contact the floor on a Final Destination host.",
+      "visual_issues": [],
+      "asset_sha256": "c10e29638639ae8b2aa95b4e57ef19a585a233bd032d0729f3ffeee94cf5afc8",
+      "contact_verified": true
+    },
+    {
+      "prototype_id": "dream_land_whispy",
+      "prototype_hash": "0x91aa929a",
+      "category": "hazards",
+      "display_name": "Whispy Woods",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/stage-actors-2026-10-08/actor-proof-b/battlefield/screenshots/actors-0360.png",
+      "report": ".runtime/artifacts/stage-actors-2026-10-08/actor-proof-b/battlefield/movement-report.json",
+      "surface_inventory": "Single background Whispy actor with trunk, roots, full five-panel curated crown and native animated face (15 meshes). It has no solid floor. Exact Battlefield-host screenshots show both blowing faces; ordinary grounded player telemetry proves wind in both directions.",
+      "visual_issues": [],
+      "asset_sha256": "b33792534101277191c02033c43eb063fdf4d35409eb3b6fe33f3931fb2fc96b",
+      "contact_verified": false,
+      "stage_effect_verified": true
+    },
+    {
+      "prototype_id": "akaneia_hyrule64_tornado",
+      "prototype_hash": "0x457c2e55",
+      "category": "hazards",
+      "display_name": "Hyrule Tornado",
+      "offered": true,
+      "visual_verdict": "passes",
+      "image": ".runtime/artifacts/stage-actors-2026-10-08/actor-proof-b/battlefield/screenshots/actors-0360.png",
+      "report": ".runtime/artifacts/stage-actors-2026-10-08/actor-proof-b/battlefield/movement-report.json",
+      "surface_inventory": "Single foreground tornado with two exact native texture meshes and 23 animation frames. No solid collision. Battlefield-host screenshots and player telemetry show its funnel contacting, lifting and damaging fighters.",
+      "visual_issues": [],
+      "asset_sha256": "61a69c12da2cf347d3b25dabd3b685cfe746d5fde3ae4314a91aff73d9e7d4ca",
+      "contact_verified": false,
+      "stage_effect_verified": true
+    }
+  ]
+}

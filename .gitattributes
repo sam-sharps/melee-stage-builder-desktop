@@ -1,0 +1,8 @@
+native/releases/windows/update-trust.json text eol=lf
+*.patch -text
+
+# These catalog and engine-source bytes are hashed or patched on both platforms.
+*.json text eol=lf
+engine-src/overlay/** text=auto eol=lf
+engine-src/prepare.py text eol=lf
+melee-decomp/src/** text=auto eol=lf

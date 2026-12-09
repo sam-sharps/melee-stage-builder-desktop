@@ -1,0 +1,431 @@
+{
+  "schema": 1,
+  "records": [
+    {
+      "name": "grCustomMetaBundleBuffer",
+      "type": "u8",
+      "file": "src/melee/gr/grcustommeta.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomMusicTrackAvailable",
+      "type": "u8",
+      "file": "src/melee/gr/grcustommusic.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageApplyUcf",
+      "type": "u8",
+      "file": "src/melee/gr/stage.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageAutoStartSingleSlot",
+      "type": "u8",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageBaseOverrideBySlot",
+      "type": "u8",
+      "file": "src/melee/gr/stage.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageBaseOverrideBySssSlot",
+      "type": "u8",
+      "file": "src/melee/gr/stage.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageBootToVsCss",
+      "type": "u8",
+      "file": "src/melee/gr/stage.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageDatPathByLoadId",
+      "type": "char",
+      "file": "src/melee/gr/stage.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageDatPathBySssSlot",
+      "type": "char",
+      "file": "src/melee/gr/stage.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageDisableItems",
+      "type": "u8",
+      "file": "src/melee/gr/stage.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageDisableRumble",
+      "type": "u8",
+      "file": "src/melee/gr/stage.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageExternalKindBySssSlot",
+      "type": "u8",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageHarnessForceSssSlot",
+      "type": "s8",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageHarnessRandomStageMask",
+      "type": "u32",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 4
+    },
+    {
+      "name": "grCustomStageHarnessRandomStageMaskHigh",
+      "type": "u32",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 4
+    },
+    {
+      "name": "grCustomStageLoadIdByPackageEntry",
+      "type": "u8",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageMetaStageIndexBySssSlot",
+      "type": "u16",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 2
+    },
+    {
+      "name": "grCustomStageMexCompanionPathBySssSlot",
+      "type": "char",
+      "file": "src/melee/gr/stage.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageMexInternalIdBySssSlot",
+      "type": "u16",
+      "file": "src/melee/gr/stage.c",
+      "width": 2
+    },
+    {
+      "name": "grCustomStageMexSourceStageFilenameBySssSlot",
+      "type": "char",
+      "file": "src/melee/gr/stage.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageMotionChildBySssSlot",
+      "type": "u8",
+      "file": "src/melee/gr/stage.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageMotionCountBySssSlot",
+      "type": "u8",
+      "file": "src/melee/gr/stage.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageMotionEndXBySssSlot",
+      "type": "f32",
+      "file": "src/melee/gr/stage.c",
+      "width": 4
+    },
+    {
+      "name": "grCustomStageMotionEndYBySssSlot",
+      "type": "f32",
+      "file": "src/melee/gr/stage.c",
+      "width": 4
+    },
+    {
+      "name": "grCustomStageMotionJointBySssSlot",
+      "type": "u8",
+      "file": "src/melee/gr/stage.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageMotionPeriodBySssSlot",
+      "type": "u16",
+      "file": "src/melee/gr/stage.c",
+      "width": 2
+    },
+    {
+      "name": "grCustomStageMotionPhaseBySssSlot",
+      "type": "u16",
+      "file": "src/melee/gr/stage.c",
+      "width": 2
+    },
+    {
+      "name": "grCustomStageMotionPointCountBySssSlot",
+      "type": "u8",
+      "file": "src/melee/gr/stage.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageMotionPointXBySssSlot",
+      "type": "f32",
+      "file": "src/melee/gr/stage.c",
+      "width": 4
+    },
+    {
+      "name": "grCustomStageMotionPointYBySssSlot",
+      "type": "f32",
+      "file": "src/melee/gr/stage.c",
+      "width": 4
+    },
+    {
+      "name": "grCustomStageMotionStartXBySssSlot",
+      "type": "f32",
+      "file": "src/melee/gr/stage.c",
+      "width": 4
+    },
+    {
+      "name": "grCustomStageMotionStartYBySssSlot",
+      "type": "f32",
+      "file": "src/melee/gr/stage.c",
+      "width": 4
+    },
+    {
+      "name": "grCustomStageMusicCountBySssSlot",
+      "type": "u8",
+      "file": "src/melee/gr/stage.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageMusicIdBySssSlot",
+      "type": "s16",
+      "file": "src/melee/gr/stage.c",
+      "width": 2
+    },
+    {
+      "name": "grCustomStageMusicLastId",
+      "type": "s16",
+      "file": "src/melee/gr/stage.c",
+      "width": 2
+    },
+    {
+      "name": "grCustomStageMusicLastPlaylistIndex",
+      "type": "s8",
+      "file": "src/melee/gr/stage.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageMusicLastSssSlot",
+      "type": "s8",
+      "file": "src/melee/gr/stage.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageMusicWeightBySssSlot",
+      "type": "u16",
+      "file": "src/melee/gr/stage.c",
+      "width": 2
+    },
+    {
+      "name": "grCustomStagePhysicalOverrideByLoadId",
+      "type": "u8",
+      "file": "src/melee/gr/stage.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStagePhysicalOverrideBySssSlot",
+      "type": "u8",
+      "file": "src/melee/gr/stage.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStagePreviewFlags",
+      "type": "u8",
+      "file": "src/melee/gr/stage.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageRandomEnabledByPackageEntry",
+      "type": "u8",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageRandomMenuPage",
+      "type": "u8",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageRandomMusicCount",
+      "type": "u8",
+      "file": "src/melee/gr/stage.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageRandomMusicIds",
+      "type": "s16",
+      "file": "src/melee/gr/stage.c",
+      "width": 2
+    },
+    {
+      "name": "grCustomStageRandomReadyByPackageEntry",
+      "type": "u8",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageSkinParentByPackageEntry",
+      "type": "u16",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 2
+    },
+    {
+      "name": "grCustomStageSkinRandomKeyByPackageEntry",
+      "type": "u32",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 4
+    },
+    {
+      "name": "grCustomStageSkinThemeByPackageEntry",
+      "type": "u8",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageSssCurrentPage",
+      "type": "u8",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageSssCursorSnapRequest",
+      "type": "u8",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageSssDuplicateAssetByPackageEntry",
+      "type": "u16",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 2
+    },
+    {
+      "name": "grCustomStageSssFolderByPackageEntry",
+      "type": "u8",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageSssIconBySlot",
+      "type": "char",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageSssIconColorBySlot",
+      "type": "u8",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageSssIconStyleBySlot",
+      "type": "u8",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageSssNameBySlot",
+      "type": "char",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageSssPackageSha1ByPackageEntry",
+      "type": "u8",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageSssPackageVersionByPackageEntry",
+      "type": "u16",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 2
+    },
+    {
+      "name": "grCustomStageSssPageCount",
+      "type": "u8",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageSssRouteKindBySlot",
+      "type": "u8",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageSssSkinIndexByAsset",
+      "type": "u8",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageSssStageIdByPackageEntry",
+      "type": "u32",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 4
+    },
+    {
+      "name": "grCustomStageSssTemplateByPackageEntry",
+      "type": "u8",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageSssThumbnailCmprBySlot",
+      "type": "u8",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageSssThumbnailPresentBySlot",
+      "type": "u8",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageSssVisibleBySlot",
+      "type": "u8",
+      "file": "src/melee/mn/mnstagesel.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageTournamentStockCount",
+      "type": "u8",
+      "file": "src/melee/gr/stage.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageTournamentTimerMinutes",
+      "type": "u8",
+      "file": "src/melee/gr/stage.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageUnlockAllCharacters",
+      "type": "u8",
+      "file": "src/melee/gr/stage.c",
+      "width": 1
+    },
+    {
+      "name": "grCustomStageUnlockAllTrophies",
+      "type": "u8",
+      "file": "src/melee/gr/stage.c",
+      "width": 1
+    }
+  ]
+}

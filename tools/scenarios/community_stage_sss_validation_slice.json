@@ -1,0 +1,392 @@
+{
+  "timeout_seconds": 150,
+  "description": "Boot the Beast All Features ISO at VS CSS, enter the real product SSS, and use legal controller flicks to hover all 29 visible mixed-package slots: six original tournament stages plus 23 imported stages. Capture Beyond Melee Smashville, ACE Arena Ferox, and project//RS Cookie Land hovered normally, then launch Cookie Land and require a stable VS match.",
+  "boot": {
+    "package_summary": "./.runtime/artifacts/meta_stage_decomp_main_dol.iso.package-summary.json"
+  },
+  "assertions": [
+    {
+      "id": "community_sss_slot_20_visual",
+      "type": "custom_sss_visual",
+      "screenshot": "./.runtime/artifacts/community-stage-sss/slot-20-smashville-hover.png",
+      "package_summary": "./.runtime/artifacts/meta_stage_decomp_main_dol.iso.package-summary.json",
+      "selected_slot": 20,
+      "require_telemetry": false,
+      "require_cursor_alignment": true,
+      "require_menu_metadata": true,
+      "require_icon_style": true,
+      "require_selected_name": true,
+      "require_thumbnail_exact": true,
+      "debug_overlay": "./.runtime/artifacts/community-stage-sss/slot-20-smashville-hover.overlay.png"
+    },
+    {
+      "id": "community_sss_slot_22_visual",
+      "type": "custom_sss_visual",
+      "screenshot": "./.runtime/artifacts/community-stage-sss/slot-22-arena-ferox-hover.png",
+      "package_summary": "./.runtime/artifacts/meta_stage_decomp_main_dol.iso.package-summary.json",
+      "selected_slot": 22,
+      "require_telemetry": false,
+      "require_cursor_alignment": true,
+      "require_menu_metadata": true,
+      "require_icon_style": true,
+      "require_selected_name": true,
+      "require_thumbnail_exact": true,
+      "debug_overlay": "./.runtime/artifacts/community-stage-sss/slot-22-arena-ferox-hover.overlay.png"
+    },
+    {
+      "id": "community_sss_slot_23_visual",
+      "type": "custom_sss_visual",
+      "screenshot": "./.runtime/artifacts/community-stage-sss/slot-23-cookie-land-hover.png",
+      "package_summary": "./.runtime/artifacts/meta_stage_decomp_main_dol.iso.package-summary.json",
+      "selected_slot": 23,
+      "require_telemetry": false,
+      "require_cursor_alignment": true,
+      "require_menu_metadata": true,
+      "require_icon_style": true,
+      "require_selected_name": true,
+      "require_thumbnail_exact": true,
+      "debug_overlay": "./.runtime/artifacts/community-stage-sss/slot-23-cookie-land-hover.overlay.png"
+    },
+    {
+      "id": "community_sss_hover_path_exact",
+      "type": "stage_select_navigation",
+      "menu_key": "vs_sss",
+      "expected_path": [1, 3, 5, 7, 9, 11, 18, 16, 14, 12, 13, 15, 17, 19, 21, 28, 27, 26, 25, 24, 20, 0, 22, 2, 4, 6, 8, 10, 23],
+      "exact_path": false,
+      "visible_count": 29,
+      "visible_slots": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28],
+      "require_normal_hover": true
+    },
+    {
+      "id": "community_sss_slot_20_path_telemetry",
+      "type": "stage_select_navigation",
+      "menu_key": "vs_sss",
+      "expected_path": [20],
+      "visible_count": 29,
+      "visible_slots": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28],
+      "require_normal_hover": true
+    },
+    {
+      "id": "community_sss_slot_22_path_telemetry",
+      "type": "stage_select_navigation",
+      "menu_key": "vs_sss",
+      "expected_path": [22],
+      "visible_count": 29,
+      "visible_slots": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28],
+      "require_normal_hover": true
+    },
+    {
+      "id": "community_sss_slot_23_path_telemetry",
+      "type": "stage_select_navigation",
+      "menu_key": "vs_sss",
+      "expected_path": [23],
+      "visible_count": 29,
+      "visible_slots": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28],
+      "require_normal_hover": true
+    },
+    {
+      "id": "community_cookie_land_vs_match_survives",
+      "type": "match_survival",
+      "package_summary": "./.runtime/artifacts/meta_stage_decomp_main_dol.iso.package-summary.json",
+      "scene_key": "vs_match",
+      "custom_stage_sss_slot": 23,
+      "require_stage_identity_latched": true,
+      "min_match_rows": 300,
+      "min_player_rows": 10,
+      "required_player_ports": [1, 2],
+      "max_abs_position": 2000
+    }
+  ],
+  "actions": [
+    {
+      "id": "select_vs_css_p1_fox",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 107, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "select_vs_css_p2_falco",
+      "type": "script",
+      "pad": 2,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 102, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "community_request_vs_stage_select",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "vs_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 16
+      },
+      "entries": [
+        {"frame": 0, "buttons": ["START"]},
+        {"frame": 8, "buttons": []}
+      ]
+    },
+    {
+      "id": "community_snap_to_slot_1_after_settle",
+      "type": "guest_write",
+      "at": {
+        "kind": "menu.ready",
+        "where": {"menu_key": "vs_sss"},
+        "after_frames": 60
+      },
+      "writes": [{"symbol": "grCustomStageSssCursorSnapRequest", "value": 2, "size": 1}]
+    },
+    {
+      "id": "community_traverse_slot_1_to_slot_20",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "lockout": 0,
+          "slot_index": 1,
+          "cursor_snap_applied": 1,
+          "selection_state": "stage_hover"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 1.0, "sy": 0.5},
+        {"frame": 4, "sx": 0.5, "sy": 0.5},
+        {"frame": 34, "sx": 1.0, "sy": 0.5},
+        {"frame": 38, "sx": 0.5, "sy": 0.5},
+        {"frame": 68, "sx": 1.0, "sy": 0.5},
+        {"frame": 72, "sx": 0.5, "sy": 0.5},
+        {"frame": 102, "sx": 1.0, "sy": 0.5},
+        {"frame": 106, "sx": 0.5, "sy": 0.5},
+        {"frame": 136, "sx": 1.0, "sy": 0.5},
+        {"frame": 140, "sx": 0.5, "sy": 0.5},
+        {"frame": 170, "sx": 0.5, "sy": 0.0},
+        {"frame": 174, "sx": 0.5, "sy": 0.5},
+        {"frame": 204, "sx": 0.0, "sy": 0.5},
+        {"frame": 208, "sx": 0.5, "sy": 0.5},
+        {"frame": 238, "sx": 0.0, "sy": 0.5},
+        {"frame": 242, "sx": 0.5, "sy": 0.5},
+        {"frame": 272, "sx": 0.0, "sy": 0.5},
+        {"frame": 276, "sx": 0.5, "sy": 0.5},
+        {"frame": 306, "sx": 0.5, "sy": 0.0},
+        {"frame": 310, "sx": 0.5, "sy": 0.5},
+        {"frame": 340, "sx": 1.0, "sy": 0.5},
+        {"frame": 344, "sx": 0.5, "sy": 0.5},
+        {"frame": 374, "sx": 1.0, "sy": 0.5},
+        {"frame": 378, "sx": 0.5, "sy": 0.5},
+        {"frame": 408, "sx": 1.0, "sy": 0.5},
+        {"frame": 412, "sx": 0.5, "sy": 0.5},
+        {"frame": 442, "sx": 1.0, "sy": 0.5},
+        {"frame": 446, "sx": 0.5, "sy": 0.5},
+        {"frame": 476, "sx": 0.5, "sy": 0.0},
+        {"frame": 480, "sx": 0.5, "sy": 0.5},
+        {"frame": 510, "sx": 1.0, "sy": 0.5},
+        {"frame": 514, "sx": 0.5, "sy": 0.5},
+        {"frame": 544, "sx": 0.0, "sy": 0.5},
+        {"frame": 548, "sx": 0.5, "sy": 0.5},
+        {"frame": 578, "sx": 0.0, "sy": 0.5},
+        {"frame": 582, "sx": 0.5, "sy": 0.5},
+        {"frame": 612, "sx": 0.0, "sy": 0.5},
+        {"frame": 616, "sx": 0.5, "sy": 0.5},
+        {"frame": 646, "sx": 0.0, "sy": 0.5},
+        {"frame": 650, "sx": 0.5, "sy": 0.5},
+        {"frame": 680, "sx": 0.5, "sy": 1.0},
+        {"frame": 684, "sx": 0.5, "sy": 0.5},
+        {"frame": 714, "sx": 0.5, "sy": 1.0},
+        {"frame": 718, "sx": 0.5, "sy": 0.5},
+        {"frame": 748, "sx": 1.0, "sy": 0.5},
+        {"frame": 752, "sx": 0.5, "sy": 0.5},
+        {"frame": 782, "sx": 1.0, "sy": 0.5},
+        {"frame": 786, "sx": 0.5, "sy": 0.5},
+        {"frame": 816, "sx": 1.0, "sy": 0.5},
+        {"frame": 820, "sx": 0.5, "sy": 0.5}
+      ]
+    },
+    {
+      "id": "community_capture_slot_20_hover",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "lockout": 0,
+          "slot_index": 20,
+          "custom_stage_hover_sss_slot": 20,
+          "custom_stage_visibility_override_enabled": true,
+          "custom_stage_visible_slot_count": 29,
+          "selection_state": "stage_hover"
+        },
+        "after_frames": 60
+      },
+      "path": "./.runtime/artifacts/community-stage-sss/slot-20-smashville-hover.png"
+    },
+    {
+      "id": "community_traverse_slot_20_to_slot_22",
+      "type": "script",
+      "pad": 1,
+      "at": {"kind": "screenshot.saved", "occurrence": 1, "after_frames": 30},
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 0.5},
+        {"frame": 4, "sx": 0.5, "sy": 0.5},
+        {"frame": 34, "sx": 0.0, "sy": 0.5},
+        {"frame": 38, "sx": 0.5, "sy": 0.5},
+        {"frame": 68, "sx": 0.0, "sy": 0.5},
+        {"frame": 72, "sx": 0.5, "sy": 0.5},
+        {"frame": 102, "sx": 0.0, "sy": 0.5},
+        {"frame": 106, "sx": 0.5, "sy": 0.5},
+        {"frame": 136, "sx": 0.5, "sy": 1.0},
+        {"frame": 140, "sx": 0.5, "sy": 0.5},
+        {"frame": 170, "sx": 0.0, "sy": 0.5},
+        {"frame": 174, "sx": 0.5, "sy": 0.5},
+        {"frame": 204, "sx": 0.0, "sy": 0.5},
+        {"frame": 208, "sx": 0.5, "sy": 0.5},
+        {"frame": 238, "sx": 0.5, "sy": 1.0},
+        {"frame": 242, "sx": 0.5, "sy": 0.5},
+        {"frame": 272, "sx": 0.0, "sy": 0.5},
+        {"frame": 276, "sx": 0.5, "sy": 0.5}
+      ]
+    },
+    {
+      "id": "community_capture_slot_22_hover",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "lockout": 0,
+          "slot_index": 22,
+          "custom_stage_hover_sss_slot": 22,
+          "custom_stage_visibility_override_enabled": true,
+          "custom_stage_visible_slot_count": 29,
+          "selection_state": "stage_hover"
+        },
+        "after_frames": 60
+      },
+      "path": "./.runtime/artifacts/community-stage-sss/slot-22-arena-ferox-hover.png"
+    },
+    {
+      "id": "community_traverse_slot_22_to_slot_23",
+      "type": "script",
+      "pad": 1,
+      "at": {"kind": "screenshot.saved", "occurrence": 2, "after_frames": 30},
+      "entries": [
+        {"frame": 0, "sx": 1.0, "sy": 0.5},
+        {"frame": 4, "sx": 0.5, "sy": 0.5},
+        {"frame": 34, "sx": 1.0, "sy": 0.5},
+        {"frame": 38, "sx": 0.5, "sy": 0.5},
+        {"frame": 68, "sx": 1.0, "sy": 0.5},
+        {"frame": 72, "sx": 0.5, "sy": 0.5},
+        {"frame": 102, "sx": 1.0, "sy": 0.5},
+        {"frame": 106, "sx": 0.5, "sy": 0.5},
+        {"frame": 136, "sx": 1.0, "sy": 0.5},
+        {"frame": 140, "sx": 0.5, "sy": 0.5},
+        {"frame": 170, "sx": 1.0, "sy": 0.5},
+        {"frame": 174, "sx": 0.5, "sy": 0.5},
+        {"frame": 204, "sx": 1.0, "sy": 0.5},
+        {"frame": 208, "sx": 0.5, "sy": 0.5},
+        {"frame": 238, "sx": 1.0, "sy": 0.5},
+        {"frame": 242, "sx": 0.5, "sy": 0.5}
+      ]
+    },
+    {
+      "id": "community_capture_slot_23_hover",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "lockout": 0,
+          "slot_index": 23,
+          "custom_stage_hover_sss_slot": 23,
+          "custom_stage_visibility_override_enabled": true,
+          "custom_stage_visible_slot_count": 29,
+          "selection_state": "stage_hover"
+        },
+        "after_frames": 60
+      },
+      "path": "./.runtime/artifacts/community-stage-sss/slot-23-cookie-land-hover.png"
+    },
+    {
+      "id": "community_start_cookie_land_normally",
+      "type": "script",
+      "pad": 1,
+      "at": {"kind": "screenshot.saved", "occurrence": 3, "after_frames": 60},
+      "entries": [
+        {"frame": 0, "buttons": ["START"]},
+        {"frame": 8, "buttons": []}
+      ]
+    },
+    {
+      "id": "community_capture_cookie_land_vs_match",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "vs_match",
+          "stage_identity_latched": true,
+          "custom_stage_sss_slot": 23
+        },
+        "after_frames": 360
+      },
+      "path": "./.runtime/artifacts/community-stage-sss/slot-23-cookie-land-vs-match.png"
+    },
+    {
+      "id": "community_stop_after_cookie_land_match",
+      "type": "stop",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "vs_match",
+          "stage_identity_latched": true,
+          "custom_stage_sss_slot": 23
+        },
+        "after_frames": 450
+      }
+    },
+    {
+      "id": "community_timeout_stop",
+      "type": "stop",
+      "at": {"frame": 9000}
+    }
+  ]
+}

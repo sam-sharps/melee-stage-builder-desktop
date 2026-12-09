@@ -1,0 +1,223 @@
+{
+  "timeout_seconds": 60,
+  "description": "Boot a stage-builder ISO, navigate to Training, let the custom single-slot SSS autostart enter the generated stage, move P1 on the generated collision, capture a screenshot, and save a video proof.",
+  "actions": [
+    {
+      "id": "stage_builder_title_to_training_sss_prefix",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "frame": 0
+      },
+      "entries": [
+        {
+          "frame": 300,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 304,
+          "buttons": []
+        },
+        {
+          "frame": 400,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 404,
+          "buttons": []
+        },
+        {
+          "frame": 700,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 704,
+          "buttons": []
+        },
+        {
+          "frame": 750,
+          "sx": 0.5,
+          "sy": 1.0
+        },
+        {
+          "frame": 760,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 770,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 774,
+          "buttons": []
+        },
+        {
+          "frame": 950,
+          "sx": 0.0,
+          "sy": 1.0
+        },
+        {
+          "frame": 990,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 1000,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 1007,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 1008,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 1011,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 1015,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 1019,
+          "buttons": []
+        },
+        {
+          "frame": 1100,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 1104,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "legacy_single_stage_video_start",
+      "type": "video_start",
+      "at": {
+        "frame": 280
+      },
+      "path": "./.runtime/artifacts/legacy_single_stage.avi",
+      "format": "avi",
+      "mode": "ffmpeg"
+    },
+    {
+      "id": "stage_builder_match_movement",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "stage_identity_latched": true
+        },
+        "after_frames": 45
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": []
+        },
+        {
+          "frame": 20,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 82,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 105,
+          "buttons": [
+            "Y"
+          ],
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 111,
+          "buttons": [],
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 124,
+          "sx": 0.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 188,
+          "sx": 0.5,
+          "sy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "stage_builder_match_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "stage_identity_latched": true
+        },
+        "after_frames": 180
+      },
+      "path": "./.runtime/artifacts/legacy_single_stage.png"
+    },
+    {
+      "id": "legacy_single_stage_video_stop",
+      "type": "video_stop",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "stage_identity_latched": true
+        },
+        "after_frames": 360
+      }
+    },
+    {
+      "id": "legacy_single_stage_stop",
+      "type": "stop",
+      "at": {
+        "kind": "match.state",
+        "where": {
+          "scene_key": "training_match",
+          "stage_identity_latched": true
+        },
+        "after_frames": 390
+      }
+    },
+    {
+      "id": "legacy_single_stage_timeout_stop",
+      "type": "stop",
+      "at": {
+        "frame": 2800
+      }
+    }
+  ]
+}

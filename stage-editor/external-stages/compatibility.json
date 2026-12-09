@@ -1,0 +1,1077 @@
+{
+  "schema": "melee.external_stage_compatibility/v1",
+  "status_definitions": {
+    "playable": "The exact source stage archive and required support files satisfy the checked native runtime contract and may be selected for an ISO.",
+    "static_only": "Useful editable components or a static template exist, but the exact source stage runtime is not supported and must not be offered as playable.",
+    "unsupported": "The source is not a normal stage or depends on behavior outside the intended external-stage runtime.",
+    "blocked": "The full source stage is inventoried, but a named runtime or asset dependency prevents a faithful native load."
+  },
+  "descriptor_sources": {
+    "beyond_melee_1_1_1_mxdt": {
+      "format": "mex_mxdt",
+      "adapter_contract": "melee.external_stage_mxdt_adapter/v1",
+      "adapter_status": "required",
+      "source_path": "beyond_melee_1_1_1/MxDt.dat",
+      "iso_path": "MxDtBM.dat",
+      "expected_size": 183600,
+      "expected_sha1": "9593d65111f9a05f2f56d215af2e32927a59c3d2",
+      "expected_md5": "840fd6a285cbcadb69ae8733ae339a45",
+      "per_slot_fields": [
+        "descriptor_source_filename",
+        "source_internal_stage_id",
+        "source_stage_filename"
+      ],
+      "stage_catalog_path": "beyond_melee_1_1_1/stage-catalog.json",
+      "source_id": "beyond_melee_1_1_1",
+      "require_all_custom_descriptors": true
+    },
+    "project_rs_1_0_mxdt": {
+      "format": "mex_mxdt",
+      "adapter_contract": "melee.external_stage_mxdt_adapter/v1",
+      "adapter_status": "required",
+      "source_path": "project_rs_1_0/MxDt.dat",
+      "stage_catalog_path": "project_rs_1_0/stage-catalog.json",
+      "iso_path": "MxDtRS.dat",
+      "expected_size": 163812,
+      "expected_sha1": "3b0de8ec083f072d1bd5f73af6437812c2cbe2b3",
+      "expected_md5": "eb55b2a2d398a541bc2814ec604b842b",
+      "source_id": "project_rs_1_0",
+      "require_all_custom_descriptors": true,
+      "per_slot_fields": [
+        "descriptor_source_filename",
+        "source_internal_stage_id",
+        "source_stage_filename"
+      ]
+    },
+    "ace_build_1_0_1_mxdt": {
+      "format": "mex_mxdt",
+      "adapter_contract": "melee.external_stage_mxdt_adapter/v1",
+      "adapter_status": "required",
+      "source_path": "ace_build_1_0_1/MxDt.dat",
+      "stage_catalog_path": "ace_build_1_0_1/stage-catalog.json",
+      "iso_path": "MxDtACE.dat",
+      "expected_size": 149828,
+      "expected_sha1": "3a5a39278ce3ff2c1a1a11f455fb08d935aff81c",
+      "expected_md5": "4e3e1be1b24ce23d45ab1499a6f318ec",
+      "source_id": "ace_build_1_0_1",
+      "require_all_custom_descriptors": false,
+      "per_slot_fields": [
+        "descriptor_source_filename",
+        "source_internal_stage_id",
+        "source_stage_filename"
+      ]
+    },
+    "terminal_v2_mxdt": {
+      "format": "mex_mxdt",
+      "adapter_contract": "melee.external_stage_mxdt_adapter/v1",
+      "adapter_status": "required",
+      "source_path": "terminal_v2/MxDt.dat",
+      "stage_catalog_path": "terminal_v2/stage-catalog.json",
+      "iso_path": "MxDtTerm.dat",
+      "expected_size": 175304,
+      "expected_sha1": "691331f9f147a8e208198b25c50894f76d1563cd",
+      "expected_md5": "f690daf1e2fa5b1d21088abbe143b0c7",
+      "source_id": "terminal_v2",
+      "require_all_custom_descriptors": false,
+      "per_slot_fields": [
+        "descriptor_source_filename",
+        "source_internal_stage_id",
+        "source_stage_filename"
+      ]
+    }
+  },
+  "profiles": {
+    "akaneia_native_archive": {
+      "status": "playable",
+      "runtime_descriptor": "embedded_gr_function",
+      "reasons": [
+        "The archive contains the executable m-ex grFunction contract consumed by the current decomp external-stage bridge.",
+        "Required support DATs, audio, music, stage-select icon, and payload fingerprints are cataloged when the source stage uses them."
+      ],
+      "required_runtime_features": [
+        "embedded_gr_function",
+        "relocation_address_remap",
+        "split_lis_ori_addi_remap",
+        "interior_symbol_offsets",
+        "fst_payload_integrity",
+        "stage_select_metadata",
+        "native_actor_hazard_callbacks",
+        "support_asset_payloads"
+      ]
+    },
+    "akaneia_static_only": {
+      "status": "static_only",
+      "runtime_descriptor": "not_installed",
+      "reasons": [
+        "Editable source components exist, but the exact source runtime has not passed the native external-stage contract.",
+        "The stage remains excluded from playable ISO selection."
+      ],
+      "required_runtime_features": [
+        "validated_native_callback_contract",
+        "runtime_behavior_proof"
+      ]
+    },
+    "beyond_static_only": {
+      "status": "static_only",
+      "runtime_descriptor": "mxdt_descriptor_not_installed",
+      "descriptor_source": "beyond_melee_1_1_1_mxdt",
+      "reasons": [
+        "Checked source meshes and collision provide useful editor components or a static template.",
+        "Beyond Melee stores the stage lifecycle callback profile in MxDt.dat, and the stage DAT does not provide a usable executable grFunction ABI for the current external-stage bridge.",
+        "The exact source stage remains excluded from playable ISO selection until the MxDt descriptor callback path is implemented and proven."
+      ],
+      "required_runtime_features": [
+        "mxdt_stage_descriptor_callbacks",
+        "mxdt_map_gobj_function_table",
+        "callback_profile_host_mapping",
+        "legacy_or_callbackless_gr_function_mode",
+        "native_actor_effect_hazard_behavior",
+        "stage_select_metadata",
+        "runtime_behavior_proof"
+      ]
+    },
+    "beyond_native_blocked": {
+      "status": "blocked",
+      "runtime_descriptor": "mxdt_descriptor_not_installed",
+      "descriptor_source": "beyond_melee_1_1_1_mxdt",
+      "reasons": [
+        "The full source DAT is checked in, but no component import has been accepted for this stage.",
+        "Beyond Melee stores the stage lifecycle callback profile in MxDt.dat, and the stage DAT does not provide a usable executable grFunction ABI for the current external-stage bridge.",
+        "The stage cannot be labeled playable until its callback profile and native runtime behavior are supported and proven."
+      ],
+      "required_runtime_features": [
+        "mxdt_stage_descriptor_callbacks",
+        "mxdt_map_gobj_function_table",
+        "callback_profile_host_mapping",
+        "legacy_or_callbackless_gr_function_mode",
+        "native_actor_effect_hazard_behavior",
+        "stage_select_metadata",
+        "runtime_behavior_proof"
+      ]
+    },
+    "beyond_moving_collision_blocked": {
+      "status": "blocked",
+      "runtime_descriptor": "mxdt_descriptor_and_motion_not_installed",
+      "descriptor_source": "beyond_melee_1_1_1_mxdt",
+      "reasons": [
+        "The full source DAT is checked in, but Beyond Melee stores its moving-collision table and lifecycle callback profile in MxDt.dat.",
+        "The current external-stage bridge does not install that moving-collision table and cannot execute this DAT's legacy or callbackless grFunction record.",
+        "Static substitution would not preserve the source behavior, so the stage remains non-playable."
+      ],
+      "required_runtime_features": [
+        "mxdt_stage_descriptor_callbacks",
+        "mxdt_map_gobj_function_table",
+        "mxdt_moving_collision_table",
+        "callback_profile_host_mapping",
+        "legacy_or_callbackless_gr_function_mode",
+        "native_actor_effect_hazard_behavior",
+        "stage_select_metadata",
+        "runtime_behavior_proof"
+      ]
+    },
+    "beyond_volleyball_unsupported": {
+      "status": "unsupported",
+      "runtime_descriptor": "mxdt_custom_mode_not_installed",
+      "descriptor_source": "beyond_melee_1_1_1_mxdt",
+      "reasons": [
+        "Volleyball is a custom game mode rather than a normal versus stage.",
+        "It depends on custom item functions, stage sound hooks, and non-stage HUD assets that are not present in the checked external-stage payload."
+      ],
+      "required_runtime_features": [
+        "custom_mode_scene",
+        "custom_item_runtime",
+        "custom_hud_payloads",
+        "stage_sound_bank",
+        "stage_select_metadata"
+      ]
+    },
+    "shared_mex_callbacks_static_only": {
+      "status": "static_only",
+      "runtime_descriptor": "shared_mex_callbacks_not_installed",
+      "reasons": [
+        "Checked source meshes and collision provide useful editor components or a static template.",
+        "The source project keeps required executable stage callbacks in shared m-ex project data rather than a compatible executable grFunction in this DAT.",
+        "The exact source stage remains excluded from playable ISO selection."
+      ],
+      "required_runtime_features": [
+        "shared_mex_stage_callbacks",
+        "callback_profile_host_mapping",
+        "native_actor_effect_hazard_behavior",
+        "stage_select_metadata",
+        "runtime_behavior_proof"
+      ]
+    },
+    "shared_mex_callbacks_blocked": {
+      "status": "blocked",
+      "runtime_descriptor": "shared_mex_callbacks_not_installed",
+      "reasons": [
+        "The source DAT is checked in, but its required shared m-ex callbacks are not packaged and no accepted component import exists.",
+        "The exact source stage remains excluded from playable ISO selection."
+      ],
+      "required_runtime_features": [
+        "shared_mex_stage_callbacks",
+        "callback_profile_host_mapping",
+        "native_actor_effect_hazard_behavior",
+        "stage_select_metadata",
+        "runtime_behavior_proof"
+      ]
+    },
+    "mxdt_exact_playable": {
+      "status": "playable",
+      "runtime_descriptor": "mxdt_descriptor_exact_source",
+      "descriptor_source": "beyond_melee_1_1_1_mxdt",
+      "reasons": [
+        "The exact source stage DAT and MxDt descriptor sidecar are checked, fingerprinted, and installable.",
+        "The runtime contract is descriptor-backed: lifecycle callbacks, map-GObj callback table inventory, source internal stage ID, source DAT filename, and moving-collision metadata come from the verified MxDt stage catalog."
+      ],
+      "required_runtime_features": [
+        "mxdt_stage_descriptor_callbacks",
+        "mxdt_map_gobj_function_table",
+        "mxdt_descriptor_sidecar_install",
+        "callback_profile_host_mapping",
+        "source_dat_payload_integrity",
+        "stage_select_metadata"
+      ]
+    },
+    "mxdt_source_identity_blocked": {
+      "status": "blocked",
+      "runtime_descriptor": "mxdt_descriptor_exact_source",
+      "descriptor_source": "beyond_melee_1_1_1_mxdt",
+      "reasons": [
+        "The source DAT, MxDt descriptor, and extracted authoring components are checked and fingerprinted, but fresh Dolphin captures do not establish the claimed whole-stage visual identity.",
+        "The rendered source stage is a near-duplicate of another catalog stage despite materially different collision, so exposing it as playable would silently pair an untrusted visual identity with gameplay geometry.",
+        "The exact source stage must remain authoring-only until an independently verified source archive or replacement asset produces distinct, stage-correct runtime evidence."
+      ],
+      "required_runtime_features": [
+        "independent_source_stage_identity",
+        "runtime_visual_distinctness",
+        "visual_collision_correspondence",
+        "fresh_dolphin_runtime_proof"
+      ]
+    },
+    "project_rs_mxdt_exact_playable": {
+      "status": "playable",
+      "runtime_descriptor": "mxdt_descriptor_exact_source",
+      "descriptor_source": "project_rs_1_0_mxdt",
+      "reasons": [
+        "The exact source stage DAT and MxDt descriptor sidecar are checked, fingerprinted, and installable.",
+        "The runtime contract is descriptor-backed: lifecycle callbacks, map-GObj callback table inventory, source internal stage ID, source DAT filename, and moving-collision metadata come from the verified MxDt stage catalog."
+      ],
+      "required_runtime_features": [
+        "mxdt_stage_descriptor_callbacks",
+        "mxdt_map_gobj_function_table",
+        "mxdt_descriptor_sidecar_install",
+        "callback_profile_host_mapping",
+        "source_dat_payload_integrity",
+        "stage_select_metadata"
+      ]
+    },
+    "ace_mxdt_exact_playable": {
+      "status": "playable",
+      "runtime_descriptor": "mxdt_descriptor_exact_source",
+      "descriptor_source": "ace_build_1_0_1_mxdt",
+      "reasons": [
+        "The exact source stage DAT and ACE MxDt descriptor sidecar are checked, fingerprinted, and installable.",
+        "Arena Ferox uses the TSeak lifecycle callback family and a direct source-DOL map-GObj callback table pointer that is deliberately included in the vanilla callback address inventory."
+      ],
+      "required_runtime_features": [
+        "mxdt_stage_descriptor_callbacks",
+        "mxdt_direct_map_gobj_callback_table",
+        "mxdt_descriptor_sidecar_install",
+        "callback_profile_host_mapping",
+        "source_dat_payload_integrity",
+        "stage_select_metadata"
+      ]
+    },
+    "old_pupupu_callbacks_blocked": {
+      "status": "blocked",
+      "runtime_descriptor": "old_pupupu_source_unqualified",
+      "descriptor_source": "ace_build_1_0_1_mxdt",
+      "reasons": [
+        "The source DAT is checked in and its old-Pupupu callback family is recognized, but this exact source stage has not passed native scene, actor and contact validation.",
+        "Support for another source using the same family does not qualify this archive; it remains excluded until its own behavior is tested."
+      ],
+      "required_runtime_features": [
+        "old_pupupu_callback_family",
+        "callback_profile_host_mapping",
+        "native_actor_effect_hazard_behavior",
+        "runtime_behavior_proof"
+      ]
+    },
+    "terminal_mxdt_exact_playable": {
+      "status": "playable",
+      "runtime_descriptor": "mxdt_descriptor_exact_source",
+      "descriptor_source": "terminal_v2_mxdt",
+      "reasons": [
+        "The exact Terminal V2 source stage DAT, MxDt descriptor and playlist audio are fingerprinted and installed together.",
+        "The descriptor bridge preserves the full source scene and native lifecycle behavior; these are playable originals, without an editable template or portable component claim."
+      ],
+      "required_runtime_features": [
+        "mxdt_stage_descriptor_callbacks",
+        "mxdt_map_gobj_function_table",
+        "mxdt_descriptor_sidecar_install",
+        "callback_profile_host_mapping",
+        "source_dat_payload_integrity",
+        "stage_select_metadata"
+      ]
+    },
+    "retail_cosmetic_skin": {
+      "status": "playable",
+      "runtime_descriptor": "retail_stage_callbacks",
+      "reasons": [
+        "The build verifies the source skin against its original retail DAT, using exact archive identity, reviewed texture-only equivalence, exact static gameplay equivalence, or an explicitly hash-bound reviewed dynamic scene.",
+        "The asset is bound to its original retail stage host and load ID; native callbacks and support archives remain in use."
+      ],
+      "required_runtime_features": [
+        "retail_stage_callback_route",
+        "qualified_skin_gameplay_equivalence",
+        "skin_parent_identity",
+        "independent_skin_music",
+        "fst_payload_integrity"
+      ]
+    }
+  },
+  "callback_profiles": {
+    "tseak": {
+      "on_stage_init": "0x80223868",
+      "host_internal_stage_id": 60,
+      "host_supported_by_current_bridge": true
+    },
+    "tcaptain": {
+      "on_stage_init": "0x8021FC64",
+      "host_internal_stage_id": 41,
+      "host_supported_by_current_bridge": true
+    },
+    "tpikachu": {
+      "on_stage_init": "0x80222E80",
+      "host_internal_stage_id": 57,
+      "host_supported_by_current_bridge": true
+    },
+    "greens": {
+      "on_stage_init": "0x80213464",
+      "host_internal_stage_id": 13,
+      "host_supported_by_current_bridge": true
+    },
+    "tdonkey": {
+      "on_stage_init": "0x8022022C",
+      "host_internal_stage_id": 43,
+      "host_supported_by_current_bridge": true
+    },
+    "story": {
+      "on_stage_init": "0x801E3030",
+      "host_internal_stage_id": 10,
+      "host_supported_by_current_bridge": true
+    },
+    "last": {
+      "on_stage_init": "0x8021A740",
+      "host_internal_stage_id": 37,
+      "host_supported_by_current_bridge": true
+    },
+    "battle": {
+      "on_stage_init": "0x80219CA4",
+      "host_internal_stage_id": 36,
+      "host_supported_by_current_bridge": true
+    },
+    "oldpupupu": {
+      "on_stage_init": "0x802107E0",
+      "host_internal_stage_id": 28,
+      "host_supported_by_current_bridge": true
+    },
+    "oldyoshi": {
+      "on_stage_init": "0x8020E79C",
+      "host_internal_stage_id": 29,
+      "host_supported_by_current_bridge": true
+    },
+    "inishie1": {
+      "on_stage_init": "0x801FA90C",
+      "host_internal_stage_id": 24,
+      "host_supported_by_current_bridge": true
+    }
+  },
+  "stages": [
+    {
+      "id": "akaneia_hyrule_castle_64",
+      "source": "akaneia_1_0_1",
+      "name": "Hyrule Castle 64",
+      "source_dat": "../components/assets/akaneia_hyrule64/GrOHy.dat",
+      "profile": "akaneia_native_archive"
+    },
+    {
+      "id": "akaneia_saturn_valley",
+      "source": "akaneia_1_0_1",
+      "name": "Saturn Valley",
+      "source_dat": "akaneia/saturn_valley/GrSv.dat",
+      "profile": "akaneia_static_only"
+    },
+    {
+      "id": "akaneia_saffron_city_64",
+      "source": "akaneia_1_0_1",
+      "name": "Saffron City 64",
+      "source_dat": "akaneia/saffron_city_64/GrOSf.dat",
+      "profile": "akaneia_static_only"
+    },
+    {
+      "id": "akaneia_village",
+      "source": "akaneia_1_0_1",
+      "name": "Village",
+      "source_dat": "akaneia/village/GrAc.dat",
+      "profile": "akaneia_native_archive"
+    },
+    {
+      "id": "akaneia_peachs_castle_64",
+      "source": "akaneia_1_0_1",
+      "name": "Peach's Castle 64",
+      "source_dat": "akaneia/peachs_castle_64/GrOPc.dat",
+      "profile": "akaneia_native_archive"
+    },
+    {
+      "id": "akaneia_metal_cavern",
+      "source": "akaneia_1_0_1",
+      "name": "Metal Cavern",
+      "source_dat": "akaneia/metal_cavern/GrOMc.dat",
+      "profile": "akaneia_native_archive"
+    },
+    {
+      "id": "akaneia_delfino_plaza",
+      "source": "akaneia_1_0_1",
+      "name": "Delfino Plaza",
+      "source_dat": "akaneia/delfino_plaza/GrDo.dat",
+      "profile": "akaneia_native_archive"
+    },
+    {
+      "id": "akaneia_sector_z",
+      "source": "akaneia_1_0_1",
+      "name": "Sector Z",
+      "source_dat": "akaneia/sector_z/GrOSz.dat",
+      "profile": "akaneia_native_archive"
+    },
+    {
+      "id": "akaneia_planet_zebes_64",
+      "source": "akaneia_1_0_1",
+      "name": "Planet Zebes 64",
+      "source_dat": "akaneia/planet_zebes_64/GrOPz.dat",
+      "profile": "akaneia_native_archive"
+    },
+    {
+      "id": "akaneia_gamecube",
+      "source": "akaneia_1_0_1",
+      "name": "Gamecube",
+      "source_dat": "akaneia/gamecube/GrGc.dat",
+      "profile": "akaneia_native_archive"
+    },
+    {
+      "id": "akaneia_fichina",
+      "source": "akaneia_1_0_1",
+      "name": "Fichina",
+      "source_dat": "akaneia/fichina/GrFc.dat",
+      "profile": "akaneia_native_archive"
+    },
+    {
+      "id": "beyond_melee_volleyball",
+      "source": "beyond_melee_1_1_1",
+      "name": "Volleyball",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrMVb.dat",
+      "source_internal_stage_id": 71,
+      "callback_profile": "tseak",
+      "profile": "beyond_volleyball_unsupported"
+    },
+    {
+      "id": "beyond_melee_smashville",
+      "source": "beyond_melee_1_1_1",
+      "name": "Smashville",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrSv.dat",
+      "source_internal_stage_id": 72,
+      "callback_profile": "tcaptain",
+      "profile": "mxdt_exact_playable"
+    },
+    {
+      "id": "beyond_melee_sprout_tower",
+      "source": "beyond_melee_1_1_1",
+      "name": "Sprout Tower",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrBst.dat",
+      "source_internal_stage_id": 73,
+      "callback_profile": "tpikachu",
+      "profile": "mxdt_exact_playable"
+    },
+    {
+      "id": "beyond_melee_fountain_of_dreams_c",
+      "source": "beyond_melee_1_1_1",
+      "name": "Fountain of Dreams (C)",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrIz_clone.dat",
+      "source_internal_stage_id": 74,
+      "callback_profile": "tseak",
+      "profile": "beyond_moving_collision_blocked",
+      "moving_collision_point_count": 3
+    },
+    {
+      "id": "beyond_melee_flipperfield",
+      "source": "beyond_melee_1_1_1",
+      "name": "Flipperfield",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrFlipper.dat",
+      "source_internal_stage_id": 75,
+      "callback_profile": "tseak",
+      "profile": "beyond_native_blocked"
+    },
+    {
+      "id": "beyond_melee_brinstar_lab",
+      "source": "beyond_melee_1_1_1",
+      "name": "Brinstar Lab",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrNfLb.dat",
+      "source_internal_stage_id": 76,
+      "callback_profile": "tcaptain",
+      "profile": "beyond_native_blocked"
+    },
+    {
+      "id": "beyond_melee_metal_cavern",
+      "source": "beyond_melee_1_1_1",
+      "name": "Metal Cavern",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrCav.dat",
+      "source_internal_stage_id": 77,
+      "callback_profile": "tcaptain",
+      "profile": "beyond_native_blocked"
+    },
+    {
+      "id": "beyond_melee_mute",
+      "source": "beyond_melee_1_1_1",
+      "name": "Mute",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrMcTt.dat",
+      "source_internal_stage_id": 78,
+      "callback_profile": "tcaptain",
+      "profile": "beyond_native_blocked"
+    },
+    {
+      "id": "beyond_melee_kongo_falls",
+      "source": "beyond_melee_1_1_1",
+      "name": "Kongo Falls",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrKon.dat",
+      "source_internal_stage_id": 79,
+      "callback_profile": "tcaptain",
+      "profile": "mxdt_exact_playable"
+    },
+    {
+      "id": "beyond_melee_town_greens",
+      "source": "beyond_melee_1_1_1",
+      "name": "Town Greens",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrTgC.dat",
+      "source_internal_stage_id": 80,
+      "callback_profile": "greens",
+      "profile": "beyond_native_blocked"
+    },
+    {
+      "id": "beyond_melee_kongo_jungle_64",
+      "source": "beyond_melee_1_1_1",
+      "name": "Kongo Jungle 64",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrKSf.dat",
+      "source_internal_stage_id": 81,
+      "callback_profile": "tcaptain",
+      "profile": "mxdt_exact_playable"
+    },
+    {
+      "id": "beyond_melee_poke_float_stadium_2",
+      "source": "beyond_melee_1_1_1",
+      "name": "Poké Float Stadium 2",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrPFs.dat",
+      "source_internal_stage_id": 82,
+      "callback_profile": "tseak",
+      "profile": "mxdt_source_identity_blocked"
+    },
+    {
+      "id": "beyond_melee_rainbow_ride",
+      "source": "beyond_melee_1_1_1",
+      "name": "Rainbow Ride",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrNRc.dat",
+      "source_internal_stage_id": 83,
+      "callback_profile": "tcaptain",
+      "profile": "beyond_native_blocked"
+    },
+    {
+      "id": "beyond_melee_yoshi_island_zone",
+      "source": "beyond_melee_1_1_1",
+      "name": "Yoshi's Island Zone",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrYHz.dat",
+      "source_internal_stage_id": 84,
+      "callback_profile": "tcaptain",
+      "profile": "mxdt_exact_playable"
+    },
+    {
+      "id": "beyond_melee_wasteland",
+      "source": "beyond_melee_1_1_1",
+      "name": "Wasteland",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrOpSmog.dat",
+      "source_internal_stage_id": 85,
+      "callback_profile": "tseak",
+      "profile": "mxdt_exact_playable"
+    },
+    {
+      "id": "beyond_melee_baby_bowsers_castle",
+      "source": "beyond_melee_1_1_1",
+      "name": "Baby Bowser's Castle",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrPsYoshi.dat",
+      "source_internal_stage_id": 86,
+      "callback_profile": "tseak",
+      "profile": "mxdt_exact_playable"
+    },
+    {
+      "id": "beyond_melee_bmfd",
+      "source": "beyond_melee_1_1_1",
+      "name": "BMFD",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrBMFD.dat",
+      "source_internal_stage_id": 87,
+      "callback_profile": "tseak",
+      "profile": "mxdt_exact_playable"
+    },
+    {
+      "id": "beyond_melee_bmbf",
+      "source": "beyond_melee_1_1_1",
+      "name": "BMBF",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrBMBF.dat",
+      "source_internal_stage_id": 88,
+      "callback_profile": "tdonkey",
+      "profile": "beyond_native_blocked"
+    },
+    {
+      "id": "beyond_melee_dual_zone",
+      "source": "beyond_melee_1_1_1",
+      "name": "Dual Zone",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrDual.dat",
+      "source_internal_stage_id": 89,
+      "callback_profile": "tseak",
+      "profile": "mxdt_exact_playable"
+    },
+    {
+      "id": "beyond_melee_stadium_ville",
+      "source": "beyond_melee_1_1_1",
+      "name": "Stadium-ville",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrSv2.dat",
+      "source_internal_stage_id": 90,
+      "callback_profile": "tseak",
+      "profile": "beyond_native_blocked"
+    },
+    {
+      "id": "beyond_melee_crystal_fod",
+      "source": "beyond_melee_1_1_1",
+      "name": "Crystal FoD",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrIz2.dat",
+      "source_internal_stage_id": 91,
+      "callback_profile": "tseak",
+      "profile": "beyond_moving_collision_blocked",
+      "moving_collision_point_count": 3
+    },
+    {
+      "id": "beyond_melee_yoshis_story_c",
+      "source": "beyond_melee_1_1_1",
+      "name": "Yoshi's Story (C)",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrSt2.dat",
+      "source_internal_stage_id": 92,
+      "callback_profile": "story",
+      "profile": "beyond_native_blocked"
+    },
+    {
+      "id": "beyond_melee_treasure_hunt",
+      "source": "beyond_melee_1_1_1",
+      "name": "Treasure Hunt",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrTh.dat",
+      "source_internal_stage_id": 93,
+      "callback_profile": "tseak",
+      "profile": "beyond_moving_collision_blocked",
+      "moving_collision_point_count": 4
+    },
+    {
+      "id": "beyond_melee_realgam_colosseum",
+      "source": "beyond_melee_1_1_1",
+      "name": "Realgam Colosseum",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrColosseum.dat",
+      "source_internal_stage_id": 94,
+      "callback_profile": "tseak",
+      "profile": "beyond_native_blocked"
+    },
+    {
+      "id": "beyond_melee_vapor_story",
+      "source": "beyond_melee_1_1_1",
+      "name": "Vapor Story",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrVpSt.dat",
+      "source_internal_stage_id": 95,
+      "callback_profile": "story",
+      "profile": "mxdt_exact_playable"
+    },
+    {
+      "id": "beyond_melee_diet_fd",
+      "source": "beyond_melee_1_1_1",
+      "name": "Diet FD",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrNLa_diet.dat",
+      "source_internal_stage_id": 96,
+      "callback_profile": "last",
+      "profile": "beyond_moving_collision_blocked",
+      "moving_collision_point_count": 1
+    },
+    {
+      "id": "beyond_melee_diet_bf",
+      "source": "beyond_melee_1_1_1",
+      "name": "Diet BF",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrNBa_diet.dat",
+      "source_internal_stage_id": 97,
+      "callback_profile": "tdonkey",
+      "profile": "beyond_native_blocked"
+    },
+    {
+      "id": "beyond_melee_diet_ps",
+      "source": "beyond_melee_1_1_1",
+      "name": "Diet PS",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrPs_diet.dat",
+      "source_internal_stage_id": 98,
+      "callback_profile": "tseak",
+      "profile": "mxdt_exact_playable"
+    },
+    {
+      "id": "beyond_melee_galacta_battleground",
+      "source": "beyond_melee_1_1_1",
+      "name": "Galacta Battleground",
+      "source_dat": "beyond_melee_1_1_1/source-dats/GrIzGalaxy.dat",
+      "source_internal_stage_id": 99,
+      "callback_profile": "tseak",
+      "profile": "beyond_moving_collision_blocked",
+      "moving_collision_point_count": 3
+    },
+    {
+      "id": "ace_build_scuttle_town",
+      "source": "ace_build_1_0_1",
+      "name": "Scuttle Town",
+      "source_dat": "ace_build_1_0_1/source-dats/GrSct.dat",
+      "source_internal_stage_id": 102,
+      "profile": "old_pupupu_callbacks_blocked"
+    },
+    {
+      "id": "ace_build_edo_town",
+      "source": "ace_build_1_0_1",
+      "name": "Edo Town",
+      "source_dat": "ace_build_1_0_1/source-dats/GrEt.dat",
+      "source_internal_stage_id": 103,
+      "profile": "shared_mex_callbacks_blocked"
+    },
+    {
+      "id": "ace_build_gerudo_valley",
+      "source": "ace_build_1_0_1",
+      "name": "Gerudo Valley",
+      "source_dat": "ace_build_1_0_1/source-dats/GrGv.dat",
+      "source_internal_stage_id": 104,
+      "profile": "shared_mex_callbacks_blocked"
+    },
+    {
+      "id": "ace_build_arena_ferox",
+      "source": "ace_build_1_0_1",
+      "name": "Arena Ferox",
+      "source_dat": "ace_build_1_0_1/source-dats/GrAr.dat",
+      "source_internal_stage_id": 111,
+      "profile": "ace_mxdt_exact_playable",
+      "callback_profile": "tseak"
+    },
+    {
+      "id": "project_rs_onett_ville",
+      "source": "project_rs_1_0",
+      "name": "Onett-Ville",
+      "source_dat": "project_rs_1_0/source-dats/GrOtv.dat",
+      "source_internal_stage_id": 84,
+      "moving_collision_point_count": 0,
+      "profile": "project_rs_mxdt_exact_playable",
+      "callback_profile": "tcaptain"
+    },
+    {
+      "id": "project_rs_termina_secret",
+      "source": "project_rs_1_0",
+      "name": "Termina Secret",
+      "source_dat": "project_rs_1_0/source-dats/GrTBp.dat",
+      "source_internal_stage_id": 80,
+      "moving_collision_point_count": 0,
+      "profile": "project_rs_mxdt_exact_playable",
+      "callback_profile": "tcaptain"
+    },
+    {
+      "id": "project_rs_town_greens",
+      "source": "project_rs_1_0",
+      "name": "Town Greens",
+      "source_dat": "project_rs_1_0/source-dats/GrTgC.dat",
+      "source_internal_stage_id": 71,
+      "moving_collision_point_count": 0,
+      "profile": "project_rs_mxdt_exact_playable",
+      "callback_profile": "greens"
+    },
+    {
+      "id": "project_rs_tree_house",
+      "source": "project_rs_1_0",
+      "name": "Tree House",
+      "source_dat": "project_rs_1_0/source-dats/GrJJ.dat",
+      "source_internal_stage_id": 72,
+      "moving_collision_point_count": 0,
+      "profile": "project_rs_mxdt_exact_playable",
+      "callback_profile": "battle"
+    },
+    {
+      "id": "project_rs_kalos",
+      "source": "project_rs_1_0",
+      "name": "Kalos",
+      "source_dat": "project_rs_1_0/source-dats/GrKal.dat",
+      "source_internal_stage_id": 73,
+      "moving_collision_point_count": 1,
+      "profile": "project_rs_mxdt_exact_playable",
+      "callback_profile": "last"
+    },
+    {
+      "id": "project_rs_wario_race",
+      "source": "project_rs_1_0",
+      "name": "Wario Race",
+      "source_dat": "project_rs_1_0/source-dats/GrWr.dat",
+      "source_internal_stage_id": 75,
+      "moving_collision_point_count": 0,
+      "profile": "project_rs_mxdt_exact_playable",
+      "callback_profile": "oldyoshi"
+    },
+    {
+      "id": "project_rs_yoshi_island_zone",
+      "source": "project_rs_1_0",
+      "name": "Yoshi's Island Zone",
+      "source_dat": "project_rs_1_0/source-dats/GrYHz.dat",
+      "source_internal_stage_id": 77,
+      "moving_collision_point_count": 0,
+      "profile": "project_rs_mxdt_exact_playable",
+      "callback_profile": "tcaptain"
+    },
+    {
+      "id": "project_rs_arena_ferox",
+      "source": "project_rs_1_0",
+      "name": "Arena Ferox",
+      "source_dat": "project_rs_1_0/source-dats/GrNCs.dat",
+      "source_internal_stage_id": 74,
+      "moving_collision_point_count": 0,
+      "profile": "project_rs_mxdt_exact_playable",
+      "callback_profile": "battle"
+    },
+    {
+      "id": "project_rs_mushroom_panic",
+      "source": "project_rs_1_0",
+      "name": "Mushroom Panic",
+      "source_dat": "project_rs_1_0/source-dats/GrMPI.dat",
+      "source_internal_stage_id": 78,
+      "moving_collision_point_count": 7,
+      "profile": "project_rs_mxdt_exact_playable",
+      "callback_profile": "inishie1"
+    },
+    {
+      "id": "project_rs_metal_cavern",
+      "source": "project_rs_1_0",
+      "name": "Metal Cavern",
+      "source_dat": "project_rs_1_0/source-dats/GrCav.dat",
+      "source_internal_stage_id": 76,
+      "moving_collision_point_count": 0,
+      "profile": "project_rs_mxdt_exact_playable",
+      "callback_profile": "tcaptain"
+    },
+    {
+      "id": "project_rs_rainbow_ride",
+      "source": "project_rs_1_0",
+      "name": "Rainbow Ride",
+      "source_dat": "project_rs_1_0/source-dats/GrNRc.dat",
+      "source_internal_stage_id": 79,
+      "moving_collision_point_count": 0,
+      "profile": "project_rs_mxdt_exact_playable",
+      "callback_profile": "tcaptain"
+    },
+    {
+      "id": "project_rs_infinite_glacier",
+      "source": "project_rs_1_0",
+      "name": "Infinite Glacier",
+      "source_dat": "project_rs_1_0/source-dats/GrIGr.dat",
+      "source_internal_stage_id": 81,
+      "moving_collision_point_count": 0,
+      "profile": "project_rs_mxdt_exact_playable",
+      "callback_profile": "tcaptain"
+    },
+    {
+      "id": "project_rs_kongo_jungle_64",
+      "source": "project_rs_1_0",
+      "name": "Kongo Jungle 64",
+      "source_dat": "project_rs_1_0/source-dats/GrKSf.dat",
+      "source_internal_stage_id": 82,
+      "moving_collision_point_count": 0,
+      "profile": "project_rs_mxdt_exact_playable",
+      "callback_profile": "tcaptain"
+    },
+    {
+      "id": "project_rs_kongo_falls",
+      "source": "project_rs_1_0",
+      "name": "Kongo Falls",
+      "source_dat": "project_rs_1_0/source-dats/GrKon.dat",
+      "source_internal_stage_id": 83,
+      "moving_collision_point_count": 0,
+      "profile": "project_rs_mxdt_exact_playable",
+      "callback_profile": "tcaptain"
+    },
+    {
+      "id": "project_rs_poke_float_stadium_2",
+      "source": "project_rs_1_0",
+      "name": "Poké Float Stadium 2",
+      "source_dat": "project_rs_1_0/source-dats/GrPFs.dat",
+      "source_internal_stage_id": 85,
+      "moving_collision_point_count": 0,
+      "profile": "project_rs_mxdt_exact_playable",
+      "callback_profile": "tseak"
+    },
+    {
+      "id": "project_rs_mute",
+      "source": "project_rs_1_0",
+      "name": "Mute",
+      "source_dat": "project_rs_1_0/source-dats/GrMcTt.dat",
+      "source_internal_stage_id": 86,
+      "moving_collision_point_count": 0,
+      "profile": "project_rs_mxdt_exact_playable",
+      "callback_profile": "tcaptain"
+    },
+    {
+      "id": "project_rs_cookie_land",
+      "source": "project_rs_1_0",
+      "name": "Cookie Land",
+      "source_dat": "project_rs_1_0/source-dats/GrCl.dat",
+      "source_internal_stage_id": 87,
+      "moving_collision_point_count": 0,
+      "profile": "project_rs_mxdt_exact_playable",
+      "callback_profile": "tseak"
+    },
+    {
+      "id": "project_rs_brinstar_lab",
+      "source": "project_rs_1_0",
+      "name": "Brinstar Lab",
+      "source_dat": "project_rs_1_0/source-dats/GrNfLb.dat",
+      "source_internal_stage_id": 88,
+      "moving_collision_point_count": 0,
+      "profile": "project_rs_mxdt_exact_playable",
+      "callback_profile": "tcaptain"
+    },
+    {
+      "id": "terminal_vaporwave",
+      "source": "terminal_v2",
+      "name": "Vaporwave",
+      "source_dat": "terminal_v2/source-dats/GrVw.dat",
+      "profile": "terminal_mxdt_exact_playable",
+      "source_internal_stage_id": 75,
+      "moving_collision_point_count": 0,
+      "callback_profile": "battle"
+    },
+    {
+      "id": "terminal_gerudo_valley",
+      "source": "terminal_v2",
+      "name": "Gerudo Valley",
+      "source_dat": "terminal_v2/source-dats/GrGv.dat",
+      "profile": "terminal_mxdt_exact_playable",
+      "source_internal_stage_id": 78,
+      "moving_collision_point_count": 0,
+      "callback_profile": "oldpupupu"
+    },
+    {
+      "id": "terminal_battlefield",
+      "source": "terminal_v2",
+      "name": "Battlefield",
+      "source_dat": "terminal_v2/source-dats/GrNBa.dat",
+      "profile": "terminal_mxdt_exact_playable",
+      "source_internal_stage_id": 36,
+      "moving_collision_point_count": 0,
+      "callback_profile": "battle"
+    },
+    {
+      "id": "mango_pride_final_destination",
+      "source": "mango_2010",
+      "name": "Mango Lucky Pride Match",
+      "source_dat": "mango_2010/source-dats/GrNLa.dat",
+      "profile": "retail_cosmetic_skin"
+    },
+    {
+      "id": "mango_pride_yoshis_story",
+      "source": "mango_2010",
+      "name": "Mango Lucky Pride Match",
+      "source_dat": "mango_2010/source-dats/GrSt.dat",
+      "profile": "retail_cosmetic_skin"
+    },
+    {
+      "id": "mango_pride_pokemon_stadium",
+      "source": "mango_2010",
+      "name": "Mango Lucky Pride Match",
+      "source_dat": "mango_2010/source-dats/GrPs.usd",
+      "profile": "retail_cosmetic_skin"
+    },
+    {
+      "id": "animelee_kame_house",
+      "source": "animelee_dbz",
+      "name": "Kame House",
+      "source_dat": "animelee_dbz/source-dats/GrNLa-KAME-HOUSE.dat",
+      "profile": "retail_cosmetic_skin"
+    },
+    {
+      "id": "animelee_ce_battlefield",
+      "source": "animelee_ce",
+      "name": "Animelee Battlefield",
+      "source_dat": "animelee/source-dats/GrNBa.dat",
+      "profile": "retail_cosmetic_skin"
+    },
+    {
+      "id": "animelee_ce_final_destination",
+      "source": "animelee_ce",
+      "name": "Animelee Final Destination",
+      "source_dat": "animelee/source-dats/GrNLa.dat",
+      "profile": "retail_cosmetic_skin"
+    },
+    {
+      "id": "animelee_ce_dream_land",
+      "source": "animelee_ce",
+      "name": "Animelee Dream Land",
+      "source_dat": "animelee/source-dats/GrOp.dat",
+      "profile": "retail_cosmetic_skin"
+    },
+    {
+      "id": "animelee_ce_fountain_of_dreams",
+      "source": "animelee_ce",
+      "name": "Animelee Fountain of Dreams",
+      "source_dat": "animelee/source-dats/GrIz.dat",
+      "profile": "retail_cosmetic_skin"
+    },
+    {
+      "id": "animelee_ce_yoshis_story",
+      "source": "animelee_ce",
+      "name": "Animelee Yoshi's Story",
+      "source_dat": "animelee/source-dats/GrSt.dat",
+      "profile": "retail_cosmetic_skin"
+    },
+    {
+      "id": "animelee_ce_pokemon_stadium",
+      "source": "animelee_ce",
+      "name": "Animelee Pokemon Stadium",
+      "source_dat": "animelee/source-dats/GrPs.usd",
+      "profile": "retail_cosmetic_skin"
+    },
+    {
+      "id": "jellyfish_fields",
+      "source": "jellyfish_fields",
+      "name": "Jellyfish Fields",
+      "source_dat": "jellyfish_fields/source-dats/GrSt-JELLYFISH-FIELDS.dat",
+      "profile": "retail_cosmetic_skin"
+    },
+    {
+      "id": "animelee_namek_stadium",
+      "source": "animelee_namek",
+      "name": "Namek Stadium",
+      "source_dat": "animelee_namek/runtime/GrPs-NAMEK.usd",
+      "profile": "retail_cosmetic_skin"
+    },
+    {
+      "id": "night_cherry_blossom",
+      "source": "night_cherry_blossom",
+      "name": "Night Cherry Blossom",
+      "source_dat": "night_cherry_blossom/source-dats/GrOp-night cherry.dat",
+      "profile": "retail_cosmetic_skin"
+    },
+    {
+      "id": "hello_kitty_yoshis_story",
+      "source": "hello_kitty_yoshis_story",
+      "name": "Hello Kitty",
+      "source_dat": "hello_kitty_yoshis_story/source-dats/GrSt-HelloKitty.dat",
+      "profile": "retail_cosmetic_skin"
+    }
+  ]
+}

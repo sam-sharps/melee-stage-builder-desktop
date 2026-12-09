@@ -1,0 +1,217 @@
+{
+  "description": "Enter the real VS stage-select screen, switch to page two, confirm Kongo Jungle 64 with controller input, and reach Results without a CPU exception or invalid memory access.",
+  "timeout_seconds": 90,
+  "actions": [
+    {
+      "id": "select_vs_css_p1_fox",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 107, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "select_vs_css_p2_falco",
+      "type": "script",
+      "pad": 2,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 102, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "kongo_request_vs_stage_select",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "vs_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 16
+      },
+      "entries": [
+        {"frame": 0, "buttons": ["START"]},
+        {"frame": 8, "buttons": []}
+      ]
+    },
+    {
+      "id": "kongo_switch_to_page_two",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "lockout": 0,
+          "custom_stage_page_index": 0
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "buttons": ["R"]},
+        {"frame": 8, "buttons": []}
+      ]
+    },
+    {
+      "id": "kongo_snap_real_cursor",
+      "type": "guest_write",
+      "at": {
+        "kind": "menu.ready",
+        "where": {"menu_key": "vs_sss"},
+        "after_frames": 360
+      },
+      "writes": [
+        {"symbol": "grCustomStageSssCursorSnapRequest", "value": 5, "size": 1}
+      ]
+    },
+    {
+      "id": "kongo_confirm_with_a",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "lockout": 0,
+          "custom_stage_page_index": 1,
+          "slot_index": 4,
+          "custom_stage_hover_sss_slot": 4,
+          "selection_state": "stage_hover"
+        },
+        "after_frames": 20
+      },
+      "entries": [
+        {"frame": 0, "buttons": ["A"]},
+        {"frame": 8, "buttons": []}
+      ]
+    },
+    {
+      "id": "kongo_ko_p2_stock_1",
+      "type": "fighter_teleport",
+      "port": 2,
+      "x": 0,
+      "y": -500,
+      "set_air": true,
+      "clear_velocity": true,
+      "at": {
+        "kind": "match.state",
+        "where": {"scene_key": "vs_match", "stage_identity_latched": true},
+        "after_frames": 1380
+      }
+    },
+    {
+      "id": "kongo_ko_p2_stock_2",
+      "type": "fighter_teleport",
+      "port": 2,
+      "x": 0,
+      "y": -500,
+      "set_air": true,
+      "clear_velocity": true,
+      "at": {
+        "kind": "match.state",
+        "where": {"scene_key": "vs_match", "stage_identity_latched": true},
+        "after_frames": 2080
+      }
+    },
+    {
+      "id": "kongo_ko_p2_stock_3",
+      "type": "fighter_teleport",
+      "port": 2,
+      "x": 0,
+      "y": -500,
+      "set_air": true,
+      "clear_velocity": true,
+      "at": {
+        "kind": "match.state",
+        "where": {"scene_key": "vs_match", "stage_identity_latched": true},
+        "after_frames": 2780
+      }
+    },
+    {
+      "id": "kongo_ko_p2_stock_4",
+      "type": "fighter_teleport",
+      "port": 2,
+      "x": 0,
+      "y": -500,
+      "set_air": true,
+      "clear_velocity": true,
+      "at": {
+        "kind": "match.state",
+        "where": {"scene_key": "vs_match", "stage_identity_latched": true},
+        "after_frames": 3480
+      }
+    },
+    {
+      "id": "kongo_results_screenshot",
+      "type": "screenshot",
+      "at": {
+        "kind": "scene.changed",
+        "where": {"major": 2, "minor": 4},
+        "after_frames": 180
+      },
+      "path": "./.runtime/artifacts/community-stage-kongo-jungle-64/results.png"
+    },
+    {
+      "id": "kongo_stop_after_results",
+      "type": "stop",
+      "at": {
+        "kind": "scene.changed",
+        "where": {"major": 2, "minor": 4},
+        "after_frames": 300
+      }
+    },
+    {
+      "id": "kongo_timeout_stop",
+      "type": "stop",
+      "at": {"frame": 10400}
+    }
+  ],
+  "assertions": [
+    {
+      "id": "kongo_real_confirm_survives",
+      "type": "match_survival",
+      "scene_key": "vs_match",
+      "custom_stage_sss_slot": 33,
+      "custom_stage_dat_path": "/GrCp33.dat",
+      "stage_select_load_id": 28,
+      "internal_stage_id": 41,
+      "require_stage_identity_latched": true,
+      "min_match_rows": 1200,
+      "min_player_rows": 20,
+      "required_player_ports": [1, 2],
+      "max_abs_position": 5000
+    }
+  ]
+}

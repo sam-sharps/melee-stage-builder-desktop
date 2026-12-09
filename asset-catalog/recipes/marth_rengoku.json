@@ -1,0 +1,30 @@
+{
+  "schema": "melee.asset-recipe/v1",
+  "source_id": "marth_rengoku",
+  "execution": "documentation_only; acquisition CLI never executes these steps",
+  "tools_in_code_repository": [
+    "tools/extract_gamecube_iso_file.py",
+    "tools/build_character_portraits.py"
+  ],
+  "steps": [
+    {
+      "operation": "extract_zip_members",
+      "members": [
+        "Regoku Marth/PlMsNr.dat",
+        "Regoku Marth/csp.png"
+      ]
+    },
+    {
+      "operation": "byte_identical_rename",
+      "source": "PlMsNr.dat",
+      "destination": "PlMsRg.dat",
+      "sha256": "31898b64368d13953efa7a3ebb2564995f1147e66e0d692e5e4bb08bd7319bdb"
+    },
+    {
+      "operation": "prepare_supplied_portrait",
+      "recipe_reference": "stage-editor/character-skins/marth_rengoku/source-receipt.json included_art"
+    }
+  ],
+  "validation": "Every prepared byte must match the selected profile before packaging. Input hashes alone do not qualify gameplay.",
+  "notes": []
+}

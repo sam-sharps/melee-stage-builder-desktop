@@ -1,0 +1,124 @@
+{
+  "timeout_seconds": 20,
+  "description": "Load ./.runtime/artifacts/title_to_training_css_character_select_ready_probe.sav, replay the calibrated CSS-to-SSS movement prefix, and attempt the start_actionable path. This proves the loaded CSS fixture can submit START, but does not yet prove a stable Training SSS transition.",
+  "actions": [
+    {
+      "id": "replay_calibrated_css_prefix",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "savestate.loaded",
+        "after_frames": 60
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "sx": 0.0,
+          "sy": 1.0
+        },
+        {
+          "frame": 40,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 50,
+          "sx": 1.0,
+          "sy": 0.5
+        },
+        {
+          "frame": 57,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 58,
+          "sx": 0.5,
+          "sy": 0.0
+        },
+        {
+          "frame": 61,
+          "sx": 0.5,
+          "sy": 0.5
+        },
+        {
+          "frame": 65,
+          "buttons": [
+            "A"
+          ]
+        },
+        {
+          "frame": 69,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "start_from_actionable_css_state",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "training_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 80
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "START"
+          ]
+        },
+        {
+          "frame": 4,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "training_css_start_actionable_shot",
+      "type": "screenshot",
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "training_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 10
+      },
+      "path": "./.runtime/artifacts/training_css_start_actionable_probe.png"
+    },
+    {
+      "id": "training_sss_from_css_shot",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "training_sss",
+          "ready": true,
+          "selection_state": "no_hover"
+        },
+        "after_frames": 6
+      },
+      "path": "./.runtime/artifacts/training_css_start_to_stage_select_probe.png"
+    },
+    {
+      "id": "training_sss_from_css_stop",
+      "type": "stop",
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "training_sss",
+          "ready": true,
+          "selection_state": "no_hover"
+        },
+        "after_frames": 30
+      }
+    }
+  ]
+}

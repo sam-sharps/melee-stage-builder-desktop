@@ -1,0 +1,197 @@
+{
+  "boot": {
+    "fresh_stage_editor_card": true
+  },
+  "timeout_seconds": 90,
+  "description": "Enter the in-game editor on Sam Test's Rotated Land, capture the selected Dream Land base, rotate that base with the C-stick, capture the resulting visual, and stop without saving.",
+  "manifest_stage_targets": {
+    "editor_target": {
+      "manifest": ".runtime/artifacts/meta_stage_decomp_main_dol.iso.manifest.json",
+      "selector": {
+        "stage_slug": "sam_test/06_dream_land_64"
+      }
+    }
+  },
+  "assertions": [],
+  "actions": [
+    {
+      "id": "select_vs_css_p1_fox",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 107, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "select_vs_css_p2_falco",
+      "type": "script",
+      "pad": 2,
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_css"
+        },
+        "after_frames": 60
+      },
+      "entries": [
+        {"frame": 0, "sx": 0.0, "sy": 1.0, "buttons": []},
+        {"frame": 90, "sx": 0.5, "sy": 0.5},
+        {"frame": 98, "sx": 1.0, "sy": 0.5},
+        {"frame": 102, "sx": 0.5, "sy": 0.5},
+        {"frame": 120, "sx": 0.5, "sy": 0.0},
+        {"frame": 131, "sx": 0.5, "sy": 0.5},
+        {"frame": 140, "buttons": ["A"]},
+        {"frame": 148, "buttons": []}
+      ]
+    },
+    {
+      "id": "rotated_land_force_vs_stage_select",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "character_select.state",
+        "where": {
+          "menu_key": "vs_css",
+          "ready": true,
+          "start_actionable": true
+        },
+        "after_frames": 16
+      },
+      "entries": [
+        {"frame": 0, "buttons": ["START"]},
+        {"frame": 8, "buttons": []}
+      ]
+    },
+    {
+      "id": "rotated_land_snap_cursor_to_custom_slot",
+      "type": "guest_write",
+      "manifest_stage_cursor_snap": "editor_target",
+      "at": {
+        "kind": "menu.ready",
+        "where": {
+          "menu_key": "vs_sss"
+        },
+        "after_frames": 60
+      }
+    },
+    {
+      "id": "rotated_land_enter_with_y",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_select.state",
+        "where": {
+          "menu_key": "vs_sss",
+          "ready": true,
+          "cursor_snap_applied": 1,
+          "selection_state": "stage_hover"
+        },
+        "after_frames": 180
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "buttons": [
+            "Y"
+          ]
+        },
+        {
+          "frame": 8,
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "id": "rotated_land_base_before_rotation",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 4,
+          "selected_item": 0,
+          "selected_is_clone": 0,
+          "workspace_active": 1,
+          "hud_live": 1
+        },
+        "after_frames": 45
+      },
+      "path": "./.runtime/artifacts/rotated_land_base_before_rotation.png"
+    },
+    {
+      "id": "rotated_land_rotate_base",
+      "type": "script",
+      "pad": 1,
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 4,
+          "selected_item": 0,
+          "selected_is_clone": 0,
+          "workspace_active": 1,
+          "hud_live": 1
+        },
+        "after_frames": 90
+      },
+      "entries": [
+        {
+          "frame": 0,
+          "cx": 1.0,
+          "cy": 0.5
+        },
+        {
+          "frame": 36,
+          "cx": 0.5,
+          "cy": 0.5
+        }
+      ]
+    },
+    {
+      "id": "rotated_land_base_after_rotation",
+      "type": "screenshot",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 4,
+          "selected_item": 0,
+          "selected_is_clone": 0,
+          "last_action": 3,
+          "workspace_active": 1,
+          "hud_live": 1
+        },
+        "after_frames": 60
+      },
+      "path": "./.runtime/artifacts/rotated_land_base_after_rotation.png"
+    },
+    {
+      "id": "rotated_land_stop",
+      "type": "stop",
+      "at": {
+        "kind": "stage_editor.state",
+        "where": {
+          "state": 3,
+          "item_count": 4,
+          "selected_item": 0,
+          "last_action": 3
+        },
+        "after_frames": 90
+      }
+    }
+  ]
+}

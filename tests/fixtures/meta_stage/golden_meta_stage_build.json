@@ -1,0 +1,50 @@
+{
+  "schema": "melee.meta_stage_build/v1",
+  "name": "Golden Meta-Stage Template Build",
+  "required_templates": [
+    "meta_sandbox",
+    "battlefield",
+    "final_destination",
+    "dream_land",
+    "yoshis_story",
+    "fountain_of_dreams"
+  ],
+  "required_stage_ids": [
+    "meta_sandbox",
+    "battlefield",
+    "final_destination",
+    "dream_land",
+    "yoshis_story",
+    "fountain_of_dreams"
+  ],
+  "stages": [
+    {
+      "id": "meta_sandbox",
+      "template": "meta_sandbox"
+    },
+    {
+      "id": "battlefield",
+      "template": "battlefield"
+    },
+    {
+      "id": "final_destination",
+      "template": "final_destination"
+    },
+    {
+      "id": "dream_land",
+      "template": "dream_land"
+    },
+    {
+      "id": "yoshis_story",
+      "template": "yoshis_story"
+    },
+    {
+      "id": "fountain_of_dreams",
+      "template": "fountain_of_dreams"
+    },
+    {
+      "id": "hyrule_castle_64",
+      "path": "../../../stage-editor/stages/meta_stage_test_suite/18_hyrule_castle_64_original.json"
+    }
+  ]
+}

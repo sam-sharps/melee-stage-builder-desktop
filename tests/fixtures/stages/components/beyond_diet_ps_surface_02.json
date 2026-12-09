@@ -1,0 +1,100 @@
+{
+  "name": "Beyond Diet PS Platform Runtime Proof",
+  "baseStage": "final_destination",
+  "environment": {
+    "schema": "melee.stage_builder.environment/v1",
+    "sourceStage": "final_destination",
+    "background": "native",
+    "lighting": "native",
+    "audio": "native"
+  },
+  "components": [
+    {
+      "id": "final_destination_base_1",
+      "definitionId": "final_destination_base",
+      "transform": {
+        "x": 0,
+        "y": -27.694,
+        "width": 171.131,
+        "height": 55.388,
+        "rotation": 0
+      },
+      "surface": {
+        "material": "native",
+        "dropThrough": false,
+        "ledgeGrab": true,
+        "techable": true
+      }
+    },
+    {
+      "id": "beyond_diet_ps_platform_proof",
+      "definitionId": "beyond_melee_diet_ps_surface_02_portable",
+      "transform": {
+        "x": 8,
+        "y": 38,
+        "width": 36,
+        "height": 4.5,
+        "rotation": -10
+      },
+      "surface": {
+        "material": "native",
+        "dropThrough": false,
+        "ledgeGrab": false,
+        "techable": true
+      }
+    }
+  ],
+  "blocks": [],
+  "spawnPoints": [
+    {
+      "x": -30,
+      "y": 10,
+      "player": 1
+    },
+    {
+      "x": -10,
+      "y": 10,
+      "player": 2
+    },
+    {
+      "x": 10,
+      "y": 10,
+      "player": 3
+    },
+    {
+      "x": 30,
+      "y": 10,
+      "player": 4
+    }
+  ],
+  "respawnPoints": [
+    {
+      "x": -50,
+      "y": 70
+    },
+    {
+      "x": 50,
+      "y": 70
+    },
+    {
+      "x": -25,
+      "y": 45
+    },
+    {
+      "x": 25,
+      "y": 45
+    }
+  ],
+  "blastZone": {
+    "left": -246,
+    "right": 246,
+    "top": 188,
+    "bottom": -140
+  },
+  "cameraBounds": {
+    "left": -170,
+    "right": 170,
+    "top": 114,
+    "bottom": -80
+  }
+}
