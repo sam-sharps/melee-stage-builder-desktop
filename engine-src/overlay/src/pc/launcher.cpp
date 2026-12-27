@@ -1443,14 +1443,13 @@ class Launcher final : public Rml::EventListener {
         std::istringstream record(std::move(payload));
         std::error_code ec;
         if (!std::filesystem::remove(request, ec)) return;
-        std::string name, selection, catalog, route, source, mode, extra;
+        std::string name, selection, catalog, route, mode, extra;
         const auto profile = config_path.parent_path();
-        // A five-field request is the original, read-only standalone preview.
-        // An authored document always uses the live editor for both entry modes.
+        // "test" is a read-only preview. An authored document always uses the
+        // live editor for both of its entry modes.
         const bool parsed = std::getline(record, name) && std::getline(record, selection) &&
-            std::getline(record, catalog) && std::getline(record, route) && std::getline(record, source) &&
-            (source == "installed" || source == "scratch") &&
-            (!std::getline(record, mode) || ((mode == "edit" || mode == "play") && !std::getline(record, extra)));
+            std::getline(record, catalog) && std::getline(record, route) && std::getline(record, mode) &&
+            (mode == "test" || mode == "edit" || mode == "play") && !std::getline(record, extra);
         const bool safe_name = name.starts_with(".stage-test-") && name.size() > 12 && name.size() <= 64 &&
             name.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789_", 12) == std::string::npos;
         bool valid = parsed && safe_name && valid_editor_route(route) && supported && !pc_net_active() &&
@@ -1459,18 +1458,16 @@ class Launcher final : public Rml::EventListener {
         std::string disc;
         if (valid) {
             const auto scratch = profile / name, user = scratch / "user";
-            const auto& selection_profile = source == "installed" ? profile : user;
-            const auto dir = stage_studio::active_dir(selection_profile);
             PcStageTest test;
             valid = !std::filesystem::is_symlink(scratch, ec) && !std::filesystem::is_symlink(user, ec) &&
-                !dir.empty() && selection == "packs/" + stage_studio::utf8(dir.filename()) &&
+                selection == "packs/" + stage_studio::utf8(checked_dir.filename()) &&
                 std::filesystem::is_directory(user, ec) &&
                 pc_read_stage_test(stage_studio::utf8(scratch / "test.bin").c_str(), &test) &&
-                stage_studio::has_install(selection_profile) && stage_studio::regular(stage_studio::share_file(selection_profile)) && load_stage_graphics(profile) &&
-                stage_studio::use_pack(dir, catalog, disc) && launcher::inspect_disc_header(disc).supported &&
-                aurora_dvd_open(disc.c_str()) && studio.suspend_library();
+                stage_studio::has_install(profile) && stage_studio::regular(stage_studio::share_file(profile)) && load_stage_graphics(profile) &&
+                stage_studio::use_pack(checked_dir, catalog, disc) && launcher::inspect_disc_header(disc).supported &&
+                stage_studio::use_stage(scratch) && aurora_dvd_open(disc.c_str()) && studio.suspend_library();
             if (valid) {
-                if (mode.empty()) {
+                if (mode == "test") {
                     pc_apply_stage_test(&test);
                 } else {
                     const auto* bytes = test.record;
@@ -1493,7 +1490,7 @@ class Launcher final : public Rml::EventListener {
             aurora_dvd_close();
             if (!stage_studio::use_pack(checked_dir, catalog, disc)) supported = false;
         }
-        if (safe_name && !mode.empty()) {
+        if (safe_name && !mode.empty() && mode != "test") {
             stage_studio::finish_session(profile / name, true);
             studio.send_action(PC_STUDIO_RESUMED);
         }
@@ -2326,7 +2323,7 @@ std::unique_ptr<Launcher> preview_launcher;
 void configure_game_photos() {
     const char* override_data = SDL_getenv("MELEE_STAGE_BUILDER_DATA");
     const auto data_path = override_data ? std::string(override_data) :
-        (stage_studio::active.empty() ? std::string() : stage_studio::utf8(stage_studio::active / "stage-builder.nmsb"));
+        stage_studio::utf8(stage_studio::tables);
     const char* cache = SDL_getenv("MELEE_CACHE_DIR");
     const auto cache_path = cache ? std::string(cache) : stage_studio::utf8(config_path.parent_path());
     const auto profile = stage_studio::utf8(config_path.parent_path());
@@ -2461,7 +2458,8 @@ extern "C" int pc_launcher_run(const char* command_line_disc, SDL_Window* window
             if (!start_requested) error = "Open your complete asset pack to play.";
         }
         if (command_line_disc && photo_worker) {
-            auto info = launcher::inspect_disc(command_line_disc);
+            // The app started this worker on the disc it is already playing.
+            auto info = launcher::inspect_disc_header(command_line_disc);
             if (info.supported && aurora_dvd_open(command_line_disc) && load_stage_graphics(config_path.parent_path())) {
                 prefs.disc = (std::string(command_line_disc).rfind("content://", 0) == 0) ?
                                  command_line_disc :

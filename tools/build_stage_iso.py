@@ -5656,6 +5656,33 @@ def _transactional_package_iso(function):
     return wrapped
 
 
+def package_stage_assignment(
+    stage_json: Path, stage_data: dict, dat_path: Path, slot: Mapping[str, object],
+    identity: Mapping[str, object], index: int, *, used_icons: set[str], used_names: set[str],
+) -> dict:
+    """The complete table entry for one compiled stage in a package slot."""
+    template_id = identity.get("protected_template")
+    slot = {**slot, "load_id": package_load_id_for_stage_data(stage_data)}
+    assignment = make_stage_assignment(stage_data, dat_path, slot, meta_runtime=bool(identity))
+    assignment.update(identity)
+    assignment["hidden_template"] = bool(template_id)
+    apply_package_custom_stage_path(assignment)
+    assignment["runtime_stage_id"] = CUSTOM_HOST_INTERNAL_STAGE_ID
+    assignment["stage_json"] = stage_json
+    assignment["stage_slug"] = stage_slug_for_stage_json(stage_json)
+    assignment["music_playlist"] = stage_music_playlist(stage_json)
+    menu_icon, menu_name = compact_stage_menu_label(str(assignment["stage_name"]), stage_json.stem)
+    assignment["menu_icon"], assignment["menu_name"] = unique_package_menu_label(
+        menu_icon, menu_name, package_index=index, used_icons=used_icons,
+        used_names=used_names, hidden=bool(template_id),
+    )
+    assignment["menu_color"] = stage_menu_color(str(assignment["stage_name"]), stage_json.stem, index)
+    assignment["menu_style"] = stage_menu_style(str(assignment["stage_name"]), stage_json.stem, index)
+    assignment["package_index"] = index
+    attach_stage_thumbnail(assignment, stage_json, stage_data)
+    return assignment
+
+
 @_transactional_package_iso
 @build_artifact_cache.cached_build
 def build_stage_package_iso(
@@ -5794,44 +5821,19 @@ def build_stage_package_iso(
             raw_dir,
             **stage_build_options,
         )
-        load_id = package_load_id_for_stage_data(stage_data)
         identity = identities[index] if identities else {}
         template_id = identity.get("protected_template")
         if template_id:
-            slot = {**hidden_template_slot(str(template_id)), "load_id": load_id}
+            slot = hidden_template_slot(str(template_id))
         else:
-            slot = {**slots[dynamic_slot_index], "load_id": load_id}
+            slot = slots[dynamic_slot_index]
             dynamic_slot_index += 1
-        assignment = make_stage_assignment(stage_data, dat_output, slot,
-                                           meta_runtime=bool(identities))
-        assignment.update(identity)
-        assignment["hidden_template"] = bool(template_id)
-        apply_package_custom_stage_path(assignment)
-        assignment["runtime_stage_id"] = CUSTOM_HOST_INTERNAL_STAGE_ID
-        assignment["stage_json"] = stage_json
-        assignment["stage_slug"] = stage_slug
-        assignment["music_playlist"] = stage_music_playlist(stage_json)
+        assignment = package_stage_assignment(
+            stage_json, stage_data, dat_output, slot, identity, index,
+            used_icons=used_menu_icons, used_names=used_menu_names)
         if stock_only and any(not track["track"].startswith("melee:") for track in assignment["music_playlist"]):
             raise ValueError("Stock stage references imported music")
-        menu_icon, menu_name = compact_stage_menu_label(
-            str(assignment["stage_name"]), stage_json.stem
-        )
-        assignment["menu_icon"], assignment["menu_name"] = unique_package_menu_label(
-            menu_icon,
-            menu_name,
-            package_index=index,
-            used_icons=used_menu_icons,
-            used_names=used_menu_names,
-            hidden=bool(template_id),
-        )
-        assignment["menu_color"] = stage_menu_color(
-            str(assignment["stage_name"]), stage_json.stem, index
-        )
-        assignment["menu_style"] = stage_menu_style(
-            str(assignment["stage_name"]), stage_json.stem, index
-        )
-        assignment["package_index"] = index
-        thumbnail = attach_stage_thumbnail(assignment, stage_json, stage_data)
+        thumbnail = assignment["thumbnail"]
         surface_manifest, _generated_collision_signature = stage_collision_contract(stage_data)
         collision_signature = dat_validation.get("collision_signature") or _generated_collision_signature
         assignments.append(assignment)

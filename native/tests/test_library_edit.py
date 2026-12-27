@@ -51,6 +51,31 @@ def library(tmp_path, monkeypatch):
     inbox = profile / "studio-view-123-456"
     inbox.mkdir()
     monkeypatch.setattr(studio, "validate_install", lambda *args: ("packs/abcdef", "b" * 64))
+    builds = []
+
+    def stage_files(server, profile, slug, source):
+        """The gameplay half of a real build. Visuals need the player's own disc."""
+        document = server.validate_authoring_stage_payload(json.loads(source))
+        result = server.meta_stage_compiler.compile_stage(server.stage_patcher.prepare_runtime_editor_stage(document))
+        folder = tmp_path / "builds" / hashlib.sha256(source).hexdigest()
+        if not folder.exists():
+            builds.append(folder)
+            (folder / "library").mkdir(parents=True)
+            (folder / "files").mkdir()
+            (folder / "files/GrCp00.dat").write_bytes(b"visuals")
+            (folder / "stage-builder.nmsb").write_bytes(b"tables")
+            sha = hashlib.sha1(result.package).hexdigest()
+            (folder / f"library/{sha}.grcs").write_bytes(result.package)
+            (folder / f"library/{sha}.json").write_bytes(source)
+            server.write_json_atomic(folder / "catalog.json", {
+                "templates": [{"stage_id": result.summary["stage"]["id_hash"], "package_sha1": sha, "protected_template": ""}],
+                "documents": [{"sha256": hashlib.sha256(source).hexdigest()}], "profile": "curated-v1"})
+        return folder
+
+    import native_playtest
+    import native_stage_photos
+    monkeypatch.setattr(native_playtest, "stage_files", stage_files)
+    monkeypatch.setattr(native_stage_photos, "stage_files", stage_files)
     api = WebApi(server)
     player = api.playtest
     player.owner = 123
@@ -59,12 +84,12 @@ def library(tmp_path, monkeypatch):
 
     def launch(mode="edit"):
         player.start(server, {"stages": ["lab/arena"], "desktop_view": "456", "editor_mode": mode}, profile)
-        folder, selected, catalog, slug, origin, actual_mode = (inbox / "launch.txt").read_text().splitlines()
-        assert (selected, slug, origin, actual_mode) == ("packs/abcdef", "lab/arena", "installed", mode)
+        folder, selected, catalog, slug, actual_mode = (inbox / "launch.txt").read_text().splitlines()
+        assert (selected, slug, actual_mode) == ("packs/abcdef", "lab/arena", mode)
         (inbox / "launch.txt").unlink()
         return profile / folder
 
-    def save(scratch, *, sha=digest, x=17.5):
+    def save(scratch, *, sha=digest, version=5, x=17.5):
         from component_shape import initial_shape, insert_shape_point, move_shape_point
 
         shape, index = insert_shape_point(initial_shape(), [.5, .5])
@@ -74,7 +99,7 @@ def library(tmp_path, monkeypatch):
         previous = card.parse_editor_file(target.read_bytes()) if target.exists() else {}
         logical, = struct.unpack_from(">I", (scratch / "test.bin").read_bytes(), 8)
         record = struct.pack(">IIIIIIfffffHHhHIHH20s", logical, component, 0, 0,
-                             1 | card.PROPERTY_SHAPE, 0, x, 24.0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 1, bytes.fromhex(sha))
+                             1 | card.PROPERTY_SHAPE, 0, x, 24.0, 0, 0, 0, 0, 0, 0, 0, 0, version, 1, bytes.fromhex(sha))
         bank = card._encoded_bank(bank_size=32768, generation=4, records=[record], shapes={0: shape},
                                   catalog=previous.get("catalog"), catalog_order=previous.get("catalog_order"),
                                   names=previous.get("names"))
@@ -82,7 +107,7 @@ def library(tmp_path, monkeypatch):
         return shape
 
     yield SimpleNamespace(server=server, api=api, player=player, profile=profile, source=source,
-                          launch=launch, save=save, identity=stage_id, digest=digest)
+                          launch=launch, save=save, identity=stage_id, digest=digest, builds=builds)
     player.close()
 
 
@@ -108,15 +133,8 @@ def test_edit_and_play_return_to_same_document_and_keep_active_pack(library, mod
     assert lib.player.collect_edits(lib.api, lib.profile) is None
 
 
-def test_template_copy_resumes_exact_saved_state_without_rebuilding_or_mutating_original(library, monkeypatch):
+def test_template_copy_opens_installed_original_then_builds_only_its_edits(library):
     lib = library
-    from native_playtest import resume_stage
-    import native_library
-
-    def no_build(*args):
-        pytest.fail("An exact installed copy or verified card should not need an ISO build")
-
-    monkeypatch.setattr(native_library, "compile_player_selection", no_build)
     pack = lib.profile / "packs/abcdef"
     catalog = lib.server.read_stage_json(pack / "catalog.json")
     catalog["templates"][0]["protected_template"] = "battlefield"
@@ -129,6 +147,7 @@ def test_template_copy_resumes_exact_saved_state_without_rebuilding_or_mutating_
     lib.server.write_json_atomic(lib.source, document)
 
     scratch = lib.launch()
+    assert not lib.builds and not (scratch / "stage").exists()
     seed = card.parse_editor_file((scratch / "user/stage-builder-local.bin").read_bytes())
     logical, index = struct.unpack_from(">IH", (scratch / "test.bin").read_bytes(), 8)
     assert logical != int(lib.identity, 16) and index == 0
@@ -140,29 +159,28 @@ def test_template_copy_resumes_exact_saved_state_without_rebuilding_or_mutating_
     assert lib.player.collect_edits(lib.api, lib.profile)["saved"]
     published = lib.source.read_bytes()
 
-    # Reopening the library after an app restart must also use the saved card.
+    # The saved document alone is enough to reopen it, including after a restart.
     lib.player.close()
     reopened = lib.launch("play")
-    assert reopened != scratch
-    assert json.loads((reopened / "baseline.json").read_bytes()) == document
-    assert (reopened / "source.json").read_bytes() == published
+    assert reopened != scratch and len(lib.builds) == 1
+    assert (reopened / "stage/files/GrCp00.dat").read_bytes() == b"visuals"
+    assert (reopened / "stage/stage-builder.nmsb").read_bytes() == b"tables"
+    assert not (reopened / "user/stage-builder-local.bin").exists()
     (reopened / "returned.txt").touch()
     assert not lib.player.collect_edits(lib.api, lib.profile)["saved"]
     assert lib.source.read_bytes() == published
 
     reopened = lib.launch()
-    lib.save(reopened, x=-21.25)
+    assert len(lib.builds) == 1
+    from native_library import source_package_identity
+    package, = (lib.builds[0] / "library").glob("*.grcs")
+    lib.save(reopened, x=-21.25, sha=package.stem, version=source_package_identity(package.read_bytes())["package_version"])
     (reopened / "returned.txt").touch()
     assert lib.player.collect_edits(lib.api, lib.profile)["saved"]
     updated = lib.server.read_stage_json(lib.source)
     assert updated["name"] == document["name"] and "id" not in updated
     assert updated["components"][1]["transform"]["x"] == -21.25
     assert original.read_bytes() == untouched
-    # The cache is a speedup only. An older or manually edited document wins.
-    assert resume_stage(lib.api, lib.profile, published, pack) is None
-    lib.server.write_stage_pack_manifest(lib.server.STAGES_DIR / "favorites", "Favorites")
-    moved = lib.server.move_stage_to_pack("lab/arena", "favorites")
-    assert resume_stage(lib.api, lib.profile, Path(moved["path"]).read_bytes(), pack)
 
 
 def test_save_photo_without_geometry_change_and_skip_damaged_journal(library):
@@ -188,7 +206,7 @@ def test_save_photo_without_geometry_change_and_skip_damaged_journal(library):
 
 
 @pytest.mark.parametrize("already_captured", [True, False])
-def test_thumbnail_uses_exact_final_card_without_iso_build(library, monkeypatch, already_captured):
+def test_thumbnail_shows_the_saved_edit(library, monkeypatch, already_captured):
     lib = library
     import native_library
     import native_playtest
@@ -199,7 +217,6 @@ def test_thumbnail_uses_exact_final_card_without_iso_build(library, monkeypatch,
     lib.save(scratch)
     report, _ = native_library._read_store(scratch / "user", "local")
     edits = report["stages"][0]["photo_edit_digest"]
-    card_data = (scratch / "user/stage-builder-local.bin").read_bytes()
     photos = scratch / "user/stage-photos"
     photos.mkdir()
     image = Image.new("RGB", (256, 224))
@@ -212,16 +229,16 @@ def test_thumbnail_uses_exact_final_card_without_iso_build(library, monkeypatch,
 
     def render(command, *, env, **kwargs):
         assert not already_captured
-        assert env["MELEE_STAGE_PHOTO_EDIT_DIGEST"] == edits
-        assert (Path(env["MELEE_USER_DIR"]) / "stage-builder-local.bin").read_bytes() == card_data
+        build, = lib.builds
+        assert Path(command[-1]) == lib.profile / "packs/abcdef/game.iso"
+        assert Path(env["MELEE_STAGE_BUILDER_DATA"]) == build / "stage-builder.nmsb"
         image.save(env["MELEE_STAGE_PHOTO_OUTPUT"])
 
     monkeypatch.setattr(native_playtest.subprocess, "run", render)
-    monkeypatch.setattr(native_library, "compile_player_selection", lambda *args: pytest.fail("Unexpected ISO build"))
-    monkeypatch.setattr(lib.server, "WEB_API", lib.api)
     photo = native_stage_photos.photo_for_stage(lib.server, lib.profile, slug="lab/arena")
-    assert photo.name == photo_key
+    assert (photo.name == photo_key) == already_captured
     native_playtest.validate_rendered_photo(photo)
+    assert native_stage_photos.photo_for_stage(lib.server, lib.profile, slug="lab/arena") == photo
 
 
 def test_failed_publication_keeps_reopenable_draft_and_prevents_stale_export(library, monkeypatch):

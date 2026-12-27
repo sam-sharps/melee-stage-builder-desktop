@@ -8,7 +8,6 @@ import { confirmDialog, openDialog, promptDialog } from "../ui/dialog.js";
 import { openMenu, closeMenu, isMenuOpen } from "../ui/menu.js";
 import { toast, toastError } from "../ui/toast.js";
 import { groupStageFolders } from "../stage-folders.js";
-import { buildOptionsFromPack, launchOptionsFromPack } from "./build.js";
 import { mountSelection, isSelection, folderName } from "./desktop-selection.js";
 
 const visible = (item) => !["test", "reference"].includes(item.purpose);
@@ -220,16 +219,11 @@ function mountLibrary({ ctx, actions, body, footer, signal, documents, folders, 
 
   async function start(entry, mode = "edit") {
     if (entry.template || entry.store) return makeCopy(entry, true);
-    const pack = packFor(entry);
     await run(mode === "edit" ? "Opening " + entry.name + "…" : "Starting " + entry.name + "…", async () => {
       state.openedSlug = entry.slug;
       const job = await api.jobs.start({
         kind: "test-stage", editor_mode: mode, desktop_view: ctx.desktopView,
-        stages: [entry.slug], launch_stage_slug: entry.slug, content_profile: "curated",
-        test_options: ctx.data.capabilities.test_stage?.defaults,
-        options: buildOptionsFromPack(pack?.package_options),
-        launch_options: launchOptionsFromPack(pack?.package_options, ctx.data.capabilities),
-        reveal: false,
+        stages: [entry.slug], test_options: ctx.data.capabilities.test_stage?.defaults,
       });
       const result = await followJob(job.job_id || job.id, null, { interval: 180, signal });
       if (result.status === "failed") throw new Error(result.error || "Could not open this stage.");

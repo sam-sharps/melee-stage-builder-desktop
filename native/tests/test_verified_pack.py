@@ -53,6 +53,7 @@ def test_pack_preview_retries_and_returns_to_the_same_editor(tmp_path):
     ])
     record = next(line for line in (pc / "launcher.h").read_text().splitlines() if line.startswith("typedef struct PcStageTest"))
     probe = (probe.replace("// ASSET_PATHS", paths).replace("// TEST_RECORD", record)
+             .replace("// USE_STAGE", definitions(pc / "stage_studio.hpp", ["inline bool use_stage("]))
              .replace("// RECORD_IO", definitions(pc / "main.c", ["bool pc_read_stage_test(", "void pc_apply_stage_test("]))
              .replace("// ACTUAL_ROUTE", definitions(pc / "launcher.cpp", ["bool valid_editor_route("]))
              .replace("// NATIVE_ACTIONS", definitions(pc / "launcher.cpp", ["void check_studio_preview(", "void resume_editor("])))

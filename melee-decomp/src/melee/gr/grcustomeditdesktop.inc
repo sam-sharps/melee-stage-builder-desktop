@@ -337,6 +337,7 @@ const GrDesktopState* grCustomEditDesktopState(void)
     const GrCustomMetaHeader* package;
     const GrCustomEditModelItem* item = NULL;
     const GrCustomEditModelPoint* points;
+    static char name[GR_CUSTOM_EDIT_NAME_LENGTH];
     int i;
     memset(&s, 0, sizeof(s));
     s.property_row = s.surface = s.piece_cursor = -1;
@@ -351,7 +352,8 @@ const GrDesktopState* grCustomEditDesktopState(void)
     if (!s.saving) grCustomEditDesktopDialog(&s);
     if (!package || !grCustomMetaGetMetadata(package) || !model->catalog_count || s.dialog) return &s;
     s.editing = grCustomEditUIState == GR_CUSTOM_EDIT_UI_EDITING;
-    s.stage = grCustomMetaGetStringByOffset(package, grCustomMetaGetMetadata(package)->stage_name_string);
+    s.stage = grCustomEditCardGetStageName(grCustomMetaSelectedStageIdentity(), name) ? name :
+        grCustomMetaGetStringByOffset(package, grCustomMetaGetMetadata(package)->stage_name_string);
     s.can_save = grCustomTestLaunchCanWriteStage();
     s.mode = model->mode;
     s.dirty = model->dirty;

@@ -148,6 +148,19 @@ def _compile(server, compiler, meta, sources, work, library):
     return bundle, packages, identities, fingerprints
 
 
+def linked_runtime(recipe, authoring, iso):
+    """The game's reviewed table layout: its linked data and the symbols addressing it."""
+    manifest, delta, symbols = player.load_recipe(recipe, profile=player.CURATED_PROFILE)
+    cached = authoring / "main.dol" if authoring else None
+    if cached and cached.is_file() and player.file_digest(cached) == manifest["runtime_sha256"]:
+        linked = cached.read_bytes()
+    else:
+        linked = player.apply_dol_delta(player.retail_dol(iso), delta)
+    if hashlib.sha256(linked).hexdigest() != manifest["runtime_sha256"]:
+        raise ValueError("The linked curated runtime differs from its recipe.")
+    return linked, symbols
+
+
 def _worker(config):
     # All project modules run from the trusted installed compiler's workspace.
     # Imported stage data is local and declarative; the player never invokes a linker.
@@ -170,21 +183,8 @@ def _worker(config):
     build_decomp_iso.configure_native_builder_disc()
     catalog_root = ROOT / "asset-catalog"
     asset_identity = asset_pack.verify_workspace(ROOT, catalog=catalog_root)
-    manifest, delta, symbol_data = player.load_recipe(
-        recipe, profile=player.CURATED_PROFILE
-    )
-    authoring = Path(config["authoring"]) if config.get("authoring") else None
-    cached_dol = authoring / "main.dol" if authoring else None
-    if (
-        cached_dol
-        and cached_dol.is_file()
-        and player.file_digest(cached_dol) == manifest["runtime_sha256"]
-    ):
-        linked = cached_dol.read_bytes()
-    else:
-        linked = player.apply_dol_delta(player.retail_dol(iso), delta)
-    if hashlib.sha256(linked).hexdigest() != manifest["runtime_sha256"]:
-        raise ValueError("The linked curated runtime differs from its recipe.")
+    linked, symbol_data = linked_runtime(
+        recipe, Path(config["authoring"]) if config.get("authoring") else None, iso)
     dol, offsets = work / "main.dol", work / "offsets.json"
     dol.write_bytes(linked)
     offsets.write_bytes(symbol_data)

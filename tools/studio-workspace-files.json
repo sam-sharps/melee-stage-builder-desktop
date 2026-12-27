@@ -98,6 +98,7 @@
     "stage-editor/native_base_snapshot.py",
     "stage-editor/native_library.py",
     "stage-editor/native_playtest.py",
+    "stage-editor/native_stage_files.py",
     "stage-editor/native_stage_photos.py",
     "stage-editor/neutral_stage_prefabs.py",
     "stage-editor/player-stage-library.json",

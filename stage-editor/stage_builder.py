@@ -44,13 +44,12 @@ Block types:
 
 import os
 import sys
-from copy import deepcopy
+
 from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from editor_format import convert_editor_json, is_editor_format
 from authoring_validation import validate_stage_authoring
-from stage_defaults import apply_stage_defaults
 from stage_templates import (
     detect_exact_legal_base,
     normalize_stage_environment,
@@ -167,19 +166,33 @@ def _source_visual_is_managed_externally(block: dict, stage_def: dict) -> bool:
 def _generated_visual_stage_def(stage_def: dict) -> dict:
     """Hide externally cloned source meshes from generated overlay geometry."""
 
-    visual_stage_def = deepcopy(stage_def)
-    for block in visual_stage_def.get("blocks", []):
-        if isinstance(block, dict) and _source_visual_is_managed_externally(block, stage_def):
-            block["renderInGame"] = False
-    return visual_stage_def
+    return {**stage_def, "blocks": [
+        {**block, "renderInGame": False}
+        if isinstance(block, dict) and _source_visual_is_managed_externally(block, stage_def) else block
+        for block in stage_def.get("blocks", [])
+    ]}
+
+
+class NormalizedStage(dict):
+    """Validated build data, treated as read-only from here on.
+
+    The gameplay package and the visual archive are two views of one stage.
+    Compiling both from the same object validates it and builds its meshes once.
+    """
+
+    def __init__(self, *args):
+        super().__init__(*args)
+        self.visual_builds = {}
 
 
 def normalize_stage_def(stage_def):
     """Normalize editor-format JSON into build-format stage data."""
+    if isinstance(stage_def, NormalizedStage):
+        return stage_def
     if is_editor_format(stage_def):
         stage_def = convert_editor_json(stage_def)
     stage_def = normalize_stage_environment(stage_def)
-    return validate_stage_authoring(apply_stage_defaults(stage_def))
+    return NormalizedStage(validate_stage_authoring(stage_def))
 
 
 def raw_blocks_dir():
@@ -358,6 +371,10 @@ def build_stage_dat_with_runtime_bindings(
     Returns:
         tuple of the complete DAT bytes and runtime visual wrapper bindings
     """
+    stage_def = normalize_stage_def(stage_def)
+    builds = stage_def.visual_builds
+    if runtime_visual_locators is None and external_editor_palette in builds:
+        return builds[external_editor_palette]
     (
         blocks_dir,
         stage_def,
@@ -415,7 +432,8 @@ def build_stage_dat_with_runtime_bindings(
                for block in stage_def.get("blocks", [])):
             from stage_actor_animation import append_actor_animation
             dat_bytes = append_actor_animation(bytes(dat_bytes), prototype)
-    return dat_bytes, runtime_visual_bindings
+    builds[external_editor_palette] = bytes(dat_bytes), runtime_visual_bindings
+    return builds[external_editor_palette]
 
 
 def build_stage_dat(stage_def, runtime_visual_locators=None, *, external_editor_palette=False):
@@ -430,8 +448,10 @@ def build_stage_dat(stage_def, runtime_visual_locators=None, *, external_editor_
 
 def build_stage_runtime_visual_bindings(stage_def):
     """Build and inspect the exact DAT wrappers used by GRCS visual motion."""
+    # Editor wrappers are addressed by sibling, so leaving the shared palette's
+    # meshes in their own archives does not renumber them.
     _dat_bytes, runtime_visual_bindings = build_stage_dat_with_runtime_bindings(
-        stage_def
+        stage_def, external_editor_palette=stage_def.get("runtimeEditor") is not None,
     )
     return runtime_visual_bindings
 

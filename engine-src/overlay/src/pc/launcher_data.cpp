@@ -283,18 +283,6 @@ DiscInfo inspect_disc_header(const std::string& path) {
     return inspect_handle(disc.get());
 }
 
-DiscInfo inspect_disc(const std::string& path) {
-    auto info = inspect_disc_header(path);
-#if MELEE_STAGE_BUILDER_MOD
-    if (info.supported) {
-        std::atomic_bool cancel{false};std::atomic_uint progress{0};
-        auto checked = verify_disc(path,cancel,progress);
-        if (checked.state != VerifyState::Verified) return {false,checked.message};
-    }
-#endif
-    return info;
-}
-
 Verification verify_disc(
     const std::string& path, std::atomic_bool& cancel, std::atomic_uint& progress) {
     progress = 0;

@@ -7,11 +7,11 @@ import json
 import os
 from pathlib import Path
 import re
-import tempfile
 import threading
 
 import native_library
-from native_playtest import NativePlaytest, capture_stage_photo, graphics_cache, resume_stage, validate_rendered_photo
+from native_playtest import NativePlaytest, capture_stage_photo, graphics_cache, validate_rendered_photo
+from native_stage_files import stage_files
 
 STEM = re.compile(r"[0-9a-f]{8}-[0-9a-f]{40}-[0-9a-f]{8}")
 # The filesystem cache is shared by all HTTP requests. Only one offscreen game
@@ -213,8 +213,7 @@ def photo_for_stage(server, profile, *, slug=None, template=None):
         if source is None:
             raise FileNotFoundError("The stage template is not installed.")
         # A draft may be absent from every installed pack. Keep a small pointer
-        # after disposing of its temporary ISO. A changed document or recipe
-        # must go through compilation again.
+        # to its photo. A changed document or recipe compiles again.
         use_curated, link = _source_link(profile, source)
         if link is None:
             raise FileNotFoundError("Install the desktop stage compiler to render a new stage.")
@@ -233,34 +232,12 @@ def photo_for_stage(server, profile, *, slug=None, template=None):
             entry = json.loads((installed / "catalog.json").read_bytes())["templates"][copy["index"]]
             if cached := cached_photo(profile, photo_stem(entry), allow_user=False):
                 return cached
-        # Returning before the opening animation finishes leaves no automatic
-        # photo. Render from the same installed stage and save as the editor.
-        replay = resume_stage(getattr(server, "WEB_API", None), profile, source, installed)
-        if replay and replay["edits"] != "00000000":
-            index = replay["index"]
-            entry = json.loads((installed / "catalog.json").read_bytes())["templates"][index]
-            stem = photo_stem(entry, replay["stage"]["id_hash"], replay["edits"])
-            cached = cached_photo(profile, stem)
-            if cached is None:
-                cached = photo_dir / f"{stem}.auto.bmp"
-                capture_stage_photo(game, installed, index, cached, graphics_cache(profile), profile, replay=replay)
-            server.write_text_atomic(link, stem)
-            return cached
-        with tempfile.TemporaryDirectory(prefix=".stage-photo-", dir=profile) as tmp:
-            pack = Path(tmp) / "pack"
-            request = {"stages": [slug], "content_profile": "curated" if use_curated else "stock",
-                       "options": {"include_original_tournament_stages": False, "external_stage_ids": [],
-                                   "external_stage_music": {}}}
-            native_library.compile_player_selection(server, request, profile, pack)
-            result = NativePlaytest.matching_stage(pack, source)
-            if not result or path.read_bytes() != source:
-                raise ValueError("The stage changed while preparing its photo.")
-            index = result["index"]
-            entry = json.loads((pack / "catalog.json").read_bytes())["templates"][index]
-            stem = photo_stem(entry)
-            cached = cached_photo(profile, stem)
-            if cached is None:
-                cached = photo_dir / f"{stem}.auto.bmp"
-                capture_stage_photo(game, pack, index, cached, graphics_cache(profile), profile)
-            server.write_text_atomic(link, stem)
-            return cached
+        pack = stage_files(server, profile, slug, source)
+        entry, = json.loads((pack / "catalog.json").read_bytes())["templates"]
+        stem = photo_stem(entry)
+        cached = cached_photo(profile, stem)
+        if cached is None:
+            cached = photo_dir / f"{stem}.auto.bmp"
+            capture_stage_photo(game, pack, 0, cached, graphics_cache(profile), profile, disc=installed / "game.iso")
+        server.write_text_atomic(link, stem)
+        return cached

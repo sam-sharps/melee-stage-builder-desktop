@@ -3,18 +3,11 @@
 
 from __future__ import annotations
 
-from copy import deepcopy
 from typing import Any
 
 
 COMPONENT_SCHEMA = "melee.stage_builder.component/v1"
 COMPONENT_KINDS = ("gameplay", "decorative", "collision", "actor")
-
-
-def clone_component(component: object) -> dict[str, Any] | None:
-    if not isinstance(component, dict):
-        return None
-    return deepcopy(component)
 
 
 def component_kind(component: dict[str, Any] | None) -> str | None:
@@ -42,7 +35,4 @@ def block_has_gameplay_collision(block: dict[str, Any]) -> bool:
         return False
     if block.get("collision", True) is False:
         return False
-    component = clone_component(block.get("component"))
-    if component is not None and not component_collision_enabled(component):
-        return False
-    return True
+    return component_collision_enabled(block.get("component"))

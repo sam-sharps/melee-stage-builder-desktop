@@ -7574,6 +7574,16 @@ def _source_component_visual_entries(stage_def, default_source_dat_path=None):
     return entries
 
 
+def _source_joint(path, offset):
+    """One joint record. Baked archives only append, so its bytes are the file's own."""
+    with path.open("rb") as source:
+        source.seek(DATA_START + offset)
+        joint = source.read(0x40)
+    if len(joint) != 0x40:
+        raise ValueError(f"Source joint 0x{offset:X} is outside {path.name}")
+    return joint
+
+
 def append_source_stage_component_visuals(
     dat,
     stage_def,
@@ -7605,7 +7615,7 @@ def append_source_stage_component_visuals(
     from source_bind_pose import prepare_source_visual_bytes
     source_raws = {
         entry["source_path"]: bytearray(prepare_source_visual_bytes(entry["source_path"].read_bytes()))
-        for entry in entries
+        for entry in visual_entries
     }
     imported = stage_def.get("importedStage")
     source_environment_roots = (
@@ -8161,9 +8171,9 @@ def append_source_stage_component_visuals(
                     "Source component has an invalid sourceLandableBind"
                 ) from exc
         template_source = parse_offset(entry["source_dobj"]["jobjOffset"])
-        source_raw = source_raws[entry["source_path"]]
+        template = _source_joint(entry["source_path"], template_source)
         outer = alloc(0x40)
-        write_bytes_at(outer, _copy_source_bytes(source_raw, template_source, 0x40))
+        write_bytes_at(outer, template)
         reset_wrapper(outer)
         write_f32(outer + 0x1C, math.radians(target_rotation - source_rotation))
         write_f32(outer + 0x20, target_width / source_width if abs(source_width) > 1e-6 else 1.0)
@@ -8185,7 +8195,7 @@ def append_source_stage_component_visuals(
         # One local visual root owns the whole component. Lazy loading and
         # instance clones attach this root without dropping later mesh paths.
         inner = alloc(0x40)
-        write_bytes_at(inner, _copy_source_bytes(source_raw, template_source, 0x40))
+        write_bytes_at(inner, template)
         reset_wrapper(inner)
         write_f32(inner + _JOBJ_TX, -source_x)
         write_f32(inner + 0x30, -source_y)
@@ -8228,11 +8238,7 @@ def append_source_stage_component_visuals(
         descriptor_root = alloc(0x40)
         write_bytes_at(
             descriptor_root,
-            _copy_source_bytes(
-                source_raws[entries[0]["source_path"]],
-                parse_offset(entries[0]["source_dobj"]["jobjOffset"]),
-                0x40,
-            ),
+            _source_joint(entries[0]["source_path"], parse_offset(entries[0]["source_dobj"]["jobjOffset"])),
         )
         reset_wrapper(descriptor_root)
         write_ptr(descriptor_root + _JOBJ_CHILD, wrapper_roots[0])

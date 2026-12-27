@@ -785,7 +785,24 @@ def runtime_editor_component_category(block: dict[str, Any]) -> str:
 
 
 def runtime_editor_palette_catalog(*, include_native_bases: bool = True) -> dict[str, Any]:
-    """Inventory statically portable prototypes without claiming playtest proof."""
+    """Inventory statically portable prototypes without claiming playtest proof.
+
+    The pieces are the same for every stage, so the inventory is made once for
+    a set of source archives and shared. Treat it as read-only.
+    """
+    raw_dir = Path(os.environ.get("MELEE_STAGE_BUILDER_RAW_DIR") or
+                   Path(__file__).resolve().parents[1] / ".runtime/stage-builder/raw")
+    archives = {path for definition in COMPONENT_DEFINITIONS.values()
+                if (path := _definition_source_dat_path(definition))}
+    if include_native_bases:
+        archives.update(raw_dir / definition["source"]["file"] for definition in COMPONENT_DEFINITIONS.values()
+                        if definition.get("visual", {}).get("kind") == "native_base_prefab")
+    return _palette_catalog(include_native_bases, str(raw_dir), tuple(
+        (str(path), path.stat().st_mtime_ns if path.is_file() else None) for path in sorted(archives)))
+
+
+@lru_cache(maxsize=4)
+def _palette_catalog(include_native_bases: bool, _raw_dir: str, _archives: tuple) -> dict[str, Any]:
     import stage_patcher
 
     entries = []
@@ -1001,8 +1018,10 @@ def _component_metadata(
         "kind": definition["kind"],
         "locked": definition["kind"] == "gameplay",
         "lockedVisualCollision": definition["kind"] == "gameplay",
-        "source": deepcopy(definition["source"]),
-        "visual": deepcopy(definition["visual"]),
+        # Definitions are read-only. A stage holds many instances of a piece and
+        # these selectors are by far its largest part, so instances share them.
+        "source": definition["source"],
+        "visual": definition["visual"],
         "collision": _runtime_collision_metadata(definition),
         "reusable": definition.get("reusable", True),
     }

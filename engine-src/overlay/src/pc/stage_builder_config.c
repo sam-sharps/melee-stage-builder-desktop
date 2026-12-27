@@ -1,5 +1,6 @@
 #include "stage_builder_config.h"
 #include "net_dht.h"
+#include "stage_files.h"
 #include "pc.h"
 #include <SDL3/SDL_filesystem.h>
 #include <SDL3/SDL_iostream.h>
@@ -12,6 +13,8 @@ static uint8_t builder_digest[20];
 static uint8_t builder_iso_digest[20];
 static uint64_t builder_iso_size;
 static bool initialized;
+/* melee/gr/grcustommeta.h: the game has checked and sized the stage packages. */
+extern uint8_t grCustomMetaBundleReady;
 
 static unsigned be16(const uint8_t* p) { return (unsigned)p[0] << 8 | p[1]; }
 static uint32_t be32(const uint8_t* p) {
@@ -94,6 +97,7 @@ bool pc_builder_config_load(const char* path) {
     }
     if (pos != (size_t)length || !sss || !asset) goto done;
     for (size_t i = 0; i < count; ++i) if (!payloads[i]) goto done;
+    if (!pc_stage_files_use(path)) goto done;
     for (size_t i = 0; i < count; ++i) {
         volatile uint8_t* out = fields[i].data;
         const uint8_t* in = payloads[i];
@@ -104,6 +108,9 @@ bool pc_builder_config_load(const char* path) {
             for (unsigned k = 0; k < width; ++k) out[j + k] = in[j + (swap ? width - 1 - k : k)];
         for (size_t j = lengths[i]; j < fields[i].size; ++j) out[j] = 0;
     }
+    /* These may replace the tables of a stage that was already played. The game
+     * reads the new packages' own size and checks them on their first use. */
+    grCustomMetaBundleReady = 0;
     if (!pc_builder_apply_sss_ids(sss, 90)) goto done;
     builder_iso_size = (uint64_t)be32(asset) << 32 | be32(asset + 4);
     memcpy(builder_iso_digest,asset + 8,20);

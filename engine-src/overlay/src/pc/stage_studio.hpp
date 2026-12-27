@@ -90,13 +90,25 @@ inline bool is_asset_pack(const fs::path& path) {
     auto suffix = utf8(path.extension());
     return SDL_strcasecmp(suffix.c_str(), ".msbpack") == 0;
 }
-inline fs::path active;
+inline fs::path active, tables;
 inline bool use_pack(const fs::path& dir, const std::string& catalog_id, std::string& disc) {
     if (dir.empty() || !regular(dir / "game.iso") || !regular(dir / "stage-builder.nmsb")) return false;
     if (!pc_builder_config_load(utf8(dir / "stage-builder.nmsb").c_str())) return false;
     pc_builder_bind_asset_pack(catalog_id.c_str(), utf8(dir.filename()).c_str());
     active = dir;
+    tables = dir / "stage-builder.nmsb";
     disc = utf8(dir / "game.iso");
+    return true;
+}
+// A stage from the library runs on the installed disc. An edited one brings its
+// own tables and archive; an unedited one is already in the pack.
+inline bool use_stage(const fs::path& scratch) {
+    std::error_code ec;
+    const auto dir = scratch / "stage";
+    if (!fs::exists(fs::symlink_status(dir, ec))) return true;
+    if (fs::is_symlink(dir, ec) || !regular(dir / "stage-builder.nmsb") ||
+        !pc_builder_config_load(utf8(dir / "stage-builder.nmsb").c_str())) return false;
+    tables = dir / "stage-builder.nmsb";
     return true;
 }
 inline fs::path resources() {

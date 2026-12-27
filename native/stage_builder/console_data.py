@@ -25,19 +25,21 @@ def schema():
 def read_dol(iso: Path):
     with iso.open("rb") as f:
         f.seek(0x420)
-        offset = struct.unpack(">I", f.read(4))[0]
-        f.seek(offset)
-        header = f.read(0x100)
-        if len(header) != 0x100:
-            raise ValueError("short DOL header")
-        starts = struct.unpack_from(">18I", header, 0)
-        addresses = struct.unpack_from(">18I", header, 0x48)
-        sizes = struct.unpack_from(">18I", header, 0x90)
-        span = max(a + b for a, b in zip(starts, sizes))
-        if span > 64 * 1024 * 1024:
-            raise ValueError("invalid DOL span")
-        f.seek(offset)
-        dol = f.read(span)
+        f.seek(struct.unpack(">I", f.read(4))[0])
+        return parse_dol(f)
+
+
+def parse_dol(f):
+    header = f.read(0x100)
+    if len(header) != 0x100:
+        raise ValueError("short DOL header")
+    starts = struct.unpack_from(">18I", header, 0)
+    addresses = struct.unpack_from(">18I", header, 0x48)
+    sizes = struct.unpack_from(">18I", header, 0x90)
+    span = max(a + b for a, b in zip(starts, sizes))
+    if span > 64 * 1024 * 1024:
+        raise ValueError("invalid DOL span")
+    dol = header + f.read(span - len(header))
     if len(dol) != span:
         raise ValueError("short DOL")
     sections = [(a, b, c) for a, b, c in zip(addresses, sizes, starts) if b]
@@ -46,8 +48,30 @@ def read_dol(iso: Path):
 
 
 def extract(iso: Path, offsets: Path, output: Path):
-    symbols = json.loads(offsets.read_text())["symbols"]
-    dol, sections, (bss_start, bss_size) = read_dol(iso)
+    dol = read_dol(iso)
+    iso_hash = hashlib.sha1()
+    with iso.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(4 * 1024 * 1024), b""):
+            iso_hash.update(chunk)
+    encoded, objects = encode(dol, json.loads(offsets.read_text())["symbols"],
+                              iso.stat().st_size, iso_hash.digest())
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_bytes(encoded)
+    receipt = {
+        "format": "native-stage-builder-data/v1", "records": len(objects),
+        "bytes": len(encoded), "sha256": hashlib.sha256(encoded).hexdigest(),
+        "iso": str(iso.resolve()), "offsets": str(offsets.resolve()),
+        "dol_sha256": hashlib.sha256(dol[0]).hexdigest(),
+        "schema_sha256": hashlib.sha256(SCHEMA.read_bytes()).hexdigest(),
+        "objects": objects,
+    }
+    output.with_suffix(output.suffix + ".json").write_text(json.dumps(receipt, indent=2) + "\n")
+    return receipt
+
+
+def encode(parsed_dol, symbols, disc_bytes: int, disc_sha1: bytes):
+    """Read the native tables out of a configured runtime for one asset disc."""
+    dol, sections, (bss_start, bss_size) = parsed_dol
 
     def symbol_bytes(name):
         entry = symbols[name]
@@ -72,29 +96,14 @@ def extract(iso: Path, offsets: Path, output: Path):
         raise ValueError("unexpected console SSS table layout")
     # Only three byte IDs per entry. Never copy the console JObj pointer.
     records.append(("sss.ids", 1, b"".join(table[i * 0x1C + 9:i * 0x1C + 12] for i in range(30))))
-    iso_hash = hashlib.sha1()
-    with iso.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(4 * 1024 * 1024), b""):
-            iso_hash.update(chunk)
-    records.append(("asset.iso", 1, struct.pack(">Q", iso.stat().st_size) + iso_hash.digest()))
+    records.append(("asset.iso", 1, struct.pack(">Q", disc_bytes) + disc_sha1))
     encoded = bytearray(MAGIC + struct.pack(">I", len(records)))
     for name, width, data in records:
         key = name.encode("ascii")
         encoded.extend(struct.pack(">HHI", len(key), width, len(data)))
         encoded.extend(key)
         encoded.extend(data)
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_bytes(encoded)
-    receipt = {
-        "format": "native-stage-builder-data/v1", "records": len(records),
-        "bytes": len(encoded), "sha256": hashlib.sha256(encoded).hexdigest(),
-        "iso": str(iso.resolve()), "offsets": str(offsets.resolve()),
-        "dol_sha256": hashlib.sha256(dol).hexdigest(),
-        "schema_sha256": hashlib.sha256(SCHEMA.read_bytes()).hexdigest(),
-        "objects": {name: {"width": width, "bytes": len(data)} for name, width, data in records},
-    }
-    output.with_suffix(output.suffix + ".json").write_text(json.dumps(receipt, indent=2) + "\n")
-    return receipt
+    return bytes(encoded), {name: {"width": width, "bytes": len(data)} for name, width, data in records}
 
 
 def bindings(engine: Path):

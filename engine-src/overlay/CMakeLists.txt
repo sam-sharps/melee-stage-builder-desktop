@@ -264,6 +264,7 @@ set(PC_SOURCES
         src/pc/music_stream.cpp
         src/pc/stage_editor_ui.cpp
         src/pc/stage_photo.cpp
+        src/pc/stage_files.cpp
         src/pc/stage_photo_jobs.cpp
         src/pc/textures.cpp
         src/pc/updater.cpp

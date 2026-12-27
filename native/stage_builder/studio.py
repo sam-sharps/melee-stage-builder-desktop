@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import traceback
 import uuid
 import zipfile
@@ -259,16 +260,13 @@ def embedded_preview_handoff(root, profile, parent, view, ready):
     if not inbox.is_dir() or inbox.is_symlink():
         raise ValueError("The stage library was closed.")
 
-    def open_in_player(scratch, stage, selection_profile, mode=None):
+    def open_in_player(scratch, stage, mode="test"):
         if not ready():
             raise ValueError("The installed pack changed. Verify your assets and try again.")
-        selection, identity = validate_install(root, selection_profile, HERE / "recipes/curated.sbrecipe", Progress(None))
-        fields = [scratch.name, selection, identity, quote(stage, safe="/"),
-                  "installed" if selection_profile == profile else "scratch"]
-        if mode is not None:
-            if mode not in ("edit", "play"):
-                raise ValueError("Unknown stage editor mode.")
-            fields.append(mode)
+        selection, identity = validate_install(root, profile, HERE / "recipes/curated.sbrecipe", Progress(None))
+        if mode not in ("test", "edit", "play"):
+            raise ValueError("Unknown stage editor mode.")
+        fields = [scratch.name, selection, identity, quote(stage, safe="/"), mode]
         record = "\n".join(fields) + "\n"
         try:
             atomic_text(inbox / "launch.txt", record)
@@ -305,6 +303,9 @@ def serve(root: Path, profile: Path, parent: int, *, embedded=False) -> None:
         receipt = json.loads((profile / INSTALL_RECEIPT).read_bytes())
         configure_library_catalog(module.WEB_API, root, profile, receipt["profile_sha256"])
         module.WEB_API.installed_catalog()
+        if embedded:
+            from native_stage_files import prepare_recent
+            threading.Thread(target=prepare_recent, args=(module, profile), daemon=True).start()
 
     class LocalHandler(module.StageEditorHandler):
         def parse_request(self):

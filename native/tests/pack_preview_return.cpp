@@ -35,14 +35,18 @@ struct Studio {
 };
 
 namespace stage_studio {
-fs::path active;
+fs::path active, tables;
+bool tables_valid = true;
+bool pc_builder_config_load(const char*) { return tables_valid; }
 // ASSET_PATHS
 bool use_pack(const fs::path& dir, const std::string&, std::string& disc) {
     if (!regular(dir / "game.iso")) return false;
     active = dir;
+    tables = dir / "stage-builder.nmsb";
     disc = utf8(dir / "game.iso");
     return true;
 }
+// USE_STAGE
 }
 namespace launcher {
 struct Header { bool supported; };
@@ -101,7 +105,8 @@ struct Home {
 };
 int main(int argc, char** argv) {
     assert(argc == 2);
-    const fs::path primary = argv[1], scratch = primary / ".stage-test-123", user = scratch / "user";
+    const fs::path primary = argv[1], scratch = primary / ".stage-test-123", user = scratch / "user",
+        edited = scratch / "stage/stage-builder.nmsb";
     const auto install = [](const fs::path& path, char id_byte) {
         const std::string id(64, id_byte);
         const auto dir = path / "packs" / id;
@@ -116,11 +121,12 @@ int main(int argc, char** argv) {
     home.config_path = primary / "launcher.cfg";
     home.studio.request = primary / "launch.txt";
     home.checked_dir = stage_studio::active = install(primary, 'a');
-    const auto edited = install(user, 'b');
+    fs::create_directories(user);
+    const auto installed = home.checked_dir / "stage-builder.nmsb";
     active_profile = primary;
-    const auto test = [&](unsigned char stage, bool corrupt, std::string mode = "") {
+    const auto test = [&](unsigned char stage, bool corrupt, std::string mode = "test\n") {
         std::ofstream(home.studio.request) << scratch.filename().string() << "\npacks/"
-            << edited.filename().string() << "\n" << catalog << "\ncustom/battlefield\nscratch\n" << mode;
+            << home.checked_dir.filename().string() << "\n" << catalog << "\ncustom/battlefield\n" << mode;
         const unsigned char data[20] = {'G','R','T','L', 1,1, 2,1, 0,0,0,stage};
         std::ofstream(scratch / "test.bin", std::ios::binary).write(
             reinterpret_cast<const char*>(data), corrupt ? 19 : 20);
@@ -130,29 +136,39 @@ int main(int argc, char** argv) {
     const auto failed_in_editor = [&] {
         assert(home.studio.visible && home.document->visible && home.result == -2);
         assert(preview_stage.empty() && active_profile == primary && stage_studio::active == home.checked_dir);
+        assert(stage_studio::tables == installed);
         assert(grCustomTestLaunchConfig[11] == 0);
     };
     test(1, true); failed_in_editor();
     mountable = false; test(2, false); failed_in_editor();
     mountable = true; home.studio.can_suspend = false; test(3, false); failed_in_editor();
     home.studio.can_suspend = true;
+    // An edited stage brings its own tables. Damaged ones never start a game.
+    fs::create_directories(edited.parent_path());
+    std::ofstream(edited) << "tables";
+    stage_studio::tables_valid = false; test(3, false); failed_in_editor();
+    stage_studio::tables_valid = true;
     for (unsigned char stage : {4, 5}) {
         test(stage, false);
         assert(home.result == 1 && !home.studio.visible && !home.document->visible);
         assert(grCustomTestLaunchConfig[11] == stage && preview_stage == "custom/battlefield");
-        assert(active_profile == user && stage_studio::active == edited);
+        assert(active_profile == user && stage_studio::active == home.checked_dir);
+        assert(stage_studio::tables == edited);
         // The native mode boundary consumes the one-shot record and route.
         preview_stage.clear();
         home.resume_editor();
         assert(home.result == -2 && home.studio.visible && home.document->visible);
-        assert(active_profile == primary && stage_studio::active == home.checked_dir);
+        assert(active_profile == primary && stage_studio::tables == installed);
     }
+    // A stage already in the pack needs nothing over the installed disc.
+    fs::remove_all(edited.parent_path());
     for (const auto mode : {"edit", "play"}) {
         test(9, false, std::string(mode) + "\n");
         assert(requested_stage == 9 && library_stage_index == 0);
         assert(library_play_first == (std::string(mode) == "play"));
         assert(grCustomTestLaunchConfig[11] == 5); // Never set the read-only preview flag.
         assert(home.result == 1 && active_profile == user && library_scratch == scratch);
+        assert(stage_studio::tables == installed);
         preview_stage.clear();
         home.resume_editor();
         assert(home.studio.visible && active_profile == primary && library_scratch.empty());
@@ -161,6 +177,6 @@ int main(int argc, char** argv) {
     }
     assert(home.studio.resumes == 4);
     test(10, false, "edit\ninvalid\n");
-    assert(errors == 4 && home.result == -2 && requested_stage == 9);
+    assert(errors == 5 && home.result == -2 && requested_stage == 9);
     assert(stage_studio::read_line(scratch / "returned.txt") == "error");
 }

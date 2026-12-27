@@ -371,9 +371,7 @@ def _motion_visual_wrapper_bindings(
             source_motion_blocks.append(block_index)
     if source_motion_blocks:
         with redirect_stdout(io.StringIO()):
-            source_bindings = stage_builder.build_stage_runtime_visual_bindings(
-                dict(normalized)
-            )
+            source_bindings = stage_builder.build_stage_runtime_visual_bindings(normalized)
         for binding in source_bindings:
             block_index = binding.get("block_index")
             map_id = binding.get("map_id")
@@ -841,7 +839,7 @@ def compile_stage(
     *,
     source_path: Path | None = None,
 ) -> CompiledMetaStage:
-    normalized = stage_builder.normalize_stage_def(dict(stage_data))
+    normalized = stage_builder.normalize_stage_def(stage_data)
     editor_component_policy = stage_patcher.runtime_editor_component_policy(normalized)
     collision_stage = _without_component_traction(normalized)
     collision = stage_patcher.generate_collision(

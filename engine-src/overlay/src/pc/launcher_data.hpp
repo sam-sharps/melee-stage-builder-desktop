@@ -67,7 +67,6 @@ struct Preferences {
 };
 // For a prepared install that has already passed both disc digests.
 DiscInfo inspect_disc_header(const std::string& path);
-DiscInfo inspect_disc(const std::string& path);
 Verification verify_disc(
     const std::string& path, std::atomic_bool& cancel, std::atomic_uint& progress);
 Preferences load_preferences(const std::filesystem::path& path);

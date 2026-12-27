@@ -14,6 +14,7 @@ import tempfile
 import threading
 
 import native_library
+from native_stage_files import stage_files
 from tools import stage_test_launch
 
 
@@ -34,13 +35,13 @@ def validate_rendered_photo(path: Path) -> None:
 
 
 def capture_stage_photo(game: Path, pack: Path, index: int, output: Path, cache: Path,
-                        profile: Path | None = None, *, replay=None) -> None:
+                        profile: Path | None = None, *, disc: Path | None = None) -> None:
     """Render one catalog stage with a private test config and a reusable GPU cache."""
 
     entries = json.loads((pack / "catalog.json").read_bytes())["templates"]
     if not 0 <= index < len(entries):
         raise ValueError("The stage is no longer present in this pack.")
-    stage = replay or {"index": index, "stage": {"id_hash": entries[index]["stage_id"]}}
+    stage = {"index": index, "stage": {"id_hash": entries[index]["stage_id"]}}
     output.parent.mkdir(parents=True, exist_ok=True)
     cache.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix=".capture-", dir=output.parent) as temporary:
@@ -56,11 +57,6 @@ def capture_stage_photo(game: Path, pack: Path, index: int, output: Path, cache:
         config = work / "test.bin"
         config.write_bytes(stage_test_launch.configuration(stage, {"camera": "normal"}))
         env = {name: value for name, value in os.environ.items() if not name.startswith("MELEE_")}
-        if replay:
-            # Like the native photo worker, replay only this document's verified
-            # private card. The engine refuses to capture a different edit digest.
-            (work / native_library.STORES["local"]).write_bytes(replay["seed"])
-            env["MELEE_STAGE_PHOTO_EDIT_DIGEST"] = replay["edits"]
         if retail := os.environ.get("MELEE_STAGE_BUILDER_ISO"):
             env["MELEE_STAGE_BUILDER_ISO"] = retail
         env.update(MELEE_STAGE_PHOTO_OUTPUT=str(image),
@@ -70,7 +66,7 @@ def capture_stage_photo(game: Path, pack: Path, index: int, output: Path, cache:
         with (work / "capture.log").open("wb") as log:
             try:
                 subprocess.run(
-                    [str(game.resolve()), "--no-card", str((pack / "game.iso").resolve())],
+                    [str(game.resolve()), "--no-card", str((disc or pack / "game.iso").resolve())],
                     env=env, cwd=game.parent, stdin=subprocess.DEVNULL, stdout=log,
                     stderr=log, timeout=180, check=True,
                     creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
@@ -83,63 +79,6 @@ def capture_stage_photo(game: Path, pack: Path, index: int, output: Path, cache:
                     detail = source.read().decode("utf-8", errors="replace").strip()
                 raise ValueError(f"Could not render the stage photo: {exc}\n{detail}") from exc
         os.replace(image, output)
-
-
-def prepare_preview_profile(profile, pack, preferences):
-    """Use the normal install verifier for solo tests while keeping their saves and pack selection private."""
-    preferences.mkdir(exist_ok=True)
-
-    def copy_input(source, target, *, share_large=False):
-        if source.is_symlink() or not source.is_file():
-            raise ValueError(f"A complete asset pack is required to test a stage. Missing or invalid: {source.name}")
-        if share_large:
-            if target.exists() and source.samefile(target):
-                return
-            target.unlink(missing_ok=True)
-            try:
-                os.link(source, target)
-                return
-            except OSError:
-                pass  # FAT and some external drives need an ordinary file copy.
-        shutil.copy2(source, target)
-
-    share = "Stage Builder Assets.msbpack"
-    copy_input(profile / share, preferences / share, share_large=True)
-    for name in ("installed-assets.json", "asset-download-report.json", "retail-iso.txt"):
-        copy_input(profile / name, preferences / name)
-    if (profile / "launcher.cfg").is_file():
-        shutil.copyfile(profile / "launcher.cfg", preferences / "launcher.cfg")
-    graphics = profile / "retail-graphics-v1.bin"
-    if graphics.is_file() and graphics.stat().st_size == 160168:
-        shutil.copyfile(graphics, preferences / graphics.name)
-
-    # A native selection is addressed by its receipt. The child checks these files,
-    # the shared workspace and the user's asset pack through the ordinary Play gate.
-    receipt = (pack / "pack.json").read_bytes()
-    identity = hashlib.sha256(receipt).hexdigest()
-    packs = preferences / "packs"
-    target = packs / identity
-    target.mkdir(parents=True, exist_ok=True)
-    for name in json.loads(receipt)["files"]:
-        source = pack / name
-        if Path(name).anchor or not source.is_relative_to(pack) or source.resolve() != source:
-            raise ValueError("Invalid file in the installed stage selection.")
-        destination = target / name
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        copy_input(source, destination, share_large=name == "game.iso")
-    (target / "pack.json").write_bytes(receipt)
-    (preferences / "active-pack.txt").write_text(f"packs/{identity}\n", encoding="utf-8")
-    for old in packs.iterdir():
-        if old != target and re.fullmatch(r"[0-9a-f]{64}", old.name):
-            try:
-                shutil.rmtree(old)
-            except OSError as error:
-                # Windows can keep an old disc mapped after a reader closes.
-                # The new revision has its own directory. Retry this old one
-                # on the next preview or when Studio removes its scratch area.
-                if getattr(error, "winerror", None) not in (32, 33):
-                    raise
-    return target
 
 
 @contextmanager
@@ -168,6 +107,7 @@ def _pending_sessions(profile):
                     or not isinstance(session.get("slug"), str)
                     or not re.fullmatch(r"[0-9a-f]{64}", session["revision"])
                     or not re.fullmatch(r"[0-9a-f]{40}", session["package"])
+                    or session.keys() - {"schema", "owner", "view", "slug", "revision", "package", "copy_id"}
                     or session.get("copy_id") is not None and not re.fullmatch(r"[0-9a-f]{8}", session["copy_id"])
                     or (folder / "user").is_symlink()):
                 raise ValueError("Invalid stage editor journal")
@@ -206,46 +146,6 @@ def _private_copy(pack, package, source):
     return copy_id, bank + bytes(32768)
 
 
-def _resume_path(profile, source):
-    # Moving a stage between folders keeps both its exact bytes and its cache.
-    return profile / "studio-cache" / f"editor-{hashlib.sha256(source).hexdigest()}.bin"
-
-
-def resume_stage(api, profile, source, pack):
-    """Use the previous card only when replaying it reproduces the entire saved document."""
-    cached = _resume_path(profile, source)
-    if api is None or cached.parent.is_symlink() or cached.is_symlink() or not cached.is_file():
-        return None
-    try:
-        with cached.open("rb") as handle:
-            seed = handle.read(65537)
-        report, _ = native_library._parse_store(seed)
-        entry, = native_library._visible_stages(report)
-        digest = entry["base"]["package_sha1"]
-        templates = json.loads((pack / "catalog.json").read_bytes())["templates"]
-        index = next(i for i, row in enumerate(templates) if row["package_sha1"] == digest)
-        copy_id = entry["stage_id_hash"] if "package_stage_id_hash" in entry else None
-        if not copy_id and templates[index].get("protected_template"):
-            return None
-        original = pack / "library" / digest
-        package = original.with_suffix(".grcs").read_bytes()
-        baseline = json.loads(original.with_suffix(".json").read_bytes())
-        current = json.loads(source)
-        for field in ("name", "id"):
-            if field in current:
-                baseline[field] = current[field]
-            else:
-                baseline.pop(field, None)
-        raw = json.dumps(baseline, ensure_ascii=False).encode("utf-8")
-        if _replay(api, baseline, package, entry["stage_id_hash"], report) != current:
-            return None
-        return {"index": index, "stage": {"id_hash": "0x" + entry["stage_id_hash"]},
-                "copy_id": copy_id, "seed": seed, "baseline": raw, "edits": entry["photo_edit_digest"]}
-    except (OSError, ValueError, KeyError, StopIteration, TypeError, RuntimeError):
-        # The authored JSON remains authoritative if a cache or a recipe changes.
-        return None
-
-
 def _replay(api, stage, package, stage_id, report):
     identity = native_library.source_package_identity(package)
     package_id = identity.pop("stage_id_hash")
@@ -276,14 +176,7 @@ def _accept_edit(api, scratch, session):
         raise ValueError("The editor's starting geometry has changed.")
     user = scratch / "user"
     stage_id = session.get("copy_id") or identity["stage_id_hash"]
-    baseline = source
-    if session.get("baseline"):
-        # A resumed card contains *all* edits since the installed base, so
-        # applying it to the latest JSON would duplicate newly added pieces.
-        baseline = (scratch / "baseline.json").read_bytes()
-        if hashlib.sha256(baseline).hexdigest() != session["baseline"]:
-            raise ValueError("The original stage layout has changed.")
-    stage = json.loads(baseline)
+    stage = json.loads(source)
     edits = None
     card = user / native_library.STORES["local"]
     if card.is_symlink():
@@ -292,8 +185,6 @@ def _accept_edit(api, scratch, session):
         report, _ = native_library._read_store(user, "local")
         stage = _replay(api, stage, package, stage_id, report)
         edits = next((row["photo_edit_digest"] for row in report["stages"] if row["stage_id_hash"] == stage_id), None)
-    elif session.get("baseline"):
-        raise ValueError("The editor's working copy is missing.")
 
     # The scratch profile is dedicated to one stage. F4 can precede later
     # changes to geometry, so the last manual shot wins over automatic photos.
@@ -329,16 +220,6 @@ def _accept_edit(api, scratch, session):
         changed = True
     if changed:
         server.write_json_atomic(path, stage)
-        if card.is_file():
-            cached = _resume_path(scratch.parent, path.read_bytes())
-            if not cached.parent.is_symlink():
-                try:
-                    server.write_bytes_atomic(cached, card.read_bytes())
-                    previous = _resume_path(scratch.parent, source)
-                    if previous != cached and result["slug"] == slug:
-                        previous.unlink(missing_ok=True)
-                except OSError:
-                    pass  # Recompiling from the saved document still works.
     if edits:
         from native_stage_photos import remember_editor_photo
         remember_editor_photo(server, scratch, path.read_bytes(), stage_id, session["package"], edits)
@@ -358,7 +239,6 @@ class NativePlaytest:
     def __init__(self, api=None):
         self.api = api
         self.directory = None
-        self.compiled_key = None
         self.process = None
         self.prepare_handoff = None
         self.owner = None
@@ -435,11 +315,8 @@ class NativePlaytest:
             raise ValueError("The selected stage's geometry has changed.")
         session = {"schema": "melee.library-edit/v1", "owner": self.owner, "view": payload["desktop_view"],
                    "slug": selected, "revision": hashlib.sha256(source).hexdigest(), "package": digest}
-        seed = stage.get("seed")
-        if seed is not None:
-            session["baseline"] = hashlib.sha256(stage["baseline"]).hexdigest()
-            session["copy_id"] = stage["copy_id"]
-        elif entry.get("protected_template") or stage.get("copy"):
+        seed = None
+        if entry.get("protected_template") or stage.get("copy"):
             copy_id, seed = _private_copy(pack, package, source)
             stage = dict(stage, stage={"id_hash": "0x" + copy_id})
             session["copy_id"] = copy_id
@@ -469,23 +346,16 @@ class NativePlaytest:
             try:
                 preferences = scratch / "user"
                 preferences.mkdir(exist_ok=True)
-                installed = native_library._active_library(profile).parent
-                if pack == installed:
-                    selection = profile
-                else:
-                    prepare_preview_profile(profile, pack, preferences)
-                    selection = preferences
+                self._lay_out(scratch, pack, profile)
                 if not retry:
                     if seed is not None:
                         server.write_bytes_atomic(preferences / native_library.STORES["local"], seed)
-                    if "baseline" in stage:
-                        server.write_bytes_atomic(scratch / "baseline.json", stage["baseline"])
                     server.write_bytes_atomic(scratch / "source.json", source)
                     server.write_bytes_atomic(scratch / "source.grcs", package)
                 server.write_bytes_atomic(scratch / "test.bin", config)
                 server.write_json_atomic(scratch / "editor.json", session)
                 (scratch / "returned.txt").unlink(missing_ok=True)
-                handoff(scratch, selected, selection, payload["editor_mode"])
+                handoff(scratch, selected, payload["editor_mode"])
             except Exception:
                 if retry:
                     (scratch / "returned.txt").touch()
@@ -493,6 +363,17 @@ class NativePlaytest:
                     shutil.rmtree(scratch, ignore_errors=True)
                 raise
         return {"success": True, "native_test": True, "message": "Opening stage…"}
+
+    @staticmethod
+    def _lay_out(scratch, pack, profile):
+        """The engine lays this folder, when present, over the installed disc."""
+        folder = scratch / "stage"
+        if folder.exists():
+            shutil.rmtree(folder)
+        if pack != native_library._active_library(profile).parent:
+            folder.mkdir()
+            shutil.copyfile(pack / "stage-builder.nmsb", folder / "stage-builder.nmsb")
+            shutil.copytree(pack / "files", folder / "files")
 
     @staticmethod
     def matching_stage(pack, source, *, allow_copy=False):
@@ -563,33 +444,9 @@ class NativePlaytest:
         installed = native_library._active_library(profile).parent
         pack = installed
         stage = self.matching_stage(pack, source, allow_copy=True) if mode else self.matching_stage(pack, source)
-        if stage is None and mode:
-            stage = resume_stage(self.api, profile, source, pack)
-            if stage is None and self.compiled_key is not None:
-                stage = resume_stage(self.api, profile, source, scratch / "pack")
-                if stage is not None:
-                    pack = scratch / "pack"
         if stage is None:
-            # A test compiles one saved stage. Subsequent camera or fighter changes
-            # reuse those bytes for the lifetime of this Studio session.
-            pack = scratch / "pack"
-            build_options = dict(payload.get("options") or {}, include_original_tournament_stages=False,
-                                 external_stage_ids=[], external_stage_music={})
-            build_payload = dict(payload, options=build_options)
-            recipe_key = "MELEE_STAGE_BUILDER_CURATED_RECIPE" if payload.get("content_profile") == "curated" else "MELEE_STAGE_BUILDER_RECIPE"
-            recipe = Path(os.environ[recipe_key])
-            report = profile / "asset-download-report.json"
-            key = (selected, hashlib.sha256(source).digest(), json.dumps(build_options, sort_keys=True),
-                   recipe, recipe.stat().st_mtime_ns, report.stat().st_mtime_ns if report.is_file() else None)
-            if key != self.compiled_key or not pack.is_dir():
-                self.compiled_key = None
-                if pack.exists():
-                    shutil.rmtree(pack)
-                native_library.compile_player_selection(server, build_payload, profile, pack)
-                self.compiled_key = key
+            pack = stage_files(server, profile, selected, source)
             stage = self.matching_stage(pack, source)
-            if stage is None:
-                raise ValueError("The stage changed while preparing the test. Save and test again.")
         from native_stage_photos import install_uploaded_artwork
         install_uploaded_artwork(server, profile, pack, [selected])
         if mode:
@@ -598,15 +455,10 @@ class NativePlaytest:
         config = scratch / "test.bin"
         config.write_bytes(test_data)
         preferences = scratch / "user"
-        if open_in_player is not None and pack == installed:
-            # Adding an ISO hard link changes the identity monitored by the open Home window.
-            # Use its verified files directly; give only the solo saves a scratch directory.
-            preferences.mkdir(exist_ok=True)
-            open_in_player(scratch, selected, profile)
-            return {"success": True, "native_test": True, "message": "Starting your stage…"}
-        pack = prepare_preview_profile(profile, pack, preferences)
+        preferences.mkdir(exist_ok=True)
         if open_in_player is not None:
-            open_in_player(scratch, selected, preferences)
+            self._lay_out(scratch, pack, profile)
+            open_in_player(scratch, selected)
             return {"success": True, "native_test": True, "message": "Starting your stage…"}
         cache = graphics_cache(profile)
         cache.mkdir(exist_ok=True)
@@ -617,7 +469,7 @@ class NativePlaytest:
                    MELEE_STAGE_BUILDER_DATA=str(pack / "stage-builder.nmsb"),
                    MELEE_STAGE_TEST_CONFIG=str(config))
         with (profile / "stage-test.log").open("wb") as log:
-            self.process = subprocess.Popen([str(game), "--no-card", str(pack / "game.iso")], env=env,
+            self.process = subprocess.Popen([str(game), "--no-card", str(installed / "game.iso")], env=env,
                                             cwd=game.parent, stdin=subprocess.DEVNULL, stdout=log, stderr=log,
                                             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         return {"success": True, "native_test": True, "message": "Close the game window to return to your stage."}

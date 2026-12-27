@@ -2059,7 +2059,8 @@ class JobRunner:
                 progress_state.sink = lambda phase, message="": self._progress(job, phase, message)
             count = len(job.stages)
             self._append(job, f"Started {job.kind} of {count} stage{'' if count == 1 else 's'}")
-            self._note_capacity(job)
+            if job.kind != "test-stage":
+                self._note_capacity(job)
             result = self._execute(job)
             status = "done"
         except validation_error as error:  # type: ignore[misc]
