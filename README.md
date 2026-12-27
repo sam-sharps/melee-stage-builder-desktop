@@ -2,7 +2,7 @@
 
 I made this so my friends and I could make our own Melee stages and play them on console. That’s where I’ve played it most. The desktop app can build a Melee ISO with the stages we pick. A friend and I can also play online and pick a stage from either of our libraries.
 
-I’ve played Melee since it came out. When I got into Brood War, I liked how new maps kept the same matchups interesting. I wanted to try that in Melee. The editor has 17 starting templates, including Melee originals and stages we found in other mods. We can move the platforms that are already there or bring in pieces from another stage.
+I’ve played Melee since it came out. When I got into Brood War, I liked how new maps kept the same matchups interesting. I wanted to try that in Melee. The editor has 10 starting templates, including Melee originals and stages we found in other mods. We can move the platforms that are already there or bring in pieces from another stage.
 
 On Battlefield you can move, widen, or delete the platforms that are already there. Here I add a Dream Land platform, put a point in the middle, and pull it down into a V. Then you can try it in game and jump straight back into editing.
 
