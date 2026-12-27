@@ -1,11 +1,19 @@
 """Atomic, per-attempt status shared by Studio, its downloader and the native UI."""
 from __future__ import annotations
 
+from contextlib import contextmanager
+import errno
 import os
 from pathlib import Path
 import tempfile
 import threading
 from time import monotonic, sleep
+
+try:
+    import fcntl
+except ImportError:  # Windows uses byte-range file locks.
+    fcntl = None
+    import msvcrt
 
 
 def atomic_text(path: Path, value: str, *, retry_sharing: bool = True) -> None:
@@ -28,6 +36,33 @@ def atomic_text(path: Path, value: str, *, retry_sharing: bool = True) -> None:
     finally:
         if temporary is not None:
             temporary.unlink(missing_ok=True)
+
+
+@contextmanager
+def exclusive_file_lock(handle):
+    """Keep the same lock across processes on POSIX and native Windows."""
+    if fcntl is not None:
+        fcntl.flock(handle, fcntl.LOCK_EX)
+    else:
+        # msvcrt locks from the current file position, which may be past the
+        # end. Writing a byte here could hit the lock another process just took.
+        while True:
+            handle.seek(0)
+            try:
+                msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+                break
+            except OSError as error:
+                if error.errno not in {errno.EACCES, errno.EAGAIN, errno.EDEADLK}:
+                    raise
+                sleep(0.1)
+    try:
+        yield
+    finally:
+        if fcntl is not None:
+            fcntl.flock(handle, fcntl.LOCK_UN)
+        else:
+            handle.seek(0)
+            msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
 
 
 def one_line(value):

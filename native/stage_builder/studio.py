@@ -38,7 +38,7 @@ RETIRED_STARTERS = {
 # The native app starts Studio in Python isolated mode, before its workspace is
 # extracted. The installer includes the same progress writer beside this script.
 sys.path.insert(0, str(HERE if (HERE / "pack_progress.py").is_file() else HERE.parents[1] / "tools"))
-from pack_progress import atomic_text
+from pack_progress import atomic_text, exclusive_file_lock
 
 
 def _shipped_sample(path: Path, digest: str) -> bool:
@@ -67,13 +67,8 @@ def _retire_samples(root: Path, files: set[str]) -> None:
     marker = root / STARTERS_SEEDED
     if not retired or marker.exists() or not (folder.is_dir() or (root.parent / INSTALL_RECEIPT).is_file()):
         return
-    # The asset check and the library can start together. Take the same lock
-    # as the native editor before touching any player documents or selections.
-    sys.path.insert(0, str(root))
-    try:
-        from tools.ensure_meta_bundle_capacity import exclusive_file_lock
-    finally:
-        sys.path.remove(str(root))
+    # Take the same lock as the native editor before touching any player
+    # documents or selections.
     with (root.parent / ".studio-edits.lock").open("a+b") as lock, exclusive_file_lock(lock):
         if not marker.exists():
             _archive_unused_samples(root, retired)
@@ -143,8 +138,16 @@ def workspace(profile: Path) -> Path:
     with source.open("rb") as handle:
         version = hashlib.file_digest(handle, "sha256").hexdigest()
     root.mkdir(exist_ok=True)
-    if marker.is_file() and marker.read_text() == version:
-        return root
+    # The asset check and the library start together after an update. Windows
+    # refuses to read, replace or resolve a file that the other one is writing.
+    with (profile / ".studio-workspace.lock").open("a+b") as lock, exclusive_file_lock(lock):
+        if not marker.is_file() or marker.read_text() != version:
+            _extract_workspace(root, source)
+            atomic_text(marker, version)
+    return root
+
+
+def _extract_workspace(root: Path, source: Path) -> None:
     with zipfile.ZipFile(source) as archive:
         for name in archive.namelist():
             target = (root / name).resolve()
@@ -158,8 +161,6 @@ def workspace(profile: Path) -> Path:
                 shutil.copyfileobj(src, out)
             os.replace(out.name, target)
         _retire_samples(root, set(archive.namelist()))
-    atomic_text(marker, version)
-    return root
 
 
 def parent_alive(pid: int) -> bool:
@@ -391,7 +392,7 @@ def run(args, root: Path) -> str:
         return ""
     sys.path[:0] = [str(path) for path in (root, root / "stage-editor") if str(path) not in sys.path]
     from tools import asset_pack, prepare_player_pack
-    from tools.ensure_meta_bundle_capacity import exclusive_file_lock, source_pack_build_lock
+    from tools.ensure_meta_bundle_capacity import source_pack_build_lock
     from tools.pack_progress import Progress
 
     profile = args.profile
@@ -602,7 +603,6 @@ def stock_transaction(profile: Path, plan: dict) -> None:
 def install_stock(root: Path, profile: Path, iso: Path, recipe: Path) -> None:
     sys.path.insert(0, str(root))
     from tools import prepare_player_pack as player
-    from tools.ensure_meta_bundle_capacity import exclusive_file_lock
 
     current = profile / "player-pack"
     journal = profile / ".stock-upgrade.json"

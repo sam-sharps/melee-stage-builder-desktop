@@ -5,60 +5,24 @@ from __future__ import annotations
 
 import json
 from contextlib import contextmanager
-import errno
 from functools import wraps
 from pathlib import Path
 import subprocess
 import sys
 import threading
-import time
-
-try:
-    import fcntl
-except ImportError:  # Windows uses byte-range file locks.
-    fcntl = None
-    import msvcrt
 
 try:
     from tools import build_decomp_dol, build_source_freshness
+    from tools.pack_progress import exclusive_file_lock
 except ModuleNotFoundError:  # pragma: no cover - direct script execution
     import build_decomp_dol  # type: ignore
     import build_source_freshness  # type: ignore
+    from pack_progress import exclusive_file_lock  # type: ignore
 
 
 MAX_BUNDLE_BYTES = 0x200000
 _build_lock = threading.RLock()
 _build_state = threading.local()
-
-
-@contextmanager
-def exclusive_file_lock(handle):
-    """Keep the same lock across processes on POSIX and native Windows."""
-    if fcntl is not None:
-        fcntl.flock(handle, fcntl.LOCK_EX)
-    else:
-        # msvcrt locks from the current file position; keep one byte present.
-        handle.seek(0, 2)
-        if handle.tell() == 0:
-            handle.write(b"\0")
-            handle.flush()
-        while True:
-            handle.seek(0)
-            try:
-                msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
-                break
-            except OSError as error:
-                if error.errno not in {errno.EACCES, errno.EAGAIN, errno.EDEADLK}:
-                    raise
-                time.sleep(0.1)
-    try:
-        yield
-    finally:
-        if fcntl is not None:
-            fcntl.flock(handle, fcntl.LOCK_UN)
-        else:
-            handle.seek(0)
-            msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
 
 
 @contextmanager
