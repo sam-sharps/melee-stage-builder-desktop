@@ -114,11 +114,29 @@ enum GrCustomEditDrawGesture {
 #define GR_CUSTOM_EDIT_DRAW_SNAP_ANGLE 4U
 #define GR_CUSTOM_EDIT_DRAW_SNAP_POINT 8U
 
+#if defined(TARGET_PC)
+/* One palette picture, drawn off screen for the desktop panels. */
+#define GR_CUSTOM_EDIT_PICTURE_WIDTH 240
+#define GR_CUSTOM_EDIT_PICTURE_HEIGHT 144
+typedef struct GrCustomEditDrawPicture {
+    struct HSD_JObj* visual;
+    GrCustomEditDrawRect bounds;
+    u8* state;
+    u32 key;
+} GrCustomEditDrawPicture;
+#endif
+
 typedef struct GrCustomEditDrawView {
     u8 visible;
     u8 mode;
     u8 help;
     u8 camera_active;
+#if defined(TARGET_PC)
+    u8 desktop;
+    u8 knob_visible, knob_hot; /* Rotation knob above the selection. */
+    GrCustomEditDrawPoint knob;
+    GrCustomEditDrawPicture picture;
+#endif
     u8 gesture;
     /* Projected accepted snap references, never the free cursor position. */
     u8 snap_visible, snap_enabled, snap_bypassed, snap_flags, snap_label;

@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import pytest
+from PIL import Image
 
 from native.releases.windows import build_installer as installer
 from native.stage_builder import package_studio
@@ -11,6 +12,15 @@ from native.stage_builder import package_studio
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def test_windows_app_icon_includes_native_sizes_for_shortcuts_and_explorer():
+    with Image.open(installer.windows_launcher.APP_ICON) as icon:
+        assert icon.format == 'ICO'
+        for size in (16, 32, 48, 256):
+            frame = icon.ico.getimage((size, size))
+            assert frame.size == (size, size)
+            assert frame.convert('RGBA').getchannel('A').getextrema() == (0, 255)
 
 
 def test_companion_carries_the_reviewed_stage_editor_and_catalog():

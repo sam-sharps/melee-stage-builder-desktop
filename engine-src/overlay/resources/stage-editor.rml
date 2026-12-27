@@ -1,0 +1,114 @@
+<rml>
+  <head>
+    <title>Stage editor</title>
+    <link type="text/rcss" href="stage-editor.rcss"/>
+  </head>
+  <body>
+    <div id="bar">
+      <button id="library">‹ Library</button>
+      <button id="stage"><span id="stage-name"></span><span class="arrow">▼</span></button>
+      <button id="save">Save</button>
+      <div class="gap"></div>
+      <button id="undo">Undo</button>
+      <button id="redo">Redo</button>
+      <span class="rule"></span>
+      <button id="pieces">Pieces</button>
+      <button id="spawns">Spawns</button>
+      <button id="bounds">Blast zones</button>
+      <button id="snap">Snap</button>
+      <div class="gap"></div>
+      <button id="controls">Controls</button>
+      <button id="play" class="primary">Play</button>
+    </div>
+
+    <div id="menu">
+      <div class="item" id="menu-save"><span>Save</span><span class="key" id="key-save"></span></div>
+      <div class="item" id="menu-fit"><span>Fit stage</span><span class="key">F</span></div>
+      <div class="item" id="menu-fighter"><span>Choose fighter</span><span class="key">F5</span></div>
+      <div class="item" id="menu-photo"><span>Take stage photo</span><span class="key">F4</span></div>
+      <div class="line"></div>
+      <div class="item" id="menu-reset"><span>Reset stage</span></div>
+    </div>
+
+    <div id="palette">
+      <input type="text" id="search" placeholder="Search pieces"/>
+      <div id="categories">
+        <button id="category-0">All</button><button id="category-4">Platforms</button><button id="category-3">Bases</button><button id="category-5">Walls</button><button id="category-6">Characters</button><button id="category-2">Favorites</button><button id="category-1">Recent</button>
+      </div>
+      <div id="list"><div id="grid"></div></div>
+      <button id="variants">All variants</button>
+    </div>
+
+    <div id="inspector">
+      <div id="heading"><div id="names"><h2 id="title"></h2><p id="subtitle"></p></div><button id="done" class="primary">Done</button></div>
+      <div id="properties">
+        <div class="pair" id="position"><label>X</label><input type="text" id="x"/><label>Y</label><input type="text" id="y"/></div>
+        <div class="pair" id="size"><label>W</label><input type="text" id="w"/><label>H</label><input type="text" id="h"/></div>
+        <div class="pair" id="turn"><label>°</label><input type="text" id="angle"/><button id="level">Level</button><button id="center">Center</button></div>
+        <div id="edges">
+          <div class="row"><span>Top</span><input type="text" id="top"/></div>
+          <div class="row"><span>Bottom</span><input type="text" id="bottom"/></div>
+          <div class="row"><span>Left</span><input type="text" id="left"/></div>
+          <div class="row"><span>Right</span><input type="text" id="right"/></div>
+        </div>
+        <div id="surfaces">
+          <div class="row" id="row-material"><span>Material</span><div class="stepper"><button id="material-previous">‹</button><span id="material"></span><button id="material-next">›</button></div></div>
+          <div class="row" id="row-traction"><span>Traction</span><div class="stepper"><button id="traction-previous">‹</button><span id="traction"></span><button id="traction-next">›</button></div></div>
+          <div class="row" id="row-drop"><span>Drop-through</span><button class="toggle" id="drop"></button></div>
+          <div class="row" id="row-tech"><span>Techable</span><button class="toggle" id="tech"></button></div>
+          <div class="row" id="row-ledge-left"><span>Left ledge</span><button class="toggle" id="ledge-left"></button></div>
+          <div class="row" id="row-ledge-right"><span>Right ledge</span><button class="toggle" id="ledge-right"></button></div>
+        </div>
+        <div id="piece-tools">
+          <div class="buttons"><button id="reshape">Reshape</button><button id="motion">Motion</button></div>
+          <div class="buttons"><button id="duplicate">Duplicate</button><button id="mirror">Mirror</button></div>
+          <div class="buttons"><button id="delete" class="danger">Delete</button></div>
+        </div>
+        <div id="spawn-tools">
+          <div class="tabs"><button id="spawn-start">Start</button><button id="spawn-respawn">Respawn</button></div>
+          <div class="tabs"><button id="player-0">P1</button><button id="player-1">P2</button><button id="player-2">P3</button><button id="player-3">P4</button><button id="player-4">P5</button><button id="player-5">P6</button></div>
+          <div class="buttons"><button id="spawn-reset">Reset all</button></div>
+        </div>
+        <div id="bounds-tools"><div class="buttons"><button id="bounds-reset">Reset</button></div></div>
+        <div id="route-tools">
+          <div class="row"><span>Moving</span><button class="toggle" id="route-on"></button></div>
+          <div id="route-detail">
+            <div class="tabs"><button id="point-0">1</button><button id="point-1">2</button><button id="point-2">3</button><button id="point-3">4</button></div>
+            <div class="buttons" id="route-points"><button id="route-add">Add point</button><button id="route-remove">Remove</button></div>
+            <div class="row"><span>Cycle (s)</span><input type="text" id="period"/></div>
+            <div class="row"><span>Start offset (s)</span><input type="text" id="phase"/></div>
+          </div>
+        </div>
+        <div class="tabs" id="shape-tabs"><button id="shape-points">Points</button><button id="shape-surfaces">Surfaces</button></div>
+        <div id="shape-tools">
+          <div class="tabs"><button id="shape-keep">Keep bends</button><button id="shape-stretch">Stretch</button></div>
+          <div class="buttons"><button id="shape-insert">Add point</button><button id="shape-delete">Delete point</button></div>
+          <div class="buttons"><button id="shape-reset">Reset shape</button></div>
+        </div>
+        <div id="surface-tools">
+          <p id="surface-none">Click an edge</p>
+          <div id="surface-kinds"><button id="kind-0">Automatic</button><button id="kind-1">Floor</button><button id="kind-2">Ceiling</button><button id="kind-3">Left wall</button><button id="kind-4">Right wall</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast"></div>
+    <div id="pad-help"><span class="cap">Z</span>Controls</div>
+    <div id="chip"></div>
+
+    <div id="help" class="scrim">
+      <div class="sheet" id="help-sheet">
+        <div class="sheet-top"><h2>Controls</h2><div class="tabs"><button id="help-keyboard">Keyboard and mouse</button><button id="help-controller">Controller</button></div><button id="help-close">Close</button></div>
+        <div id="help-body"></div>
+      </div>
+    </div>
+
+    <div id="dialog" class="scrim">
+      <div class="sheet" id="dialog-sheet">
+        <h2 id="dialog-title"></h2>
+        <p id="dialog-message"></p>
+        <div id="dialog-buttons"><button id="dialog-secondary"></button><button id="dialog-primary" class="primary"></button></div>
+      </div>
+    </div>
+  </body>
+</rml>

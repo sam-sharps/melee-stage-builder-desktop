@@ -35,7 +35,7 @@ uv run python native/package_player.py --build engine-src/build/windows --studio
 uv run python native/releases/windows/build_installer.py --package build/windows-player --compiler $inno --output-dir build/windows-release
 ```
 
-If the build imports Microsoft runtime DLLs that are outside the toolchain, pass their redistributable directory to `package_player.py --redist-dir`. The packager resolves dependencies and copies the native GUI launcher and updater. The installer rechecks the resulting package. The packager reads the prepared engine source directory from the build’s CMake cache. For a custom checkout, set `STAGE_BUILDER_ENGINE_SOURCE` to that directory for the installer’s icon lookup.
+If the build imports Microsoft runtime DLLs that are outside the toolchain, pass their redistributable directory to `package_player.py --redist-dir`. The packager resolves dependencies and copies the native GUI launcher and updater. The installer rechecks the resulting package. The packager reads the prepared engine source directory from the build’s CMake cache.
 
 The resulting file is **Melee-Stage-Builder-Setup.exe**. The [signed update feed guide](releases/windows/UPDATES.md) describes release preparation and publication.
 

@@ -71,8 +71,9 @@ def convert_editor_json(editor_data):
                 block[key] = b.get(key)
         if "motion" in b:
             block["motion"] = b.get("motion")
-        if "shape" in b:
-            block["shape"] = deepcopy(b["shape"])
+        for key in ("shape", "collisionKinds"):
+            if key in b:
+                block[key] = deepcopy(b[key])
         if isinstance(b.get("component"), dict):
             block["component"] = b.get("component")
         if isinstance(b.get("probe"), dict):

@@ -143,9 +143,11 @@ export function promptDialog({ kicker = "", title, label = "Name", value = "", p
       ],
       onClose: () => resolve(result),
     });
-    requestAnimationFrame(() => {
+    if (value && document.documentElement.dataset.pad) {
+      entry.el.querySelector("[data-testid=prompt-confirm]").focus();
+    } else {
       input.focus();
       input.select();
-    });
+    }
   });
 }

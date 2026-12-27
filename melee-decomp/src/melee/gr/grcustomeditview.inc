@@ -398,7 +398,7 @@ static void grCustomEditUIDrawShapedLines(const GrCustomEditModelItem* item,
             badge = ws->view.line_count - 1;
         }
     }
-    if (badge >= 0) ws->draw_lines[badge].flags |= GR_CUSTOM_EDIT_DRAW_BADGE;
+    if (badge >= 0 && !DESKTOP_EDITOR) ws->draw_lines[badge].flags |= GR_CUSTOM_EDIT_DRAW_BADGE;
 }
 
 static void grCustomEditUIDrawItem(const GrCustomEditModelItem* item,
@@ -437,6 +437,8 @@ static void grCustomEditUIDrawItem(const GrCustomEditModelItem* item,
     object->selection = selection;
     object->hovered = hovered;
     object->draft = draft;
+    /* Only the piece being edited needs its surfaces marked. */
+    if (DESKTOP_EDITOR && selection == GR_CUSTOM_EDIT_DRAW_UNSELECTED) return;
     if ((item->shape_ref || item->collision_ref) && !draft) {
         grCustomEditUIDrawShapedLines(item, selection);
         return;
@@ -506,7 +508,7 @@ static void grCustomEditUIDrawItem(const GrCustomEditModelItem* item,
             badge_length = dx * dx + dy * dy;
         }
     }
-    if (badge >= 0) ws->draw_lines[badge].flags |= GR_CUSTOM_EDIT_DRAW_BADGE;
+    if (badge >= 0 && !DESKTOP_EDITOR) ws->draw_lines[badge].flags |= GR_CUSTOM_EDIT_DRAW_BADGE;
     if (left < 0 || right < 0) {
         left = fallback_left;
         right = fallback_right;
@@ -698,8 +700,14 @@ static void grCustomEditUIPrototypeOverlay(void)
     if (model->mode != GRCEM_SHAPE || model->gesture_active ||
         model->stage.primary < 0 || model->stage.primary >= model->stage.count)
         ws->shape_warm_preview.valid = 0;
-    grCustomEditUISetBoundsCamera(
-        model->mode == GRCEM_BOUNDS ? &model->stage.blast : NULL);
+#if defined(TARGET_PC)
+    /* Keep the map from screen to world coordinates fixed during a drag. */
+    if (model->mode == GRCEM_BOUNDS && model->gesture_active && ws->desktop.down)
+        grCustomEditUISetBoundsCamera(&model->gesture_start.blast);
+    else
+#endif
+        grCustomEditUISetBoundsCamera(
+            model->mode == GRCEM_BOUNDS ? &model->stage.blast : NULL);
     grCustomEditUIPrepareProjection(&projection);
     grCustomEditUIProjectionCurrent = &projection;
     grCustomEditUIUpdateCursorBounds(model);
@@ -709,6 +717,9 @@ static void grCustomEditUIPrototypeOverlay(void)
     view->status = grCustomEditUITransientStatus();
     view->help = model->help_open;
     view->camera_active = grCustomEditUICameraControlActive;
+#if defined(TARGET_PC)
+    view->desktop = grCustomEditDesktopActive();
+#endif
     view->mode = model->mode == GRCEM_CATALOG ? GR_CUSTOM_EDIT_DRAW_CATALOG :
         model->mode == GRCEM_PROPERTIES ? GR_CUSTOM_EDIT_DRAW_PROPERTIES :
         model->mode == GRCEM_DRAFT ? GR_CUSTOM_EDIT_DRAW_PLACEMENT :
@@ -835,6 +846,14 @@ static void grCustomEditUIPrototypeOverlay(void)
     view->cursor = grCustomEditUIProject(model->cursor.x, model->cursor.y);
     view->cursor_visible = (model->mode == GRCEM_CANVAS || model->mode == GRCEM_ROUTE ||
                            model->mode == GRCEM_SHAPE) && !view->camera_active;
+#if defined(TARGET_PC)
+    /* The mouse has its own pointer, and shape points are added on request. */
+    if (view->desktop && !pc_stage_using_gamepad()) {
+        view->cursor_visible = 0;
+        view->shape_insert_visible &= ws->desktop.insert;
+        view->shape_mirror_insert_visible &= ws->desktop.insert;
+    }
+#endif
     view->cursor_has_target = model->hovered >= 0;
     view->hot_handle = view->active_handle = -1;
     view->blast_visible = 1;
@@ -853,7 +872,7 @@ static void grCustomEditUIPrototypeOverlay(void)
             model->mode != GRCEM_SPAWNS && model->mode != GRCEM_PROPERTIES &&
             model->hovered == i, false);
         if (item->id == model->stage.active_base && model->mode != GRCEM_SPAWNS) {
-            view->base_visible = 1;
+            view->base_visible = !DESKTOP_EDITOR;
             view->base = grCustomEditUIProject(item->x, item->y);
         }
     }
@@ -877,6 +896,19 @@ static void grCustomEditUIPrototypeOverlay(void)
             }
         }
         view->cursor_over_handle = view->hot_handle >= 0;
+#if defined(TARGET_PC)
+        if (view->desktop && model->pointer_knob) {
+            GrCustomEditModelPoint knob;
+            if (grCustomEditModelRotateKnob(model, grCustomEditUIUnitsPerPixel(), &knob)) {
+                f32 dx, dy;
+                view->knob = grCustomEditUIProject(knob.x, knob.y);
+                view->knob_visible = model->hold == GRCEM_HOLD_NONE || model->hold == GRCEM_HOLD_SPIN;
+                dx = view->knob.x - view->cursor.x;
+                dy = view->knob.y - view->cursor.y;
+                view->knob_hot = model->hold == GRCEM_HOLD_SPIN || dx * dx + dy * dy <= 100.0F;
+            }
+        }
+#endif
         if (model->hold == GRCEM_HOLD_CORNER || model->hold == GRCEM_HOLD_ORBIT) {
             view->active_handle = model->corner;
             view->gesture = model->hold == GRCEM_HOLD_ORBIT ? GR_CUSTOM_EDIT_DRAW_ORBIT : GR_CUSTOM_EDIT_DRAW_CORNER;
@@ -913,6 +945,10 @@ static void grCustomEditUIPrototypeOverlay(void)
             grCustomEditUIDrawSurface(item, &view->surface);
         }
     }
+#if defined(TARGET_PC)
+    if (view->desktop) grCustomEditDesktopPictures(ws);
+    else
+#endif
     if (model->mode == GRCEM_CATALOG) grCustomEditUIPrototypeCatalog();
     else grCustomEditUIReleaseCatalogVisual();
     grCustomEditUIPrototypePreview();

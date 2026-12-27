@@ -1217,7 +1217,6 @@ static void grCustomEditUIEnsureRoutePointsVisible(const GrCustomEditModel* mode
 #if defined(TARGET_PC)
 /* Invert the current GX camera projection on the editable Z=0 plane. The
  * draw overlay uses the same camera, logical 640x480 viewport and stage scale. */
-extern int pc_stage_pointer_read(float* x, float* y, int* down);
 extern bool pc_net_deterministic(void);
 static void grCustomEditUIDesktopPointer(GrCustomEditModelInput* input)
 {
@@ -1226,8 +1225,20 @@ static void grCustomEditUIDesktopPointer(GrCustomEditModelInput* input)
     int col, down = 0;
     bool moved;
     if (pc_net_deterministic()) return;
-    moved = pc_stage_pointer_read(&sx, &sy, &down);
-    if (down) input->held |= GRCEM_A;
+    if (grCustomLiveEditorIsActive()) {
+        const GrCustomEditDesktopInput* desktop = &grCustomEditUIWorkspace->desktop;
+        sx = desktop->x;
+        sy = desktop->y;
+        moved = desktop->moved || desktop->held;
+        down = desktop->down && !desktop->captured;
+        input->pointer_free = desktop->free;
+        if (desktop->held) input->held = desktop->held;
+    } else {
+        moved = pc_stage_pointer_read(&sx, &sy, &down);
+    }
+    input->pointer_down = down;
+    if (down && grCustomEditUIWorkspace->model.mode != GRCEM_BOUNDS)
+        input->held |= GRCEM_A;
     if (!moved) return;
     grCustomEditUIPrepareProjection(&camera);
     if (!camera.ready || camera.viewport[2] <= 0 || camera.viewport[3] <= 0) return;
@@ -1286,6 +1297,14 @@ static void grCustomEditUIPrototypeInput(HSD_PadStatus* pad)
         ((ws->model.mode == GRCEM_CANVAS && grCustomEditUISelectionCount == 0) ||
          ws->model.mode == GRCEM_SPAWNS || ws->model.mode == GRCEM_ROUTE ||
          ws->model.mode == GRCEM_SHAPE);
+#if defined(TARGET_PC)
+    /* The desktop camera stays available while inspecting a selected part.
+     * Keep full shoulder chords out of active two-handed manipulations. */
+    if (grCustomLiveEditorIsActive() && !pc_net_active() &&
+        ws->model.hold == GRCEM_HOLD_NONE &&
+        (ws->model.mode == GRCEM_CANVAS || ws->model.mode == GRCEM_DRAFT))
+        camera_available = true;
+#endif
     camera_control = pad->err == 0 && !ws->model.help_open && camera_available &&
         (pad->button & (HSD_PAD_L | HSD_PAD_R)) == (HSD_PAD_L | HSD_PAD_R) &&
         !(pad->button & HSD_PAD_Z);
@@ -1336,12 +1355,14 @@ static void grCustomEditUIPrototypeInput(HSD_PadStatus* pad)
         input.cstick_x = input.cstick_y = 0;
     }
 #if defined(TARGET_PC)
-    if (!camera_help && !ws->model.help_open && (ws->model.mode == GRCEM_CANVAS ||
-        ws->model.mode == GRCEM_DRAFT || ws->model.mode == GRCEM_SHAPE))
+    if (!camera_help && !pc_net_deterministic() && (grCustomLiveEditorIsActive() ||
+        (!ws->model.help_open && (ws->model.mode == GRCEM_CANVAS ||
+        ws->model.mode == GRCEM_DRAFT || ws->model.mode == GRCEM_SHAPE))))
     {
         if (controller_missing) memset(&input, 0, sizeof(input));
         grCustomEditUIDesktopPointer(&input);
-        if (input.pointer_moved || (input.held & GRCEM_A)) controller_missing = false;
+        if (grCustomLiveEditorIsActive() || input.pointer_moved || (input.held & GRCEM_A))
+            controller_missing = false;
     }
 #endif
     input.dt = 1.0F / 60.0F;
@@ -1361,11 +1382,17 @@ static void grCustomEditUIPrototypeInput(HSD_PadStatus* pad)
     phase_started = OSGetTick();
     grCustomEditUIShapeModelCalls++;
 #if defined(TARGET_PC)
-    extern int pc_stage_history_take(void);
-    int desktop_history = (!pc_net_deterministic() && grCustomLiveEditorIsActive() &&
-        !ws->model.gesture_active && !ws->model.help_open) ? pc_stage_history_take() : 0;
-    if (desktop_history) grCustomEditModelUndo(&ws->model, desktop_history == 2, &result);
-    else
+    int command = grCustomEditDesktopActive() ? ws->desktop.command : 0;
+    if (!command && ws->desktop.nudging && input.held) {
+        grCustomEditModelCommand(&ws->model, GR_DESKTOP_NUDGE_END, 0, 0, &result);
+        ws->desktop.nudging = false;
+    }
+    if (command) {
+        ws->desktop.nudging = command == GR_DESKTOP_NUDGE_X || command == GR_DESKTOP_NUDGE_Y;
+        if (command == GR_DESKTOP_UNDO || command == GR_DESKTOP_REDO)
+            grCustomEditModelUndo(&ws->model, command == GR_DESKTOP_REDO, &result);
+        else grCustomEditModelCommand(&ws->model, command, ws->desktop.index, ws->desktop.value, &result);
+    } else
 #endif
     if (controller_missing) grCustomEditModelFinish(&ws->model, &result);
     else grCustomEditModelStep(&ws->model, &input, &result);

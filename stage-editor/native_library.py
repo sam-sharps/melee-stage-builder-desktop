@@ -31,6 +31,10 @@ def profile_directory() -> Path:
 def _read_store(profile, store):
     with (profile / STORES[store]).open("rb") as handle:
         data = handle.read(65537)
+    return _parse_store(data)
+
+
+def _parse_store(data):
     if len(data) != 65536:
         raise ValueError("The native save is not a complete 64 KiB catalog.")
     report = card.parse_editor_file(data)
@@ -264,18 +268,11 @@ def _apply_saved_music(document, preferences):
     document["music"] = {"playlist": playlist}
 
 
-def saved_document(api, profile, store, stage_id, revision, *, include_icon=False):
-    if not isinstance(store, str) or store not in STORES or not isinstance(stage_id, str):
-        raise ValueError("Choose a native save and a stage.")
-    report, current = _read_store(profile, store)
-    if current != revision:
-        raise ValueError("The native save changed. Reopen the list to select its latest revision.")
-    entry = next((e for e in _visible_stages(report) if e["stage_id_hash"] == stage_id), None)
-    if entry is None:
-        raise ValueError("This stage is no longer present in the native save.")
+def apply_saved_stage(api, document, package, report, entry, *, as_copy):
+    """Replay a native save on the exact document and geometry that produced it."""
+    stage_id = entry["stage_id_hash"]
     from web_api import StageCardEdits
     try:
-        document, package = _read_base(api, profile, entry)
         edits = StageCardEdits(stage=document, records=entry["records"], stage_components=api._stage_components(),
                                card_tool=card, normalized_points=api._normalized_points(document), source_package=package)
         edits.apply()
@@ -285,12 +282,27 @@ def saved_document(api, profile, store, stage_id, revision, *, include_icon=Fals
             raise ValueError("The editor cannot preserve all changes in this revision. " + " ".join(details))
         stage = edits.stage
         name = next((r["name"] for r in report["names"] if r["stage_id_hash"] == stage_id), None)
-        stage["name"] = name or stage.get("name", "Stage") + (" Copy" if "package_stage_id_hash" in entry else "")
-        stage.pop("id", None)
+        stage["name"] = name or stage.get("name", "Stage") + (" Copy" if as_copy and "package_stage_id_hash" in entry else "")
+        if as_copy:
+            stage.pop("id", None)
         _apply_saved_music(stage, next((r for r in report["music"] if r["stage_id_hash"] == stage_id), None))
         api.server.validate_authoring_stage_payload(stage)
     except RuntimeError as exc:
         raise ValueError(str(exc)) from exc
+    return stage
+
+
+def saved_document(api, profile, store, stage_id, revision, *, include_icon=False):
+    if not isinstance(store, str) or store not in STORES or not isinstance(stage_id, str):
+        raise ValueError("Choose a native save and a stage.")
+    report, current = _read_store(profile, store)
+    if current != revision:
+        raise ValueError("The native save changed. Reopen the list to select its latest revision.")
+    entry = next((e for e in _visible_stages(report) if e["stage_id_hash"] == stage_id), None)
+    if entry is None:
+        raise ValueError("This stage is no longer present in the native save.")
+    document, package = _read_base(api, profile, entry)
+    stage = apply_saved_stage(api, document, package, report, entry, as_copy=True)
     if include_icon:
         photo = saved_photo(profile, entry)
         icon = None

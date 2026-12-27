@@ -44,6 +44,8 @@ STAGE_LIBRARY_SCHEMA = "melee.stage_library/v1"
 STAGE_LIBRARY_PURPOSES = frozenset({"user", "test", "reference"})
 CANONICAL_STAGE_DIR = STAGES_DIR / "meta_stage_test_suite"
 DEFAULT_BATTLEFIELD_STAGE = CANONICAL_STAGE_DIR / "13_battlefield_original.json"
+# Pinned inputs supplied by the asset pack. Library changes write and remove
+# only the generated or custom icons in the two directories below.
 THUMBNAILS_DIR = SERVER_DIR / "thumbnails"
 GENERATED_STAGE_ICONS_DIR = SERVER_DIR / "generated-stage-icons"
 STAGE_ICONS_DIR = SERVER_DIR / "stage-icons"
@@ -1388,10 +1390,72 @@ def remove_stage_references_from_pack_manifests(stage_slug: str) -> None:
 
 
 def remove_stage_files(path: Path, slug: str) -> None:
-    (THUMBNAILS_DIR / f"{stage_thumbnail_key(slug)}.png").unlink(missing_ok=True)
     generated_stage_icon_path(slug).unlink(missing_ok=True)
     custom_stage_icon_path(slug).unlink(missing_ok=True)
     path.unlink()
+
+
+@stage_library_write
+def move_stage_to_pack(slug: str, target: str) -> dict:
+    """Move a document and its picture while retaining saved disc selections."""
+    source = stage_json_path_from_slug(slug)
+    if not is_stage_library_file(source) or stage_slug_from_path(source) != slug:
+        raise FileNotFoundError("Choose an existing library stage.")
+    if not target or target != sanitize_stage_pack_slug(target) or not stage_pack_exists(target):
+        raise FileNotFoundError("Choose an existing destination folder.")
+    if stage_library_purpose(slug) != "user" or stage_library_purpose(target, is_folder=True) != "user":
+        raise ValueError("Make a copy to move a template to your library.")
+    stage = read_stage_json(source)
+    if stage_folder_from_slug(slug) == target:
+        return stage_library_entry(source, stage)
+    destination = next_stage_path_in_pack(target, source.stem)
+    new_slug = stage_slug_from_path(destination)
+    # References can cross folders, including saved ISO selections. Preserve
+    # both relative order and explicit exclusion, and avoid changing stage IDs.
+    changes = []
+    for path in STAGES_DIR.rglob(STAGE_PACK_MANIFEST_FILENAME):
+        if not path.is_file() or not path_resolves_inside(path, STAGES_DIR):
+            continue
+        original = path.read_bytes()
+        manifest = json.loads(original)
+        if manifest.get("schema") != STAGE_PACK_SCHEMA:
+            continue
+        changed = False
+        for key in ("stage_order", "selected_stage_slugs"):
+            items = manifest.get(key)
+            if isinstance(items, list) and slug in items:
+                manifest[key] = [new_slug if item == slug else item for item in items]
+                changed = True
+        if manifest.get("launch_stage_slug") == slug:
+            manifest["launch_stage_slug"] = new_slug
+            changed = True
+        if changed:
+            changes.append((path, original, manifest))
+
+    copied_icon = False
+    published = []
+    try:
+        write_bytes_atomic(destination, source.read_bytes())
+        copied_icon = copy_custom_stage_icon(slug, new_slug)
+        entry = stage_library_entry(destination, stage, refresh_thumbnail=True)
+        for path, original, manifest in changes:
+            write_json_atomic(path, manifest)
+            published.append((path, original))
+        source.unlink()
+    except Exception:
+        for path, original in reversed(published):
+            write_bytes_atomic(path, original)
+        destination.unlink(missing_ok=True)
+        if copied_icon:
+            custom_stage_icon_path(new_slug).unlink(missing_ok=True)
+        raise
+    # The original has moved. A locked cache file cannot invalidate the move.
+    for path in (custom_stage_icon_path(slug), generated_stage_icon_path(slug)):
+        try:
+            path.unlink(missing_ok=True)
+        except OSError:
+            pass
+    return entry
 
 
 @stage_library_write

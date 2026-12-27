@@ -1044,6 +1044,9 @@ static void resize_corner(GrCustomEditModel* m, float x, float y,
               / m->corner_frame.width);
     fy = maxf(0.001f, v.y * (m->corner < 2 ? 1 : -1)
               / m->corner_frame.height);
+#if defined(TARGET_PC)
+    if (m->pointer_add) fx = fy = maxf(fx, fy);
+#endif
     if (selection_count(&m->stage) == 1) {
         p = m->corner_start.items[m->stage.primary];
         fx = clampf(fx, m->config.min_scale / absf(p.scale_x),
@@ -1140,6 +1143,35 @@ static void move_cursor(GrCustomEditModel* m, float dx, float dy,
         else { m->cursor.x = x; m->cursor.y = y; }
     }
 }
+#if defined(TARGET_PC)
+static float pointer_angle(GrCustomEditModelPoint from, GrCustomEditModelPoint to)
+{ return (float) (atan2(to.y - from.y, to.x - from.x) * 180.0 / PI); }
+int grCustomEditModelRotateKnob(const GrCustomEditModel* m, float units, GrCustomEditModelPoint* out)
+{
+    GrCustomEditModelFrame f;
+    GrCustomEditModelPoint up;
+    if (!m || m->mode != GRCEM_CANVAS || !grCustomEditModelSelectionFrame(m, &f)) return 0;
+    up = rotate(0, f.height * 0.5f + 22.0f * units, f.rotation);
+    out->x = f.x + up.x; out->y = f.y + up.y;
+    return 1;
+}
+static void spin(GrCustomEditModel* m, const GrCustomEditModelInput* in, GrCustomEditModelResult* r)
+{
+    GrCustomEditModelPoint p;
+    float target, current;
+    if (!in->pointer_moved || m->stage.primary < 0) return;
+    p.x = in->pointer_x; p.y = in->pointer_y;
+    current = m->stage.items[m->stage.primary].rotation;
+    target = m->spin_offset + pointer_angle(m->pin, p);
+    if (m->pointer_add) target = 15.0f * (float) floor(target / 15.0f + 0.5f);
+    else if (snap_allowed(m)) target = snap_rotation(m, target);
+    target = (float) fmod(target - current, 360.0);
+    if (target > 180.0f) target -= 360.0f;
+    if (target < -180.0f) target += 360.0f;
+    if (rotate_selection(m, target, m->pin, 0, r)) grCustomEditModelSelectionFrame(m, &m->frame);
+    m->cursor = p;
+}
+#endif
 static void begin_selection(GrCustomEditModel* m, float units,
                              GrCustomEditModelResult* r)
 {
@@ -1157,6 +1189,19 @@ static void begin_selection(GrCustomEditModel* m, float units,
             if (distance <= closest) { closest = distance; corner = i; }
         }
     }
+#if defined(TARGET_PC)
+    if (m->pointer_knob && grCustomEditModelRotateKnob(m, units, &p) &&
+        (p.x - m->cursor.x) * (p.x - m->cursor.x) + (p.y - m->cursor.y) * (p.y - m->cursor.y) <=
+            100.0f * units * units) {
+        m->hold = GRCEM_HOLD_SPIN;
+        m->pin.x = f.x; m->pin.y = f.y;
+        m->frame = f;
+        m->spin_offset = m->stage.items[m->stage.primary].rotation -
+            pointer_angle(m->pin, m->cursor);
+        snap_begin_rotation(m);
+        return;
+    }
+#endif
     if (corner >= 0) {
         m->hold = GRCEM_HOLD_CORNER;
         m->corner = corner;
@@ -1165,6 +1210,17 @@ static void begin_selection(GrCustomEditModel* m, float units,
         corner_rebase(m);
     } else {
         hit = cursor_hit_test(m, units);
+#if defined(TARGET_PC)
+        if (m->pointer_add && hit >= 0) {
+            m->stage.selected[hit] = !m->stage.selected[hit];
+            if (m->stage.selected[hit]) select_primary(m, hit);
+            else if (m->stage.primary == hit) {
+                for (i = 0; i < m->stage.count && !m->stage.selected[i]; ++i) {}
+                select_primary(m, i < m->stage.count ? i : GRCEM_NONE);
+            }
+            return;
+        }
+#endif
         if (hit < 0) {
             m->hold = GRCEM_HOLD_MARQUEE;
             m->marquee_start = m->cursor;
@@ -1470,9 +1526,9 @@ static void change_mode(GrCustomEditModel* m, GrCustomEditModelMode mode,
     if (mode != GRCEM_SHAPE) { m->shape_surface_mode = 0; m->shape_segment = GRCEM_NONE; }
     r->events |= GRCEM_EVENT_VIEW;
 }
-static void draft_begin(GrCustomEditModel* m, GrCustomEditModelResult* r)
+static void draft_from(GrCustomEditModel* m, int i, GrCustomEditModelResult* r)
 {
-    int i = catalog_current(m), b;
+    int b;
     if (i < 0 || !m->catalog[i].available) { error(r, GRCEM_UNSUPPORTED); return; }
     if (!room_for(m, 1, r)) return;
     m->draft = m->catalog[i].item;
@@ -1486,6 +1542,8 @@ static void draft_begin(GrCustomEditModel* m, GrCustomEditModelResult* r)
     m->draft_definition = i;
     change_mode(m, GRCEM_DRAFT, r);
 }
+static void draft_begin(GrCustomEditModel* m, GrCustomEditModelResult* r)
+{ draft_from(m, catalog_current(m), r); }
 static void draft_place(GrCustomEditModel* m, GrCustomEditModelResult* r)
 {
     int i, j, at;
@@ -1712,43 +1770,50 @@ static void properties_begin(GrCustomEditModel* m, GrCustomEditModelResult* r)
     m->b_pending = m->b_consumed = 0;
     m->help_open = grCustomHelpUpdate(&m->help, 1, 0, 1);
 }
-static void properties_change(GrCustomEditModel* m, unsigned int property,
-    int direction, int steps, GrCustomEditModelResult* r)
+static void property_step(const GrCustomEditModel* m, GrCustomEditModelItem* item,
+    unsigned int property, int direction, int steps)
 {
     static const float traction[12] = {
         0.05f, 0.10f, 0.20f, 0.35f, 0.50f, 0.70f,
         0.90f, 1.00f, 1.15f, 1.30f, 1.50f, 1.75f
     };
-    const GrCustomEditModelItem* current = grCustomEditModelPropertiesItem(m);
-    GrCustomEditModelItem next, *target;
-    int i, nearest = 0, draft = m->property_return_mode == GRCEM_DRAFT;
+    const GrCustomEditModelItem before = *item;
+    int i, nearest = 0;
     float distance = FLT_MAX;
-    if (!current || !property || steps <= 0) return;
-    next = *current;
     if (property == GRCEM_MATERIAL) {
-        next.material = (next.material + (direction < 0 ? -steps : steps) +
+        item->material = (item->material + (direction < 0 ? -steps : steps) +
             steps * m->config.material_count) % m->config.material_count;
     } else if (property == GRCEM_TRACTION) {
         for (i = 0; i < 12; ++i)
-            if (absf(next.traction - traction[i]) < distance) {
-                nearest = i; distance = absf(next.traction - traction[i]);
+            if (absf(item->traction - traction[i]) < distance) {
+                nearest = i; distance = absf(item->traction - traction[i]);
             }
         nearest += direction < 0 ? -steps : steps;
         if (nearest < 0) nearest = 0;
         if (nearest > 11) nearest = 11;
-        next.traction = traction[nearest];
-    } else if (!direction) next.surface_values ^= property;
-    else if (direction < 0) next.surface_values &= ~property;
-    else next.surface_values |= property;
+        item->traction = traction[nearest];
+    } else if (!direction) item->surface_values ^= property;
+    else if (direction < 0) item->surface_values &= ~property;
+    else item->surface_values |= property;
     /* Re-selecting the current value or reaching a traction boundary is a
      * no-op, including keeping a native/default property native. */
+    if (item_equal(item, &before)) return;
+    item->surface_overrides |= property;
+    if (property == GRCEM_MATERIAL && item->material == 0)
+        item->surface_overrides &= ~GRCEM_MATERIAL;
+}
+static void properties_change(GrCustomEditModel* m, unsigned int property,
+    int direction, int steps, GrCustomEditModelResult* r)
+{
+    const GrCustomEditModelItem* current = grCustomEditModelPropertiesItem(m);
+    GrCustomEditModelItem next;
+    int draft = m->property_return_mode == GRCEM_DRAFT;
+    if (!current || !property || steps <= 0) return;
+    next = *current;
+    property_step(m, &next, property, direction, steps);
     if (item_equal(&next, current)) return;
-    next.surface_overrides |= property;
-    if (property == GRCEM_MATERIAL && next.material == 0)
-        next.surface_overrides &= ~GRCEM_MATERIAL;
     if (!draft) begin(m);
-    target = draft ? &m->draft : &m->stage.items[m->stage.primary];
-    *target = next;
+    *(draft ? &m->draft : &m->stage.items[m->stage.primary]) = next;
     if (!draft) commit(m, r);
     r->events |= GRCEM_EVENT_VIEW;
 }
@@ -1802,6 +1867,14 @@ static void properties_input(GrCustomEditModel* m,
     else if (x && pulses) properties_change(m, property, x, pulses, r);
 }
 
+static int catalog_columns(const GrCustomEditModel* m)
+{
+#if defined(TARGET_PC)
+    if (m->catalog_columns > 0) return m->catalog_columns;
+#endif
+    (void) m;
+    return 6;
+}
 static void dpad_rollback(GrCustomEditModel* m)
 {
     if (!m->dpad.applications) return;
@@ -1850,7 +1923,7 @@ static void dpad_input(GrCustomEditModel* m, int x, int y, int mod,
     pulses = repeat(&m->dpad, x, y, mode, dt);
     for (i = 0; i < pulses; ++i) {
         if (m->mode == GRCEM_CATALOG) {
-            m->catalog_index += x - y * 6;
+            m->catalog_index += x - y * catalog_columns(m);
             catalog_current(m);
             continue;
         }
@@ -1931,8 +2004,10 @@ static void smooth_cursor(GrCustomEditModel* m, const GrCustomEditModelInput* in
     dx = m->velocity.x * dt; dy = m->velocity.y * dt;
 #if defined(TARGET_PC)
     if (in->pointer_moved) {
-        dx = in->pointer_x - m->cursor.x - m->snap_offset.x;
-        dy = in->pointer_y - m->cursor.y - m->snap_offset.y;
+        /* A preview moves independently of the canvas cursor. Subtract its
+         * current position or every mouse sample accumulates a second offset. */
+        dx = in->pointer_x - (m->mode == GRCEM_DRAFT ? m->draft.x : m->cursor.x) - m->snap_offset.x;
+        dy = in->pointer_y - (m->mode == GRCEM_DRAFT ? m->draft.y : m->cursor.y) - m->snap_offset.y;
         m->velocity.x = m->velocity.y = 0.0f;
     }
 #endif
@@ -1983,6 +2058,42 @@ static void bounds_input(GrCustomEditModel* m, const GrCustomEditModelInput* in,
     const GrCustomEditModelBounds* w = &m->config.world;
     float dt = minf(in->dt, 0.032f), speed, resize, dx, dy, width, height, x, y;
     float cx = c_axis(in->cstick_x), cy = c_axis(in->cstick_y);
+#if defined(TARGET_PC)
+    if (in->pointer_down) {
+        const GrCustomEditModelBounds* start;
+        if (!in->pointer_moved) return;
+        if (!m->gesture_active) {
+            const float tolerance = 14.0f * in->units_per_pixel;
+            int horizontal = absf(in->pointer_x - b.left) <= tolerance ? -1 :
+                             absf(in->pointer_x - b.right) <= tolerance ? 1 : 0;
+            int vertical = absf(in->pointer_y - b.bottom) <= tolerance ? -1 :
+                           absf(in->pointer_y - b.top) <= tolerance ? 1 : 0;
+            begin(m);
+            m->pin.x = in->pointer_x;
+            m->pin.y = in->pointer_y;
+            /* The corner and pivot fields are otherwise idle in blast mode. */
+            m->pivot.x = horizontal;
+            m->pivot.y = vertical;
+            return;
+        }
+        start = &m->gesture_start.blast;
+        b = *start;
+        dx = in->pointer_x - m->pin.x;
+        dy = in->pointer_y - m->pin.y;
+        if (m->pivot.x < 0) b.left = clampf(b.left + dx, w->left, b.right - m->config.min_blast_width);
+        if (m->pivot.x > 0) b.right = clampf(b.right + dx, b.left + m->config.min_blast_width, w->right);
+        if (m->pivot.y < 0) b.bottom = clampf(b.bottom + dy, w->bottom, b.top - m->config.min_blast_height);
+        if (m->pivot.y > 0) b.top = clampf(b.top + dy, b.bottom + m->config.min_blast_height, w->top);
+        if (!m->pivot.x && !m->pivot.y) {
+            dx = clampf(dx, w->left - b.left, w->right - b.right);
+            dy = clampf(dy, w->bottom - b.bottom, w->top - b.top);
+            b.left += dx; b.right += dx;
+            b.bottom += dy; b.top += dy;
+        }
+        m->stage.blast = b;
+        return;
+    }
+#endif
     speed = (mod < 0 ? 1.0f : mod > 0 ? 13.0f : 5.0f) / 0.055f;
     resize = (mod < 0 ? 0.015f : mod > 0 ? 0.14f : 0.05f) * 40.0f / 0.055f;
     dx = c_axis(in->stick_x) * speed * dt;
@@ -2026,6 +2137,46 @@ static void spawns_input(GrCustomEditModel* m, const GrCustomEditModelInput* in,
     count = spawn_count(m);
     point = selected_spawn(m);
     if (point == NULL) { commit(m, r); return; }
+#if defined(TARGET_PC)
+    if (in->pointer_down) {
+        if (!in->pointer_moved) return;
+        if (pressed & GRCEM_A) {
+            int i;
+            float nearest = 15.0f * in->units_per_pixel;
+            const GrCustomEditModelPoint* points = m->spawn_kind == GRCEM_SPAWN_RESPAWN ?
+                m->stage.respawns : m->stage.spawns;
+            m->corner = GRCEM_NONE;
+            for (i = 0; i < count; ++i) {
+                float dx = in->pointer_x - points[i].x;
+                float dy = in->pointer_y - points[i].y;
+                float badge = dy - 24.0f * in->units_per_pixel;
+                float distance2 = dx * dx + minf(dy * dy, badge * badge);
+                if (distance2 <= nearest * nearest) {
+                    m->corner = i;
+                    nearest = (float) sqrt(distance2);
+                }
+            }
+            if (m->corner < 0) return;
+            m->spawn_player = m->corner;
+            point = selected_spawn(m);
+            m->pin.x = in->pointer_x - point->x;
+            m->pin.y = in->pointer_y - point->y;
+            sync_spawn_cursor(m);
+            return;
+        }
+        if (m->corner < 0) return;
+        raw.x = clampf(in->pointer_x - m->pin.x, m->config.world.left, m->config.world.right);
+        raw.y = clampf(in->pointer_y - m->pin.y, m->config.world.bottom, m->config.world.top);
+        target = snap_allowed(m) ? snap_spawn(m, raw) : raw;
+        if (target.x < m->config.world.left || target.x > m->config.world.right ||
+            target.y < m->config.world.bottom || target.y > m->config.world.top) {
+            snap_clear(m); target = raw;
+        }
+        if (target.x != point->x || target.y != point->y) { begin(m); *point = target; }
+        sync_spawn_cursor(m);
+        return;
+    }
+#endif
     pulses = repeat(&m->navigation, x, 0, 0, in->dt);
     if (pulses) {
         commit(m, r);
@@ -2119,6 +2270,33 @@ static void defer_chord_action(GrCustomEditModel* m, unsigned int held,
     m->chord_pending |= pressed & mask;
     if (m->chord_pending) m->chord_modifiers |= held & (GRCEM_L | GRCEM_R);
 }
+static void route_add(GrCustomEditModel* m, GrCustomEditModelItem* p, GrCustomEditModelResult* r)
+{
+    int i, next;
+    GrCustomEditMotionPoint middle;
+    if (p->motion_kind != 2 || p->motion.count < 2 || p->motion.count >= 4) return;
+    begin(m);
+    next = (m->motion_point + 1) % p->motion.count;
+    middle.x = (p->motion.points[m->motion_point].x + p->motion.points[next].x) * 0.5f;
+    middle.y = (p->motion.points[m->motion_point].y + p->motion.points[next].y) * 0.5f;
+    ++m->motion_point;
+    for (i = p->motion.count; i > m->motion_point; --i) p->motion.points[i] = p->motion.points[i - 1];
+    p->motion.points[m->motion_point] = middle;
+    ++p->motion.count;
+    route_cursor(m, p);
+    r->events |= GRCEM_EVENT_CHANGED; commit(m, r);
+}
+static void route_remove(GrCustomEditModel* m, GrCustomEditModelItem* p, GrCustomEditModelResult* r)
+{
+    int i;
+    if (p->motion_kind != 2 || p->motion.count <= 2) return;
+    begin(m);
+    for (i = m->motion_point; i + 1 < p->motion.count; ++i) p->motion.points[i] = p->motion.points[i + 1];
+    --p->motion.count;
+    memset(&p->motion.points[p->motion.count], 0, sizeof(p->motion.points[0]));
+    route_cursor(m, p);
+    r->events |= GRCEM_EVENT_CHANGED; commit(m, r);
+}
 static void route_input(GrCustomEditModel* m, const GrCustomEditModelInput* in,
     unsigned int pressed, unsigned int released, unsigned int actions,
     int mod, GrCustomEditModelResult* r)
@@ -2192,26 +2370,8 @@ static void route_input(GrCustomEditModel* m, const GrCustomEditModelInput* in,
             r->events |= GRCEM_EVENT_CHANGED;
             commit(m, r);
         }
-        if ((actions & GRCEM_X) && p->motion_kind == 2 && p->motion.count < 4) {
-            begin(m);
-            next = (m->motion_point + 1) % p->motion.count;
-            dx = (p->motion.points[m->motion_point].x + p->motion.points[next].x) * 0.5f;
-            dy = (p->motion.points[m->motion_point].y + p->motion.points[next].y) * 0.5f;
-            ++m->motion_point;
-            for (i = p->motion.count; i > m->motion_point; --i) p->motion.points[i] = p->motion.points[i - 1];
-            p->motion.points[m->motion_point].x = dx;
-            p->motion.points[m->motion_point].y = dy;
-            ++p->motion.count;
-            route_cursor(m, p);
-            r->events |= GRCEM_EVENT_CHANGED; commit(m, r);
-        } else if ((pressed & GRCEM_Y) && p->motion_kind == 2 && p->motion.count > 2) {
-            begin(m);
-            for (i = m->motion_point; i + 1 < p->motion.count; ++i) p->motion.points[i] = p->motion.points[i + 1];
-            --p->motion.count;
-            memset(&p->motion.points[p->motion.count], 0, sizeof(p->motion.points[0]));
-            route_cursor(m, p);
-            r->events |= GRCEM_EVENT_CHANGED; commit(m, r);
-        }
+        if (actions & GRCEM_X) route_add(m, p, r);
+        else if (pressed & GRCEM_Y) route_remove(m, p, r);
         if (pressed & GRCEM_A) {
             for (i = 0; i < p->motion.count; ++i) {
                 dx = m->cursor.x - p->x - p->motion.points[i].x;
@@ -3414,6 +3574,17 @@ static void process(GrCustomEditModel* m, const GrCustomEditModelInput* in,
         else grCustomEditModelEnterShape(m, r);
         return;
     }
+#if defined(TARGET_PC)
+    /* Hit-test a route or shape handle at the down event even when no
+     * preceding motion event reached this simulation tick. */
+    if (in->pointer_moved && (pressed & GRCEM_A) &&
+        (m->mode == GRCEM_ROUTE || m->mode == GRCEM_SHAPE)) {
+        m->cursor.x = in->pointer_x;
+        m->cursor.y = in->pointer_y;
+        m->cursor = cursor_limit(m, m->cursor);
+        snap_clear(m);
+    }
+#endif
     if (m->mode == GRCEM_SHAPE) {
         shape_input(m, in, pressed, released, actions, action_modifiers, mod, r); return;
     }
@@ -3463,7 +3634,7 @@ static void process(GrCustomEditModel* m, const GrCustomEditModelInput* in,
             x = absf(in->stick_x) >= (m->navigation.x ? 0.34f : 0.52f) ? signf(in->stick_x) : 0;
             y = absf(in->stick_y) >= (m->navigation.y ? 0.34f : 0.52f) ? signf(in->stick_y) : 0;
             pulses = repeat(&m->navigation, x, y, 0, in->dt);
-            m->catalog_index += pulses * (x - y * 6);
+            m->catalog_index += pulses * (x - y * catalog_columns(m));
             catalog_current(m);
         }
         return;
@@ -3543,6 +3714,9 @@ static void process(GrCustomEditModel* m, const GrCustomEditModelInput* in,
         begin_selection(m, in->units_per_pixel, r);
         corner = m->hold == GRCEM_HOLD_CORNER;
     }
+#if defined(TARGET_PC)
+    if (m->hold == GRCEM_HOLD_SPIN) { spin(m, in, r); return; }
+#endif
     if (corner) {
         if ((held & GRCEM_X) && m->hold != GRCEM_HOLD_ORBIT) {
             m->hold = GRCEM_HOLD_ORBIT; corner_rebase(m);
@@ -3559,13 +3733,39 @@ static void process(GrCustomEditModel* m, const GrCustomEditModelInput* in,
     if (m->hold == GRCEM_HOLD_MARQUEE) marquee(m, in->units_per_pixel);
     if (!corner && m->hold != GRCEM_HOLD_MARQUEE) c_rotate(m, cx, mod, in->dt, r);
 }
-void grCustomEditModelStep(GrCustomEditModel* m,
-    const GrCustomEditModelInput* in, GrCustomEditModelResult* r)
-{
+typedef struct StepStart {
     GrCustomEditModelPoint cursor;
     GrCustomEditModelMode mode;
     GrCustomEditModelHold hold;
-    int help, i;
+    int help;
+} StepStart;
+static void step_begin(GrCustomEditModel* m, StepStart* start)
+{
+    m->work = m->stage;
+    start->cursor = m->cursor; start->mode = m->mode;
+    start->hold = m->hold; start->help = m->help_open;
+}
+static void step_end(GrCustomEditModel* m, const StepStart* start, GrCustomEditModelResult* r)
+{
+    int i;
+    m->dirty = !stage_equal(&m->stage, &m->saved);
+    if (!stage_equal(&m->work, &m->stage)) r->events |= GRCEM_EVENT_CHANGED;
+    if (m->work.primary != m->stage.primary ||
+        memcmp(m->work.selected, m->stage.selected, sizeof(m->stage.selected)))
+        r->events |= GRCEM_EVENT_SELECTION;
+    if (start->cursor.x != m->cursor.x || start->cursor.y != m->cursor.y || start->mode != m->mode ||
+        start->hold != m->hold || start->help != m->help_open || m->mode != GRCEM_CANVAS ||
+        m->work.primary != m->stage.primary)
+        r->events |= GRCEM_EVENT_VIEW;
+    /* No runtime writes are implied by VIEW alone. Drafts and navigation do
+     * not dirty the stage, allocate clones, or consume history. */
+    for (i = 0; i < r->created_count; ++i)
+        if (r->created[i] >= m->stage.count) { r->error = GRCEM_BAD_ITEM; break; }
+}
+void grCustomEditModelStep(GrCustomEditModel* m,
+    const GrCustomEditModelInput* in, GrCustomEditModelResult* r)
+{
+    StepStart start;
     if (!r) return;
     result_init(r);
     if (!m || !in || !finitef(in->dt) || in->dt < 0.0f || in->dt > 1.0f ||
@@ -3577,45 +3777,39 @@ void grCustomEditModelStep(GrCustomEditModel* m,
         absf(in->cstick_x) > 1.0f || absf(in->cstick_y) > 1.0f) {
         r->error = GRCEM_BAD_ARGUMENT; return;
     }
-    m->work = m->stage;
+    step_begin(m, &start);
     m->snap_units = in->units_per_pixel;
     m->snap_bypass = !!(in->held & GRCEM_L);
+#if defined(TARGET_PC)
+    m->snap_bypass |= in->pointer_free;
+#endif
     if (!snap_allowed(m)) snap_clear(m);
-    cursor = m->cursor; mode = m->mode; hold = m->hold; help = m->help_open;
     process(m, in, r);
     m->cursor = cursor_limit(m, m->cursor);
     if (transaction_overflow(m, r)) return;
     m->previous_held = in->held;
     m->hovered = cursor_hit_test(m, in->units_per_pixel);
-    m->dirty = !stage_equal(&m->stage, &m->saved);
-    if (!stage_equal(&m->work, &m->stage)) r->events |= GRCEM_EVENT_CHANGED;
-    if (m->work.primary != m->stage.primary ||
-        memcmp(m->work.selected, m->stage.selected, sizeof(m->stage.selected)))
-        r->events |= GRCEM_EVENT_SELECTION;
-    if (cursor.x != m->cursor.x || cursor.y != m->cursor.y || mode != m->mode ||
-        hold != m->hold || help != m->help_open || m->mode != GRCEM_CANVAS ||
-        (in->held & GRCEM_Z) || (m->work.primary != m->stage.primary))
-        r->events |= GRCEM_EVENT_VIEW;
-    /* No runtime writes are implied by VIEW alone. Drafts and navigation do
-     * not dirty the stage, allocate clones, or consume history. */
-    for (i = 0; i < r->created_count; ++i)
-        if (r->created[i] >= m->stage.count) { r->error = GRCEM_BAD_ITEM; break; }
+    step_end(m, &start, r);
+    if (in->held & GRCEM_Z) r->events |= GRCEM_EVENT_VIEW;
 }
+#if defined(TARGET_PC)
+#include "grcustomeditcommand.inc"
+#endif
 const char* grCustomEditModelErrorString(GrCustomEditModelError e)
 {
     static const char* const names[] = {
-        "OK", "Invalid input or configuration", "Invalid item", "Invalid blast bounds",
-        "Runtime component or clone capacity reached", "No selection",
-        "No unambiguous owning base", "Selection has mixed owners",
-        "Cannot mirror a base", "Already on the mirror axis",
-        "Unsupported component or property", "No history", "Stage needs at least one item",
-        "Transform exceeds editable bounds", "Shape would fold or collapse",
-        "No matching mirror point", "Original outline points cannot be deleted",
-        "Base ledges and underside are protected",
-        "Reset Shape to restore this base before editing",
-        "The base top must remain a playable floor"
+        "", "That change did not work", "That piece is not available",
+        "Blast zones must surround the stage", "This stage is full",
+        "Select a piece first", "Select pieces that belong to one base",
+        "Select pieces that share a base", "A base cannot be mirrored",
+        "Already on the center line", "This piece cannot do that",
+        "Nothing to undo", "A stage needs at least one piece",
+        "That is outside the stage limits", "The shape would fold over itself",
+        "No matching point on the other side", "Original points cannot be deleted",
+        "This part of the base is fixed", "Reset this shape before editing it",
+        "The top must stay a floor"
     };
     if ((int) e < 0 || (int) e >= (int) (sizeof(names) / sizeof(names[0])))
-        return "Unknown model error";
+        return names[1];
     return names[(int) e];
 }

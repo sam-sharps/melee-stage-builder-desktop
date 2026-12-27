@@ -41959,7 +41959,7 @@
 
  #if MELEE_STAGE_BUILDER_MOD
 +#ifdef TARGET_PC
-+    if (HSD_PadCopyStatus[0].err == 0 &&
++    if (!grCustomLiveEditorIsActive() && HSD_PadCopyStatus[0].err == 0 &&
 +        (HSD_PadCopyStatus[0].button & (HSD_PAD_Y | HSD_PAD_B)) == (HSD_PAD_Y | HSD_PAD_B) &&
 +        (HSD_PadCopyStatus[0].trigger & (HSD_PAD_Y | HSD_PAD_B)) && pc_studio_request_return()) return;
 +#endif
@@ -42254,7 +42254,7 @@
          return;
      }
 +#ifdef TARGET_PC
-+    if (grCustomTestActive && pc_studio_request_return()) {
++    if ((grCustomTestActive || (live_editor_active && !live_editor_fighter_select)) && pc_studio_request_return()) {
 +        gm_ChangeGameModeAfterCurrentScene(GM_VS);
 +        return;
 +    }

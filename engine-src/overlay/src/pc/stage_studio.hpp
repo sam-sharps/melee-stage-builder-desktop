@@ -70,6 +70,20 @@ inline bool regular(const fs::path& p) {
     std::error_code ec;
     return !fs::is_symlink(p, ec) && fs::is_regular_file(p, ec);
 }
+// Publish the result after the engine releases the card. The library can then
+// reconcile exactly this revision, even if its web view has been recreated.
+inline bool finish_session(const fs::path& scratch, bool failed) {
+    std::error_code ec;
+    if (fs::is_symlink(scratch, ec) || !fs::is_directory(scratch, ec)) return false;
+    const auto pending = scratch / "returned.tmp";
+    if (fs::is_symlink(pending, ec) || fs::exists(pending, ec)) return false;
+    std::ofstream stream(pending, std::ios::binary);
+    stream << (failed ? "error" : "ok");
+    stream.close();
+    if (!stream) return false;
+    fs::rename(pending, scratch / "returned.txt", ec);
+    return !ec;
+}
 inline fs::path share_file(const fs::path& profile) { return profile / "Stage Builder Assets.msbpack"; }
 inline bool has_install(const fs::path& profile) { return regular(profile / "installed-assets.json"); }
 inline bool is_asset_pack(const fs::path& path) {
@@ -205,7 +219,7 @@ class Session {
         auto inbox = profile / ("studio-view-" + own_id() + "-" + view);
         std::error_code ec;
         if (!fs::create_directory(inbox, ec)) {
-            message = "Could not open Stage packs. Check the Stage Builder profile folder.";
+            message = "Could not open the stage library. Check the Stage Builder profile folder.";
             return true;
         }
         preview_inbox = std::move(inbox);
@@ -216,7 +230,7 @@ class Session {
             SDL_PROP_WINDOW_WIN32_HWND_POINTER, nullptr));
         RECT bounds{};
         if (regular(helper) && parent && GetClientRect(parent, &bounds)) {
-            viewport = CreateWindowExW(0, L"STATIC", L"Opening stage packs…",
+            viewport = CreateWindowExW(0, L"STATIC", L"Opening stage library…",
                 WS_CHILD | WS_VISIBLE | WS_CLIPCHILDREN | SS_CENTER | SS_CENTERIMAGE,
                 0, 0, bounds.right, bounds.bottom, parent, nullptr, GetModuleHandleW(nullptr), nullptr);
             if (viewport) {
@@ -230,7 +244,7 @@ class Session {
 #endif
         if (!library_open) {
             close_library();
-            message = "Could not open Stage packs & console ISO. Check the Stage Builder installation.";
+            message = "Could not open the stage library. Check the Stage Builder installation.";
         }
 #else
         if (!SDL_OpenURL((origin + fragment).c_str())) message = "Could not open the stage library.";
@@ -251,8 +265,18 @@ public:
     bool browsing() const { return embedded() || open_when_ready; }
     bool embedded() const { return library_open && !library_suspended; }
 
-    // A solo match covers the editor. Keep the document, its undo history
-    // and its per-visit request directory alive until the player leaves it.
+    void send_action(PcStudioAction action) {
+        if (!embedded()) return;
+#ifdef _WIN32
+        if (action != PC_STUDIO_RESUMED && GetForegroundWindow() != GetParent(viewport)) return;
+        if (HWND child = GetWindow(viewport, GW_CHILD))
+            PostMessageW(child, WM_APP + 84, action, 0);
+#elif defined(__APPLE__) && !TARGET_OS_IPHONE
+        pc_native_studio_action(action);
+#endif
+    }
+
+    // Preserve the open folder, selection and scroll position under the game.
     bool set_library_suspended(bool suspended) {
         if (!library_open) return false;
         if (library_suspended == suspended) return true;
@@ -341,15 +365,15 @@ public:
 #endif
         server = launch(args);
     }
-    std::string library(bool curated, const std::string& stage = {}) {
-        fragment = !stage.empty() ? "#/edit/" + stage : curated ? "#/curated" : "";
+    std::string library(bool console, const std::string& stage = {}) {
+        fragment = !stage.empty() ? "#/edit/" + stage : console ? "#/iso" : "#/library";
         if (!available()) return "Install the Studio companion from the matching Stage Builder package.";
         if (browsing()) return {};
         warm_library();
         if (!server) return std::string("Could not open the stage library: ") + SDL_GetError();
         library_requested = SDL_GetTicks();
         open_when_ready = true;
-        return "Opening stage packs…";
+        return "Opening stage library…";
     }
     std::string run(const char* action, const std::string& input = {}, const std::string& iso = {}) {
         if (working()) return progress.phase;
@@ -391,7 +415,7 @@ public:
 #if defined(_WIN32)
         if (browser && SDL_WaitProcess(browser, false, &code)) {
             close_library();
-            return code == 0 ? "" : "Stage packs could not open. Check that Microsoft Edge WebView2 Runtime is installed.";
+            return code == 0 ? "" : "The stage library could not open. Check that Microsoft Edge WebView2 Runtime is installed.";
         }
 #elif defined(__APPLE__) && !TARGET_OS_IPHONE
         if (embedded() && !pc_native_studio_visible(window)) close_library();

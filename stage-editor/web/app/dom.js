@@ -177,6 +177,7 @@ const ICONS = {
   mirror: "M8 2v12M3 5l2.5 3L3 11M13 5l-2.5 3L13 11",
   fit: "M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4",
   grid: "M2 6h12M2 10h12M6 2v12M10 2v12",
+  stages: "M2.5 2.5h4.5v4.5H2.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5H2.5zM9 9h4.5v4.5H9z",
   search: "M7 11.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zM10.5 10.5 14 14",
   drag: "M6 4h.01M10 4h.01M6 8h.01M10 8h.01M6 12h.01M10 12h.01",
   chevronDown: "M4 6l4 4 4-4",

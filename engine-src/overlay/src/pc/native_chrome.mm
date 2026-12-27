@@ -116,24 +116,25 @@ void track(bool value) {
     if (action == PC_NATIVE_QUALITY) item.state = state.quality_visible ? NSControlStateValueOn : NSControlStateValueOff;
     if (action == PC_NATIVE_COMPACT) item.state = state.compact_visible ? NSControlStateValueOn : NSControlStateValueOff;
     if (action == PC_NATIVE_INTERNET) item.state = state.internet_enabled ? NSControlStateValueOn : NSControlStateValueOff;
-    if (action == PC_NATIVE_STOP) item.title = state.studio_preview ? @"Return to Stage Editor" : @"Back to Home";
+    if (action == PC_NATIVE_STOP) item.title = state.studio_preview ? @"Return to Library" : @"Back to Home";
     if (action == PC_NATIVE_FULLSCREEN) item.title = state.fullscreen ? @"Exit Full Screen" : @"Enter Full Screen";
     if (action == PC_NATIVE_EDIT_PLAY || action == PC_NATIVE_STAGE_CONTROLS || action == PC_NATIVE_STAGE_FIGHTER) return state.live_editor;
     return state.game_active || action == PC_NATIVE_FULLSCREEN || action == PC_NATIVE_INTERNET;
 }
 - (BOOL)validateToolbarItem:(NSToolbarItem*)item {
     if (item.tag == PC_NATIVE_STOP) {
-        item.label = state.studio_preview ? @"Return to Stage Editor" : @"Back to Home";
+        item.label = state.studio_preview ? @"Return to Library" : @"Back to Home";
         item.paletteLabel = item.label;
-        item.toolTip = state.studio_preview ? @"End the test and return to this stage" : @"End this game and return to Home";
+        item.toolTip = state.studio_preview ? @"Save and return to the stage library" : @"End this game and return to Home";
         item.image.accessibilityDescription = item.label;
     }
-    if (item.tag == PC_NATIVE_EDIT_PLAY || item.tag == PC_NATIVE_STAGE_CONTROLS) return state.live_editor;
+    /* The editor has its own Play button. This one leads back to it. */
+    if (item.tag == PC_NATIVE_EDIT_PLAY) return state.live_editor && !state.editing;
     return state.game_active || item.tag == PC_NATIVE_FULLSCREEN;
 }
 - (NSArray<NSToolbarItemIdentifier>*)toolbarAllowedItemIdentifiers:(NSToolbar*)toolbar {
     (void)toolbar;
-    return @[@"melee.settings", @"melee.diagnostics", @"melee.editPlay", @"melee.stageControls", @"melee.fullscreen", NSToolbarFlexibleSpaceItemIdentifier, @"melee.stop"];
+    return @[@"melee.settings", @"melee.diagnostics", @"melee.editPlay", @"melee.fullscreen", NSToolbarFlexibleSpaceItemIdentifier, @"melee.stop"];
 }
 - (NSArray<NSToolbarItemIdentifier>*)toolbarDefaultItemIdentifiers:(NSToolbar*)toolbar {
     return [self toolbarAllowedItemIdentifiers:toolbar];
@@ -154,12 +155,9 @@ void track(bool value) {
     if ([identifier isEqualToString:@"melee.settings"]) {
         item.label = @"Settings"; item.tag = PC_NATIVE_SETTINGS; symbol = @"slider.horizontal.3";
         item.toolTip = @"Settings (F1)";
-    } else if ([identifier isEqualToString:@"melee.stageControls"]) {
-        item.label = @"Stage Controls"; item.tag = PC_NATIVE_STAGE_CONTROLS; symbol = @"questionmark.circle";
-        item.toolTip = @"Show stage controls (F3)";
     } else if ([identifier isEqualToString:@"melee.editPlay"]) {
-        item.label = @"Edit / Play"; item.tag = PC_NATIVE_EDIT_PLAY; symbol = @"pencil.and.outline";
-        item.toolTip = @"Switch between editing and playing (F2)";
+        item.label = @"Edit Stage"; item.tag = PC_NATIVE_EDIT_PLAY; symbol = @"pencil.and.outline";
+        item.toolTip = @"Go back to editing (F2)";
     } else if ([identifier isEqualToString:@"melee.fullscreen"]) {
         item.label = @"Full Screen"; item.tag = PC_NATIVE_FULLSCREEN; symbol = @"arrow.up.left.and.arrow.down.right";
         item.toolTip = @"Toggle full screen (Command-Enter)";
@@ -207,8 +205,8 @@ extern "C" bool pc_native_chrome_init(SDL_Window* window) {
         [game addItem:[chrome item:@"Settings…" action:PC_NATIVE_SETTINGS]];
         [game addItem:[chrome item:@"Switch Edit / Play (F2)" action:PC_NATIVE_EDIT_PLAY]];
         [game addItem:[chrome item:@"Stage Controls (F3)" action:PC_NATIVE_STAGE_CONTROLS]];
-        [game addItem:[chrome item:@"Take Stage Photo (F4) — Saves Editor Changes" action:PC_NATIVE_STAGE_PHOTO]];
-        [game addItem:[chrome item:@"Save and Change Test Fighter… (F5)" action:PC_NATIVE_STAGE_FIGHTER]];
+        [game addItem:[chrome item:@"Take Stage Photo (F4)" action:PC_NATIVE_STAGE_PHOTO]];
+        [game addItem:[chrome item:@"Choose Fighter… (F5)" action:PC_NATIVE_STAGE_FIGHTER]];
         [game addItem:[chrome item:@"Enter Full Screen" action:PC_NATIVE_FULLSCREEN]];
         [game addItem:NSMenuItem.separatorItem];
         [game addItem:[chrome item:@"Back to Home" action:PC_NATIVE_STOP]];
@@ -223,7 +221,7 @@ extern "C" void pc_native_chrome_update(const PcNativeChromeState* next) {
     if (!next || !chrome || ![NSThread isMainThread]) return;
     const bool changed = state.game_active != next->game_active || state.fullscreen != next->fullscreen ||
         state.quality_visible != next->quality_visible || state.compact_visible != next->compact_visible ||
-        state.internet_enabled != next->internet_enabled || state.live_editor != next->live_editor ||
+        state.internet_enabled != next->internet_enabled || state.live_editor != next->live_editor || state.editing != next->editing ||
         state.studio_preview != next->studio_preview;
     if (state.game_active != next->game_active) {
         chrome.gameRoot.hidden = !next->game_active;

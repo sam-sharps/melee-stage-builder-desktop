@@ -33,6 +33,10 @@ typedef struct {
 typedef void (*AuroraScenePixels)(const uint8_t*, uint32_t width, uint32_t height,
                                   uint32_t row_bytes, bool bgra, void* user);
 bool aurora_read_scene(AuroraScenePixels callback, void* user);
+/* Draw into a separate, cleared target of this size until aurora_end_picture.
+ * A null callback discards the result, which still compiles its pipelines. */
+bool aurora_begin_picture(uint32_t width, uint32_t height);
+void aurora_end_picture(AuroraScenePixels callback, void* user);
 const AuroraStats* aurora_get_stats();
 float aurora_get_fps();
 
@@ -41,6 +45,9 @@ bool aurora_vsync_enabled(void);
 /* Reserve host chrome above the game without changing its aspect or pacing.
  * Pixel units in the existing UI presentation viewport; zero restores it. */
 void aurora_set_host_top_inset(float pixels);
+/* Where the game picture was last drawn: left, top, width and height as
+ * fractions of the window. */
+void aurora_get_game_area(float area[4]);
 
 /* Blocks up to max_wait_ms while queued pipelines compile -- without worker
  * threads, compiles them on the calling thread for about that long instead --

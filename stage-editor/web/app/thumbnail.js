@@ -7,13 +7,19 @@ import { boundsSize, boundsCenter, unionBounds, boundsOfPoints } from "./geometr
 // A photo may change while Studio is in the background and the player presses
 // F4. Refresh mounted cards on return without repainting them during every edit.
 let photoRevision = 0;
-export function refreshStagePhotos() {
+export function invalidateStagePhotos() {
   photoRevision++;
+}
+export function refreshStagePhotos() {
+  invalidateStagePhotos();
   for (const node of document.querySelectorAll("[data-stage-photo]")) {
     node.replaceWith(stagePhoto(node.dataset.stagePhoto, node.dataset.photoClass));
   }
 }
-globalThis.window?.addEventListener?.("focus", refreshStagePhotos);
+// The embedded library gets a dedicated resume event *after* the game saves.
+// Reloading on focus as well can occupy both render slots with obsolete photos.
+if (new URLSearchParams(globalThis.location?.search).get("desktop") !== "1")
+  globalThis.window?.addEventListener?.("focus", refreshStagePhotos);
 
 // A first-time draft render can occupy a local HTTP connection for a while.
 // Keep connections available for editing and only start work on visible cards.
@@ -24,7 +30,9 @@ let scheduledPhotos = false;
 function schedulePhotos() {
   if (!waitingPhotos.size || scheduledPhotos) return;
   scheduledPhotos = true;
-  requestAnimationFrame(() => {
+  // Card creation and insertion are synchronous. Drain the queue as soon as
+  // they finish, including when an occluded WKWebView suspends animation frames.
+  queueMicrotask(() => {
     scheduledPhotos = false;
     for (const [box, start] of waitingPhotos) {
       if (!box.isConnected) {
@@ -43,6 +51,7 @@ function schedulePhotos() {
 }
 globalThis.window?.addEventListener?.("scroll", schedulePhotos, { capture: true, passive: true });
 globalThis.window?.addEventListener?.("resize", schedulePhotos);
+globalThis.document?.addEventListener?.("visibilitychange", schedulePhotos);
 
 export function stagePhoto(src, cssClass = "") {
   const box = h("span.stage-photo", { class: cssClass, dataset: { stagePhoto: src || "", photoClass: cssClass } });

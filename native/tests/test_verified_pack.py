@@ -48,7 +48,7 @@ def test_pack_preview_retries_and_returns_to_the_same_editor(tmp_path):
     pc = Path(__file__).resolve().parents[2] / "engine-src/overlay/src/pc"
     probe = Path(__file__).with_name("pack_preview_return.cpp").read_text()
     paths = definitions(pc / "stage_studio.hpp", [
-        "inline std::string utf8(", "inline std::string read_line(", "inline std::string read_setup_report(",
+        "inline std::string utf8(", "inline std::string read_line(", "inline std::string read_setup_report(", "inline bool finish_session(",
         "inline fs::path active_dir(", "inline bool regular(", "inline fs::path share_file(", "inline bool has_install(",
     ])
     record = next(line for line in (pc / "launcher.h").read_text().splitlines() if line.startswith("typedef struct PcStageTest"))
@@ -61,3 +61,16 @@ def test_pack_preview_retries_and_returns_to_the_same_editor(tmp_path):
     exe = tmp_path / "preview.exe"
     subprocess.run([compiler, "-std=c++20", str(source), "-o", str(exe)], check=True)
     subprocess.run([str(exe), str(tmp_path)], check=True, timeout=10)
+
+def test_home_and_library_controller_navigation(tmp_path):
+    compiler = shutil.which("c++") or shutil.which("g++")
+    if not compiler:
+        pytest.skip("C++20 compiler required for native launcher test")
+    pc = Path(__file__).resolve().parents[2] / "engine-src/overlay/src/pc"
+    probe = Path(__file__).with_name("library_navigation.cpp").read_text()
+    actions = definitions(pc / "launcher.cpp", ["void controller_navigation("])
+    source = tmp_path / "navigation.cpp"
+    source.write_text(probe.replace("// NATIVE_ACTIONS", actions))
+    exe = tmp_path / "navigation.exe"
+    subprocess.run([compiler, "-std=c++20", "-I", str(pc), str(source), "-o", str(exe)], check=True)
+    subprocess.run([str(exe)], check=True, timeout=10)

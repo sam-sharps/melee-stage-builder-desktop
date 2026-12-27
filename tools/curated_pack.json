@@ -1,11 +1,9 @@
 {
   "stages": [
-    "sam_test/05_luigi_s_story",
     "sam_test/06_dream_land_64",
     "sam_test/08_inverse_battlefield_2",
     "sam_test/09_levels",
-    "sam_test/10_ultimate_destination",
-    "sam_test/11_battlefield_new"
+    "sam_test/10_ultimate_destination"
   ],
   "options": {
     "include_original_tournament_stages": true,

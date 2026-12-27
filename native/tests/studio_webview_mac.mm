@@ -45,11 +45,16 @@ int main(int argc, char** argv) {
         // in the original JavaScript context, just like the editor's undo stack.
         assert(evaluate(browser, @"window.edits = [document.querySelector('input')];"
                                    "edits[0].value = 'platform'; true"));
+        assert(evaluate(browser, @"window.resumes = 0; window.addEventListener('stage-builder-resumed', "
+                                   "() => ++window.resumes); true"));
         for (int cycle = 0; cycle < 2; ++cycle) {
             assert(pc_native_studio_set_suspended(window, true));
             assert(browser.hidden && !pc_native_studio_visible(window));
+            pc_native_studio_action(PC_STUDIO_RESUMED); // Hidden pages cannot accept edits yet.
             assert(pc_native_studio_set_suspended(window, false));
             assert(browser.window == host && pc_native_studio_visible(window));
+            pc_native_studio_action(PC_STUDIO_RESUMED);
+            assert(evaluate(browser, [NSString stringWithFormat:@"window.resumes === %d", cycle + 1]));
             assert(evaluate(browser, @"edits[0] === document.querySelector('input')"
                                        " && edits[0].value === 'platform'"));
         }

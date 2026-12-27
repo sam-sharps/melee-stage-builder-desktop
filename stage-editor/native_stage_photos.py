@@ -11,7 +11,7 @@ import tempfile
 import threading
 
 import native_library
-from native_playtest import NativePlaytest, capture_stage_photo, graphics_cache
+from native_playtest import NativePlaytest, capture_stage_photo, graphics_cache, resume_stage, validate_rendered_photo
 
 STEM = re.compile(r"[0-9a-f]{8}-[0-9a-f]{40}-[0-9a-f]{8}")
 # The filesystem cache is shared by all HTTP requests. Only one offscreen game
@@ -74,6 +74,26 @@ def _source_link(profile, source, *, use_curated=None):
     if directory.is_symlink() or link.is_symlink():
         raise ValueError("Invalid stage photo cache.")
     return use_curated, link
+
+
+def remember_editor_photo(server, scratch, source, stage_id, package, edits):
+    """A playtest may already have rendered the exact final revision."""
+    stem = f"{stage_id}-{package}-{edits}"
+    folder = scratch / "user/stage-photos"
+    destination = scratch.parent / "stage-photos"
+    if not STEM.fullmatch(stem) or destination.is_symlink() or folder.is_symlink():
+        return
+    picture = folder / (stem + ".auto.bmp")
+    if picture.is_symlink() or not picture.is_file():
+        return
+    try:
+        _, link = _source_link(scratch.parent, source)
+        if link:
+            validate_rendered_photo(picture)
+            server.write_bytes_atomic(destination / picture.name, picture.read_bytes())
+            server.write_text_atomic(link, stem)
+    except (OSError, ValueError):
+        pass  # A missing thumbnail must never prevent the stage itself saving.
 
 
 def _install_upload(server, profile, slug, stem):
@@ -207,6 +227,25 @@ def photo_for_stage(server, profile, *, slug=None, template=None):
         custom = server.custom_stage_icon_path(slug)
         if not custom.is_symlink() and custom.is_file():
             return custom
+        installed = native_library._active_library(profile).parent
+        copy = NativePlaytest.matching_stage(installed, source, allow_copy=True)
+        if copy:
+            entry = json.loads((installed / "catalog.json").read_bytes())["templates"][copy["index"]]
+            if cached := cached_photo(profile, photo_stem(entry), allow_user=False):
+                return cached
+        # Returning before the opening animation finishes leaves no automatic
+        # photo. Render from the same installed stage and save as the editor.
+        replay = resume_stage(getattr(server, "WEB_API", None), profile, source, installed)
+        if replay and replay["edits"] != "00000000":
+            index = replay["index"]
+            entry = json.loads((installed / "catalog.json").read_bytes())["templates"][index]
+            stem = photo_stem(entry, replay["stage"]["id_hash"], replay["edits"])
+            cached = cached_photo(profile, stem)
+            if cached is None:
+                cached = photo_dir / f"{stem}.auto.bmp"
+                capture_stage_photo(game, installed, index, cached, graphics_cache(profile), profile, replay=replay)
+            server.write_text_atomic(link, stem)
+            return cached
         with tempfile.TemporaryDirectory(prefix=".stage-photo-", dir=profile) as tmp:
             pack = Path(tmp) / "pack"
             request = {"stages": [slug], "content_profile": "curated" if use_curated else "stock",

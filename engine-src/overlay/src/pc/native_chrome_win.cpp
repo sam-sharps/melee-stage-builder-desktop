@@ -82,9 +82,9 @@ extern "C" bool pc_native_chrome_init(SDL_Window* sdl_window) {
     }
     add(game, L"Settings…\tF1", PC_NATIVE_SETTINGS);
     add(game, L"Switch Edit / Play\tF2", PC_NATIVE_EDIT_PLAY);
-    add(game, L"Take Stage Photo (saves editor changes)\tF4", PC_NATIVE_STAGE_PHOTO);
+    add(game, L"Take Stage Photo\tF4", PC_NATIVE_STAGE_PHOTO);
     add(game, L"Stage Controls\tF3", PC_NATIVE_STAGE_CONTROLS);
-    add(game, L"Save and Change Test Fighter…\tF5", PC_NATIVE_STAGE_FIGHTER);
+    add(game, L"Choose Fighter…\tF5", PC_NATIVE_STAGE_FIGHTER);
     add(game, L"Full Screen\tAlt+Enter", PC_NATIVE_FULLSCREEN);
     AppendMenuW(game, MF_SEPARATOR, 0, nullptr); add(game, L"Back to Home", PC_NATIVE_STOP);
     add(diagnostics, L"Match report…", PC_NATIVE_DETAILS);
@@ -119,7 +119,7 @@ extern "C" void pc_native_chrome_update(const PcNativeChromeState* next) {
     enable(PC_NATIVE_SETTINGS, state.game_active); enable(PC_NATIVE_QUALITY, state.game_active);
     enable(PC_NATIVE_COMPACT, state.game_active); enable(PC_NATIVE_DETAILS, state.game_active);
     ModifyMenuW(menu, command_base + PC_NATIVE_STOP, MF_BYCOMMAND | MF_STRING,
-        command_base + PC_NATIVE_STOP, state.studio_preview ? L"Return to Stage Editor" : L"Back to Home");
+        command_base + PC_NATIVE_STOP, state.studio_preview ? L"Return to Library" : L"Back to Home");
     enable(PC_NATIVE_STOP, state.game_active);
     enable(PC_NATIVE_EDIT_PLAY, state.game_active && state.live_editor);
     enable(PC_NATIVE_STAGE_PHOTO, state.game_active);

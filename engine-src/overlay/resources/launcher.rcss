@@ -107,13 +107,6 @@ scrollbarhorizontal { height: 0; }
     background-color: #3a5ae0;
     transition: background-color 0.18s linear-in-out;
 }
-#edition {
-    margin-left: auto;
-    margin-top: 22dp;
-    font-size: 14dp;
-    letter-spacing: 1dp;
-    color: #9da2bb;
-}
 
 /* ---- Plates ------------------------------------------------------------- */
 
@@ -560,8 +553,6 @@ input.range sliderarrowdec, input.range sliderarrowinc { width: 0; height: 0; }
 #side { margin-left: 25dp; min-width: 0; }
 #controller-panel { background-color: #090e22e8; border: 1dp #65719880; border-radius: 12dp; padding: 22dp; }
 .controller-heading { display: flex; align-items: center; justify-content: space-between; }
-#controller-connected { color: #a9afc0; font-size: 12dp; }
-.connected #controller-connected { color: #a2e5b7; }
 #controller-ports { display: flex; margin: 16dp 0; }
 #controller-ports button { flex: 1; margin-right: 6dp; min-width: 0; padding: 5dp 3dp; }
 #controller-ports button.connected { border-bottom: 3dp #82c6a0; }
@@ -583,15 +574,14 @@ button.mini.selected { background-color: #c59e22; color: #0b1020; border-color: 
 #controller-buttons .pressed { background-color: #ffe055; border-color: #fff2af; color: #171200; }
 #controller-a.pressed { background-color: #8df0bf; }
 #controller-b.pressed { background-color: #ff8d89; }
-.controller-detail, #controller-test-footer { display: none; }
+.controller-detail { display: none; }
 #controller-test { width: 100%; margin: 0; }
 .testing-controller #home { display: flex; }
 .testing-controller #plates { visibility: hidden; }
 .testing-controller #side { position: absolute; left: 50%; top: 50%; width: 560dp; margin-left: -280dp; margin-top: -245dp; }
 .testing-controller #controller-panel { padding: 26dp; border: 2dp #d4b04a; }
-.testing-controller .controller-detail, .testing-controller #controller-test-footer { display: block; }
+.testing-controller .controller-detail { display: block; }
 .testing-controller #controller-test { display: none; }
-.testing-controller #controller-test-footer p { font-size: 13dp; line-height: 1.4; color: #b9c3dc; margin: 12dp 0; }
 .testing-controller .stick-well { width: 92dp; height: 92dp; border-radius: 48dp; }
 .testing-controller #controller-done { width: 100%; }
 .controller-triggers { display: flex; align-items: center; font-size: 12dp; }
@@ -619,8 +609,8 @@ button.mini.selected { background-color: #c59e22; color: #0b1020; border-color: 
 #online-port-toggle { margin: 15dp 0; }
 #online-ports { display: none; }
 .show-ports #online-ports { display: block; }
-#page-online #net-status, #page-online #net-peer, #page-online #custom-stage { display: none; }
-.port-menu #page-online #net-status, .port-menu #page-online #net-peer, .port-menu #page-online #custom-stage { display: block; }
+#page-online #net-status, #page-online #net-peer { display: none; }
+.port-menu #page-online #net-status, .port-menu #page-online #net-peer { display: block; }
 @media (max-width: 900dp) {
   #home #library, #home #play, #home #connect { font-size: 24dp; height: 53dp; line-height: 57dp; }
   #home .play-caption { font-size: 12dp; margin-left: 25dp; margin-bottom: 18dp; }
@@ -661,14 +651,14 @@ button.mini.selected { background-color: #c59e22; color: #0b1020; border-color: 
 #home #setup-first { display: none; width: 98%; height: 78dp; line-height: 80dp; font-size: 35dp; margin-bottom: 10dp; }
 .needs-setup #home #setup-first { display: block; }
 .needs-setup #home #library, .needs-setup #home #play, .needs-setup #home #connect,
-.needs-setup #home #show-pack, .needs-setup #home #pick-stage { display: none; }
+.needs-setup #home #show-pack, .needs-setup #home #pack-library, #home #browse-stages { display: none; }
+.needs-setup #home #browse-stages { display: inline-block; }
 #home .home-secondary { flex-wrap: wrap; margin: 12dp 6dp 4dp 15dp; }
 #home .home-secondary button { font-size: 16dp; min-width: 80dp; padding: 8dp 12dp; margin: 0 7dp 7dp 0; }
 #ready-panel { margin: 7dp 12dp 0 18dp; }
 #ready-panel #status { font-size: 18dp; line-height: 1.3; color: #d3e4d9; }
 #ready-panel #shader-status { font-size: 16dp; line-height: 1.3; color: #c4ccdf; }
 #home #controller-help { font-size: 16dp; margin: 4dp 0 12dp; min-height: 0; }
-#home #controller-connected { font-size: 14dp; }
 #home #controller-ports, #home .controller-sticks, #home #controller-buttons { display: none; }
 .testing-controller #home #controller-ports, .testing-controller #home .controller-sticks,
 .testing-controller #home #controller-buttons { display: flex; }
@@ -681,11 +671,9 @@ button.mini.selected { background-color: #c59e22; color: #0b1020; border-color: 
 
 .in-settings #title { font-size: 23dp; }
 .in-settings #title-sub { font-size: 25dp; }
-#title, #title-sub, #edition { white-space: nowrap; flex-shrink: 0; }
+#title, #title-sub { white-space: nowrap; flex-shrink: 0; }
 
 #home .home-secondary button { height: 38dp; padding: 0 12dp; line-height: 33dp; }
-#home #controller-connected { display: none; }
-.connected #home #controller-connected, .testing-controller #home #controller-connected { display: block; margin-left: 8dp; }
 @media (max-height: 540dp) {
     #home .home-secondary button { height: 32dp; line-height: 28dp; padding: 0 10dp; }
 }

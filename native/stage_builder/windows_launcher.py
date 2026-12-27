@@ -19,11 +19,7 @@ from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "windows"
-
-def icon_path() -> Path:
-    engine = Path(os.environ.get("STAGE_BUILDER_ENGINE_SOURCE", HERE.parents[1] / "engine-src/.build-source"))
-    return engine / "platforms/windows/melee.ico"
-
+APP_ICON = SOURCE / "stage-builder.ico"
 NAME = "Melee Stage Builder.exe"
 LEGACY = "Start Native Stage Builder.cmd"
 UPDATER = "StageBuilderUpdate.exe"
@@ -74,7 +70,7 @@ def build_updater(stage: Path, version: str, test_config: Path | None) -> None:
             f'    internal const string Modulus = "{modulus}";\n}}\n', encoding="ascii")
         output = Path(tmp) / UPDATER
         subprocess.run([str(csc), "/nologo", "/optimize+", "/warnaserror+", "/target:winexe",
-                        "/platform:x64", "/win32icon:" + str(icon_path()),
+                        "/platform:x64", "/win32icon:" + str(APP_ICON),
                         "/reference:System.Windows.Forms.dll", "/reference:System.Drawing.dll",
                         "/reference:System.Web.Extensions.dll", "/reference:System.Core.dll",
                         "/out:" + str(output), str(trust), str(SOURCE / "StageBuilderUpdate.cs"),
@@ -131,8 +127,9 @@ def build(dest: Path, version: str, toolchain_bin: Path) -> None:
         temp = Path(temp)
         rc = temp / "launcher.rc"
         rc.write_text(f'#define APP_DISPLAY_VERSION "{version}"\n'
-                      f'#define APP_NUMERIC_VERSION {",".join(match.groups())}\n' +
-                      (SOURCE / "launcher.rc").read_text(encoding="utf-8").replace('"melee.ico"', '"' + icon_path().resolve().as_posix() + '"'), encoding="utf-8")
+                      f'#define APP_NUMERIC_VERSION {",".join(match.groups())}\n'
+                      f'#define APP_ICON "{APP_ICON.as_posix()}"\n' +
+                      (SOURCE / "launcher.rc").read_text(encoding="utf-8"), encoding="utf-8")
         subprocess.run([resource_compiler, "-I", SOURCE, rc, "-O", "coff", temp / "icon.o"],
                        cwd=SOURCE, env=env, check=True)
         subprocess.run([compiler, "-std=c11", "-O2", "-Wall", "-Wextra", "-Werror", "-s",

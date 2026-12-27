@@ -31,6 +31,7 @@ extern "C" void browser_upload_pools(void* queue, const unsigned* entries, unsig
 #include <chrono>
 #include <cstdint>
 #include <deque>
+#include <memory>
 #include <mutex>
 #include <optional>
 #include <string>
@@ -969,48 +970,50 @@ void aurora_set_frame_context(AuroraFrameContext context) {
   if (auto* timing = aurora::gfx::g_recordTiming) timing->context = context;
 }
 
-// Read the resolved scene at this exact position in the GX command stream.
-// A later HUD pass or another frame can reuse the EFB immediately.
+// Read finished pixels at this exact position in the GX command stream. A
+// later HUD pass or another frame can reuse the source immediately.
 namespace {
-struct SceneRead {
+struct PixelRead {
   AuroraScenePixels callback;
   void* user;
+  wgpu::Texture texture; // Empty: the resolved scene, chosen when encoding.
   wgpu::Buffer buffer;
   uint32_t width = 0, height = 0, stride = 0;
   bool bgra = false;
 };
-SceneRead* scene_read(const void* payload) {
-  SceneRead* read;
+PixelRead* pixel_read(const void* payload) {
+  PixelRead* read;
   memcpy(&read, payload, sizeof(read));
   return read;
 }
-}
-bool aurora_read_scene(AuroraScenePixels callback, void* user) {
+bool push_pixel_read(std::unique_ptr<PixelRead> read) {
   using namespace aurora::gfx;
   static const auto task = register_encoder_task_type({
-    .label = "Read scene photo",
+    .label = "Read pixels",
     .callback = [](const EncoderTaskContext& ctx, const wgpu::CommandEncoder& cmd,
                    const void* payload, size_t, void*) {
-      auto& r = *scene_read(payload);
-      const auto& source = aurora::webgpu::present_source();
-      r.bgra = source.format == wgpu::TextureFormat::BGRA8Unorm ||
-               source.format == wgpu::TextureFormat::BGRA8UnormSrgb;
-      if (!r.bgra && source.format != wgpu::TextureFormat::RGBA8Unorm &&
-          source.format != wgpu::TextureFormat::RGBA8UnormSrgb) return;
-      r.width = source.size.width;
-      r.height = source.size.height;
+      auto& r = *pixel_read(payload);
+      const auto texture = r.texture ? r.texture : aurora::webgpu::present_source().texture;
+      const auto format = texture.GetFormat();
+      r.bgra = format == wgpu::TextureFormat::BGRA8Unorm ||
+               format == wgpu::TextureFormat::BGRA8UnormSrgb;
+      if (!r.bgra && format != wgpu::TextureFormat::RGBA8Unorm &&
+          format != wgpu::TextureFormat::RGBA8UnormSrgb) return;
+      r.width = texture.GetWidth();
+      r.height = texture.GetHeight();
       if (!r.width || !r.height || r.width > 8192 || r.height > 8192) return;
       r.stride = (r.width * 4 + 255) & ~255u;
-      wgpu::BufferDescriptor desc{.label = "Scene photo readback",
+      wgpu::BufferDescriptor desc{.label = "Pixel readback",
           .usage = wgpu::BufferUsage::MapRead | wgpu::BufferUsage::CopyDst,
           .size = uint64_t(r.stride) * r.height};
       r.buffer = ctx.device.CreateBuffer(&desc);
-      const wgpu::TexelCopyTextureInfo from{.texture = source.texture};
+      const wgpu::TexelCopyTextureInfo from{.texture = texture};
       const wgpu::TexelCopyBufferInfo to{.layout = {.bytesPerRow = r.stride}, .buffer = r.buffer};
-      cmd.CopyTextureToBuffer(&from, &to, &source.size);
+      const wgpu::Extent3D size{r.width, r.height, 1};
+      cmd.CopyTextureToBuffer(&from, &to, &size);
     },
     .afterSubmit = [](const EncoderTaskCompletionContext&, const void* payload, size_t, void*) {
-      auto* r = scene_read(payload);
+      auto* r = pixel_read(payload);
       if (!r->buffer) {
         r->callback(nullptr, 0, 0, 0, false, r->user);
         delete r;
@@ -1026,8 +1029,23 @@ bool aurora_read_scene(AuroraScenePixels callback, void* user) {
           });
     }
   });
-  auto* read = new SceneRead{callback, user};
-  if (push_encoder_task(task, &read, sizeof(read))) return true;
-  delete read;
-  return false;
+  auto* raw = read.get();
+  if (!push_encoder_task(task, &raw, sizeof(raw))) return false;
+  read.release();
+  return true;
+}
+}
+bool aurora_read_scene(AuroraScenePixels callback, void* user) {
+  return push_pixel_read(std::make_unique<PixelRead>(PixelRead{callback, user}));
+}
+bool aurora_begin_picture(uint32_t width, uint32_t height) {
+  return aurora::gfx::create_pass(width, height);
+}
+void aurora_end_picture(AuroraScenePixels callback, void* user) {
+  aurora::gfx::ResolvedTargets targets;
+  const bool resolved = aurora::gfx::resolve_pass({.color = true}, targets);
+  if (!callback) return;
+  if (!resolved || !targets.colorTexture ||
+      !push_pixel_read(std::make_unique<PixelRead>(PixelRead{callback, user, targets.colorTexture})))
+    callback(nullptr, 0, 0, 0, false, user);
 }

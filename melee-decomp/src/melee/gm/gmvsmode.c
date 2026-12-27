@@ -65,10 +65,8 @@ u32 grCustomLiveEditorPreferredStage(void) { return live_editor_preferred_id; }
 void grCustomLiveEditorSelected(void) { live_editor_pending = false; }
 void grCustomLiveEditorClear(void)
 {
-    extern void pc_stage_history_enable(bool enabled);
     live_editor_pending = live_editor_active = false;
     live_editor_fighter_select = false;
-    pc_stage_history_enable(false);
 }
 #endif
 

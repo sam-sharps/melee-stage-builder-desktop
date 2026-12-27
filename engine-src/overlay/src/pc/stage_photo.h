@@ -9,6 +9,8 @@ void pc_stage_photo_request(void);
 void pc_stage_photo_poll(void);
 bool pc_stage_photo_take_save_request(void);
 void pc_stage_photo_after_save(bool saved);
+/* Once per photo asked for while editing: positive when it was saved. */
+int pc_stage_photo_take_editor_result(void);
 typedef struct PcStagePhotoPose {
     float eye[3], interest[3], up[3], fov;
     bool available;

@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 from pathlib import Path
 import plistlib
 import re
@@ -68,8 +67,6 @@ def windows_player(args, stage):
     engine, build = args.engine, args.build
     if not args.toolchain_bin:
         raise ValueError("A Windows build needs --toolchain-bin")
-    # The embedded win32 icon is provided by the same prepared upstream checkout.
-    os.environ["STAGE_BUILDER_ENGINE_SOURCE"] = str(engine)
     toolchain = args.toolchain_bin.resolve()
     dirs = [toolchain, *sorted((build / "_deps").glob("*nod*/bin"))]
     binaries = windows.resolve_binaries(build, dirs, args.redist_dir,

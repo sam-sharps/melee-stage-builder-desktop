@@ -50,7 +50,7 @@ extern "C" void pc_frame_activity_set_active(bool active) {
     }
     @autoreleasepool {
         activity = [NSProcessInfo.processInfo beginActivityWithOptions:options
-            reason:@"Native Melee active gameplay frame timing"];
+            reason:@"Melee Stage Builder active gameplay frame timing"];
     }
     pc_log_line("timing activity: token=%s idle-system-sleep=allowed display-sleep=unchanged",
                 activity ? "active" : "unavailable");

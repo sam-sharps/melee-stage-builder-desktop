@@ -1,6 +1,7 @@
 // Stage photographs are local presentation data. Only fixed-size bitmaps are read.
 #include "stage_photo.h"
 #include "stage_photo_jobs.h"
+#include <utility>
 #include "paths.h"
 #include <SDL3/SDL.h>
 #include <aurora/gfx.h>
@@ -26,7 +27,8 @@ namespace fs = std::filesystem;
 constexpr unsigned W = 256, H = 224;
 using Surface = std::unique_ptr<SDL_Surface, decltype(&SDL_DestroySurface)>;
 std::atomic<int> completion{0};
-bool requested, outstanding, manual, checked, waiting_save;
+bool requested, outstanding, manual, checked, waiting_save, from_editor;
+int editor_result;
 uint32_t stage, generation, revision, applied_id, applied_digest;
 unsigned stable_frames, empty_retries;
 uint64_t title_until;
@@ -145,7 +147,7 @@ extern "C" bool pc_stage_photo_take_save_request() {
 extern "C" void pc_stage_photo_after_save(bool saved) {
     if (!waiting_save) return;
     waiting_save=false;
-    requested=saved;
+    requested=from_editor=saved;
     if (!saved) pc_stage_photo_forget_camera();
 }
 extern "C" bool pc_stage_photo_needs_scene(uint32_t gen) {
@@ -174,7 +176,8 @@ extern "C" void pc_stage_photo_applied_revision(uint32_t id, uint32_t digest) {
     checked=false;
     stable_frames=0;
 }
-extern "C" void pc_stage_photo_scene_reset() { applied_id=applied_digest=0; requested=waiting_save=false; stage=0; checked=false; stable_frames=0; }
+extern "C" void pc_stage_photo_scene_reset() { applied_id=applied_digest=0; requested=waiting_save=from_editor=false; stage=0; checked=false; stable_frames=0; }
+extern "C" int pc_stage_photo_take_editor_result() { return std::exchange(editor_result,0); }
 extern "C" void pc_stage_photo_poll() {
     if (pc_photo_jobs_poll()) ++revision;
     if (title_until && SDL_GetTicks()>=title_until) {
@@ -194,7 +197,8 @@ extern "C" void pc_stage_photo_poll() {
     }
     if (result>0) ++revision;
     SDL_Log("Stage photo %s: %s", result>0?"saved":"failed", utf8(output).c_str());
-    if (manual) feedback(result>0?"Stage photo saved — Melee Stage Builder":"Couldn’t save stage photo — Melee Stage Builder");
+    if (std::exchange(from_editor,false)) editor_result=result;
+    else if (manual) feedback(result>0?"Stage photo saved — Melee Stage Builder":"Couldn’t save stage photo — Melee Stage Builder");
     if (SDL_getenv("MELEE_STAGE_PHOTO_OUTPUT")) pc_exit_requested=true;
 }
 extern "C" int pc_stage_photo_prepare(uint32_t id, uint32_t base, const uint8_t* sha,

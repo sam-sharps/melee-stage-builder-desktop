@@ -5,9 +5,7 @@ import { h, replace } from "./dom.js";
 import { createCatalog } from "./catalog.js";
 import { configureComponentBudget } from "./stage-doc.js";
 import { toast } from "./ui/toast.js";
-import { mountPacks } from "./views/packs.js";
-import { mountCurated } from "./views/build.js";
-import { mountEditor } from "./views/editor.js";
+import { mountDesktop } from "./views/desktop.js";
 import { packWrites } from "./pack-writes.js";
 
 const root = document.getElementById("app");
@@ -41,6 +39,9 @@ async function returnHome() {
 export function parseRoute(hash = location.hash) {
   const [path, query = ""] = String(hash || "").replace(/^#\/?/, "").split("?", 2);
   const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
+  if (ctx.desktopHome) {
+    return { view: ["iso", "play"].includes(parts[0]) ? parts[0] : "library", slug: parts[0] === "edit" ? parts.slice(1).join("/") : "" };
+  }
   if (parts[0] === "edit" && parts[1]) return { view: "editor", slug: parts.slice(1).join("/"), pack: new URLSearchParams(query).get("pack") || "" };
   if (parts[0] === "curated") return { view: "curated" };
   if (parts[0] === "packs") return { view: "packs", pack: parts.slice(1).join("/") || "" };
@@ -48,6 +49,7 @@ export function parseRoute(hash = location.hash) {
 }
 
 export function routeHash(route) {
+  if (ctx.desktopHome) return ["iso", "play"].includes(route.view) ? "#/" + route.view : "#/library";
   if (route.view === "curated") return "#/curated";
   if (route.view === "editor") return `#/edit/${route.slug.split("/").map(encodeURIComponent).join("/")}${route.pack ? `?pack=${encodeURIComponent(route.pack)}` : ""}`;
   if (route.pack) return `#/packs/${route.pack.split("/").map(encodeURIComponent).join("/")}`;
@@ -88,6 +90,22 @@ let mounting = false;
 let renderSeq = 0;
 let mountController = null;
 
+// The source authoring tool remains available in a browser. The installed app
+// always hands editing and testing to the game in the same window.
+async function mountView(mount, route, signal) {
+  if (ctx.desktopHome) return mountDesktop(mount, ctx, route, signal);
+  if (route.view === "editor") {
+    const { mountEditor } = await import("./views/editor.js");
+    return mountEditor(mount, ctx, route, { signal });
+  }
+  if (route.view === "curated") {
+    const { mountCurated } = await import("./views/build.js");
+    return mountCurated(mount, ctx);
+  }
+  const { mountPacks } = await import("./views/packs.js");
+  return mountPacks(mount, ctx, route);
+}
+
 async function render() {
   const route = parseRoute();
   const key = JSON.stringify(route);
@@ -106,7 +124,7 @@ async function render() {
   const mount = h("div.view", { id: "main", tabindex: -1 });
   replace(root, mount);
   try {
-    const view = route.view === "editor" ? await mountEditor(mount, ctx, route, { signal: controller.signal }) : route.view === "curated" ? mountCurated(mount, ctx) : await mountPacks(mount, ctx, route);
+    const view = await mountView(mount, route, controller.signal);
     if (seq !== renderSeq) {
       view.destroy?.();
       return;
@@ -121,7 +139,7 @@ async function render() {
         "div.boot",
         null,
         h("div.boot-error", null, h("p.kicker", null, "Could not open this view"), h("h1.title", null, error.message || String(error)), h("pre", null, error.stack || "")),
-        h("button.btn", { type: "button", onClick: () => navigate("#/packs") }, "Back to packs"),
+        h("button.btn", { type: "button", onClick: () => navigate(ctx.desktopHome ? "#/library" : "#/packs") }, ctx.desktopHome ? "Stage library" : "Back to packs"),
         ctx.desktopHome ? h("button.btn", { type: "button", onClick: ctx.desktopHome }, "Home") : null,
       ),
     );
@@ -161,7 +179,7 @@ async function boot() {
           null,
           h("p.kicker", null, "Melee Stage Builder"),
           h("h1.title", null, "The editor server did not answer"),
-          h("p.muted", null, ctx.desktopHome ? "Return Home and reopen Stage packs & console ISO." : "Start it from the repo root with ./stage-editor/server.py and reload this page."),
+          h("p.muted", null, ctx.desktopHome ? "Return Home and reopen the stage library." : "Start it from the repo root with ./stage-editor/server.py and reload this page."),
           h("pre", null, error.message || String(error)),
         ),
         h("button.btn.btn-primary", { type: "button", onClick: () => location.reload() }, "Retry"),
@@ -175,6 +193,7 @@ async function boot() {
 
 window.StageBuilder = {
   ctx,
+  controller: (action) => currentView?.controller?.(action),
   get view() {
     return currentView;
   },

@@ -14,7 +14,7 @@ uv run python tools/build_decomp_iso.py --base-iso "/path/to/Melee.iso" \
   --output .runtime/artifacts/stage-builder.iso
 ```
 
-The DOL wrapper uses the native toolchain on Windows and Linux/amd64 Docker on Mac or Linux. Start a compatible Docker daemon before running it on Mac. The last command creates an ISO with the linked executable. For a particular set of stages, use the desktop app’s **Stage packs & console ISO → Export console ISO** once the complete asset pack has been installed. See [preparing the assets](rebuilding-the-pack.md).
+The DOL wrapper uses the native toolchain on Windows and Linux/amd64 Docker on Mac or Linux. Start a compatible Docker daemon before running it on Mac. The last command creates an ISO with the linked executable. For a particular set of stages, use the desktop app’s **Console ISO → Build console ISO** once the complete asset pack has been installed. See [preparing the assets](rebuilding-the-pack.md).
 
 ## Dolphin harness
 

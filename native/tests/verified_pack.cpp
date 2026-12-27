@@ -67,7 +67,7 @@ int main(int argc, char** argv) {
     home.studio.state.phase = "Stage pack ready.";
     home.studio.state.state = stage_studio::SetupState::Ready;
     assert(is_supported(dir/"game.iso"));
-    assert(!home.checking_install && home.last_status == "Stage pack ready.");
+    assert(!home.checking_install && home.last_status.empty());
     assert(!home.begin_game() && opened == 0);  // no completion receipt
     std::ofstream(profile/"installed-assets.json") << "{}";
     assert(is_supported(dir/"game.iso") && !home.begin_game() && opened == 0); // no share file

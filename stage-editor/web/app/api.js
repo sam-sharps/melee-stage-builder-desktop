@@ -55,6 +55,7 @@ export const api = {
   copyStage: ({ sourceSlug, targetPack, name }) =>
     request("POST", "/api/stages/copy", { source_slug: sourceSlug, target_pack: targetPack, name }),
   deleteStage: (slug) => request("POST", "/api/stages/delete", { slug }),
+  moveStage: (slug, pack) => request("POST", "/api/stages/move", { slug, pack }),
   validate: (stage) => request("POST", "/api/web/validate", { stage }),
   setIcon: (slug, dataUrl) => request("POST", "/api/stages/icon", { slug, data_url: dataUrl }),
   resetIcon: (slug) => request("POST", "/api/stages/icon/reset", { slug }),

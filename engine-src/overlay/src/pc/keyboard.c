@@ -17,7 +17,7 @@
 #include <SDL3/SDL_keyboard.h>
 #include <SDL3/SDL_atomic.h>
 #include <SDL3/SDL_video.h>
-#include <dolphin/gx/GXAurora.h>
+#include <aurora/gfx.h>
 #include <SDL3/SDL_thread.h>
 #include <SDL3/SDL_timer.h>
 #include <aurora/event.h>
@@ -38,6 +38,7 @@ static bool s_key_latched[SDL_SCANCODE_COUNT];
 static bool s_active;
 static bool s_suppressed[SDL_SCANCODE_COUNT];
 extern bool pc_menu_is_open(void);
+extern bool pc_stage_editor_owns_keyboard(void);
 
 /* Real keys are gated on window focus; MELEE_KEY_FIFO keys are not.
  *
@@ -238,38 +239,84 @@ typedef struct {
 static StagePointerSample s_stage_pointer[32], s_stage_last;
 static unsigned s_stage_count;
 static bool s_stage_pressed;
+static atomic_bool stage_using_gamepad;
+
+bool pc_stage_using_gamepad(void)
+{
+    return atomic_load_explicit(&stage_using_gamepad, memory_order_relaxed);
+}
 static SDL_SpinLock s_stage_lock;
 static Uint64 s_stage_read_ns;
+static float s_pan_x, s_pan_y, s_wheel, s_anchor_x, s_anchor_y;
+
+bool pc_stage_camera_read(float* dx, float* dy, float* zoom, float* x, float* y)
+{
+    SDL_LockSpinlock(&s_stage_lock);
+    *dx = s_pan_x;
+    *dy = s_pan_y;
+    *zoom = s_wheel;
+    *x = s_anchor_x;
+    *y = s_anchor_y;
+    s_pan_x = s_pan_y = s_wheel = 0;
+    const bool fresh = SDL_GetTicksNS() - s_stage_read_ns <= 250000000;
+    SDL_UnlockSpinlock(&s_stage_lock);
+    return fresh && (*dx || *dy || *zoom);
+}
+
+/* The editor's prompts follow whichever device was touched last. */
+void pc_stage_note_device(const SDL_Event* e)
+{
+    if (e->type == SDL_EVENT_GAMEPAD_BUTTON_DOWN ||
+        (e->type == SDL_EVENT_GAMEPAD_AXIS_MOTION && abs(e->gaxis.value) > 16000))
+        atomic_store_explicit(&stage_using_gamepad, true, memory_order_relaxed);
+    else if (e->type == SDL_EVENT_MOUSE_MOTION || e->type == SDL_EVENT_MOUSE_WHEEL ||
+             e->type == SDL_EVENT_MOUSE_BUTTON_DOWN || e->type == SDL_EVENT_KEY_DOWN)
+        atomic_store_explicit(&stage_using_gamepad, false, memory_order_relaxed);
+}
 
 static void pc_stage_pointer_event(const SDL_Event* e)
 {
     const bool motion = e->type == SDL_EVENT_MOUSE_MOTION;
+    const bool wheel = e->type == SDL_EVENT_MOUSE_WHEEL;
     const bool focus_lost = e->type == SDL_EVENT_WINDOW_FOCUS_LOST;
-    if (!motion && !focus_lost && !((e->type == SDL_EVENT_MOUSE_BUTTON_DOWN ||
+    if (!motion && !wheel && !focus_lost && !((e->type == SDL_EVENT_MOUSE_BUTTON_DOWN ||
         e->type == SDL_EVENT_MOUSE_BUTTON_UP) && e->button.button == SDL_BUTTON_LEFT)) return;
     SDL_LockSpinlock(&s_stage_lock);
-    if (SDL_GetTicksNS() - s_stage_read_ns > 250000000 || focus_lost) {
+    if (SDL_GetTicksNS() - s_stage_read_ns > 250000000 || focus_lost || pc_menu_is_open()) {
         s_stage_count = 0;
         s_stage_pressed = false;
         s_stage_last.down = false;
+        s_pan_x = s_pan_y = s_wheel = 0;
         SDL_UnlockSpinlock(&s_stage_lock);
         return;
     }
-    SDL_Window* window = SDL_GetWindowFromID(motion ? e->motion.windowID : e->button.windowID);
+    SDL_Window* window = SDL_GetWindowFromID(wheel ? e->wheel.windowID : motion ? e->motion.windowID : e->button.windowID);
     int width, height;
-    u32 rw = 0, rh = 0;
-    AuroraGetRenderSize(&rw, &rh);
+    float area[4];
+    aurora_get_game_area(area);
     if (!window || window != SDL_GetKeyboardFocus() || !SDL_GetWindowSize(window, &width, &height) ||
-        width < 1 || height < 1 || !rw || !rh) {
+        width < 1 || height < 1 || area[2] <= 0 || area[3] <= 0) {
         SDL_UnlockSpinlock(&s_stage_lock);
         return;
     }
-    const float aspect = (float)rw / rh;
-    const float w = SDL_min((float)width, height * aspect);
-    const float h = w / aspect;
-    const float x = ((motion ? e->motion.x : e->button.x) - (width - w) * 0.5f) / w;
-    const float y = ((motion ? e->motion.y : e->button.y) - (height - h) * 0.5f) / h;
+    const float w = width * area[2], h = height * area[3];
+    const float x = ((wheel ? e->wheel.mouse_x : motion ? e->motion.x : e->button.x) - width * area[0]) / w;
+    const float y = ((wheel ? e->wheel.mouse_y : motion ? e->motion.y : e->button.y) - height * area[1]) / h;
     if ((x < 0 || y < 0 || x > 1 || y > 1) && !s_stage_pressed) {
+        SDL_UnlockSpinlock(&s_stage_lock);
+        return;
+    }
+    if (wheel || (motion && (e->motion.state & (SDL_BUTTON_RMASK | SDL_BUTTON_MMASK)))) {
+        if (!s_stage_pressed) {
+            if (wheel) {
+                s_wheel += e->wheel.direction == SDL_MOUSEWHEEL_FLIPPED ? -e->wheel.y : e->wheel.y;
+                s_anchor_x = x;
+                s_anchor_y = y;
+            } else {
+                s_pan_x += e->motion.xrel / w;
+                s_pan_y += e->motion.yrel / h;
+            }
+        }
         SDL_UnlockSpinlock(&s_stage_lock);
         return;
     }
@@ -292,6 +339,7 @@ int pc_stage_pointer_read(float* x, float* y, int* button)
         s_stage_count = 0;
         s_stage_pressed = false;
         s_stage_last.down = false;
+        s_pan_x = s_pan_y = s_wheel = 0;
     }
     s_stage_read_ns = now;
     int changed = s_stage_count != 0;
@@ -307,55 +355,10 @@ int pc_stage_pointer_read(float* x, float* y, int* button)
     return changed;
 }
 
-#include "stage_editor_shortcut.h"
-static SDL_AtomicInt stage_history_enabled;
-static SDL_SpinLock stage_history_lock;
-static unsigned char stage_history_queue[16];
-static unsigned stage_history_head, stage_history_count;
-
-void pc_stage_history_enable(bool enabled)
+int pc_stage_pointer_modifiers(void)
 {
-    if (SDL_SetAtomicInt(&stage_history_enabled, enabled) && !enabled) {
-        SDL_LockSpinlock(&stage_history_lock);
-        stage_history_head = stage_history_count = 0;
-        SDL_UnlockSpinlock(&stage_history_lock);
-    }
-}
-
-int pc_stage_history_take(void)
-{
-    int action = 0;
-    SDL_LockSpinlock(&stage_history_lock);
-    if (stage_history_count) {
-        action = stage_history_queue[stage_history_head];
-        stage_history_head = (stage_history_head + 1) % sizeof stage_history_queue;
-        stage_history_count--;
-    }
-    SDL_UnlockSpinlock(&stage_history_lock);
-    return action; /* 1 Undo, 2 Redo */
-}
-
-static bool consume_stage_history_key(const SDL_KeyboardEvent* key)
-{
-    if (!SDL_GetAtomicInt(&stage_history_enabled) || pc_menu_is_open()) return false;
-#if defined(__APPLE__)
-    const bool mac = true;
-#else
-    const bool mac = false;
-#endif
-    int action = pc_stage_history_shortcut(key->scancode, key->mod, mac);
-    if (action == PC_HISTORY_PASS) return false;
-    pc_keyboard_suppress_key(key->scancode);
-    if (action == PC_HISTORY_UNDO || action == PC_HISTORY_REDO) {
-        SDL_LockSpinlock(&stage_history_lock);
-        if (stage_history_count < sizeof stage_history_queue) {
-            stage_history_queue[(stage_history_head + stage_history_count) % sizeof stage_history_queue] =
-                action == PC_HISTORY_REDO ? 2 : 1;
-            stage_history_count++;
-        }
-        SDL_UnlockSpinlock(&stage_history_lock);
-    }
-    return true;
+    const SDL_Keymod held = SDL_GetModState();
+    return (held & SDL_KMOD_SHIFT ? 1 : 0) | (held & SDL_KMOD_ALT ? 2 : 0);
 }
 
 void pc_keyboard_event(const SDL_Event* e) {
@@ -379,7 +382,6 @@ void pc_keyboard_event(const SDL_Event* e) {
         }
         return;
     }
-    if (e->type == SDL_EVENT_KEY_DOWN && consume_stage_history_key(&e->key)) return;
     lock_keys();
     if (e->type == SDL_EVENT_KEY_DOWN) {
         s_key[e->key.scancode] = true;
@@ -438,6 +440,7 @@ static void publish_locked(void) {
     }
     PADStatus st = {0};
     bool any_active = false;
+    const bool editor_keys = pc_stage_editor_owns_keyboard();
     if (s_active) {
         size_t i;
         int n = 0;
@@ -457,7 +460,9 @@ static void publish_locked(void) {
             s_key[i] |= s_fifo_key[i];
         }
         for (i = 0; i < SDL_SCANCODE_COUNT; i++) {
-            if (pc_menu_is_open())
+            /* The stage editor reads the keyboard as a keyboard. Its keys stay
+             * out of the virtual controller until they are released. */
+            if (pc_menu_is_open() || (editor_keys && !s_fifo_key[i]))
                 s_suppressed[i] = s_key[i];
             else if (!s_key[i])
                 s_suppressed[i] = false;
@@ -520,6 +525,9 @@ static void publish_locked(void) {
      * when every source goes quiet so a released button does not stick. */
     PADStatus gc_st;
     if (pc_gcadapter_frame_status(0, &gc_st)) {
+        if (gc_st.button || i8abs(gc_st.stickX) > 44 || i8abs(gc_st.stickY) > 44 ||
+            i8abs(gc_st.substickX) > 44 || i8abs(gc_st.substickY) > 44)
+            atomic_store_explicit(&stage_using_gamepad, true, memory_order_relaxed);
         st.button |= gc_st.button;
         if (i8abs(gc_st.stickX) > i8abs(st.stickX))
             st.stickX = gc_st.stickX;

@@ -19,6 +19,11 @@
 
 #if defined(TARGET_PC)
 #include <pc/net.h>
+#include "grcustomeditdesktop.h"
+extern bool pc_stage_using_gamepad(void);
+extern bool pc_live_editor_take_library(void);
+extern bool pc_studio_request_return(void);
+extern void pc_stage_photo_request(void);
 #endif
 
 #include <math.h>
@@ -230,7 +235,21 @@ typedef struct GrCustomEditUIShapeWarmPreview {
     GrCustomEditShape source, shape;
 } GrCustomEditUIShapeWarmPreview;
 
+#if defined(TARGET_PC)
+typedef struct GrCustomEditDesktopInput {
+    f32 x, y;
+    int command, index; /* One GR_DESKTOP_* model command, or none. */
+    f32 value;
+    u32 held;           /* Controller buttons this frame's command stands for. */
+    u16 idle;
+    bool moved, down, captured, insert, nudging, free;
+} GrCustomEditDesktopInput;
+#endif
+
 typedef struct GrCustomEditUIWorkspace {
+#if defined(TARGET_PC)
+    GrCustomEditDesktopInput desktop;
+#endif
     GrCustomEditUIItem items[GR_CUSTOM_EDIT_UI_MAX_ITEMS];
     GrCustomEditOverride
         load_records[GR_CUSTOM_EDIT_MAX_RECORDS_PER_STAGE];
@@ -261,6 +280,7 @@ typedef struct GrCustomEditUIWorkspace {
     u8 preview_states[GR_CUSTOM_EDIT_DRAW_CATALOG_SIZE];
     HSD_JObj* preview_visual;
     u32 preview_key;
+    u8 preview_state;
     u8 preview_height;
     int catalog_indices[GRCEM_MAX_CATALOG];
     char gesture_readout[64];
@@ -465,6 +485,7 @@ static GrCustomHelpState grCustomEditUIFallbackHelp;
 static bool grCustomEditUIAuthoredPosePending = false;
 #if defined(TARGET_PC)
 static bool grCustomEditUIChangingFighter;
+static bool grCustomEditUIReturningToLibrary;
 #endif
 
 static HSD_GObj* grCustomEditUISuppressedMessages[8] = { NULL };
@@ -501,6 +522,15 @@ static void grCustomEditUILoadFavorites(void);
 static bool grCustomEditUIRefreshFavorites(void);
 static void grCustomEditUIFavoritesSaved(void);
 static void grCustomEditUIBeginSaveFavorites(void);
+#if defined(TARGET_PC)
+static void grCustomEditUIReleaseCatalogVisual(void);
+static bool grCustomEditUICardNeedsRecovery(GrCustomEditCardResult result);
+static HSD_JObj* grCustomEditUIGetComponentWrapper(const GrCustomMetaComponent* component);
+#include "grcustomeditdesktop.inc"
+#define DESKTOP_EDITOR grCustomEditDesktopActive()
+#else
+#define DESKTOP_EDITOR false
+#endif
 
 static f32 grCustomEditUIStageScale(void)
 {
@@ -952,9 +982,10 @@ static void grCustomEditUIEnsureSpawnPointsVisible(
         x = points[i].x * stage_scale - cm_80453004.free_int_pos.x;
         y = points[i].y * stage_scale - cm_80453004.free_int_pos.y;
         /* Reserve the header/footer and marker labels: the usable center is
-         * approximately x40..600, y120..350 in the 640x480 editor overlay. */
-        x = cm_80453004.free_int_pos.x + x / 0.875F;
-        y = cm_80453004.free_int_pos.y + y / (y >= 0.0F ? 0.50F : 0.45F);
+         * approximately x40..600, y120..350 in the 640x480 editor overlay.
+         * On desktop the panels sit at the sides instead. */
+        x = cm_80453004.free_int_pos.x + x / (DESKTOP_EDITOR ? 0.60F : 0.875F);
+        y = cm_80453004.free_int_pos.y + y / (DESKTOP_EDITOR ? 0.78F : y >= 0.0F ? 0.50F : 0.45F);
         point_bounds.left = point_bounds.right = x;
         point_bounds.bottom = point_bounds.top = y;
         grCustomEditUICameraIncludeBounds(&bounds, &point_bounds, &found);
@@ -1026,8 +1057,8 @@ static void grCustomEditUISetBoundsCamera(
     cm_80453004.free_fov = grCustomEditUIClamp(
         grCustomEditUIBoundsReturnFov, 10.0F, 100.0F);
     tangent = tanf(cm_80453004.free_fov * 0.00872664626F);
-    distance = half_height / (tangent * 0.65F);
-    horizontal_distance = half_width / (tangent * (640.0F / 480.0F) * 0.80F);
+    distance = half_height / (tangent * (DESKTOP_EDITOR ? 0.80F : 0.65F));
+    horizontal_distance = half_width / (tangent * (640.0F / 480.0F) * (DESKTOP_EDITOR ? 0.60F : 0.80F));
     if (distance < horizontal_distance) distance = horizontal_distance;
     cm_80453004.free_int_pos.x = (bounds->left + bounds->right) * stage_scale * 0.5F;
     cm_80453004.free_int_pos.y = (bounds->top + bounds->bottom) * stage_scale * 0.5F;
@@ -1743,9 +1774,19 @@ static bool grCustomEditUICardOverlay(void)
     if (!grCustomEditDrawCreate()) {
         return false;
     }
+#if defined(TARGET_PC)
+    /* Saving in place keeps the stage and its handles on screen. */
+    if (grCustomEditDesktopActive() && !grCustomEditUIResetConfirmPending &&
+        (grCustomEditUIState == GR_CUSTOM_EDIT_UI_SAVING_FAVORITES ||
+         (grCustomEditUIState == GR_CUSTOM_EDIT_UI_SAVING_CARD && grCustomEditDesktopSaving)))
+        return true;
+#endif
     memset(view, 0, sizeof(*view));
     view->visible = 1;
     view->mode = GR_CUSTOM_EDIT_DRAW_DIALOG;
+#if defined(TARGET_PC)
+    view->desktop = grCustomEditDesktopActive();
+#endif
     view->dialog_busy = 1;
     view->dialog_detail = "KEEP THE MEMORY CARD IN SLOT A.";
 
@@ -1771,10 +1812,6 @@ static bool grCustomEditUICardOverlay(void)
         case GR_CUSTOM_EDIT_UI_SAVING_CARD:
             view->dialog_title = "SAVING STAGE";
             view->dialog_message = "PLAY STARTS WHEN SAVING FINISHES.";
-#if defined(TARGET_PC)
-            if (grCustomEditUIChangingFighter)
-                view->dialog_message = "CHARACTER SELECT OPENS AFTER SAVING.";
-#endif
             break;
         case GR_CUSTOM_EDIT_UI_WAITING_CARD_LOAD:
         case GR_CUSTOM_EDIT_UI_LOADING_CARD:
@@ -1845,6 +1882,9 @@ static bool grCustomEditUICardOverlay(void)
             return false;
         }
     }
+#if defined(TARGET_PC)
+    if (view->desktop) grCustomEditDesktopDialogCopy(view);
+#endif
     for (i = 0; i < GR_CUSTOM_EDIT_UI_TEXT_COUNT; i++) {
         if (grCustomEditUITexts[i] != NULL) {
             grCustomEditUITexts[i]->hidden = 1;
@@ -3748,7 +3788,10 @@ static void grCustomEditUIFinishResumeGameplay(void)
     grCustomCameraApplyGameplayMode();
     grCustomEditUIState = GR_CUSTOM_EDIT_UI_PLAYING;
 #if defined(TARGET_PC)
-    if (grCustomEditUIChangingFighter) {
+    if (grCustomEditUIReturningToLibrary) {
+        grCustomEditUIReturningToLibrary = false;
+        pc_studio_request_return();
+    } else if (grCustomEditUIChangingFighter) {
         grCustomEditUIChangingFighter = false;
         grCustomLiveEditorChooseFighter(grCustomEditUIActiveStageIdHash);
     }
@@ -4156,6 +4199,47 @@ static bool grCustomEditUIRightTriggerHeld(
 #include "grcustomeditadapter.inc"
 #include "grcustomeditview.inc"
 
+#if defined(TARGET_PC)
+extern bool pc_stage_camera_read(float*, float*, float*, float*, float*);
+
+static void grCustomEditUIHandleMouseCamera(void)
+{
+    GrCustomEditUIWorkspace* ws = grCustomEditUIWorkspace;
+    f32 dx, dy, zoom, x, y, distance, target, scale, height;
+    Vec3* eye = &cm_80453004.free_eye_pos;
+    Vec3* center = &cm_80453004.free_int_pos;
+
+    /* Drain even while a dialog owns the mouse. A scroll over a menu must
+     * never change the zoom after that menu closes. */
+    if (!pc_stage_camera_read(&dx, &dy, &zoom, &x, &y) ||
+        !ws || !ws->view.desktop || ws->model.help_open ||
+        ws->desktop.down || ws->model.hold != GRCEM_HOLD_NONE ||
+        ws->view.mode == GR_CUSTOM_EDIT_DRAW_DIALOG ||
+        (ws->model.mode != GRCEM_CANVAS && ws->model.mode != GRCEM_SHAPE &&
+         ws->model.mode != GRCEM_ROUTE && ws->model.mode != GRCEM_DRAFT) ||
+        !grCustomEditUIEnsureCamera(grCustomEditUIEntrySource)) return;
+
+    distance = grCustomEditUICameraGetDistance();
+    if (!(distance > 0.001F)) return;
+    target = grCustomEditUIClamp(
+        distance * powf(0.88F, grCustomEditUIClamp(zoom, -8.0F, 8.0F)),
+        grCustomEditUICameraMinDistance, grCustomEditUICameraMaxDistance);
+    scale = target / distance;
+    /* Use the game projection and the pointer's normalized coordinates in
+     * the letterboxed viewport. Zoom about the pointer, pan with the drag. */
+    height = 2.0F * distance * tanf(cm_80453004.free_fov * 0.00872664626F);
+    dx = ((x - 0.5F) * (1.0F - scale) - dx) * height * grCustomEditUICameraAspect();
+    dy = ((0.5F - y) * (1.0F - scale) + dy) * height;
+    eye->x = center->x + (eye->x - center->x) * scale + dx;
+    eye->y = center->y + (eye->y - center->y) * scale + dy;
+    eye->z = center->z + (eye->z - center->z) * scale;
+    center->x += dx;
+    center->y += dy;
+    grCustomEditUILastAction = GR_CUSTOM_EDIT_UI_ACTION_CAMERA;
+    grCustomEditUIUpdateCameraTelemetry();
+}
+#endif
+
 static void grCustomEditUIHandleInput(void)
 {
     HSD_PadStatus* pad;
@@ -4180,6 +4264,11 @@ static void grCustomEditUIHandleInput(void)
         camera_control &&
         grCustomEditUIEnsureCamera(grCustomEditUIEntrySource);
 
+#if defined(TARGET_PC)
+    grCustomEditUIHandleMouseCamera();
+    if (grCustomEditDesktopActive() && grCustomEditUIWorkspace->view.mode == GR_CUSTOM_EDIT_DRAW_DIALOG)
+        trigger |= grCustomEditUIWorkspace->desktop.held & (GRCEM_A | GRCEM_B);
+#endif
     if (grCustomEditUIDiscardPending) {
         if ((held & HSD_PAD_B) == 0) {
             grCustomEditUIDiscardPending = false;
@@ -4697,36 +4786,72 @@ void grCustomEditUITick(void)
     extern void pc_stage_photo_after_save(bool saved);
     extern void pc_stage_photo_remember_camera(void);
     extern bool pc_live_editor_take_toggle(void);
-    extern bool pc_live_editor_take_help(void);
     extern bool pc_live_editor_take_fighter(void);
-    static bool show_controls_on_entry;
-    extern void pc_stage_history_enable(bool enabled);
-    bool help_requested = pc_live_editor_take_help();
     bool desktop_toggle = pc_live_editor_take_toggle();
     bool fighter_requested = pc_live_editor_take_fighter();
+    bool library_requested = pc_live_editor_take_library();
+    if (grCustomEditDesktopActive()) {
+        GrCustomEditModel* model = &grCustomEditUIWorkspace->model;
+        s8 port = grCustomEditUIControllerPort;
+        HSD_PadStatus* pad = &HSD_PadMasterStatus[port >= 0 && port < PAD_MAX_CONTROLLERS ? port : 0];
+        bool editing = grCustomEditUIState == GR_CUSTOM_EDIT_UI_EDITING && !grCustomEditUIResetConfirmPending;
+        if ((pad->button & (HSD_PAD_L | HSD_PAD_R)) == (HSD_PAD_L | HSD_PAD_R) &&
+            (pad->trigger & HSD_PAD_START) && !(pad->button & HSD_PAD_A))
+            library_requested = true;
+        if (grCustomEditUIState == GR_CUSTOM_EDIT_UI_EDITING || grCustomEditUIState == GR_CUSTOM_EDIT_UI_ERROR) {
+            int command = grCustomEditDesktopPoll(grCustomEditUIWorkspace);
+            desktop_toggle |= command == GR_DESKTOP_PLAY;
+            fighter_requested |= command == GR_DESKTOP_FIGHTER;
+            library_requested |= command == GR_DESKTOP_LIBRARY;
+            if (command == GR_DESKTOP_CONFIRM || command == GR_DESKTOP_CANCEL)
+                grCustomEditUIWorkspace->desktop.held = command == GR_DESKTOP_CONFIRM ? GRCEM_A : GRCEM_B;
+            if (command == GR_DESKTOP_RESET_STAGE) {
+                grCustomEditDesktopSettle(model);
+                grCustomEditUIResetConfirmPending = 1;
+                grCustomEditUILastAction = GR_CUSTOM_EDIT_UI_ACTION_RESET_STAGE;
+            }
+            if (command == GR_DESKTOP_SAVE) {
+                grCustomEditDesktopSettle(model);
+                if (model->dirty && grCustomTestLaunchCanWriteStage()) {
+                    grCustomEditUIBeginSaveAndPlay();
+                    grCustomEditDesktopSaving = grCustomEditUIState == GR_CUSTOM_EDIT_UI_SAVING_CARD;
+                }
+                return;
+            }
+            if (command == GR_DESKTOP_PHOTO ||
+                (editing && model->mode == GRCEM_CANVAS && !model->gesture_active &&
+                 (pad->button & HSD_PAD_Z) && (pad->trigger & HSD_PAD_DPADDOWN)))
+                pc_stage_photo_request();
+        }
+        if (editing && (desktop_toggle || fighter_requested || library_requested))
+            grCustomEditDesktopSettle(model);
+        if (library_requested && pc_live_editor_has_library()) {
+            if (grCustomEditUIState == GR_CUSTOM_EDIT_UI_PLAYING) {
+                pc_studio_request_return();
+                return;
+            }
+            if (editing) {
+                /* Nothing to write: leave at once. */
+                if (!model->dirty || !grCustomTestLaunchCanWriteStage()) pc_studio_request_return();
+                else {
+                    grCustomEditUIBeginSaveAndPlay();
+                    grCustomEditUIReturningToLibrary = grCustomEditUIState == GR_CUSTOM_EDIT_UI_SAVING_CARD;
+                }
+                return;
+            }
+        }
+    }
     if (grCustomEditUIState == GR_CUSTOM_EDIT_UI_EDITING &&
-        grCustomTestLaunchCanWriteStage() && pc_stage_photo_take_save_request()) {
+        !grCustomEditUIResetConfirmPending && grCustomTestLaunchCanWriteStage() && pc_stage_photo_take_save_request()) {
         pc_stage_photo_remember_camera();
         grCustomEditUIBeginSaveAndPlay();
         if (grCustomEditUIState != GR_CUSTOM_EDIT_UI_SAVING_CARD) pc_stage_photo_after_save(false);
         return;
     }
-    pc_stage_history_enable(grCustomLiveEditorIsActive() && !pc_net_active() &&
-        grCustomEditUIState == GR_CUSTOM_EDIT_UI_EDITING && grCustomEditUIWorkspace != NULL &&
-        !grCustomEditUIWorkspace->model.help_open);
-    if (!grCustomLiveEditorIsActive()) show_controls_on_entry = false;
     if (pc_net_deterministic()) {
         grCustomEditUIAdvanceInitialLoad();
     }
-    if (grCustomLiveEditorIsActive() && !pc_net_active()) {
-        if ((help_requested || show_controls_on_entry) && grCustomEditUIState == GR_CUSTOM_EDIT_UI_EDITING &&
-            grCustomEditUIWorkspace != NULL) {
-            GrCustomEditModel* model = &grCustomEditUIWorkspace->model;
-            /* Use the same latched help gesture as the controller's Z tap. */
-            grCustomHelpUpdate(&model->help, 1, 0, 0);
-            model->help_open = grCustomHelpUpdate(&model->help, 0, 0, 0);
-            show_controls_on_entry = false;
-        }
+    if (grCustomLiveEditorIsActive() && !pc_net_active() && !grCustomEditUIResetConfirmPending) {
         if (fighter_requested && grCustomEditUICanEnterFromPause()) {
             grCustomLiveEditorChooseFighter(grCustomEditUIActiveStageIdHash);
             return;
@@ -4745,15 +4870,18 @@ void grCustomEditUITick(void)
                 return;
             }
         }
-        if (desktop_toggle && grCustomEditUIState == GR_CUSTOM_EDIT_UI_EDITING) {
+        if (desktop_toggle && grCustomEditUIState == GR_CUSTOM_EDIT_UI_EDITING &&
+            grCustomEditUIWorkspace && !grCustomEditUIWorkspace->model.gesture_active &&
+            grCustomEditUIWorkspace->model.mode != GRCEM_DRAFT &&
+            !(grCustomEditUIWorkspace->model.mode == GRCEM_PROPERTIES &&
+              grCustomEditUIWorkspace->model.property_return_mode == GRCEM_DRAFT)) {
             grCustomEditUIBeginSaveAndPlay();
             return;
         }
         if (grCustomEditUICanEnterFromPause() && !gm_GetDbPauseFlag(1) && !gm_GetDbPauseFlag(2)) {
             s8 port = grCustomEditUIControllerPort;
             if (port < 0 || port >= PAD_MAX_CONTROLLERS) port = 0;
-            if (help_requested) show_controls_on_entry = true;
-            if (desktop_toggle || help_requested || ((HSD_PadCopyStatus[port].button & GR_CUSTOM_EDIT_UI_PAUSE_ENTRY_CHORD) ==
+            if (desktop_toggle || ((HSD_PadCopyStatus[port].button & GR_CUSTOM_EDIT_UI_PAUSE_ENTRY_CHORD) ==
                      GR_CUSTOM_EDIT_UI_PAUSE_ENTRY_CHORD &&
                 (HSD_PadCopyStatus[port].trigger & GR_CUSTOM_EDIT_UI_PAUSE_ENTRY_CHORD) != 0)) {
                 if (grCustomEditUICommitGameplayReentry(port, -1)) return;
@@ -5017,6 +5145,13 @@ void grCustomEditUITick(void)
                 grCustomEditUIEraseConfirmPending = false;
             } else if (card_result == GR_CUSTOM_EDIT_CARD_OK) {
 #if defined(TARGET_PC)
+                if (grCustomEditDesktopSaving) {
+                    grCustomEditDesktopSaving = false;
+                    grCustomEditUIFavoritesSaved();
+                    grCustomEditUICaptureSavedState();
+                    grCustomEditUIState = GR_CUSTOM_EDIT_UI_EDITING;
+                    return;
+                }
                 pc_stage_photo_after_save(true);
 #endif
                 grCustomEditUIFavoritesSaved();
@@ -5029,6 +5164,8 @@ void grCustomEditUITick(void)
 #if defined(TARGET_PC)
                 pc_stage_photo_after_save(false);
                 grCustomEditUIChangingFighter = false;
+                grCustomEditUIReturningToLibrary = false;
+                grCustomEditDesktopSaving = false;
 #endif
                 grCustomEditUIEraseConfirmPending = false;
                 grCustomEditUIState = GR_CUSTOM_EDIT_UI_ERROR;
@@ -5119,6 +5256,10 @@ void grCustomEditUIReset(void)
     }
 #if defined(TARGET_PC)
     grCustomEditUIChangingFighter = false;
+    grCustomEditUIReturningToLibrary = false;
+    grCustomEditDesktopSaving = false;
+    grCustomEditDesktopCount = 0;
+    grCustomEditDesktopPicture = -1;
 #endif
     grCustomEditUIResetReleasedCloneCount = clone_live_before;
     grCustomEditUICloneTeardownBalanced =

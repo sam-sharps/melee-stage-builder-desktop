@@ -19,7 +19,10 @@ struct Document {
     void Hide() { visible = false; }
     void Show() { visible = true; }
 };
+enum { PC_STUDIO_RESUMED };
 struct Studio {
+    int resumes = 0;
+    void send_action(int action) { assert(visible && action == PC_STUDIO_RESUMED); ++resumes; }
     bool visible = true, can_suspend = true;
     fs::path request;
     bool embedded() { return visible; }
@@ -51,6 +54,12 @@ bool online = false, mountable = true;
 unsigned committed = 0, errors = 0;
 fs::path active_profile;
 std::string preview_stage;
+fs::path library_scratch;
+int library_stage_index = -1;
+unsigned requested_stage = 0;
+bool library_launch_failed = false, library_play_first = false;
+bool live_edit_toggle, live_edit_fighter, live_edit_help, live_edit_library;
+void grCustomLiveEditorRequest(uint32_t id, bool choose) { assert(!choose); requested_stage = id; }
 bool pc_net_active() { return online; }
 bool aurora_dvd_open(const char*) { return mountable; }
 void aurora_dvd_close() {}
@@ -81,7 +90,7 @@ unsigned char grCustomTestLaunchConfig[20];
 struct Home {
     Studio studio;
     fs::path config_path, checked_dir;
-    bool supported = true, checking_install = false;
+    bool supported = true, checking_install = false, navigation_armed = false;
     unsigned next_preview_check = 0;
     int result = -2;
     void* window = nullptr;
@@ -109,9 +118,9 @@ int main(int argc, char** argv) {
     home.checked_dir = stage_studio::active = install(primary, 'a');
     const auto edited = install(user, 'b');
     active_profile = primary;
-    const auto test = [&](unsigned char stage, bool corrupt) {
+    const auto test = [&](unsigned char stage, bool corrupt, std::string mode = "") {
         std::ofstream(home.studio.request) << scratch.filename().string() << "\npacks/"
-            << edited.filename().string() << "\n" << catalog << "\ncustom/battlefield\nscratch\n";
+            << edited.filename().string() << "\n" << catalog << "\ncustom/battlefield\nscratch\n" << mode;
         const unsigned char data[20] = {'G','R','T','L', 1,1, 2,1, 0,0,0,stage};
         std::ofstream(scratch / "test.bin", std::ios::binary).write(
             reinterpret_cast<const char*>(data), corrupt ? 19 : 20);
@@ -138,5 +147,20 @@ int main(int argc, char** argv) {
         assert(home.result == -2 && home.studio.visible && home.document->visible);
         assert(active_profile == primary && stage_studio::active == home.checked_dir);
     }
-    assert(errors == 3);
+    for (const auto mode : {"edit", "play"}) {
+        test(9, false, std::string(mode) + "\n");
+        assert(requested_stage == 9 && library_stage_index == 0);
+        assert(library_play_first == (std::string(mode) == "play"));
+        assert(grCustomTestLaunchConfig[11] == 5); // Never set the read-only preview flag.
+        assert(home.result == 1 && active_profile == user && library_scratch == scratch);
+        preview_stage.clear();
+        home.resume_editor();
+        assert(home.studio.visible && active_profile == primary && library_scratch.empty());
+        assert(stage_studio::read_line(scratch / "returned.txt") == "ok");
+        fs::remove(scratch / "returned.txt");
+    }
+    assert(home.studio.resumes == 4);
+    test(10, false, "edit\ninvalid\n");
+    assert(errors == 4 && home.result == -2 && requested_stage == 9);
+    assert(stage_studio::read_line(scratch / "returned.txt") == "error");
 }

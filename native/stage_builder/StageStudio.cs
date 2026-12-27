@@ -15,6 +15,9 @@ internal sealed class StageStudio : NativeWindow, IDisposable
     private const int WS_CHILD = 0x40000000, WS_CLIPCHILDREN = 0x02000000;
     private const int WM_DESTROY = 2, WM_SETFOCUS = 7;
     private const int SyncStudioVisibility = 0x8000 + 83; // WM_APP, also in stage_studio.hpp
+    private const int StudioAction = 0x8000 + 84;
+    // Order matches PcStudioAction in native_chrome.h.
+    private static readonly string[] Actions = { "", "up", "down", "left", "right", "accept", "back", "previous", "next" };
     private readonly IntPtr parent;
     private readonly uint parentProcess;
     private readonly Uri origin;
@@ -43,7 +46,7 @@ internal sealed class StageStudio : NativeWindow, IDisposable
         parentProcess = ownerProcess;
         origin = url;
         CreateHandle(new CreateParams {
-            Parent = parent, Caption = "Stage packs & console ISO", Style = WS_CHILD | WS_CLIPCHILDREN
+            Parent = parent, Caption = "Stage library and console ISO", Style = WS_CHILD | WS_CLIPCHILDREN
         });
         layout.Tick += (s, e) => UpdateLayout();
         layout.Start();
@@ -201,9 +204,22 @@ internal sealed class StageStudio : NativeWindow, IDisposable
             controller.MoveFocus(CoreWebView2MoveFocusReason.Programmatic);
     }
 
+    private async void DispatchAction(int action)
+    {
+        if (controller == null || !controller.IsVisible || action < 0 || action >= Actions.Length) return;
+        try {
+            await controller.CoreWebView2.ExecuteScriptAsync(action == 0
+                ? "window.dispatchEvent(new Event('stage-builder-resumed'))"
+                : "window.StageBuilder?.controller('" + Actions[action] + "')");
+        } catch (Exception error) {
+            if (!disposed) LogError(error.Message);
+        }
+    }
+
     protected override void WndProc(ref Message message)
     {
         if (message.Msg == SyncStudioVisibility) SyncVisibility();
+        if (message.Msg == StudioAction) DispatchAction(unchecked((int)message.WParam.ToInt64()));
         if (message.Msg == WM_SETFOCUS && controller != null && controller.IsVisible)
             controller.MoveFocus(CoreWebView2MoveFocusReason.Programmatic);
         if (message.Msg == WM_DESTROY) Application.ExitThread();

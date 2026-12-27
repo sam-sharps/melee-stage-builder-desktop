@@ -5,12 +5,26 @@
 
 #include <melee/gr/grcustomtest.h>
 #include <melee/gr/grcustomshaperender.h>
-#if defined(TARGET_PC)
-extern u32 aurora_wait_pipelines(u32 milliseconds);
-#endif
 #include <melee/gr/grcustommenunative.h>
 #include <math.h>
 #include <stdio.h>
+#if defined(TARGET_PC)
+#include <stdint.h>
+#include <string.h>
+#include "grcustomeditdesktop.h"
+extern u32 aurora_wait_pipelines(u32 milliseconds);
+typedef void (*AuroraScenePixels)(const uint8_t* pixels, uint32_t width, uint32_t height,
+                                  uint32_t stride, bool bgra, void* user);
+extern bool aurora_begin_picture(uint32_t width, uint32_t height);
+extern void aurora_end_picture(AuroraScenePixels callback, void* user);
+static void picture_ready(const uint8_t* pixels, uint32_t width, uint32_t height,
+                          uint32_t stride, bool bgra, void* user)
+{
+    unsigned int key = (unsigned int) (uintptr_t) user;
+    if (pixels) pc_editor_picture_ready(key, pixels, width, height, stride, bgra);
+    else pc_editor_picture_failed(key);
+}
+#endif
 #include <dolphin/gx.h>
 #include <dolphin/mtx.h>
 #include <dolphin/os.h>
@@ -1054,6 +1068,16 @@ static void canvas(const GrCustomEditDrawView* v)
                     i == v->active_handle || i == v->hot_handle ? white : ink);
             ring(center, 4, 1.75F, color);
         }
+#if defined(TARGET_PC)
+        if (v->knob_visible) {
+            /* The stem starts at the top edge's midpoint. */
+            anchor = point((v->handles[0].x + v->handles[1].x) * .5F,
+                           (v->handles[0].y + v->handles[1].y) * .5F);
+            line(anchor, v->knob, 1.5F, amber);
+            ellipse(v->knob, 6, 6, ink);
+            ring(v->knob, 5, 2, v->knob_hot ? white : amber);
+        }
+#endif
     }
     if (v->cursor_visible && v->mode != GR_CUSTOM_EDIT_DRAW_PROPERTIES) {
         center = v->cursor;
@@ -1065,6 +1089,9 @@ static void canvas(const GrCustomEditDrawView* v)
             v->gesture == GR_CUSTOM_EDIT_DRAW_CORNER ||
             v->gesture == GR_CUSTOM_EDIT_DRAW_ORBIT, .5F);
     }
+#if defined(TARGET_PC)
+    if (v->desktop) return; /* The inspector follows the drag. */
+#endif
     if (v->gesture_readout && (v->gesture == GR_CUSTOM_EDIT_DRAW_CORNER ||
                                v->gesture == GR_CUSTOM_EDIT_DRAW_ORBIT ||
                                v->gesture == GR_CUSTOM_EDIT_DRAW_DRAFT_SIZE))
@@ -1188,35 +1215,48 @@ static void properties(const GrCustomEditDrawView* v)
 static u16 tile_pixels[GR_CUSTOM_EDIT_DRAW_CATALOG_SIZE * TILE_ART_W * GR_PREVIEW_COMPACT_HEIGHT]
     ATTRIBUTE_ALIGN(32);
 
-static bool capture_tile(const GrCustomEditDrawCatalogEntry* entry, int slot, int art_height)
+/* Frame one piece's artwork, or its editable bounds when it has none. */
+static bool frame_piece(HSD_JObj* visual, const Rect* bounds, f32 canvas_width,
+                        f32 canvas_height, f32 margin, f32 projection[7], Mtx view)
 {
-    HSD_JObj* wrapper = HSD_JObjGetParent(entry->visual);
-    Mtx inverse, view, local;
-    f32 width = entry->bounds.right - entry->bounds.left;
-    f32 height = entry->bounds.bottom - entry->bounds.top;
-    f32 center_x = (entry->bounds.right + entry->bounds.left) * .5F;
-    f32 center_y = -(entry->bounds.bottom + entry->bounds.top) * .5F;
+    HSD_JObj* wrapper = HSD_JObjGetParent(visual);
+    Mtx inverse, local;
+    f32 width = bounds->right - bounds->left;
+    f32 height = bounds->bottom - bounds->top;
+    f32 center_x = (bounds->right + bounds->left) * .5F;
+    f32 center_y = -(bounds->bottom + bounds->top) * .5F;
     f32 art[4] = { 1e8F, 1e8F, -1e8F, -1e8F };
-    f32 scale, projection[7] = { 1, 0, 0, 0, 0, -1.0F / 8192, -1 };
+    f32 scale;
     if (!wrapper || !HSD_CObjGetCurrent() || !(width > 0 && height > 0) ||
         !PSMTXInverse(HSD_JObjGetMtxPtr(wrapper), inverse)) return false;
-    if (grCustomPreviewArtworkBounds(entry->visual, inverse, art) &&
+    if (grCustomPreviewArtworkBounds(visual, inverse, art) &&
         art[2] > art[0] && art[3] > art[1]) {
         width = art[2] - art[0];
         height = art[3] - art[1];
         center_x = (art[2] + art[0]) * .5F;
         center_y = (art[3] + art[1]) * .5F;
     }
-    scale = (TILE_ART_W - 6) / width;
-    if (scale * height > art_height - 2) scale = (art_height - 2) / height;
-    projection[1] = 2 * scale / TILE_ART_W;
-    projection[3] = 2 * scale / art_height;
+    scale = (canvas_width - 3 * margin) / width;
+    if (scale * height > canvas_height - margin) scale = (canvas_height - margin) / height;
+    projection[0] = 1;
+    projection[1] = 2 * scale / canvas_width;
+    projection[3] = 2 * scale / canvas_height;
+    projection[5] = -1.0F / 8192;
+    projection[6] = -1;
     PSMTXIdentity(local);
     local[0][3] = -center_x;
     local[1][3] = -center_y;
     local[2][3] = -4096;
     PSMTXConcat(local, inverse, view);
+    return true;
+}
 
+static bool capture_tile(const GrCustomEditDrawCatalogEntry* entry, int slot, int art_height)
+{
+    Mtx view;
+    f32 projection[7] = { 0 };
+    if (!frame_piece(entry->visual, &entry->bounds, TILE_ART_W, art_height, 2, projection, view))
+        return false;
     /* Draw into a small EFB corner before painting the catalog background.
      * Clear its depth too, since the match behind the picker has a depth buffer. */
     GXSetViewport(0, 0, TILE_ART_W, art_height, 1, 1);
@@ -1236,6 +1276,40 @@ static bool capture_tile(const GrCustomEditDrawCatalogEntry* entry, int slot, in
     setup();
     return true;
 }
+
+#if defined(TARGET_PC)
+/* The host's palette shows the same artwork at its own resolution. Drawing
+ * into a separate target keeps it out of the player's view of the stage. */
+static void picture(const GrCustomEditDrawPicture* p)
+{
+    const u32 width = GR_CUSTOM_EDIT_PICTURE_WIDTH, height = GR_CUSTOM_EDIT_PICTURE_HEIGHT;
+    const GXColor tile = { 24, 34, 66, 255 }; /* The palette tile's own color. */
+    Mtx view;
+    f32 projection[7] = { 0 };
+    bool warm;
+    if (!p->visual || !p->state || *p->state >= GR_PREVIEW_READY) return;
+    /* A new material is skipped until its pipeline compiles. Warm it on one
+     * submitted frame, then take the picture. */
+    if (*p->state == GR_PREVIEW_WARMING && aurora_wait_pipelines(0)) return;
+    warm = *p->state == GR_PREVIEW_WARMING;
+    if (!frame_piece(p->visual, &p->bounds, width, height, 8, projection, view) ||
+        !aurora_begin_picture(width, height)) {
+        *p->state = GR_PREVIEW_FAILED;
+        pc_editor_picture_failed(p->key);
+        return;
+    }
+    GXSetViewport(0, 0, width, height, 0, 1);
+    GXSetScissor(0, 0, width, height);
+    box(0, 0, 640, 480, tile);
+    GXSetProjectionv(projection);
+    HSD_StateInvalidate(HSD_STATE_ALL);
+    HSD_JObjDispAll(p->visual, view, HSD_TRSP_ALL, 0);
+    aurora_end_picture(warm ? picture_ready : NULL, (void*) (uintptr_t) p->key);
+    *p->state = warm ? GR_PREVIEW_READY : GR_PREVIEW_WARMING;
+    HSD_StateInvalidate(HSD_STATE_ALL);
+    setup();
+}
+#endif
 
 static void draw_tile_image(int slot, f32 x, f32 y, int art_height)
 {
@@ -1540,9 +1614,9 @@ static void help(const GrCustomEditDrawView* v)
     compact = commands == build_help || commands == placement_help;
     box(0, 0, 640, 480, editor_navy);
     text(title, 80, 56, 24, 342, white);
-    text(commands == properties_help ? "Selected Piece Only" :
+    text(commands == properties_help ? "Selected piece only" :
          commands == camera_help ? "Close Help To Use Camera" :
-         "Tap Z to pin controls", 80, 92, 14, 270, muted);
+         "While controls are open", 80, 92, 15, 286, muted);
     /* Camera help is reference-only. Elsewhere the parent owns START's
      * stage-scoped confirmation and any actual reset/card operation. */
     if (commands != camera_help && commands != properties_help) {
@@ -1550,12 +1624,12 @@ static void help(const GrCustomEditDrawView* v)
             text("Temporary Edits", 400, 89, 16, 160, amber);
         } else {
             button(START, 424, 99, .6F);
-            text("Reset Stage", 442, 92, 14, 118, muted);
+            text("Reset stage", 442, 92, 14, 118, muted);
         }
     }
     button(B, 490, 68, .75F);
     text("Close", 510, 62, 16, 50, white);
-    box(80, 115, 480, 1, purple);
+    box(80, snapping ? 142 : 115, 480, 1, purple);
     if (snapping) {
         button(X, 84, 125, .55F);
         text(v->snap_enabled ? "Snap On" : "Snap Off", 106, 120, 16,
@@ -1563,12 +1637,8 @@ static void help(const GrCustomEditDrawView* v)
         if (commands == shape_help) {
             button(Y, 224, 125, .55F);
             text(v->shape_stretch ? "Stretch" : "Preserve Shape", 244, 120, 16, 180, v->shape_stretch ? amber : cyan);
-            button(L, 436, 125, .55F);
-            text("Free/Fine", 460, 120, 16, 100, white);
         } else {
             text("Toggle snapping", 223, 122, 14, 176, muted);
-            button(L, 436, 125, .55F);
-            text("Free/Fine", 460, 120, 16, 100, white);
         }
     }
     for (i = 0; i < count; i++) {
@@ -1610,36 +1680,11 @@ static void help(const GrCustomEditDrawView* v)
              commands == build_help && ((i == 17 && !v->shape_available) ||
              (i == 19 && !v->route_available)) ? muted : white);
     }
-#if defined(TARGET_PC)
-    if (grCustomLiveEditorIsActive() && commands == build_help) {
-        extern const char* pc_live_editor_binding_name(unsigned int slot);
-        char add[80];
-        snprintf(add, sizeof(add), "%s + %s", pc_live_editor_binding_name(7),
-                 pc_live_editor_binding_name(0));
-        box(80, 360, 480, 1, purple);
-        text("Change fighter", 80, 369, 14, 126, muted);
-        text("F5  /  Z + Start", 207, 369, 15, 229, white);
-        text("F3  Close", 470, 369, 14, 90, muted);
-        text("Add piece", 80, 392, 14, 92, muted);
-        text(add, 180, 392, 15, 137, white);
-        text("Duplicate", 328, 392, 14, 92, muted);
-        text(pc_live_editor_binding_name(2), 409, 392, 15, 151, white);
-        text("Undo", 80, 413, 14, 92, muted);
-        text("Redo", 328, 413, 14, 92, muted);
-#ifdef __APPLE__
-        text("Cmd+Z", 180, 413, 15, 137, white);
-        text("Cmd+Shift+Z", 409, 413, 15, 151, white);
-#else
-        text("Ctrl+Z", 180, 413, 15, 137, white);
-        text("Ctrl+Y", 409, 413, 15, 151, white);
-#endif
-    } else
-#endif
     if (compact) {
-        text("L+R Camera: Stick Pan / C-Stick Zoom / X Fit", 80, 397, 16, 480, cyan);
+        text("L+R Camera   Stick Pan   C-stick Zoom   X Fit", 80, 397, 16, 480, cyan);
         text(grCustomTestLaunchIsActive() ?
-             "Outside Help: Start Plays Test" :
-             "Outside Help: Start Saves And Plays", 80, 416, 16, 480, white);
+             "Close help, then Start to test" :
+             "Close help, then Start to save and play", 80, 416, 16, 480, white);
     }
     if (commands == camera_help) {
         box(80, 312, 480, 2, purple);
@@ -1650,7 +1695,7 @@ static void help(const GrCustomEditDrawView* v)
         box(80, 254, 480, 2, purple);
         text("Changes Apply To This Piece.", 80, 272, 16, 480, cyan);
         text("Close To Keep Editing.", 80, 298, 16, 480, white);
-        text("Start Closes This Menu Without Saving Or Playing.", 80, 324, 16, 480, white);
+        text("Start closes properties without playing.", 80, 324, 16, 480, white);
     }
     if (commands == spawn_help) {
         box(80, 312, 480, 2, purple);
@@ -1826,6 +1871,9 @@ static void shape(const GrCustomEditDrawView* v)
         dashed(v->cursor, v->shape_insert, 1, muted);
         shape_insert_marker(v->shape_insert);
     }
+#if defined(TARGET_PC)
+    if (v->desktop) return;
+#endif
     text_layer();
     key = shape_panel_key(v);
     if (!key.surface && panel_list_length && shape_panel_equal(&key, &panel_key)) {
@@ -1859,6 +1907,9 @@ static void route(const GrCustomEditDrawView* v)
         label[0] = '1' + i;
         text_center(label, v->route_points[i].x, v->route_points[i].y, 16, 18, color);
     }
+#if defined(TARGET_PC)
+    if (v->desktop) return;
+#endif
     text_layer();
     box(GR_MENU_SAFE_LEFT, GR_MENU_SAFE_TOP, 360, v->route_type ? 50 : 30, editor_navy);
     text(!v->route_type ? "Movement Stopped" :
@@ -1954,6 +2005,9 @@ static void spawns(const GrCustomEditDrawView* v)
     if (selected)
         spawn_marker(v->spawn_points[v->spawn_selected], badge,
                      v->spawn_selected, true);
+#if defined(TARGET_PC)
+    if (v->desktop) return;
+#endif
     text_layer();
     box(GR_MENU_SAFE_LEFT, GR_MENU_SAFE_TOP, 228, 30, editor_navy);
     box(GR_MENU_SAFE_LEFT, GR_MENU_SAFE_TOP, 4, 30, purple);
@@ -1977,11 +2031,7 @@ static void dialog(const GrCustomEditDrawView* v)
     box(0, 0, 640, 480, shade);
     box(GR_MENU_SAFE_LEFT, 132, GR_MENU_SAFE_WIDTH, 216, editor_navy);
     box(GR_MENU_SAFE_LEFT, 132, GR_MENU_SAFE_WIDTH, 3, accent);
-#if defined(TARGET_PC)
-    text("Stage library", 80, 151, 16, 480, accent);
-#else
     text("Memory Card / Slot A", 80, 151, 18, 480, accent);
-#endif
     text(v->dialog_title, 80, 178, 22, 480, white);
     text_wrap(v->dialog_message, 80, 213, 16, 480, 18, 2, white);
     text_wrap(v->dialog_detail, 80, 253, 16, 480, 18, 2, muted);
@@ -2042,6 +2092,16 @@ static void setup(void)
     GXSetVtxDesc(GX_VA_CLR0, GX_DIRECT);
 }
 
+/* Everything drawn on the stage itself, shared by both editors. */
+static void stage_marks(const GrCustomEditDrawView* v)
+{
+    snap_guides(v);
+    canvas(v);
+    if (v->mode == GR_CUSTOM_EDIT_DRAW_SPAWNS) spawns(v);
+    if (v->mode == GR_CUSTOM_EDIT_DRAW_ROUTE) route(v);
+    if (v->mode == GR_CUSTOM_EDIT_DRAW_SHAPE) shape(v);
+}
+
 static void render(HSD_GObj* gobj, intptr_t pass)
 {
     f32 projection[7], viewport[6];
@@ -2063,6 +2123,15 @@ static void render(HSD_GObj* gobj, intptr_t pass)
     setup();
     grCustomNativeMenuBegin();
     editor_text_active = true;
+#if defined(TARGET_PC)
+    if (v->desktop && v->mode != GR_CUSTOM_EDIT_DRAW_PAUSE) {
+        /* The host draws every panel. Only marks on the stage belong here. */
+        if (v->mode != GR_CUSTOM_EDIT_DRAW_DIALOG) {
+            picture(&v->picture);
+            stage_marks(v);
+        }
+    } else
+#endif
     if (v->mode == GR_CUSTOM_EDIT_DRAW_DIALOG) {
         dialog(v);
     } else if (v->mode == GR_CUSTOM_EDIT_DRAW_PAUSE) {
@@ -2074,11 +2143,7 @@ static void render(HSD_GObj* gobj, intptr_t pass)
     } else if (v->mode == GR_CUSTOM_EDIT_DRAW_CATALOG) {
         catalog(v);
     } else {
-        snap_guides(v);
-        canvas(v);
-        if (v->mode == GR_CUSTOM_EDIT_DRAW_SPAWNS) spawns(v);
-        if (v->mode == GR_CUSTOM_EDIT_DRAW_ROUTE) route(v);
-        if (v->mode == GR_CUSTOM_EDIT_DRAW_SHAPE) shape(v);
+        stage_marks(v);
         if (v->mode == GR_CUSTOM_EDIT_DRAW_PROPERTIES) {
             text_layer();
             properties(v);
@@ -2089,7 +2154,11 @@ static void render(HSD_GObj* gobj, intptr_t pass)
             surface_dock(v);
         }
     }
-    if (v->camera_active && !v->help &&
+    if (
+#if defined(TARGET_PC)
+        !v->desktop &&
+#endif
+        v->camera_active && !v->help &&
         (v->mode == GR_CUSTOM_EDIT_DRAW_CANVAS ||
          v->mode == GR_CUSTOM_EDIT_DRAW_SPAWNS || v->mode == GR_CUSTOM_EDIT_DRAW_ROUTE ||
          v->mode == GR_CUSTOM_EDIT_DRAW_SHAPE) &&
@@ -2097,20 +2166,17 @@ static void render(HSD_GObj* gobj, intptr_t pass)
         text_layer();
         camera_status();
     }
+#if defined(TARGET_PC)
+    if (!v->desktop) {
+#endif
     text_layer();
     snap_status(v);
-#if defined(TARGET_PC)
-    if (grCustomLiveEditorIsActive() && !v->help && v->mode == GR_CUSTOM_EDIT_DRAW_CANVAS &&
-        (!v->status || !v->status[0])) {
-        box(80, 430, 480, 24, editor_navy);
-        text("F2", 90, 435, 14, 24, cyan);
-        text("Save and play", 116, 435, 14, 128, white);
-        text("F5", 251, 435, 14, 24, cyan);
-        text("Change fighter", 277, 435, 14, 128, white);
-        text("F3", 433, 435, 14, 24, cyan);
-        text("Controls", 459, 435, 14, 91, white);
+    if (!v->help && v->mode == GR_CUSTOM_EDIT_DRAW_CANVAS &&
+        !v->camera_active && !v->gesture_readout && (!v->status || !v->status[0])) {
+        box(GR_MENU_SAFE_LEFT, 402, GR_MENU_SAFE_WIDTH, 30, editor_navy);
+        text(v->handles_visible ? "R+Y Reshape    Z+A Properties    Z Help" :
+             "R+A Add piece    Z Help    Start Play", 80, 409, 16, 480, white);
     }
-#endif
     if (v->status && v->status[0] && v->mode != GR_CUSTOM_EDIT_DRAW_DIALOG) {
         text_layer();
         /* A refusal is an explicit transient overlay, never a normal HUD. */
@@ -2118,6 +2184,9 @@ static void render(HSD_GObj* gobj, intptr_t pass)
         box(GR_MENU_SAFE_LEFT, 402, 4, 30, red);
         text(v->status, 80, 411, 18, 480, white);
     }
+#if defined(TARGET_PC)
+    }
+#endif
     grCustomNativeMenuEnd();
     editor_text_active = false;
     GXSetProjectionv(projection);
@@ -2203,6 +2272,9 @@ void grCustomEditDrawSetView(const GrCustomEditDrawView* view)
     ShapePanelKey key;
     draw_view = view;
     if (!view || !view->visible || view->mode != GR_CUSTOM_EDIT_DRAW_SHAPE ||
+#if defined(TARGET_PC)
+        view->desktop ||
+#endif
         view->help || view->shape_surface_mode) return;
     key = shape_panel_key(view);
     shape_panel_prepare(&key, SHAPE_PANEL_BYTES);

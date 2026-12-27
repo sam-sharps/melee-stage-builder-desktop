@@ -172,14 +172,14 @@ def test_closing_and_reopening_studio_cancels_an_in_flight_test(stage_preview, t
             old_inbox.rmdir()
             new_inbox.mkdir()
             release.set()
-            with pytest.raises(ValueError, match="view was closed"):
+            with pytest.raises(ValueError, match="stage library was closed"):
                 old.result(timeout=3)
         assert not (new_inbox / "launch.txt").exists()
         assert not old_inbox.exists()
         # A request that reaches the job queue after its window closes is
         # rejected before touching the shared scratch configuration.
         preparing.clear()
-        with pytest.raises(ValueError, match="view was closed"):
+        with pytest.raises(ValueError, match="stage library was closed"):
             player.start(server, {"stages": ["late"], "desktop_view": old_view}, profile)
         assert not preparing.is_set()
         player.start(server, {"stages": ["current"], "desktop_view": new_view}, profile)

@@ -66,12 +66,17 @@
 #include <unistd.h>
 #endif
 
+#include <utility>
 #include "stage_studio.hpp"
+#include "stage_editor_ui.h"
+#include <melee/gr/grcustomeditdesktop.h>
 #include "pc/file_cache.h"
 #include "pc/input_poll.h"
 
 extern "C" void grCustomLiveEditorRequest(uint32_t preferred_id, bool choose_stage);
 extern "C" bool grCustomLiveEditorIsActive(void);
+extern "C" void grCustomLiveEditorClear(void);
+extern "C" void pc_stage_note_device(const SDL_Event* event);
 static bool load_stage_graphics(const std::filesystem::path& profile) {
     const auto retail = stage_studio::read_line(profile / "retail-iso.txt");
     const char* path = retail.empty() ? SDL_getenv("MELEE_STAGE_BUILDER_ISO") : retail.c_str();
@@ -81,8 +86,8 @@ static bool load_stage_graphics(const std::filesystem::path& profile) {
 
 namespace {
 std::atomic_bool live_edit_toggle{false};
-std::atomic_bool live_edit_help{false};
 std::atomic_bool live_edit_fighter{false};
+std::atomic_bool live_edit_library{false};
 launcher::Preferences prefs;
 std::filesystem::path config_path;
 std::string requested_asset_pack;
@@ -90,6 +95,10 @@ SDL_Window* app_window = nullptr;
 bool return_to_connect = false;
 bool return_home = false;
 std::string preview_stage;
+std::filesystem::path library_scratch;
+int library_stage_index = -1;
+bool library_play_first = false;
+bool library_launch_failed = false;
 bool preview_return_requested = false;
 bool valid_editor_route(const std::string& route) {
     return !route.empty() && route.size() <= 1024 && route.find_first_not_of(
@@ -453,12 +462,8 @@ bool open_recordings() {
     return SDL_OpenURL(uri.c_str());
 }
 std::string adapter_status_text(const PcGCAdapterConnection& adapter, bool game_running) {
-    if (!adapter.enabled)
-        return "GameCube adapter: Raw USB disabled; other controller input remains available.";
-    if (!game_running)
-        return "GameCube adapter: Raw USB selected; adapter status available after the game starts.";
-    if (!adapter.opened)
-        return "GameCube adapter: Raw USB unavailable; no adapter is open.";
+    if (!adapter.enabled || !game_running) return "";
+    if (!adapter.opened) return "GameCube adapter not connected";
     std::string ports;
     for (int port = 0; port < 4; ++port) {
         if (adapter.connected[port]) {
@@ -467,8 +472,8 @@ std::string adapter_status_text(const PcGCAdapterConnection& adapter, bool game_
             ports += std::to_string(port + 1);
         }
     }
-    return ports.empty() ? "GameCube adapter: Raw USB active; no controllers connected." :
-        "GameCube adapter: Raw USB active; connected ports: " + ports + ".";
+    return ports.empty() ? "GameCube adapter: no controllers" :
+        "GameCube adapter: ports " + ports;
 }
 void refresh_host_mapping(Rml::ElementDocument* doc) {
     PcPortMappingStatus mapping{};
@@ -569,9 +574,6 @@ void refresh_network_status(Rml::ElementDocument* doc) {
     pc_gcadapter_connection(&adapter);
     document_text(doc, "gc-adapter-status", adapter_status_text(adapter, doc->IsClassSet("port-menu")));
 
-    const std::string stage_label = "Stage Builder: console menus, custom stages and shared editing.";
-    document_text(doc, "custom-stage", stage_label);
-    document_text(doc, "custom-stage-home", stage_label);
     PcNetStatus state{};
     pc_net_get_status(&state);
     for (const char* id : {"net-status", "debug-status"})
@@ -767,16 +769,8 @@ constexpr bool is_mobile = true;
 #else
 constexpr bool is_mobile = false;
 #endif
-#if defined(__APPLE__) && TARGET_OS_IPHONE
-constexpr const char* disc_note =
-    "Use Choose Disc, or place a disc image in Files > On My iPhone > Melee.";
-#elif defined(__ANDROID__)
-constexpr const char* disc_note = "Use Choose Disc to pick a disc image.";
-#else
-constexpr const char* disc_note = "Drop a disc image here, or use Choose Disc.";
-#endif
 /* Melee colours the menu frame after the entry under the cursor. */
-constexpr const char* main_ids[] = {"setup-first", "library", "play", "connect", "open-pack", "show-pack", "asset-details", "asset-retry", "asset-next", "asset-back", "pick-stage", "pack-library", "settings", "quit", "controller-port-0", "controller-port-1", "controller-port-2", "controller-port-3", "controller-test", "repair-files"};
+constexpr const char* main_ids[] = {"setup-first", "library", "play", "connect", "open-pack", "show-pack", "asset-details", "asset-retry", "asset-next", "asset-back", "browse-stages", "pack-library", "settings", "quit", "controller-port-0", "controller-port-1", "controller-port-2", "controller-port-3", "controller-test", "repair-files"};
 
 class Launcher final : public Rml::EventListener {
     SDL_Window* window;
@@ -810,7 +804,7 @@ class Launcher final : public Rml::EventListener {
     // draining: the game starts by itself when the queue empties, and a second
     // press starts it immediately.
     bool shaders_waited = false;
-    bool open_live_editor = false, choose_live_stage = false;
+    bool console_view = false;
     uint32_t last_pending = 0, last_shader_pending = 0;
     // The settings row holding the focus, lit as Melee lights its options.
     Rml::Element* current_row = nullptr;
@@ -838,14 +832,69 @@ class Launcher final : public Rml::EventListener {
         auto node = document->CreateTextNode(value);
         e->AppendChild(std::move(node));
     }
+    // Poll the same mapped controller values the editor uses. USB GameCube
+    // adapters bypass SDL's button events, including when a web view has focus.
+    unsigned navigation_held = 0;
+    uint64_t repeat_at = 0;
+    bool navigation_armed = false;
+    void controller_navigation(const PcControllerPreview pads[4], uint64_t now) {
+        unsigned down = 0;
+        for (unsigned port = 0; port < 4; ++port) {
+            const auto& pad = pads[port];
+            if (!pad.connected || (!studio.embedded() && !pad.raw_connected)) continue;
+            const auto& input = pad.status;
+            down |= input.button;
+            if (std::abs(input.stickX) > std::abs(input.stickY)) {
+                if (input.stickX > 42) down |= PAD_BUTTON_RIGHT;
+                if (input.stickX < -42) down |= PAD_BUTTON_LEFT;
+            } else {
+                if (input.stickY > 42) down |= PAD_BUTTON_UP;
+                if (input.stickY < -42) down |= PAD_BUTTON_DOWN;
+            }
+            if (input.triggerLeft > 165) down |= PAD_TRIGGER_L;
+            if (input.triggerRight > 165) down |= PAD_TRIGGER_R;
+        }
+        const unsigned directions = PAD_BUTTON_LEFT | PAD_BUTTON_RIGHT | PAD_BUTTON_UP | PAD_BUTTON_DOWN;
+        unsigned pressed = down & ~navigation_held;
+        navigation_held = down;
+        if (!navigation_armed || controller_testing || (studio.browsing() && !studio.embedded())) {
+            navigation_armed = !down && !controller_testing && (!studio.browsing() || studio.embedded());
+            return;
+        }
+        if (pressed & directions) repeat_at = now + 360;
+        else if ((down & directions) && now >= repeat_at) {
+            pressed |= down & directions;
+            repeat_at = now + 110;
+        }
+        if (!pressed) return;
+        if (studio.embedded()) {
+            if (pressed & PAD_BUTTON_B) studio.send_action(PC_STUDIO_BACK);
+            else if (pressed & (PAD_BUTTON_A | PAD_BUTTON_START)) studio.send_action(PC_STUDIO_ACCEPT);
+            else if (pressed & PAD_TRIGGER_L) studio.send_action(PC_STUDIO_PREVIOUS);
+            else if (pressed & PAD_TRIGGER_R) studio.send_action(PC_STUDIO_NEXT);
+            else if (pressed & PAD_BUTTON_UP) studio.send_action(PC_STUDIO_UP);
+            else if (pressed & PAD_BUTTON_DOWN) studio.send_action(PC_STUDIO_DOWN);
+            else if (pressed & PAD_BUTTON_LEFT) studio.send_action(PC_STUDIO_LEFT);
+            else if (pressed & PAD_BUTTON_RIGHT) studio.send_action(PC_STUDIO_RIGHT);
+            return;
+        }
+        if (!(SDL_GetWindowFlags(window) & SDL_WINDOW_INPUT_FOCUS)) return;
+        if (pressed & PAD_BUTTON_B) back();
+        else if (pressed & (PAD_BUTTON_A | PAD_BUTTON_START)) activate_focus();
+        else if (pressed & PAD_BUTTON_UP) focus_step(-1);
+        else if (pressed & PAD_BUTTON_DOWN) focus_step(1);
+        else if (pressed & PAD_BUTTON_LEFT) horizontal(-1);
+        else if (pressed & PAD_BUTTON_RIGHT) horizontal(1);
+    }
     uint64_t last_controller_summary = 0;
     void refresh_controller() {
         // Home only displays connection status. Live axes and buttons belong to the tester.
         const auto now = SDL_GetTicks();
-        if (!controller_testing && last_controller_summary && now - last_controller_summary < 200) return;
-        last_controller_summary = now;
         PcControllerPreview pads[4]{};
         pc_controller_preview_read(pads);
+        controller_navigation(pads, now);
+        if (studio.browsing() || (!controller_testing && last_controller_summary && now - last_controller_summary < 200)) return;
+        last_controller_summary = now;
         const auto& pad = pads[controller_port];
         auto label = [&](const char* id, const std::string& value) {
             auto* e = element(id);
@@ -856,10 +905,8 @@ class Launcher final : public Rml::EventListener {
             if (e) { e->SetClass("selected", i == controller_port); e->SetClass("connected", pads[i].connected); }
         }
         element("controller-panel")->SetClass("connected", pad.connected);
-        label("controller-connected", pad.connected ? "Connected" : "No controller on P" + std::to_string(controller_port + 1));
-        label("controller-name", pad.connected ? pad.name : "Connect a controller");
-        label("controller-help", pad.connected ? "Player " + std::to_string(controller_port + 1) + " · Live game inputs" :
-            (pad.raw_adapter_open ? "Adapter detected. Plug a controller into this port." : "Plug in a gamepad or GameCube adapter. Keyboard play is also available."));
+        label("controller-name", pad.connected ? pad.name : "Not connected");
+        label("controller-help", !pad.connected && pad.raw_adapter_open ? "GameCube adapter connected" : "");
         if (!controller_testing) return;
         const auto& input = pad.status;
         const struct { const char* id; unsigned mask; } buttons[] = {
@@ -901,6 +948,7 @@ class Launcher final : public Rml::EventListener {
         text("status", value);
         auto* e = element("status");
         if (e) {
+            e->SetProperty("display", value.empty() ? "none" : "block");
             e->SetClass("error", error);
             e->SetClass("warning", warning);
         }
@@ -911,6 +959,7 @@ class Launcher final : public Rml::EventListener {
     void show_setup_status() {
         const auto& p = studio.setup_progress();
         const bool failed = p.state == stage_studio::SetupState::Error;
+        if (p.state == stage_studio::SetupState::Ready && !checking_install) return status("");
         status(checking_install && !failed ? "Checking installed assets…" : p.phase,
                failed, p.state == stage_studio::SetupState::Warning, false);
     }
@@ -1104,8 +1153,9 @@ class Launcher final : public Rml::EventListener {
         const bool idle = !busy();
         enabled("setup-first", needs_setup && idle);
         enabled("library", supported && !busy());
-        enabled("pick-stage", supported && !busy());
+        enabled("browse-stages", true);
         enabled("open-pack", !busy());
+        if (auto* e = element("open-pack")) e->SetProperty("display", supported ? "none" : "inline-block");
         enabled("show-pack", supported);
         enabled("pack-library", true);
         enabled("play", supported && !busy());
@@ -1378,15 +1428,6 @@ class Launcher final : public Rml::EventListener {
             status("Could not read the original Melee ISO. Select it again in asset setup.", true);
             return false;
         }
-        if (open_live_editor) {
-            auto remembered = stage_studio::read_line(config_path.parent_path() / "last-edited-stage.txt");
-            uint32_t id = 0;
-            std::from_chars(remembered.data(), remembered.data() + remembered.size(), id);
-            live_edit_toggle = false;
-            live_edit_help = false;
-            live_edit_fighter = false;
-            grCustomLiveEditorRequest(id, choose_live_stage);
-        }
         save();
         result = 1;
         return true;
@@ -1402,15 +1443,18 @@ class Launcher final : public Rml::EventListener {
         std::istringstream record(std::move(payload));
         std::error_code ec;
         if (!std::filesystem::remove(request, ec)) return;
-        std::string name, selection, catalog, route, source, extra;
+        std::string name, selection, catalog, route, source, mode, extra;
         const auto profile = config_path.parent_path();
-        bool valid = std::getline(record, name) && std::getline(record, selection) &&
+        // A five-field request is the original, read-only standalone preview.
+        // An authored document always uses the live editor for both entry modes.
+        const bool parsed = std::getline(record, name) && std::getline(record, selection) &&
             std::getline(record, catalog) && std::getline(record, route) && std::getline(record, source) &&
-            (source == "installed" || source == "scratch") && !std::getline(record, extra) &&
-            name.starts_with(".stage-test-") && name.size() > 12 && name.size() <= 64 &&
-            name.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789_", 12) == std::string::npos &&
-            valid_editor_route(route) && supported && !pc_net_active() && !checking_install && !studio.working() &&
-            !checked_dir.empty() && checked_dir == stage_studio::active_dir(profile) &&
+            (source == "installed" || source == "scratch") &&
+            (!std::getline(record, mode) || ((mode == "edit" || mode == "play") && !std::getline(record, extra)));
+        const bool safe_name = name.starts_with(".stage-test-") && name.size() > 12 && name.size() <= 64 &&
+            name.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789_", 12) == std::string::npos;
+        bool valid = parsed && safe_name && valid_editor_route(route) && supported && !pc_net_active() &&
+            !checking_install && !studio.working() && !checked_dir.empty() && checked_dir == stage_studio::active_dir(profile) &&
             !catalog.empty() && catalog == studio.verified_catalog(checked_dir);
         std::string disc;
         if (valid) {
@@ -1426,7 +1470,19 @@ class Launcher final : public Rml::EventListener {
                 stage_studio::use_pack(dir, catalog, disc) && launcher::inspect_disc_header(disc).supported &&
                 aurora_dvd_open(disc.c_str()) && studio.suspend_library();
             if (valid) {
-                pc_apply_stage_test(&test);
+                if (mode.empty()) {
+                    pc_apply_stage_test(&test);
+                } else {
+                    const auto* bytes = test.record;
+                    const uint32_t stage_id = (uint32_t(bytes[8]) << 24) | (uint32_t(bytes[9]) << 16) |
+                        (uint32_t(bytes[10]) << 8) | bytes[11];
+                    library_scratch = scratch;
+                    library_stage_index = bytes[12] * 256 + bytes[13];
+                    library_play_first = mode == "play";
+                    library_launch_failed = false;
+                    live_edit_toggle = live_edit_fighter = live_edit_library = false;
+                    grCustomLiveEditorRequest(stage_id, false);
+                }
                 preview_stage = route;
                 SDL_setenv_unsafe("MELEE_USER_DIR", stage_studio::utf8(user).c_str(), 1);
                 document->Hide();
@@ -1437,8 +1493,12 @@ class Launcher final : public Rml::EventListener {
             aurora_dvd_close();
             if (!stage_studio::use_pack(checked_dir, catalog, disc)) supported = false;
         }
-        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Could not test stage",
-            "The stage or its asset pack could not be opened. Your editor is still open. Try testing again.", window);
+        if (safe_name && !mode.empty()) {
+            stage_studio::finish_session(profile / name, true);
+            studio.send_action(PC_STUDIO_RESUMED);
+        }
+        SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Could not open stage",
+            "Check your installed assets and reopen the stage from the library.", window);
     }
     void inspect(const std::string& path) {
         pending_path =
@@ -1482,7 +1542,7 @@ class Launcher final : public Rml::EventListener {
             if (state == SetupState::Error || studio.working() || state == SetupState::Ready)
                 show_setup_status();
             else
-                status("Stage pack ready");
+                status("");
             save();
         } else {
             if (prefs.disc == pending_path) {
@@ -1652,7 +1712,12 @@ class Launcher final : public Rml::EventListener {
                 status("Could not reveal the asset pack in its folder.", true);
             return;
         }
-        if (id == "pack-library") { status(studio.library(false)); return; }
+        if (id == "library" || id == "browse-stages" || id == "pack-library") {
+            navigation_armed = false;
+            console_view = id == "pack-library";
+            status(studio.library(console_view));
+            return;
+        }
         if (id == "choose" || id == "prepare-game" || id == "import-assets" || id == "asset-iso" || id == "open-pack") {
             if (busy() || (supported && (id == "prepare-game" || id == "import-assets"))) return;
             dialog_action = id;
@@ -1667,19 +1732,16 @@ class Launcher final : public Rml::EventListener {
                 SDL_ShowOpenFolderDialog(dialog_done, new std::shared_ptr<DialogResult>(dialog), window, nullptr, false);
             else
                 SDL_ShowOpenFileDialog(dialog_done, new std::shared_ptr<DialogResult>(dialog), window,
-                    id == "open-pack" ? asset_filter : retail_filter, 1, nullptr, false);
+                    dialog_action == "open-pack" ? asset_filter : retail_filter, 1, nullptr, false);
 #endif
             controls();
-        } else if ((id == "library" || id == "pick-stage" || id == "play" || id == "start-configured") && supported && !busy()) {
+        } else if ((id == "play" || id == "start-configured") && supported && !busy()) {
             if (id != "start-configured" && !pc_net_local()) {
                 status("Could not start local play while a network session is active.", true);
                 return;
             }
-            choose_live_stage = id == "pick-stage";
-            open_live_editor = choose_live_stage || id == "library";
             /* Repeated Play/Host/Join presses must not bypass preparation. */
-            if (const uint32_t pending = pending_pipelines() +
-                (open_live_editor && !choose_live_stage ? aurora_pending_editor_pipelines() : 0); pending > 0) {
+            if (const uint32_t pending = pending_pipelines(); pending > 0) {
                 if (!shaders_waited)
                     SDL_Log("Launcher: Play waits for %u pipelines", pending);
                 shaders_waited = true;
@@ -1870,7 +1932,6 @@ public:
         pc_controller_preview_begin();
         document->Show();
         text("app-version", pc::get_app_version());
-        text("disc-note", disc_note);
         refresh_network_status(document);
         controls();
         connect_port_focus_pending = return_to_connect;
@@ -1981,12 +2042,23 @@ public:
             supported = false;
         }
         result = -2;
+        navigation_armed = false;
         pc_controller_preview_begin();
         document->Show();
-        if (!studio.resume_library()) {
+        if (!library_scratch.empty()) {
+            if (!stage_studio::finish_session(library_scratch, library_launch_failed))
+                SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "Could not finish saving",
+                    "Your edit is still on disk. Reopen the app to recover it.", window);
+            library_scratch.clear();
+            library_stage_index = -1;
+            library_play_first = false;
+        }
+        if (studio.resume_library()) {
+            studio.send_action(PC_STUDIO_RESUMED);
+        } else {
             studio.close_library();
-            status("Could not restore the editor. Open Stage packs to continue.", true);
-            focus_after_work("pack-library");
+            status("Reopen Stage builder to return to your library.", true);
+            focus_after_work("library");
         }
     }
     int run(const std::string& initial_error, bool start_requested = false, const std::string& initial_iso = {}, bool resumed = false) {
@@ -2076,8 +2148,9 @@ public:
             bool prepared = false, choose_iso = false, setup_changed = false;
             auto message = studio.poll(prepared, choose_iso, setup_changed);
             if (was_browsing && !studio.browsing()) {
-                if (message.empty()) status(supported ? "Stage pack ready." : "Open a complete asset pack or choose Get assets.");
-                focus_after_work("pack-library");
+                navigation_armed = false;
+                if (message.empty()) status(supported ? "" : "Open a complete asset pack or choose Get assets.");
+                focus_after_work(supported ? (console_view ? "pack-library" : "library") : "browse-stages");
             }
             if (setup_changed) {
                 render_setup();
@@ -2212,8 +2285,7 @@ public:
                 }
             }
             if (shaders_waited && result == -2) {
-                const uint32_t pending = pending_pipelines() +
-                    (open_live_editor && !choose_live_stage ? aurora_pending_editor_pipelines() : 0);
+                const uint32_t pending = pending_pipelines();
                 if (pending == 0) {
                     SDL_Log("Launcher: pipelines built, starting the game");
                     shaders_waited = false;
@@ -2502,23 +2574,22 @@ public:
     void label_stop_action() {
         const bool preview = !preview_stage.empty();
         if (auto* stop = document ? document->GetElementById("stop-game") : nullptr) {
-            stop->SetInnerRML(preview ? "<span>Return to stage editor</span>" : "<span>Back to Home</span>");
-            stop->SetAttribute("data-desc", preview ? "Return to the stage you were editing (F2)." : "Stop this game and return to Home.");
+            stop->SetInnerRML(preview ? "<span>Return to library</span>" : "<span>Back to Home</span>");
+            stop->SetAttribute("data-desc", preview ? "Save your stage and return to the library." : "Stop this game and return to Home.");
         }
         if (auto* stop = toolbar ? toolbar->GetElementById("app-stop") : nullptr)
-            stop->SetInnerRML(preview ? "Return to stage editor" : "Back to Home");
+            stop->SetInnerRML(preview ? "Return to library" : "Back to Home");
     }
     void update_chrome() {
         if (native_chrome) {
             const PcNativeChromeState state{true, window_fullscreen(window), prefs.connection_quality_hud,
-                prefs.match_health_hud, pc_match_health_probe_enabled(), grCustomLiveEditorIsActive(), !preview_stage.empty()};
+                prefs.match_health_hud, pc_match_health_probe_enabled(), grCustomLiveEditorIsActive(),
+                bool(grCustomEditDesktopState()->active), !preview_stage.empty()};
             pc_native_chrome_update(&state);
         }
         if (toolbar) {
-            for (auto id : {"app-edit-play", "app-stage-controls", "app-stage-fighter"}) {
-                if (auto* item = toolbar->GetElementById(id))
-                    item->SetProperty("display", grCustomLiveEditorIsActive() ? "inline-block" : "none");
-            }
+            if (auto* item = toolbar->GetElementById("app-edit-play"))
+                item->SetProperty("display", grCustomLiveEditorIsActive() && !grCustomEditDesktopState()->active ? "inline-block" : "none");
         }
         const bool shown = toolbar && !native_chrome && !is_mobile && !window_fullscreen(window);
         const auto* context = aurora::rmlui::get_context();
@@ -2565,8 +2636,12 @@ public:
         const unsigned actions = pc_native_chrome_take_actions();
         if (actions & PC_NATIVE_EDIT_PLAY) live_edit_toggle = true;
         if (actions & PC_NATIVE_STAGE_PHOTO) pc_stage_photo_request();
+        if (const int photo = pc_stage_photo_take_editor_result()) {
+            live_edit_toggle = true;  // The picture needed a clean stage; now go back to editing.
+            stage_editor_ui::notify(photo > 0 ? "Stage photo saved" : "Could not save the stage photo");
+        }
         if (actions & PC_NATIVE_STAGE_FIGHTER) live_edit_fighter = true;
-        if (actions & PC_NATIVE_STAGE_CONTROLS) live_edit_help = true;
+        if (actions & PC_NATIVE_STAGE_CONTROLS) stage_editor_ui::toggle_help();
         if (actions & PC_NATIVE_SETTINGS) { if (!open) toggle(); }
         if (actions & PC_NATIVE_QUALITY) diagnostics_action("diag-quality");
         if (actions & PC_NATIVE_COMPACT) diagnostics_action("diag-counters");
@@ -2804,9 +2879,7 @@ public:
         if (id == "app-diagnostics") set_diagnostics_open(!diagnostics_open);
         else {
             set_diagnostics_open(false);
-            if (id == "app-stage-controls") live_edit_help = true;
-            else if (id == "app-stage-fighter") live_edit_fighter = true;
-            else if (id == "app-edit-play") live_edit_toggle = true;
+            if (id == "app-edit-play") live_edit_toggle = true;
             else if (id == "app-settings") { if (!open) toggle(); }
             else if (id == "app-fullscreen") { toggle_fullscreen(window); refresh(); }
             else if (id == "app-stop" && !confirm_session) request_session_end(true);
@@ -2898,7 +2971,8 @@ public:
     void request_session_end(bool reconnect) {
         if (reconnect && !preview_stage.empty()) {
             if (open) toggle();
-            preview_return_requested = true;
+            if (grCustomLiveEditorIsActive()) live_edit_library = true;
+            else preview_return_requested = true;
             return;
         }
         if (!open) toggle();
@@ -2907,7 +2981,7 @@ public:
         confirm_connect = false;
         document->SetClass("confirm-session", true);
         const bool online = pc_net_active();
-        label("session-title", reconnect ? (online ? "Disconnect from this game?" : "Stop this game?") : "Quit Native Melee?");
+        label("session-title", reconnect ? (online ? "Disconnect from this game?" : "Stop this game?") : "Quit Melee Stage Builder?");
         label("session-message", reconnect ?
             "You will return to Home. Unsaved stage edits will be lost." :
             "Unsaved stage edits will be lost.");
@@ -3233,14 +3307,17 @@ public:
         label("fps", prefs.fps ? "On" : "Off");
         slider("scale", prefs.scale * 100.0f);
         label("scale-val", std::to_string(int(prefs.scale * 100 + 0.5f)) + "%");
-        label("menu-version", pc::get_app_version());
         refresh_bindings();
         quiet = false;
     }
+    void say(const std::string& message) {
+        label("menu-status", message);
+        if (auto* bar = document->GetElementById("descbar"))
+            bar->SetProperty("visibility", message.empty() ? "hidden" : "visible");
+    }
     void saved() {
         std::string error;
-        label("menu-status",
-            launcher::save_preferences(config_path, prefs, error) ? "Saved." : error);
+        say(launcher::save_preferences(config_path, prefs, error) ? "" : error);
         refresh();
     }
     void toggle() {
@@ -3328,14 +3405,13 @@ public:
     void start_binding(int slot, bool axis) {
         u32 count = 0;
         if (pad_port != 4 && (!PADGetButtonMappings(pad_port, &count) || count == 0)) {
-            label("menu-status", "No controller in port " + std::to_string(pad_port + 1) + ".");
+            say("No controller in port " + std::to_string(pad_port + 1) + ".");
             return;
         }
         binding = slot;
         binding_axis = axis;
         binding_armed = false;
-        label("menu-status",
-            pad_port == 4 ? "Press a key. Escape cancels; Delete clears." :
+        say(pad_port == 4 ? "Press a key. Escape cancels; Delete clears." :
             axis          ? "Move a stick or press a button. Escape cancels; Delete clears." :
                             "Press a button on the controller. Escape cancels; Delete clears.");
         refresh_bindings();
@@ -3374,7 +3450,7 @@ public:
                         PADAxisMapping{axis, SDL_GAMEPAD_BUTTON_INVALID, map[binding].padAxis} :
                         PADAxisMapping{{-1, AXIS_SIGN_POSITIVE}, native, map[binding].padAxis});
                 PADSerializeMappings();
-                label("menu-status", "Bound.");
+                say("Bound.");
             }
         } else {
             const PADButtonMapping* map = PADGetButtonMappings(pad_port, &count);
@@ -3395,7 +3471,7 @@ public:
                         pad_port, PADAxisMapping{axis, SDL_GAMEPAD_BUTTON_INVALID, triggerAxis});
                 }
                 PADSerializeMappings();
-                label("menu-status", "Bound.");
+                say("Bound.");
             }
         }
         binding = -1;
@@ -3407,14 +3483,14 @@ public:
             return;
         binding = -1;
         lbAudioAx_80024030(SFX_BACK);
-        label("menu-status", "Canceled.");
+        say("Canceled.");
         refresh_bindings();
     }
     void clear_binding() {
         if (binding < 0 || pad_port == 4)
             return;
         if (binding == PAD_BUTTON_COUNT && !binding_axis) {
-            label("menu-status", "The menu button must remain bound. Escape cancels.");
+            say("The menu button must remain bound. Escape cancels.");
             return;
         }
         u32 count = 0;
@@ -3437,7 +3513,7 @@ public:
         }
         PADSerializeMappings();
         binding = -1;
-        label("menu-status", "Binding cleared.");
+        say("Binding cleared.");
         refresh_bindings();
     }
     bool hosting_action(const Rml::String& id) {
@@ -3450,7 +3526,7 @@ public:
             // the launcher child waits until this process releases its port.
             std::string error;
             if (!reopen_connect(error)) {
-                label("menu-status", "Could not return to Connection: " + error);
+                say("Could not return to Connection: " + error);
                 return true;
             }
             pc_exit_requested = true;
@@ -3511,7 +3587,7 @@ public:
         }
         if (id == "menu-binding") {
             if (pad_port == 4)
-                label("menu-status", "F1 opens settings on the keyboard.");
+                say("F1 opens settings on the keyboard.");
             else
                 start_binding(PAD_BUTTON_COUNT, false);
             return;
@@ -3525,13 +3601,13 @@ public:
         }
         if (id == "pad-haybox") {
             if (pad_port == 4 || !PADApplyHayBoxProfile(pad_port)) {
-                label("menu-status", "Select a connected USB gamepad. GameCube adapters use the original controls.");
+                say("Select a connected USB gamepad. GameCube adapters use the original controls.");
                 return;
             }
             PADSerializeMappings();
             binding = -1;
             lbAudioAx_80024030(SFX_CONFIRM);
-            label("menu-status", "GRAM / HayBox profile applied to this device. Restore Defaults returns to standard controls.");
+            say("GRAM / HayBox profile applied to this device. Restore Defaults returns to standard controls.");
             refresh_bindings();
             return;
         }
@@ -3549,7 +3625,7 @@ public:
             PADSerializeMappings();
             binding = -1;
             lbAudioAx_80024030(SFX_CONFIRM);
-            label("menu-status", "Defaults restored.");
+            say("Defaults restored.");
             refresh_bindings();
             return;
         }
@@ -3560,7 +3636,7 @@ public:
         }
         if (id == "display") {
             if (!toggle_fullscreen(window)) {
-                label("menu-status", SDL_GetError());
+                say(SDL_GetError());
                 return;
             }
         } else if (id == "sync" && !std::getenv("MELEE_VSYNC")) {
@@ -3599,13 +3675,13 @@ public:
             prefs.unlock_all = !prefs.unlock_all;
         } else if (id == "backend") {
 #if defined(__APPLE__)
-            label("menu-status", "Graphics backend is Metal (hardware accelerated).");
+            say("Graphics backend is Metal (hardware accelerated).");
 #else
             if (std::getenv("MELEE_BACKEND")) {
-                label("menu-status", "Backend set by MELEE_BACKEND environment.");
+                say("Backend set by MELEE_BACKEND environment.");
             } else {
                 prefs.backend = backend_next(prefs.backend, direction);
-                label("menu-status", "Backend set to " + std::string(backend_name(prefs.backend)) +
+                say("Backend set to " + std::string(backend_name(prefs.backend)) +
                                          " (restart required).");
             }
 #endif
@@ -3636,12 +3712,12 @@ public:
             pc_flight_recorder_set_enabled(prefs.flight_recorder);
         } else if (id == "mark-hitch") {
             pc_flight_recorder_mark();
-            label("menu-status", pc_flight_recorder_enabled() ? "Hitch marked in the recording." : "Turn on the flight recorder to mark a hitch.");
+            say(pc_flight_recorder_enabled() ? "Hitch marked in the recording." : "Turn on the flight recorder to mark a hitch.");
             refresh_recorder(document);
             return;
         } else if (id == "open-recordings") {
             if (!open_recordings())
-                label("menu-status", "The recordings folder is not available yet.");
+                say("The recordings folder is not available yet.");
             return;
         } else if (id == "fps")
             prefs.fps = !prefs.fps;
@@ -3748,7 +3824,7 @@ public:
             (e.key.scancode == SDL_SCANCODE_F2 || e.key.scancode == SDL_SCANCODE_F3 ||
              e.key.scancode == SDL_SCANCODE_F5)) {
             if (e.key.scancode == SDL_SCANCODE_F5) live_edit_fighter = true;
-            else if (e.key.scancode == SDL_SCANCODE_F3) live_edit_help = true;
+            else if (e.key.scancode == SDL_SCANCODE_F3) stage_editor_ui::toggle_help();
             else live_edit_toggle = true;
             return;
         }
@@ -3864,8 +3940,7 @@ public:
                 current_row->SetClass("current", true);
             document->SetClass("on-back",
                 target && (target->GetId() == "resume" || target->GetId() == "stop-game" || target->GetId() == "quit-game"));
-            if (!description.empty())
-                label("menu-status", description);
+            say(description);
             if (!quiet)
                 lbAudioAx_80024030(SFX_MOVE);
             return;
@@ -3943,6 +4018,7 @@ extern "C" void pc_launcher_close(void) { preview_launcher.reset(); }
 extern "C" bool pc_studio_run_editor(void) {
     preview_return_requested = false;
     preview_stage.clear();
+    grCustomLiveEditorClear();
     pc_suspend_game_frame();
     // All game-side scene destructors have run. Release every reader before
     // the editor is allowed to replace its temporary disc on the next test.
@@ -3955,6 +4031,7 @@ extern "C" bool pc_studio_run_editor(void) {
     if (port_menu.quality_interacting) port_menu.quality_release();
     for (auto* doc : {port_menu.counter, port_menu.quality, port_menu.toolbar})
         if (doc) doc->Hide();
+    stage_editor_ui::hide();
     const PcNativeChromeState home{};
     pc_native_chrome_update(&home);
     pc_audio_set_volume(0);
@@ -4028,6 +4105,7 @@ extern "C" void pc_menu_init(SDL_Window* window) {
         port_menu.quality->AddEventListener(Rml::EventId::Focus,&port_menu,true);
     }
     port_menu.update_chrome();
+    stage_editor_ui::init(window, resources);
     aurora_set_resampler(static_cast<AuroraSampler>(prefs.filter_mode));
 }
 extern "C" void pc_menu_toggle(void) {
@@ -4038,8 +4116,9 @@ extern "C" void pc_menu_connection_wait(bool waiting) {
 }
 extern "C" bool pc_menu_event(const SDL_Event* event) {
     if (!event) return false;
+    pc_stage_note_device(event);
     if (!preview_stage.empty() && (event->type == SDL_EVENT_KEY_DOWN || event->type == SDL_EVENT_KEY_UP) &&
-        event->key.scancode == SDL_SCANCODE_F2) {
+        event->key.scancode == SDL_SCANCODE_F2 && library_stage_index < 0) {
         if (event->type == SDL_EVENT_KEY_DOWN && !event->key.repeat) port_menu.request_session_end(true);
         return true;
     }
@@ -4070,12 +4149,20 @@ extern "C" bool pc_menu_event(const SDL_Event* event) {
             if(!hit || hit->GetOwnerDocument()!=port_menu.quality) port_menu.quality_release();
         }
     }
+    if (!pc_menu_is_open() && stage_editor_ui::event(*event)) return true;
     port_menu.gamepad(*event);
     return false;
 }
 extern "C" void pc_menu_update(void) {
     port_menu.native_actions();
     port_menu.update_chrome();
+#if defined(__APPLE__)
+    const bool library_button = window_fullscreen(port_menu.window);
+#else
+    const bool library_button = true;
+#endif
+    stage_editor_ui::update({port_menu.chrome_density, port_menu.chrome_visible ? 32.f * port_menu.chrome_density : 0.f,
+                             port_menu.open || port_menu.diagnostics_open, library_button});
     port_menu.update_quality();
     if (port_menu.counter) {
         PcMatchHealthSnapshot health{}, remote{};
@@ -4224,6 +4311,15 @@ extern "C" int pc_get_key_binding(int slot) {
 }
 
 
+extern "C" bool pc_live_editor_take_library(void) { return live_edit_library.exchange(false); }
+extern "C" bool pc_live_editor_has_library(void) { return library_stage_index >= 0; }
+extern "C" int pc_live_editor_library_index(void) { return library_stage_index; }
+extern "C" bool pc_live_editor_play_first(void) { return std::exchange(library_play_first, false); }
+extern "C" void pc_live_editor_unavailable(void) {
+    library_launch_failed = true;
+    pc_studio_request_return();
+}
+
 extern "C" bool pc_live_editor_take_toggle(void)
 {
     return live_edit_toggle.exchange(false);
@@ -4247,11 +4343,6 @@ extern "C" void pc_live_editor_remember_stage(uint32_t id)
 extern "C" bool pc_live_editor_take_fighter(void)
 {
     return live_edit_fighter.exchange(false);
-}
-
-extern "C" bool pc_live_editor_take_help(void)
-{
-    return live_edit_help.exchange(false);
 }
 
 extern "C" const char* pc_live_editor_binding_name(unsigned slot)

@@ -8,6 +8,11 @@ extern "C" {
 struct SDL_Window;
 /* macOS places a WebKit view directly on the player's SDL window. */
 bool pc_native_studio_show(struct SDL_Window* window, const char* url);
+enum PcStudioAction {
+    PC_STUDIO_RESUMED, PC_STUDIO_UP, PC_STUDIO_DOWN, PC_STUDIO_LEFT, PC_STUDIO_RIGHT,
+    PC_STUDIO_ACCEPT, PC_STUDIO_BACK, PC_STUDIO_PREVIOUS, PC_STUDIO_NEXT
+};
+void pc_native_studio_action(enum PcStudioAction action);
 void pc_native_studio_hide(struct SDL_Window* window);
 bool pc_native_studio_set_suspended(struct SDL_Window* window, bool suspended);
 bool pc_native_studio_visible(struct SDL_Window* window);
@@ -25,7 +30,7 @@ enum PcNativeChromeAction {
     PC_NATIVE_STAGE_FIGHTER = 1u << 10
 };
 typedef struct PcNativeChromeState {
-    bool game_active, fullscreen, quality_visible, compact_visible, internet_enabled, live_editor, studio_preview;
+    bool game_active, fullscreen, quality_visible, compact_visible, internet_enabled, live_editor, editing, studio_preview;
 } PcNativeChromeState;
 /* Call lifecycle/update on the SDL UI thread. Native callbacks only enqueue
  * actions. A false init leaves platform-neutral fallback chrome available. */

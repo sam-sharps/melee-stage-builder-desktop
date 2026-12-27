@@ -25,12 +25,109 @@ HERE = Path(__file__).resolve().parent
 CREATOR_INPUTS_NAME = "stage-builder-creator-inputs.zip"
 SHARE_FILE = "Stage Builder Assets.msbpack"
 INSTALL_RECEIPT = "installed-assets.json"
+STARTER_FOLDER = Path("stage-editor/stages/sam_test")
+STARTERS_SEEDED = ".starter-stages-seeded"
+# Hash the original documents, not their names or parsed stage contents. A
+# player may have edited a stage in place while keeping the same name and ID.
+RETIRED_STARTERS = {
+    "05_luigi_s_story": "775011616716072745da087bbe1def57b563e4f2d982a5cbac04e18a8e2ef060",
+    "11_battlefield_new": "d70a70eb49c11df2a4b87843b486d5a6ad8dab0c700c7c0ad281b69a39f071d8",
+}
 
 
 # The native app starts Studio in Python isolated mode, before its workspace is
 # extracted. The installer includes the same progress writer beside this script.
 sys.path.insert(0, str(HERE if (HERE / "pack_progress.py").is_file() else HERE.parents[1] / "tools"))
 from pack_progress import atomic_text
+
+
+def _shipped_sample(path: Path, digest: str) -> bool:
+    try:
+        if not path.is_file() or path.resolve() != path.absolute() or path.stat().st_size > 65536:
+            return False
+        return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest() == digest
+    except FileNotFoundError:
+        return False  # A second Studio process finished the upgrade first.
+
+
+def _retire_samples(root: Path, files: set[str]) -> None:
+    """Upgrade an existing library once, leaving its active playable pack intact."""
+    folder = root / STARTER_FOLDER
+    seeds = root / "curated-seeds" / STARTER_FOLDER
+    retired = {}
+    for name, digest in RETIRED_STARTERS.items():
+        seed = seeds / (name + ".json")
+        if seed.relative_to(root).as_posix() in files:
+            continue
+        # Overlaid workspace ZIPs leave the previous release's seed files behind.
+        if _shipped_sample(seed, digest):
+            seed.unlink(missing_ok=True)
+        retired["sam_test/" + name] = digest
+
+    marker = root / STARTERS_SEEDED
+    if not retired or marker.exists() or not (folder.is_dir() or (root.parent / INSTALL_RECEIPT).is_file()):
+        return
+    # The asset check and the library can start together. Take the same lock
+    # as the native editor before touching any player documents or selections.
+    sys.path.insert(0, str(root))
+    try:
+        from tools.ensure_meta_bundle_capacity import exclusive_file_lock
+    finally:
+        sys.path.remove(str(root))
+    with (root.parent / ".studio-edits.lock").open("a+b") as lock, exclusive_file_lock(lock):
+        if not marker.exists():
+            _archive_unused_samples(root, retired)
+            # A player may have moved or deleted the entire folder.
+            atomic_text(marker, "1\n")
+
+
+def _archive_unused_samples(root: Path, retired: dict[str, str]) -> None:
+    library = root / "stage-editor/stages"
+    starter = root / STARTER_FOLDER / ".stage-pack"
+    manifest = {}
+    try:
+        for path in library.rglob(".stage-pack"):
+            if path.resolve() != path.absolute():
+                return  # Keep everything if we cannot establish which stages are in use.
+            data = json.loads(path.read_bytes())
+            if not isinstance(data, dict) or not isinstance(data.get("launch_stage_slug", ""), str):
+                return
+            for key in ("stage_order", "selected_stage_slugs"):
+                values = data.get(key, [])
+                if not isinstance(values, list) or not all(isinstance(slug, str) for slug in values):
+                    return
+            if path == starter:
+                manifest = data
+                continue
+            for slug in list(retired):
+                if (data.get("launch_stage_slug") == slug or slug in data.get("stage_order", [])
+                        or slug in data.get("selected_stage_slugs", [])):
+                    del retired[slug]
+        for path in root.parent.glob(".stage-test-*/editor.json"):
+            retired.pop(json.loads(path.read_bytes())["slug"], None)
+    except (OSError, ValueError, KeyError, TypeError):
+        return
+
+    removed = set()
+    backup = None
+    for slug, digest in retired.items():
+        path = library / (slug + ".json")
+        icon = root / "stage-editor/stage-icons" / (slug.replace("/", "__") + ".png")
+        if icon.exists() or not _shipped_sample(path, digest):
+            continue
+        if backup is None:
+            backup = Path(tempfile.mkdtemp(prefix="retired-starter-stages-", dir=root.parent))
+        path.rename(backup / path.name)
+        removed.add(slug)
+    if not removed or not manifest:
+        return
+    for key in ("stage_order", "selected_stage_slugs"):
+        if isinstance(manifest.get(key), list):
+            manifest[key] = [slug for slug in manifest[key] if slug not in removed]
+    if manifest.get("launch_stage_slug") in removed:
+        selected = manifest.get("selected_stage_slugs", manifest.get("stage_order"))
+        manifest["launch_stage_slug"] = selected[0] if selected else ""
+    atomic_text(starter, json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
 
 
 def workspace(profile: Path) -> Path:
@@ -60,6 +157,7 @@ def workspace(profile: Path) -> Path:
             with archive.open(name) as src, tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as out:
                 shutil.copyfileobj(src, out)
             os.replace(out.name, target)
+        _retire_samples(root, set(archive.namelist()))
     atomic_text(marker, version)
     return root
 
@@ -95,7 +193,12 @@ def seed_curated(root: Path) -> None:
     seeds = root / "curated-seeds"
     if not seeds.is_dir():
         return
+    marker = root / STARTERS_SEEDED
+    starter = seeds / STARTER_FOLDER
+    seeded = marker.exists()
     for source in seeds.rglob("*"):
+        if seeded and source.is_relative_to(starter):
+            continue
         dest = root / source.relative_to(seeds)
         if source.is_file() and not dest.exists():
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -104,6 +207,8 @@ def seed_curated(root: Path) -> None:
                     shutil.copyfileobj(src, out)
             except FileExistsError:
                 continue
+    if not seeded and starter.is_dir():
+        atomic_text(marker, "1\n")
 
 
 def configure_library_catalog(api, root, profile, identity):
@@ -148,21 +253,26 @@ def embedded_preview_handoff(root, profile, parent, view, ready):
     from urllib.parse import quote
 
     if not isinstance(view, str) or not re.fullmatch(r"[0-9]{1,20}", view):
-        raise ValueError("Reopen Stage packs to start a test.")
+        raise ValueError("Reopen the stage library to edit or test a stage.")
     inbox = profile / f"studio-view-{parent}-{view}"
     if not inbox.is_dir() or inbox.is_symlink():
-        raise ValueError("This Stage packs view was closed.")
+        raise ValueError("The stage library was closed.")
 
-    def open_in_player(scratch, stage, selection_profile):
+    def open_in_player(scratch, stage, selection_profile, mode=None):
         if not ready():
             raise ValueError("The installed pack changed. Verify your assets and try again.")
         selection, identity = validate_install(root, selection_profile, HERE / "recipes/curated.sbrecipe", Progress(None))
-        record = "\n".join((scratch.name, selection, identity, quote(stage, safe="/"),
-                            "installed" if selection_profile == profile else "scratch", ""))
+        fields = [scratch.name, selection, identity, quote(stage, safe="/"),
+                  "installed" if selection_profile == profile else "scratch"]
+        if mode is not None:
+            if mode not in ("edit", "play"):
+                raise ValueError("Unknown stage editor mode.")
+            fields.append(mode)
+        record = "\n".join(fields) + "\n"
         try:
             atomic_text(inbox / "launch.txt", record)
         except FileNotFoundError:
-            raise ValueError("This Stage packs view was closed.") from None
+            raise ValueError("The stage library was closed.") from None
 
     return open_in_player
 
@@ -186,6 +296,8 @@ def serve(root: Path, profile: Path, parent: int, *, embedded=False) -> None:
             return False
 
     if embedded:
+        module.WEB_API.playtest.owner = parent
+        module.WEB_API.playtest.owner_alive = parent_alive
         module.WEB_API.playtest.prepare_handoff = lambda view: embedded_preview_handoff(root, profile, parent, view, ready)
 
     def load_fixed_catalog():

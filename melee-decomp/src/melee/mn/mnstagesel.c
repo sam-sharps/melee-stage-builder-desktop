@@ -168,6 +168,9 @@ static void order_sdata2(void)
 #define SSS_STORAGE_TEXT(desktop, console) desktop
 extern const char* pc_live_editor_binding_name(unsigned int slot);
 extern int pc_net_builder_library(void);
+extern int pc_live_editor_library_index(void);
+extern bool pc_live_editor_play_first(void);
+extern void pc_live_editor_unavailable(void);
 #else
 #define SSS_STORAGE_TEXT(desktop, console) console
 #endif
@@ -4895,6 +4898,25 @@ static bool grCustomStageSssLiveEditorTick(void)
             return false;
         }
         index = mnCustomStageCatalogFind(grCustomLiveEditorPreferredStage());
+        /* A library request identifies one authored document. A fallback to
+         * the first available stage could save an unrelated stage over it. */
+        if (pc_live_editor_library_index() >= 0) {
+            entry = mnCustomStageCatalogGet(index);
+            if (entry != NULL && entry->editable &&
+                entry->asset < GR_CUSTOM_SSS_PACKAGE_ENTRY_COUNT &&
+                grCustomStageMetaStageIndexBySssSlot[entry->asset] == pc_live_editor_library_index()) {
+                grCustomStageSssCurrentPage = mnCustomStageCatalogPageForIndex(index, grCustomStageSssLogicalSlotsPerPage);
+                mnStageSel_804D6CAE = mnCustomStageCatalogSlotForIndex(index, grCustomStageSssLogicalSlotsPerPage);
+                grCustomStageSssApplyPageVisuals();
+                if (pc_live_editor_play_first() ? grCustomStageSssStartSelectedSlot(false) :
+                        grCustomStageSssEnterEditor(0)) {
+                    grCustomLiveEditorSelected();
+                    return true;
+                }
+            }
+            pc_live_editor_unavailable();
+            return true;
+        }
         for (i = 0; i < mnCustomStageCatalogCount(); i++) {
             entry = mnCustomStageCatalogGet(i);
             if (entry == NULL || entry->asset >= GR_CUSTOM_SSS_PACKAGE_ENTRY_COUNT) continue;
@@ -4915,6 +4937,10 @@ static bool grCustomStageSssLiveEditorTick(void)
         }
     }
     creating_copy = false;
+    if (pc_live_editor_library_index() >= 0) {
+        pc_live_editor_unavailable();
+        return true;
+    }
     grCustomLiveEditorClear();
     grCustomStageSssManageOpen(0, 4);
     grCustomStageSssManageSelectionId = 0;

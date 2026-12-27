@@ -16,6 +16,9 @@ struct Counter {
     void SetInnerRML(const std::string& value) { details = value; }
 } counter;
 struct {
+    void* window = nullptr;
+    float chrome_density = 1;
+    bool chrome_visible = false;
     bool open = false, diagnostics_open = false, quality_interacting = false, pad_devices_changed = false;
     Counter* counter = &::counter;
     Counter* document = nullptr;
@@ -27,6 +30,11 @@ struct {
     void refresh_sidebar() {}
     void poll_binding() {}
 } port_menu;
+namespace stage_editor_ui {
+struct Layout { float density, top; bool hidden, library_button; };
+void update(const Layout&) {}
+}
+bool window_fullscreen(void*) { return false; }
 struct { bool fps = false, match_health_hud = false; } prefs;
 PcMatchHealthSnapshot local{};
 bool connected = false;

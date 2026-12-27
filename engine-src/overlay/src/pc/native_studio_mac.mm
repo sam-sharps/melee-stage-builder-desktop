@@ -132,7 +132,7 @@ extern "C" bool pc_native_studio_show(SDL_Window* window, const char* url) {
         studio.browser.navigationDelegate = studio;
         studio.browser.UIDelegate = studio;
         [host.contentView addSubview:studio.browser positioned:NSWindowAbove relativeTo:nil];
-        [studio.browser setAccessibilityLabel:@"Stage packs and console ISO"];
+        [studio.browser setAccessibilityLabel:@"Stage library and console ISO"];
     }
     studio.origin = target;
     [studio.browser loadRequest:[NSURLRequest requestWithURL:target]];
@@ -152,4 +152,17 @@ extern "C" bool pc_native_studio_visible(SDL_Window* window) {
 }
 extern "C" void pc_native_studio_hide(SDL_Window* window) {
     if (studio.host == game_window(window)) [studio dismiss];
+}
+
+extern "C" void pc_native_studio_action(PcStudioAction action) {
+    WKWebView* browser = studio.browser;
+    if (!browser || browser.hidden) return;
+    if (action == PC_STUDIO_RESUMED) {
+        [browser evaluateJavaScript:@"window.dispatchEvent(new Event('stage-builder-resumed'))" completionHandler:nil];
+        return;
+    }
+    NSArray* names = @[@"", @"up", @"down", @"left", @"right", @"accept", @"back", @"previous", @"next"];
+    if (action >= names.count || !browser.window.isKeyWindow || browser.window.attachedSheet) return;
+    NSString* script = [NSString stringWithFormat:@"window.StageBuilder?.controller('%@')", names[action]];
+    [browser evaluateJavaScript:script completionHandler:nil];
 }

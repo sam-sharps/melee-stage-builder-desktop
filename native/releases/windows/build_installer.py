@@ -157,13 +157,12 @@ def build(package: Path, compiler: Path, output_dir: Path, *, sign_tool: Path | 
             'NumericVersion': numeric_version,
             'InstallerOutput': str(work), 'InstallerFilename': filename,
             'DisplayName': product,
+            'SetupIcon': str(windows_launcher.APP_ICON),
             'LaunchExe': GUI_LAUNCHER,
             'LaunchArgs': '',
             'ApplicationId': '{{2F8A2D6E-11DF-4D6A-A900-68D029B8F32A}',
         }
         source = ''.join(f'#define {key} "{inno_string(value)}"\n' for key, value in definitions.items())
-        icon = inno_string(str(windows_launcher.icon_path().resolve()))
-        source += f'#define SetupIcon "{icon}"\n'
         if signing:
             source += '#define SignRelease\n'
         source += (HERE / 'installer.iss').read_text(encoding='utf-8')

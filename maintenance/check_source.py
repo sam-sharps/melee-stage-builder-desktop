@@ -18,11 +18,12 @@ MBEDTLS_SOURCE = {
     "dolphin-emu/Externals/mbedtls/library/pkparse.c": "535ed70eb1b9097f9b276c281b4d6485959e1bab",
     "dolphin-emu/Externals/mbedtls/library/pkwrite.c": "566153dd9334c82bf085685a4e5bcd34af26719e",
 }
-# These are the face-blurred, metadata-stripped copies approved for the README.
-README_PHOTOS = {
+# Approved README photos (face-blurred and metadata-stripped) and original Windows app icon.
+PROJECT_IMAGES = {
     "docs/images/tournament-battlefield.jpg": "7a9c16dc31c4bebb8dc8f822c412f6fcb1d9817c",
     "docs/images/tournament-dream-land.jpg": "80d60dea556157580d22cba7fbdbbf9712a3114d",
     "docs/images/tournament-editor.jpg": "46cb12d062aa9f61cdc8efedc68fa2d76f0d3aa6",
+    "native/stage_builder/windows/stage-builder.ico": "e086c96d02af386dce92725cf7bc529dd28f5594",
 }
 PRIVATE_TYPES = {
     ".iso", ".gcm", ".ciso", ".rvz", ".wbfs", ".dol", ".dat", ".hps", ".ssm",
@@ -91,7 +92,7 @@ def main():
                 errors.append(f"Unexpected private or compiled file: {name}")
             if not vendor and b"\0" in data:
                 font = path.parent.as_posix() == "stage-editor/web/fonts" and path.suffix == ".ttf"
-                if not font and README_PHOTOS.get(name) != oid:
+                if not font and PROJECT_IMAGES.get(name) != oid:
                     errors.append(f"Unexpected binary: {name}")
             if CREDENTIAL.search(data) and MBEDTLS_SOURCE.get(name) != oid:
                 errors.append(f"Credential signature: {name}")

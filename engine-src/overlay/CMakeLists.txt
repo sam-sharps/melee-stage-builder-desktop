@@ -262,6 +262,7 @@ set(PC_SOURCES
         src/pc/launcher.cpp
         src/pc/launcher_data.cpp
         src/pc/music_stream.cpp
+        src/pc/stage_editor_ui.cpp
         src/pc/stage_photo.cpp
         src/pc/stage_photo_jobs.cpp
         src/pc/textures.cpp

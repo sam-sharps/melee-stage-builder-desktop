@@ -1078,6 +1078,7 @@ class StageCardEdits:
         sc = self.sc
         definitions = getattr(sc, "COMPONENT_DEFINITIONS", {})
         neutral_platforms = getattr(sc, "NEUTRAL_PLATFORM_COMPONENT_IDS", frozenset())
+        from stage_defaults import BLOCK_TYPE_DEFAULTS
         position = 0
         if self.components is not None:
             for index, item in enumerate(self.components):
@@ -1108,6 +1109,12 @@ class StageCardEdits:
             if component and str(component.get("id") or "").strip():
                 candidates.append(str(component["id"]).strip())
             block_type = str(block.get("type") or "")
+            # A legacy block's defaults can assign a fixed component ID even
+            # when its JSON only names a type (e.g. Yoshi's native base).
+            if component is None:
+                default_component = BLOCK_TYPE_DEFAULTS.get(block_type, {}).get("component")
+                if default_component and default_component.get("id"):
+                    candidates.append(default_component["id"])
             definition_id = None
             if component:
                 definition_id = str(
@@ -2133,7 +2140,9 @@ class JobRunner:
             import native_library
             from tools.ensure_meta_bundle_capacity import source_pack_build_lock
             with source_pack_build_lock():
-                return native_library.build_player_pack(server, job.payload, native_library.profile_directory(),
+                profile = native_library.profile_directory()
+                self.api.playtest.require_published(server, profile, job.stages)
+                return native_library.build_player_pack(server, job.payload, profile,
                                                         activate=job.kind != "build", curated_preset=job.kind == "build-curated")
         if job.kind == "build-native":
             import native_library
@@ -2194,7 +2203,7 @@ class WebApi:
         self.web_dir = Path(server.SERVER_DIR) / "web"
         self.geometry_cache_dir = self.root / ".runtime" / "cache" / "geometry"
         from native_playtest import NativePlaytest
-        self.playtest = NativePlaytest()
+        self.playtest = NativePlaytest(self)
         self.jobs = JobRunner(self)
         self._geometry_lock = threading.Lock()
         self.installed_catalog_file = None
@@ -2291,6 +2300,7 @@ class WebApi:
                 "/api/web/reveal": self._post_reveal,
                 "/api/web/playtest/stop": self._stop_playtest,
                 "/api/stages/duplicate": self._post_duplicate,
+                "/api/stages/move": self._post_move,
             }.get(path)
         return None
 
@@ -2492,6 +2502,10 @@ class WebApi:
     def bootstrap_payload(self) -> dict[str, Any]:
         server = self.server
         fixed = self.installed_catalog()
+        editor_result = None
+        if self.playtest.owner is not None:
+            import native_library
+            editor_result = self.playtest.collect_edits(self, native_library.profile_directory())
         stages = server.list_stage_library()
         stages_by_slug = {str(stage.get("slug") or ""): stage for stage in stages}
         templates = [
@@ -2515,6 +2529,7 @@ class WebApi:
             "success": True,
             "api_version": API_VERSION,
             "player_setup": self._player_setup(),
+            "editor_result": editor_result,
             "selector_art": fixed["selector_art"],
             "capabilities": fixed["capabilities"],
             "stages": stages,
@@ -2884,7 +2899,11 @@ class WebApi:
         if kind == "test-stage":
             from tools import stage_test_launch
             if len(stages) != 1:
-                raise HttpError(400, "Test Stage requires exactly one saved stage")
+                raise HttpError(400, "Choose one saved stage to open.")
+            if payload.get("editor_mode") not in (None, "edit", "play"):
+                raise HttpError(400, "Choose Edit or Play.")
+            if payload.get("editor_mode") and self.playtest.owner is None:
+                raise HttpError(400, "Open the stage from the desktop library to edit it.")
             try:
                 payload["test_options"] = stage_test_launch.parse_options(payload.get("test_options"))
             except ValueError as error:
@@ -3310,6 +3329,21 @@ class WebApi:
             selected_stage_slugs=selected,
             launch_stage_slug=entry.get("launch_stage_slug") or stage_slug,
         )
+
+    def _post_move(self, handler: Any) -> None:
+        body = self._read_json_object(handler)
+        slug, target = body.get("slug"), body.get("pack")
+        if not isinstance(slug, str) or not isinstance(target, str):
+            raise HttpError(400, "Choose a stage and a destination folder.")
+        import native_library
+        try:
+            self.playtest.require_published(self.server, native_library.profile_directory(), [slug])
+            stage = self.server.move_stage_to_pack(slug, target)
+        except FileNotFoundError as exc:
+            raise HttpError(404, str(exc)) from exc
+        except ValueError as exc:
+            raise HttpError(409, str(exc)) from exc
+        self._send_json(handler, 200, {"success": True, "stage": stage, "previous_slug": slug})
 
     def _post_duplicate(self, handler: Any) -> None:
         body = self._read_json_object(handler)

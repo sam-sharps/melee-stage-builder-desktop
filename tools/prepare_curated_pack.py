@@ -39,7 +39,10 @@ def _game_options(options):
     }
 
 
-def _stage_sources(server, compiler, requested, options):
+STARTER_STAGES = ROOT / "curated-seeds/stage-editor/stages"
+
+
+def _stage_sources(server, compiler, requested, options, *, starter=False):
     sources = []
     for name in requested:
         path = Path(name)
@@ -49,6 +52,10 @@ def _stage_sources(server, compiler, requested, options):
                 raise ValueError(
                     "Choose a saved stage from the installed Stage Builder library."
                 )
+        elif starter:
+            # A setup/repair must work even after a player has moved, changed
+            # or deleted their editable copies of the four examples.
+            path = STARTER_STAGES.joinpath(*server.sanitize_stage_path_parts(name)).with_suffix(".json")
         else:
             path = server.stage_json_path_from_slug(name)
         if not path.is_file():
@@ -91,7 +98,10 @@ def _compile(server, compiler, meta, sources, work, library):
     packages, identities, entries, fingerprints = [], [], [], []
     for path, protected in sources:
         original = path.read_bytes()
-        slug = server.stage_slug_from_path(path)
+        if path.is_relative_to(STARTER_STAGES):
+            slug = path.relative_to(STARTER_STAGES).with_suffix("").as_posix()
+        else:
+            slug = server.stage_slug_from_path(path)
         doc = server.validate_authoring_stage_payload(
             json.loads(original.decode("utf-8-sig")), source=slug
         )
@@ -191,7 +201,9 @@ def _worker(config):
         {"options": dict(request["options"], **(config["options"] or {}))}
     )
     selection = request["stages"] if config["stages"] is None else config["stages"]
-    sources = _stage_sources(server, build_stage_iso, selection, options)
+    sources = _stage_sources(
+        server, build_stage_iso, selection, options, starter=config["stages"] is None
+    )
     with build_artifact_cache.session():
         bundle, packages, identities, documents = _compile(
             server,

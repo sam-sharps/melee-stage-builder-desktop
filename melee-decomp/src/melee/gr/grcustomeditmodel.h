@@ -111,7 +111,8 @@ typedef enum GrCustomEditModelMode {
 
 typedef enum GrCustomEditModelHold {
     GRCEM_HOLD_NONE = 0, GRCEM_HOLD_BODY, GRCEM_HOLD_MARQUEE,
-    GRCEM_HOLD_CORNER, GRCEM_HOLD_ORBIT, GRCEM_HOLD_ROUTE, GRCEM_HOLD_SHAPE
+    GRCEM_HOLD_CORNER, GRCEM_HOLD_ORBIT, GRCEM_HOLD_ROUTE, GRCEM_HOLD_SHAPE,
+    GRCEM_HOLD_SPIN /* Desktop rotation knob. */
 } GrCustomEditModelHold;
 
 typedef struct GrCustomEditModelPoint { float x, y; } GrCustomEditModelPoint;
@@ -185,7 +186,8 @@ typedef struct GrCustomEditModelInput {
     float dt;                /* Seconds since last poll; motion caps at 32ms. */
     float units_per_pixel;   /* Positive world distance per screen pixel. */
 #if defined(TARGET_PC)
-    int pointer_moved;
+    int pointer_moved, pointer_down;
+    int pointer_free; /* Ignore magnets while this is held. */
     float pointer_x, pointer_y; /* Absolute editor coordinates for local mouse input. */
 #endif
 } GrCustomEditModelInput;
@@ -272,6 +274,12 @@ typedef struct GrCustomEditModel {
     unsigned char preserve_fixed[GRCES_MAX_POINTS]; /* Visible/original pins latched for this drag. */
     /* Session preference and transient magnets, never part of a saved stage.
      * Residual motion keeps the raw intent moving while the result is snapped. */
+#if defined(TARGET_PC)
+    int pointer_knob;    /* The mouse rotates from a knob above the selection. */
+    int pointer_add;     /* Shift: add to the selection, keep proportions, 15 degree turns. */
+    int catalog_columns; /* Controller navigation follows the drawn grid. */
+    float spin_offset;
+#endif
     int snap_enabled, snap_flags, snap_label, snap_context, snap_bypass;
     float snap_units, snap_angle_offset, snap_rotation_basis;
     GrCustomEditModelPoint snap_offset;
@@ -470,5 +478,14 @@ void grCustomEditModelFrameCorner(const GrCustomEditModelFrame* frame,
 int grCustomEditModelCatalogIndices(const GrCustomEditModel* model,
     int* indices, int capacity); /* Category 0 all, 1 recent, 2 favorites. */
 const char* grCustomEditModelErrorString(GrCustomEditModelError error);
+#if defined(TARGET_PC)
+/* One GR_DESKTOP_* model command (grcustomeditdesktop.h). */
+void grCustomEditModelCommand(GrCustomEditModel* model, int command, int index,
+    float value, GrCustomEditModelResult* result);
+int grCustomEditModelRotateKnob(const GrCustomEditModel* model, float units_per_pixel,
+    GrCustomEditModelPoint* point);
+/* Bit per GRCECK_* type the selected edge can become. */
+unsigned int grCustomEditModelSurfaceKinds(const GrCustomEditModel* model);
+#endif
 
 #endif

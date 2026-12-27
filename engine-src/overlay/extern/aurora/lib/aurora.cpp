@@ -45,6 +45,7 @@ char g_gameName[4];
 namespace {
 constexpr Module Log{"aurora"};
 float g_hostTopInset = 0.f;
+float g_gameArea[4] = {0.f, 0.f, 1.f, 1.f};
 
 #ifdef AURORA_ENABLE_GX
 // GPU
@@ -357,10 +358,20 @@ void end_frame() noexcept {
 #endif
 
   const auto& presentSource = webgpu::present_source();
-  const auto uiViewport = webgpu::calculate_present_viewport(webgpu::g_graphicsConfig.surfaceConfiguration.width,
-                                                           webgpu::g_graphicsConfig.surfaceConfiguration.height,
-                                                           presentSource.size.width, presentSource.size.height);
-  const auto viewport = game_viewport_below_chrome(uiViewport, g_hostTopInset);
+  // The game keeps its aspect ratio. Host UI uses the whole window, so panels
+  // can sit in the space beside the game.
+  const float surfaceWidth = std::max(1.f, static_cast<float>(webgpu::g_graphicsConfig.surfaceConfiguration.width));
+  const float surfaceHeight = std::max(1.f, static_cast<float>(webgpu::g_graphicsConfig.surfaceConfiguration.height));
+  const gfx::Viewport uiViewport{
+      .left = 0.f, .top = 0.f, .width = surfaceWidth, .height = surfaceHeight, .znear = 0.f, .zfar = 1.f};
+  const auto viewport = game_viewport_below_chrome(
+      webgpu::calculate_present_viewport(webgpu::g_graphicsConfig.surfaceConfiguration.width,
+                                         webgpu::g_graphicsConfig.surfaceConfiguration.height,
+                                         presentSource.size.width, presentSource.size.height), g_hostTopInset);
+  g_gameArea[0] = viewport.left / surfaceWidth;
+  g_gameArea[1] = viewport.top / surfaceHeight;
+  g_gameArea[2] = viewport.width / surfaceWidth;
+  g_gameArea[3] = viewport.height / surfaceHeight;
 
   wgpu::BindGroup rmlBindGroup;
   bool rmlOverlay = false;
@@ -660,6 +671,7 @@ void aurora_note_input_publication(uint64_t pacing_wait_ns) {
 #endif
 }
 void aurora_end_frame() { aurora::end_frame(); }
+void aurora_get_game_area(float area[4]) { std::copy_n(aurora::g_gameArea, 4, area); }
 void aurora_set_host_top_inset(float pixels) {
   aurora::g_hostTopInset = std::isfinite(pixels) ? std::clamp(pixels, 0.f, 1024.f) : 0.f;
 }
