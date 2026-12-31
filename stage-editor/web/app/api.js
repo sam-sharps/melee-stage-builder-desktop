@@ -12,7 +12,22 @@ export class ApiError extends Error {
   }
 }
 
-async function request(method, url, body, { signal } = {}) {
+// The launcher checks a pack the player just chose. Until then the server turns
+// requests away untouched, so the same request can simply be made again.
+const CHECKING_LIMIT = 120000;
+
+async function request(method, url, body, options) {
+  const giveUp = Date.now() + CHECKING_LIMIT;
+  for (;;) {
+    try { return await requestOnce(method, url, body, options); }
+    catch (error) {
+      if (error.code !== "checking_assets" || Date.now() > giveUp) throw error;
+      await pollingDelay(300, options?.signal);
+    }
+  }
+}
+
+async function requestOnce(method, url, body, { signal } = {}) {
   const init = { method, headers: {}, signal };
   if (body !== undefined) {
     init.headers["Content-Type"] = "application/json";
@@ -57,6 +72,8 @@ export const api = {
   deleteStage: (slug) => request("POST", "/api/stages/delete", { slug }),
   moveStage: (slug, pack) => request("POST", "/api/stages/move", { slug, pack }),
   validate: (stage) => request("POST", "/api/web/validate", { stage }),
+  sendToUnlocked: (stages, choose = false) => request("POST", "/api/web/melee-unlocked", { stages, choose }),
+  reveal: (path) => request("POST", "/api/web/reveal", { path }),
   setIcon: (slug, dataUrl) => request("POST", "/api/stages/icon", { slug, data_url: dataUrl }),
   resetIcon: (slug) => request("POST", "/api/stages/icon/reset", { slug }),
   geometry(id) {

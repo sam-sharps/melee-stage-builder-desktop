@@ -29,8 +29,8 @@ function showControls() {
     ["Choose a stage", "Arrow keys", "Stick / D-pad"],
     ["Edit stage", "Double-click / Enter", "A"],
     ["Play stage", "F2", "A on Play"],
-    ["Stage actions", "Right-click", "A on Organize"],
-    ["Delete stage", "Delete", "A on Organize"],
+    ["Stage actions", "Right-click", "A on Actions"],
+    ["Delete stage", "Delete", "A on Actions"],
     ["Search stages", "Ctrl / ⌘ F", "A on search"],
     ["Next or previous control", "Tab / Shift+Tab", "R / L"],
     ["Back", "Esc", "B"],
@@ -46,6 +46,30 @@ export function suggestedName(name, entries) {
   let number = 1;
   while (names.has((name + " " + number).toLocaleLowerCase())) number++;
   return name + " " + number;
+}
+
+// Where the stage went, and what an opponent needs. Stages within the game's
+// own transfer limit reach the opponent by themselves.
+export function sentMessage({ sent, failed }) {
+  const large = sent.filter((stage) => !stage.online);
+  return {
+    title: !sent.length ? "Not sent" : sent.length === 1 ? sent[0].name + " is in Melee Unlocked" : plural(sent.length, "stage") + " sent to Melee Unlocked",
+    lines: [
+      sent.length ? "Pick Custom stage on its stage select." : "",
+      large.length ? (sent.length === 1 ? "It is" : large.map((stage) => stage.name).join(", ") + (large.length === 1 ? " is" : " are")) +
+        " too big to send during a match. To play online, give your opponent the file first." : "",
+      ...failed.map((stage) => stage.name + ": " + stage.error),
+    ].filter(Boolean),
+    file: large[0]?.path,
+  };
+}
+
+function showSent(result, api) {
+  const { title, lines, file } = sentMessage(result);
+  if (!file && !result.failed.length) return toast(title, { detail: lines[0], tone: "ok", timeout: 5000 });
+  openDialog({ title, body: h("div.stack", null, lines.map((line) => h("p", null, line))), actions: [
+    file ? { label: "Show file", onClick: async () => { try { await api.reveal(file); } catch (error) { toastError(error); } return false; } } : null,
+    { label: "Done", primary: true, autofocus: true }].filter(Boolean) });
 }
 
 function filePicker(accept, receive) {
@@ -100,13 +124,19 @@ export function mountDesktop(mount, ctx, route, signal) {
   const banner = h("div.desk-busy", { role: "status", hidden: true });
   replace(mount, top, body, footer, banner);
   let busy = false;
+  let working = null;
   let page;
   function setBusy(message) {
     busy = Boolean(message);
+    if (busy && !top.inert) working = document.activeElement;
     top.inert = body.inert = footer.inert = busy;
     banner.hidden = !busy;
     replace(banner, busy ? [h("span.spin"), message] : null);
-    if (!busy) page?.afterBusy?.();
+    if (busy) return;
+    // Work must not cost a controller its place on the page.
+    if (mount.contains(working) && (document.activeElement ?? document.body) === document.body) working.focus({ preventScroll: true });
+    working = null;
+    page?.afterBusy?.();
   }
   async function run(label, action) {
     if (busy || signal.aborted) return;
@@ -287,7 +317,7 @@ function mountLibrary({ ctx, actions, body, footer, signal, documents, folders, 
       value: suggestedName("Folder", folders()), confirmLabel: "Create" });
     if (!name) return;
     return run("Creating folder…", async () => {
-      const { pack } = await api.packs.create({ name, slug: "folder_" + slugify(name) });
+      const { pack } = await api.packs.create({ name, slug: "folder_" + (slugify(name) || "1") });
       await ctx.refresh();
       chooseFolder("folder:" + pack.slug);
       return pack.slug;
@@ -302,7 +332,7 @@ function mountLibrary({ ctx, actions, body, footer, signal, documents, folders, 
   async function removeFolder(pack) {
     const count = documents().filter((item) => owner(item) === pack.slug).length;
     const ok = await confirmDialog({ title: "Delete " + pack.name + "?", danger: true, confirmLabel: "Delete",
-      message: count ? "This permanently deletes the folder and " + plural(count, "stage") + " inside it." : "This deletes the empty folder." });
+      message: count ? "This deletes the folder and " + plural(count, "stage") + " inside it, also from saved selections." : "This deletes the empty folder." });
     if (!ok) return;
     await run("Deleting folder…", async () => {
       await api.packs.delete({ pack: pack.slug, deleteOwnedStages: Boolean(count) });
@@ -342,8 +372,32 @@ function mountLibrary({ ctx, actions, body, footer, signal, documents, folders, 
     });
   }
   async function remove(entry) {
-    if (!await confirmDialog({ title: "Delete " + entry.name + "?", message: "This permanently removes this stage from the library and any saved selections.", confirmLabel: "Delete", danger: true })) return;
-    await run("Deleting stage…", async () => { await api.deleteStage(entry.slug); await ctx.refresh(); });
+    if (!await confirmDialog({ title: "Delete " + entry.name + "?", message: "This removes the stage from the library and any saved selections.", confirmLabel: "Delete", danger: true })) return;
+    await run("Deleting stage…", async () => {
+      const shown = entries.filter((item) => matches(item, state.query));
+      const at = shown.indexOf(entry);
+      const next = shown[at + 1] || shown[at - 1];
+      await api.deleteStage(entry.slug);
+      if (next) state.slug = next.slug;
+      await ctx.refresh();
+      focusCard();
+    });
+  }
+
+  async function sendToUnlocked(stages, label, choose = false) {
+    let missing = false;
+    const result = await run("Sending " + label + "…", async () => {
+      try { return await api.sendToUnlocked(stages.map((entry) => entry.slug), choose); }
+      catch (error) {
+        if (error.code !== "melee_unlocked_not_found") throw error;
+        missing = error.message;
+      }
+    });
+    if (signal.aborted) return;
+    if (missing) {
+      openDialog({ title: missing, actions: [{ label: "Cancel", ghost: true },
+        { label: "Choose it…", primary: true, autofocus: true, onClick: () => { sendToUnlocked(stages, label, true); } }] });
+    } else if (result && !result.cancelled) showSent(result, api);
   }
 
   function stageMenu(anchor, entry) {
@@ -351,6 +405,8 @@ function mountLibrary({ ctx, actions, body, footer, signal, documents, folders, 
       { label: "Rename…", onClick: () => rename(entry) },
       { label: "Duplicate…", onClick: () => makeCopy(entry) },
       { label: "Move to…", onClick: () => move(entry) },
+      { sep: true },
+      { label: "Send to Melee Unlocked", testId: "send-unlocked", onClick: () => sendToUnlocked([entry], entry.name) },
       { sep: true },
       { label: "Choose photo…", onClick: () => filePicker("image/png,image/jpeg,image/webp", async (file) => {
         await api.setIcon(entry.slug, await dataUrlFromFile(file));
@@ -368,7 +424,9 @@ function mountLibrary({ ctx, actions, body, footer, signal, documents, folders, 
 
   function importStage() {
     filePicker("application/json,.json", async (file) => {
-      const stage = JSON.parse(await file.text());
+      let stage = null;
+      try { stage = JSON.parse(await file.text()); } catch { /* reported below */ }
+      if (!stage || typeof stage !== "object" || Array.isArray(stage)) throw new Error(file.name + " is not a stage from Melee Stage Builder.");
       await makeCopy({ name: stage.name || file.name.replace(/\.json$/i, ""), file: stage });
     });
   }
@@ -380,6 +438,7 @@ function mountLibrary({ ctx, actions, body, footer, signal, documents, folders, 
     const more = pack?.managed && iconButton("more", { title: pack.name + " folder actions", onClick: (event) =>
       openMenu(event.currentTarget, [
         { label: "Rename folder…", onClick: () => renameFolder(pack) },
+        count ? { label: "Send to Melee Unlocked", onClick: () => sendToUnlocked(documents().filter((item) => owner(item) === pack.slug), pack.name) } : null,
         { label: "Delete folder…", danger: true, onClick: () => removeFolder(pack) },
       ]) });
     return h("div.desk-folder-row", { dataset: { selected } }, select, more);
@@ -455,7 +514,7 @@ function mountLibrary({ ctx, actions, body, footer, signal, documents, folders, 
     const action = entry.template ? "Create and edit" : entry.store ? "Copy and edit" : "Edit";
     replace(footer, h("div.desk-selected", null, h("strong", null, entry.name), h("span", null, source)),
       h("span.desk-pad-hints", null, "A  Open    B  Back    L / R  Navigate"),
-      writable ? h("button.btn.btn-ghost", { type: "button", "aria-label": "Stage actions", onClick: (event) => stageMenu(event.currentTarget, entry) }, "Organize", icon("chevronDown")) : null,
+      writable ? h("button.btn.btn-ghost", { type: "button", "aria-label": "Stage actions", onClick: (event) => stageMenu(event.currentTarget, entry) }, "Actions", icon("chevronDown")) : null,
       writable ? h("button.btn", { type: "button", "data-testid": "test-stage", onClick: () => start(entry, "play") }, icon("play"), "Play") : null,
       h("button.btn.btn-primary", { type: "button", "data-testid": "edit-stage", onClick: () => start(entry) }, action));
   }
@@ -472,7 +531,7 @@ function mountLibrary({ ctx, actions, body, footer, signal, documents, folders, 
     } else if (active && (event.target === document.body || event.target.closest(".desk-card"))) {
       if (event.key === "Enter") start(active);
       if (event.key === "F2" && active.slug) start(active, "play");
-      if (event.key === "Delete" && active.slug) remove(active);
+      if ((event.key === "Delete" || event.key === "Backspace") && active.slug) remove(active);
     }
   }, { signal });
 
@@ -480,7 +539,7 @@ function mountLibrary({ ctx, actions, body, footer, signal, documents, folders, 
   if (ctx.data.player_setup?.has_ingame_saves) {
     api.nativeLibrary.list().then((result) => {
       if (signal.aborted) return;
-      saves = result.stages.map((entry) => ({ ...entry, key: entry.store + ":" + entry.id }));
+      saves = result.stages.map((entry) => ({ ...entry, name: entry.name || "Unnamed stage", key: entry.store + ":" + entry.id }));
       if (result.warnings?.length) toast("Some saved stages could not be read", { detail: result.warnings[0], tone: "warn" });
       render();
     }).catch((error) => { if (!signal.aborted) toastError(error); });

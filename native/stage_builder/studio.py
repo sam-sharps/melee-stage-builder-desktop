@@ -340,13 +340,18 @@ def serve(root: Path, profile: Path, parent: int, *, embedded=False) -> None:
             elif path.startswith("/fonts/"):
                 self.serve_static_file(module.WEB_DIR / path.lstrip("/"), module.WEB_DIR / "fonts")
             else:
-                self.send_error(409, "Finish asset setup to use this part of the library.")
+                self.send_checking()
 
         def do_POST(self):
             if ready():
                 super().do_POST()
             else:
-                self.send_error(409, "Finish asset setup before making changes.")
+                self.send_checking()
+
+        def send_checking(self):
+            """The launcher is still checking the assets, or a pack that was just chosen."""
+            self.send_json_response(409, {"success": False, "error_code": "checking_assets",
+                                          "error": "Finish asset setup to use this part of the library."})
 
         def send_cors_headers(self):
             self.send_header("Vary", "Origin")

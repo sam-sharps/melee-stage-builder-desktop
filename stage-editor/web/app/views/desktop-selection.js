@@ -165,7 +165,10 @@ export function mountSelection({ ctx, actions, body, footer, signal, documents, 
       stages.map((slug, index) => row(library.get(slug)?.name || slug, stages, index)),
       imported.map((id, index) => row(onDisc.find((item) => item.id === id)?.name || id, imported, index)),
       options.include_original_tournament_stages ? row("Melee originals (6)") : null);
-    if (focusIndex >= 0) queue.querySelectorAll("button")[focusIndex]?.focus();
+    if (focusIndex >= 0) {
+      const buttons = [...queue.querySelectorAll("button:not(:disabled)")];
+      (buttons[Math.min(focusIndex, buttons.length - 1)] || list.querySelector("button"))?.focus();
+    }
     replace(summary, h("strong", null, plural(count, "stage") + " selected"),
       over ? h("span.red", null, "Remove " + plural(over, "stage") + " to fit.") : null);
     primary.disabled = !count || over > 0;
@@ -200,7 +203,7 @@ export function mountSelection({ ctx, actions, body, footer, signal, documents, 
     const name = await promptDialog({ title: "Save selection", label: "Selection name", value: "Selection " + (presets().length + 1) });
     if (!name) return;
     await run("Saving selection…", async () => {
-      const { pack } = await api.packs.create({ name, slug: PREFIX + slugify(name) });
+      const { pack } = await api.packs.create({ name, slug: PREFIX + (slugify(name) || "1") });
       try {
         await api.packs.composition({ pack: pack.slug, stageOrder: selection.stages, selectedStageSlugs: selection.stages, launchStageSlug: launched() });
         await api.packs.packageOptions({ pack: pack.slug, options: selection.options });

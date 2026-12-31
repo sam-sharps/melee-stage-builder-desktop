@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import traceback
 from copy import deepcopy
 from collections.abc import Iterable
@@ -284,11 +285,9 @@ class StagePackConflictError(RuntimeError):
         message: str,
         *,
         owned_stage_slugs: list[str] | None = None,
-        referenced_by: dict[str, list[str]] | None = None,
     ) -> None:
         super().__init__(message)
         self.owned_stage_slugs = list(owned_stage_slugs or [])
-        self.referenced_by = dict(referenced_by or {})
 
 
 def reveal_file_in_finder(path: Path) -> dict[str, object]:
@@ -1194,23 +1193,6 @@ def delete_stage_pack(
             owned_stage_slugs=owned_stage_slugs,
         )
 
-    referenced_by: dict[str, list[str]] = {}
-    if owned_stage_slugs:
-        for other_pack in list_stage_packs(stages):
-            if other_pack["slug"] == normalized_slug or not other_pack["managed"]:
-                continue
-            for stage_slug in other_pack["stage_order"]:
-                if stage_slug in owned_stage_set:
-                    referenced_by.setdefault(stage_slug, []).append(
-                        str(other_pack["slug"])
-                    )
-        if referenced_by:
-            raise StagePackConflictError(
-                "Owned stage files are referenced by other packs; remove those references first",
-                owned_stage_slugs=owned_stage_slugs,
-                referenced_by=referenced_by,
-            )
-
     deleted_owned_stage_slugs: list[str] = []
     if delete_owned_stages:
         for stage_slug in owned_stage_slugs:
@@ -1268,7 +1250,8 @@ def next_stage_path_in_pack(pack_slug: str, slug_base: str) -> Path:
             indices.append(int(prefix))
     next_index = max(indices, default=-1) + 1
 
-    cleaned_base = sanitize_slug(slug_base)
+    # Windows limits the whole path, and the profile's own part of it is long.
+    cleaned_base = sanitize_slug(slug_base)[:60].strip("_")
     prefix, separator, remainder = cleaned_base.partition("_")
     if separator and prefix.isdigit() and remainder:
         cleaned_base = remainder
@@ -1389,10 +1372,19 @@ def remove_stage_references_from_pack_manifests(stage_slug: str) -> None:
             write_json_atomic(manifest_path, manifest)
 
 
+def follow_sent_stage(slug: str, moved_to: str | None = None) -> None:
+    import native_library
+    import unlocked_library
+    unlocked_library.follow(native_library.profile_directory(), slug, moved_to)
+
+
 def remove_stage_files(path: Path, slug: str) -> None:
+    """Take a stage out of the library. Its document stays in deleted-stages, for a change of mind."""
+    kept = STAGES_DIR.parent / "deleted-stages"
+    kept.mkdir(exist_ok=True)
+    os.replace(path, kept / f"{time.strftime('%Y%m%d-%H%M%S')}_{time.time_ns() % 10**9:09d}_{path.name}")
     generated_stage_icon_path(slug).unlink(missing_ok=True)
     custom_stage_icon_path(slug).unlink(missing_ok=True)
-    path.unlink()
 
 
 @stage_library_write
@@ -1417,8 +1409,11 @@ def move_stage_to_pack(slug: str, target: str) -> dict:
         if not path.is_file() or not path_resolves_inside(path, STAGES_DIR):
             continue
         original = path.read_bytes()
-        manifest = json.loads(original)
-        if manifest.get("schema") != STAGE_PACK_SCHEMA:
+        try:
+            manifest = json.loads(original)
+        except ValueError:
+            continue
+        if not isinstance(manifest, dict) or manifest.get("schema") != STAGE_PACK_SCHEMA:
             continue
         changed = False
         for key in ("stage_order", "selected_stage_slugs"):
@@ -1455,6 +1450,7 @@ def move_stage_to_pack(slug: str, target: str) -> dict:
             path.unlink(missing_ok=True)
         except OSError:
             pass
+    follow_sent_stage(slug, new_slug)
     return entry
 
 
@@ -1468,6 +1464,7 @@ def delete_stage_from_library(slug: str) -> dict:
     resolved_slug = stage_slug_from_path(path)
     remove_stage_files(path, resolved_slug)
     remove_stage_references_from_pack_manifests(resolved_slug)
+    follow_sent_stage(resolved_slug)
     return {
         "slug": resolved_slug,
         "name": stage_name(stage_data),
@@ -1486,12 +1483,16 @@ def create_stage_pack(
     display_name = name.strip()
     if not display_name:
         raise ValueError("Stage pack name is required")
-    pack_slug = sanitize_stage_pack_slug(slug or display_name)
+    base_slug = pack_slug = sanitize_stage_pack_slug(slug or display_name)[:60].strip("_")
     pack_dir = stage_pack_dir_from_slug(pack_slug)
     if not path_resolves_inside(pack_dir, STAGES_DIR):
         raise ValueError("Stage pack path must stay inside the stage library")
-    if pack_dir.exists():
-        raise FileExistsError(f"Stage pack already exists: {pack_slug}")
+    # A renamed folder keeps its old place, so a free name can have a taken one.
+    number = 1
+    while pack_dir.exists():
+        number += 1
+        pack_slug = f"{base_slug}_{number}"
+        pack_dir = stage_pack_dir_from_slug(pack_slug)
     if starter_stage is not None:
         validate_authoring_stage_payload(starter_stage)
 
@@ -4848,7 +4849,6 @@ class StageEditorHandler(http.server.BaseHTTPRequestHandler):
                     "success": False,
                     "error": str(error),
                     "owned_stage_slugs": error.owned_stage_slugs,
-                    "referenced_by": error.referenced_by,
                 },
             )
         except (RequestBodyError, ValueError) as error:

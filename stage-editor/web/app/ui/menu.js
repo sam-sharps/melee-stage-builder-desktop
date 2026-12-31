@@ -4,15 +4,18 @@ let current = null;
 
 export function closeMenu() {
   if (!current) return;
-  const { el, cleanup } = current;
+  const { el, cleanup, opener } = current;
+  const focused = el.contains(document.activeElement);
   current = null;
   cleanup();
   el.remove();
+  if (focused && opener?.isConnected) opener.focus({ preventScroll: true });
 }
 
 // items: [{label, keys, onClick, danger, disabled, sep, head, checked}]
 export function openMenu(anchor, items, { align = "start", testId = "menu" } = {}) {
   closeMenu();
+  const opener = document.activeElement;
   const el = h("div.menu", { role: "menu", "data-testid": testId });
   for (const item of items) {
     if (!item) continue;
@@ -88,7 +91,7 @@ export function openMenu(anchor, items, { align = "start", testId = "menu" } = {
     document.removeEventListener("keydown", onKey, true);
     window.removeEventListener("blur", closeMenu);
   };
-  current = { el, cleanup };
+  current = { el, cleanup, opener };
   el.querySelector("button:not(:disabled)")?.focus();
   return el;
 }

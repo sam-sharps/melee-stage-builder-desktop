@@ -28,7 +28,7 @@ Right-drag to pan and scroll to zoom. **Controls** lists every keyboard, mouse a
 | Take stage photo | F4 | Z + D-pad down |
 | Save and return to the library | Library | L + R + Start |
 
-On a Mac, use ⌘ in place of Ctrl. **Play** in the library starts you in the match. Use the same shortcut to jump back into editing. **Organize** lets you move, duplicate, or rename a stage.
+On a Mac, use ⌘ in place of Ctrl. **Play** in the library starts you in the match. Use the same shortcut to jump back into editing. **Actions** lets you move, duplicate, or rename a stage, or send it to Melee Unlocked.
 
 ## Play with friends
 
@@ -36,7 +36,7 @@ Choose the stages you want in **Play & netplay**, then choose **Use for play & n
 
 Choose **Play online** to host or join a friend with the same app version and asset pack. After character select, both of you see the same stage picker. **Your stages** and **Friend's stages** contain your saved creations, including edits made directly to a stage. P1 is the host and P2 is the guest. Use **L/R** on a controller or **Q/E** with the default keyboard controls to change folders. Either player can highlight a stage and confirm it. After a match, return to the picker to try the other player's stage. The shared libraries last for that connection. Your local saves stay on your own computer.
 
-Custom stage icons are photos from the game. The automatic view centers on the platforms near the player spawns. Online, a shared stage shows its exact edit photo when your computer has it, or the original stage photo while you browse. To choose your own picture, frame the stage in the local editor and press **F4**, or use **Game → Take Stage Photo**. Taking a photo in the editor saves the current edits and brings you back to them. You can also take a photo during local play. The photo leaves out fighters, the HUD and editor controls. In the stage library, **Organize → Use automatic photo** restores the default for the selected stage. A console export embeds the chosen pictures in the disc’s stage selector.
+Custom stage icons are photos from the game. The automatic view centers on the platforms near the player spawns. Online, a shared stage shows its exact edit photo when your computer has it, or the original stage photo while you browse. To choose your own picture, frame the stage in the local editor and press **F4**, or use **Game → Take Stage Photo**. Taking a photo in the editor saves the current edits and brings you back to them. You can also take a photo during local play. The photo leaves out fighters, the HUD and editor controls. In the stage library, **Actions → Use automatic photo** restores the default for the selected stage. A console export embeds the chosen pictures in the disc’s stage selector.
 
 During online play, the small **Ping** reading shows the round trip to your friend. After a game, choose **Diagnostics → Match report** or **F1 → Match report** to see how often each computer presented a frame late, whether either exceeded its CPU frame budget, and whether ping spiked between you. The report opens on the most recently finished match. You can select an earlier one or choose **Open saved reports** to see the files from previous sessions. Press **Esc** or controller **B** to return to the game.
 

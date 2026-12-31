@@ -145,7 +145,7 @@ export function fmt(value, digits = 1) {
   const number = Number(value);
   if (!Number.isFinite(number)) return "–";
   const rounded = Math.round(number * 10 ** digits) / 10 ** digits;
-  return rounded.toFixed(digits).replace(/\.?0+$/, (match) => (digits === 0 ? "" : match.includes(".") ? "" : match));
+  return String(rounded);
 }
 
 export function fmtFixed(value, digits = 1) {

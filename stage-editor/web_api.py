@@ -2268,7 +2268,7 @@ class WebApi:
             art = re.fullmatch(r"/api/web/stage-art/([a-zA-Z0-9_-]+)", path)
             if art:
                 return lambda handler: self._stage_art(handler, art.group(1))
-            photo = re.fullmatch(r"/api/web/stage-photo/(authored|template|saved)/([a-zA-Z0-9_./-]+)", path)
+            photo = re.fullmatch(r"/api/web/stage-photo/(authored|template|saved)/([\w./-]+)", unquote(path))
             if photo and (os.environ.get("MELEE_STAGE_BUILDER_RECIPE") or os.environ.get("MELEE_STAGE_PHOTO_DEFAULTS")):
                 return lambda handler: self._stage_photo(handler, photo[1], photo[2])
             if path == "/api/web/bootstrap":
@@ -2299,6 +2299,7 @@ class WebApi:
                 "/api/native-library/document": self._native_document,
                 "/api/jobs": self._post_job,
                 "/api/web/reveal": self._post_reveal,
+                "/api/web/melee-unlocked": self._post_melee_unlocked,
                 "/api/web/playtest/stop": self._stop_playtest,
                 "/api/stages/duplicate": self._post_duplicate,
                 "/api/stages/move": self._post_move,
@@ -2390,6 +2391,26 @@ class WebApi:
         except (ValueError, FileNotFoundError) as exc:
             raise HttpError(409, str(exc)) from exc
         self._send_json(handler, 200, stage)
+
+    def _post_melee_unlocked(self, handler: Any) -> None:
+        """``{stages: [slug], choose: bool}``: put the stages in Melee Unlocked's custom stage folder."""
+        import native_library
+        import unlocked_library
+        body = self._read_json_object(handler)
+        slugs = body.get("stages")
+        if not isinstance(slugs, list) or not slugs or not all(isinstance(slug, str) for slug in slugs):
+            raise HttpError(400, "stages must list stage slugs")
+        profile = native_library.profile_directory()
+        try:
+            if body.get("choose") and not unlocked_library.choose(profile):
+                result = {"cancelled": True}
+            else:
+                result = unlocked_library.send(self.server, profile, slugs)
+        except unlocked_library.NotFound as exc:
+            raise HttpError(409, str(exc), error_code="melee_unlocked_not_found") from exc
+        except (ValueError, RuntimeError, OSError) as exc:
+            raise HttpError(409, str(exc)) from exc
+        self._send_json(handler, 200, {"success": True, **result})
 
     def _stop_playtest(self, handler: Any) -> None:
         self._read_json_object(handler)
@@ -3264,7 +3285,8 @@ class WebApi:
         import native_library
         profile = native_library.profile_directory()
         in_pack = (resolved.name == "game.iso" and resolved.parent.parent == (profile / "packs").resolve())
-        if not in_pack and not any(_inside(resolved, allowed) for allowed in allowed_roots):
+        import unlocked_library
+        if not in_pack and not unlocked_library.sent_file(profile, resolved) and not any(_inside(resolved, allowed) for allowed in allowed_roots):
             raise HttpError(
                 400,
                 "Reveal is limited to .runtime/ and stage-editor/output/",
@@ -3278,7 +3300,7 @@ class WebApi:
         else:
             try:
                 completed = server.subprocess.run(
-                    (["explorer.exe", "/select," + str(resolved)] if server.sys.platform == "win32"
+                    (f'explorer.exe /select,"{resolved}"' if server.sys.platform == "win32"
                      else ["open", "-R", str(resolved)]),
                     cwd=server.ROOT,
                     capture_output=True,

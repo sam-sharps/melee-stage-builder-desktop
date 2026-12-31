@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { restoreStage, suggestedName } from "../app/views/desktop.js";
+import { restoreStage, sentMessage, suggestedName } from "../app/views/desktop.js";
 import { folderName, isSelection, selectionFromPack, selectionSize } from "../app/views/desktop-selection.js";
 
 test("controller users get a fresh copy name even with case differences", () => {
@@ -56,4 +56,33 @@ test("beginning a new disc includes only explicitly chosen stages and accounts f
   selection.options.include_original_tournament_stages = true;
   selection.stages.push("mine/one", "mine/two");
   assert.deepEqual(selectionSize(selection, { package: { capacity: 13 } }), { count: 8, over: 1 });
+});
+
+test("sending says where to find the stage, and when an opponent needs the file", () => {
+  const small = { name: "Levels", path: "/u/Levels.sbstage", online: true }, large = { name: "Village", path: "/u/Village.sbstage", online: false };
+  assert.deepEqual(sentMessage({ sent: [small], failed: [] }),
+    { title: "Levels is in Melee Unlocked", lines: ["Pick Custom stage on its stage select."], file: undefined });
+  const both = sentMessage({ sent: [small, large], failed: [{ name: "Bent", error: "Too many surfaces." }] });
+  assert.equal(both.title, "2 stages sent to Melee Unlocked");
+  assert.match(both.lines[1], /^Village is too big/);
+  assert.equal(both.lines[2], "Bent: Too many surfaces.");
+  assert.equal(both.file, large.path);
+  assert.deepEqual(sentMessage({ sent: [], failed: [{ name: "Bent", error: "No." }] }), { title: "Not sent", lines: ["Bent: No."], file: undefined });
+});
+
+test("whole numbers keep their zeros", async () => {
+  const { fmt } = await import("../app/dom.js");
+  assert.deepEqual([fmt(0, 0), fmt(10, 0), fmt(100, 0), fmt(10), fmt(1.25, 2), fmt(1.5, 2)], ["0", "10", "100", "10", "1.25", "1.5"]);
+});
+
+test("a request waits while the launcher checks a new pack", async () => {
+  const { api } = await import("../app/api.js");
+  const real = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async () => ++calls < 3
+    ? new Response(JSON.stringify({ success: false, error: "Finish asset setup", error_code: "checking_assets" }), { status: 409 })
+    : new Response(JSON.stringify({ success: true, status: "done" }));
+  try { assert.equal((await api.jobs.get("job", 0)).status, "done"); }
+  finally { globalThis.fetch = real; }
+  assert.equal(calls, 3);
 });

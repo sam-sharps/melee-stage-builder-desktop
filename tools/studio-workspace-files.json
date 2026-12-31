@@ -123,6 +123,8 @@
     "stage-editor/stages/neutral_templates/yoshis_story.json",
     "stage-editor/terminal_stage_conversion.py",
     "stage-editor/texture_extractor.py",
+    "stage-editor/unlocked_library.py",
+    "stage-editor/unlocked_stage.py",
     "stage-editor/web/app/api.js",
     "stage-editor/web/app/base-surfaces.js",
     "stage-editor/web/app/canvas/geometry-cache.js",

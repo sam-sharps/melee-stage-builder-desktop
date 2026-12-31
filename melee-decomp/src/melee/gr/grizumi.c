@@ -194,12 +194,11 @@ void grIzumi_801CBB88(void)
         Ground_GetStageGObj(0);
     } else {
         grIzumi_801CBCE8(0);
-        grIzumi_801CBCE8(1);
     }
 #else
     grIzumi_801CBCE8(0);
-    grIzumi_801CBCE8(1);
 #endif
+    grIzumi_801CBCE8(1);
     r3 = grIzumi_801CBCE8(3);
     grAnime_801C8780(r3, 3, 0, 0.0f, 1.0f);
     Ground_801C39C0();

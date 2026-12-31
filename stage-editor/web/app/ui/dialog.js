@@ -68,8 +68,11 @@ export function openDialog({
     event.preventDefault();
     if (closeOnEsc) close(null);
   });
+  // Selecting text can end outside the window; only a whole click there closes it.
+  let pressed = null;
+  el.addEventListener("pointerdown", (event) => { pressed = event.target; });
   el.addEventListener("click", (event) => {
-    if (event.target === el) close(null);
+    if (event.target === el && pressed === el) close(null);
   });
   document.body.appendChild(el);
   openDialogs.push(entry);
@@ -95,8 +98,8 @@ export function confirmDialog({ kicker = "", title, message, confirmLabel = "Con
       tone,
       body: h("div.stack", null, h("p.body", null, message), detail),
       actions: [
-        { label: cancelLabel, ghost: true, value: false },
-        { label: confirmLabel, primary: !danger, tone: danger ? "danger" : "", value: true, autofocus: true, testId: "dialog-confirm" },
+        { label: cancelLabel, ghost: true, value: false, autofocus: danger },
+        { label: confirmLabel, primary: !danger, tone: danger ? "danger" : "", value: true, autofocus: !danger, testId: "dialog-confirm" },
       ],
       onClose: (result) => resolve(result === true),
     });

@@ -425,10 +425,14 @@ def build_player_pack(server, payload, profile, *, activate, curated_preset=Fals
         receipt = (pack / "pack.json").read_bytes()
         pack_id = hashlib.sha256(receipt).hexdigest()
         installed = build_root / pack_id
-        if installed.exists():
-            if (installed / "pack.json").read_bytes() != receipt or prepare_player_pack.output_files(installed) != json.loads(receipt)["files"]:
-                raise ValueError("A previously built pack has changed on disk. Choose a new output after reviewing it.")
-        else:
+        try:
+            intact = ((installed / "pack.json").read_bytes() == receipt
+                      and prepare_player_pack.output_files(installed) == json.loads(receipt)["files"])
+        except (OSError, ValueError):
+            intact = False
+        if not intact:
+            if installed.exists():
+                installed.rename(Path(tmp) / "damaged")
             pack.rename(installed)
         if activate:
             server.write_bytes_atomic(profile / "active-pack.txt", f"packs/{pack_id}\n".encode())

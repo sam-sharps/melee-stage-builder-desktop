@@ -335,7 +335,12 @@ class NativePlaytest:
                     continue
                 if pending["slug"] == selected:
                     if (pending["revision"], pending["package"]) != (session["revision"], digest):
-                        raise ValueError("A draft uses an older stage. Reopen the library to recover it.")
+                        # The library could not take this draft, and the stage has changed since.
+                        # Keep its files, but do not let it hold the stage.
+                        aside = profile / "set-aside-drafts"
+                        aside.mkdir(exist_ok=True)
+                        folder.rename(aside / folder.name.lstrip("."))
+                        continue
                     scratch = folder
                     break
             # A fresh directory also prevents in-memory and on-disk save files

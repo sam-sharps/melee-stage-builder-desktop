@@ -359,3 +359,56 @@ def test_pinned_asset_thumbnail_survives_stage_changes(library, monkeypatch, act
     assert original.stat().st_mtime_ns == stamp
     assert not server.generated_stage_icon_path(slug).exists()
     assert not server.custom_stage_icon_path(slug).exists()
+
+
+def test_a_refused_draft_cannot_hold_a_changed_stage(library):
+    lib = library
+    scratch = lib.launch()
+    lib.save(scratch, sha="12" * 20)
+    draft = (scratch / "user/stage-builder-local.bin").read_bytes()
+    (scratch / "returned.txt").touch()
+    assert lib.player.collect_edits(lib.api, lib.profile)["error"]
+    # A rename makes the package match again under a new document.
+    stage = json.loads(lib.source.read_bytes())
+    lib.server.write_json_atomic(lib.source, {**stage, "name": "Renamed"})
+    source = lib.source.read_bytes()
+    catalog = lib.profile / "packs/abcdef/catalog.json"
+    data = json.loads(catalog.read_bytes())
+    data["documents"][0]["sha256"] = hashlib.sha256(source).hexdigest()
+    lib.server.write_json_atomic(catalog, data)
+    reopened = lib.launch()
+    assert reopened != scratch and not scratch.exists()
+    kept = lib.profile / "set-aside-drafts" / scratch.name.lstrip(".")
+    assert (kept / "user/stage-builder-local.bin").read_bytes() == draft
+
+
+def test_deleting_keeps_a_copy_and_reaches_saved_selections(library):
+    server = library.server
+    original = library.source.read_bytes()
+    server.write_stage_pack_manifest(server.STAGES_DIR / "lab", "Lab")
+    selection = server.stage_pack_manifest_path("saved_disc")
+    server.write_json_atomic(selection, {
+        "schema": server.STAGE_PACK_SCHEMA, "name": "Tournament", "stage_order": ["lab/arena"],
+        "selected_stage_slugs": ["lab/arena"], "launch_stage_slug": "lab/arena"})
+    server.delete_stage_pack("lab", delete_owned_stages=True)
+    assert not library.source.exists()
+    assert json.loads(selection.read_bytes())["stage_order"] == []
+    kept, = (server.STAGES_DIR.parent / "deleted-stages").iterdir()
+    assert kept.read_bytes() == original and kept.name.endswith("_arena.json")
+
+
+def test_names_that_are_taken_long_or_not_latin(library):
+    server = library.server
+    stage = json.loads(library.source.read_bytes())
+    first, _ = server.create_stage_pack("Folder 1", slug="folder_folder_1")
+    server.rename_stage_pack(first["slug"], "Tournament")
+    second, _ = server.create_stage_pack("Folder 1", slug="folder_folder_1")
+    assert first["slug"] != second["slug"] and second["name"] == "Folder 1"
+    entry = server.create_stage_in_pack(first["slug"], {**stage, "name": "A" * 240})
+    assert len(entry["slug"].split("/")[1]) < 70 and entry["name"] == "A" * 240
+    entry = server.create_stage_in_pack(first["slug"], {**stage, "name": "日本"})
+    from urllib.parse import quote
+    assert library.api._route("GET", "/api/web/stage-photo/authored/" + quote(entry["slug"]))
+    # One damaged folder file must not stop a move somewhere else.
+    server.stage_pack_manifest_path(second["slug"]).write_text("{")
+    assert server.move_stage_to_pack("lab/arena", first["slug"])["slug"].startswith(first["slug"])

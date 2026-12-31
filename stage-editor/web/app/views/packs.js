@@ -588,11 +588,7 @@ export async function mountPacks(mount, ctx, route) {
       renderMain();
     } catch (error) {
       if (destroyed) return;
-      if (error.status === 409 && error.payload?.referenced_by) {
-        toast("Other packs reference stages in this pack", { tone: "warn", detail: "Remove those references first." });
-      } else {
-        toastError(error, "Could not delete the pack");
-      }
+      toastError(error, "Could not delete the pack");
     }
   }
 
