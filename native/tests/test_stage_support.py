@@ -1,4 +1,5 @@
 """The installer switches stage support with studio.py alone, straight from the packed workspace."""
+import json
 import subprocess
 import sys
 import zipfile
@@ -35,3 +36,17 @@ def test_without_melee_unlocked_on_says_so_and_off_has_nothing_to_do(studio, tmp
     code, note = studio("on")
     assert code == 1 and "Melee Unlocked" in note
     assert studio("off") == (0, "")
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="Uses the Mac places")
+def test_on_and_off_are_recorded_and_friends_stages_follow(studio, tmp_path):
+    game = tmp_path / "Downloads/MeleeUnlocked.app/Contents/Resources/melee_game-arm64.so"
+    settings = tmp_path / "Library/Application Support/Melee Unlocked/launcher.ini"
+    for path, data in ((game, b"official"), (settings, b"fullscreen=1\n")):
+        path.parent.mkdir(parents=True)
+        path.write_bytes(data)
+    assert studio("on") == (0, "") and settings.read_bytes() == b"fullscreen=1\nsbdownloads=1\n"
+    record = tmp_path / "profile/melee-unlocked.json"
+    assert json.loads(record.read_text()) == {"support": True, "opponents": ""}
+    assert studio("off") == (0, "") and settings.read_bytes() == b"fullscreen=1\n"
+    assert json.loads(record.read_text()) == {"support": False}

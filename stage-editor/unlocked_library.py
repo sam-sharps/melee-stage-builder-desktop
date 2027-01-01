@@ -110,8 +110,7 @@ def choose(profile):
 
 
 def _save(profile, record):
-    from tools.pack_progress import atomic_text
-    atomic_text(profile / RECORD, json.dumps(record, indent=2) + "\n")
+    unlocked_patch.write(profile / RECORD, (json.dumps(record, indent=2) + "\n").encode())
 
 
 def follow(profile, slug, moved_to=None):

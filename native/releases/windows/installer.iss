@@ -102,9 +102,13 @@ begin
 end;
 
 procedure SwitchSupport(const Action: String);
+var
+  Code: Integer;
 begin
-  while (StageSupport(Action, SupportNote) = 3)
-    and (MsgBox('Close Melee Unlocked, then choose Retry.', mbConfirmation, MB_RETRYCANCEL) = IDRETRY) do;
+  repeat
+    Code := StageSupport(Action, SupportNote);
+  until (Code <> 3) or (MsgBox('Close Melee Unlocked, then choose Retry.', mbConfirmation, MB_RETRYCANCEL) <> IDRETRY);
+  if (Code <> 0) and (SupportNote = '') then SupportNote := 'Turn it on from the stage library.';
 end;
 
 procedure ShowFolder;
