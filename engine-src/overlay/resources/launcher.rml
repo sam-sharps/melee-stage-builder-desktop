@@ -121,7 +121,7 @@
           <button id="online-port-toggle" class="mini">Options</button>
           <div id="online-ports"><div id="net-delay-row" class="row" data-desc="Frames of input delay in fights, for both of you."><span class="name">Input delay</span><button id="net-delay" class="value">2 frames</button></div><div class="row" data-desc="If your router cannot open this UDP port by itself, forward it to this computer."><span class="name">This computer’s port</span><input type="text" id="direct-local-port" maxlength="5" value="41000" /></div><div id="remote-port-row" class="row" data-desc="Used when your friend’s address has no port in it."><span class="name">Friend’s port</span><input type="text" id="direct-remote-port" maxlength="5" value="41000" /></div></div>
           <p id="online-setup-hint" class="network-help">Hosting and joining unlock when your stage pack is ready.</p><p id="net-status" class="connection-status">Offline</p>
-          <p id="net-peer" class="network-help">No peer connected</p>
+          <p id="net-peer" class="network-help"></p>
         </div>
         <div id="page-debug" class="page">
           <h3 class="settings-heading">Debug</h3>

@@ -66,7 +66,7 @@
         <div id="page-online" class="page">
             <h3 class="settings-heading">Connection</h3>
             <p id="net-status" class="connection-status">Offline</p>
-            <p id="net-peer" class="network-help">No peer connected</p>
+            <p id="net-peer" class="network-help"></p>
             <div id="host-mapping" class="host-mapping">
               <p id="host-mapping-state" class="host-mapping-state">Opening port with UPnP…</p>
               <p id="host-mapping-message" class="host-mapping-message">Looking for your router…</p>

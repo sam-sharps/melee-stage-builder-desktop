@@ -49,7 +49,7 @@ typedef struct PcTimelinePause {
     uint32_t generation, reason;
     int32_t target;
     bool active, fatal, proposed, ready, peer_ready, go, ack;
-    uint64_t peer_ready_ns, peer_received_ns, resume_ns;
+    uint64_t since_ns, peer_ready_ns, peer_received_ns, resume_ns;
 } PcTimelinePause;
 
 /* A peer may already have executed past the first proposal. Rendezvous only

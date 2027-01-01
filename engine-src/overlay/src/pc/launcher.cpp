@@ -496,7 +496,7 @@ void refresh_network_status(Rml::ElementDocument* doc) {
     pc_net_get_status(&state);
     for (const char* id : {"net-status", "debug-status"})
         document_text(doc, id, state.status[0] ? state.status : "Offline");
-    document_text(doc, "net-peer", state.peer[0] ? state.peer : "No peer connected");
+    document_text(doc, "net-peer", state.peer);
     document_text(doc, "net-ping", state.connected ? std::to_string(state.ping_ms) + " ms" : "—");
     document_text(doc, "net-current-delay", state.active ? std::to_string(state.input_delay) + " frames" : "—");
     document_text(doc, "net-rollbacks", std::to_string(state.rollbacks));
@@ -942,7 +942,7 @@ class Launcher final : public Rml::EventListener {
         case 2:
             return {"frozen-stadium", "free-camera", "ucf"};
         case 4:
-            return {"direct-host-game", "direct-host", "direct-join-game", "online-host", "online-join", "host-copy-address", "online-port-toggle", "net-delay", "direct-local-port", "direct-remote-port", "online-back"};
+            return {"online-host", "online-join", "host-copy-address", "direct-host-game", "direct-host", "direct-join-game", "online-port-toggle", "net-delay", "direct-local-port", "direct-remote-port", "online-back"};
         case 5:
             return {"connection-quality-hud", "google-probe", "flight-recorder", "open-recordings", "backend", "net-latency", "net-jitter"};
         case 6:
@@ -1085,7 +1085,11 @@ class Launcher final : public Rml::EventListener {
     }
     void show_tab(int next) {
         select_tab(next);
-        if (online_flow) { enter_rows(); return; }
+        if (online_flow) {
+            document->UpdateDocument();
+            element(document->IsClassSet("joining") ? "direct-host" : "direct-host-game")->Focus();
+            return;
+        }
         if (auto* e = element(tab_ids[tab])) {
             e->Focus();
             e->ScrollIntoView();
@@ -1160,6 +1164,9 @@ class Launcher final : public Rml::EventListener {
         else if (focus->IsClassSet("value") && !focus->IsClassSet("action")) {
             if (!cycle(id, direction))
                 action(id);  // two states: either arrow flips it
+        } else if (online_flow) {
+            const bool join = direction > 0;
+            if (join != document->IsClassSet("joining")) action(join ? "online-join" : "online-host");
         } else if (settings && direction < 0)
             show_tab(tab);
     }

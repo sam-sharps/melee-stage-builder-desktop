@@ -14,7 +14,7 @@
  *   MELEE_NET_PORT=n             local UDP port (default 41000)
  *   MELEE_NET_PLAYER=0|1         which controller port the local player drives
  *   MELEE_NET_DELAY=n|auto       input delay in frames (default auto: from ping and jitter)
- *   MELEE_NET_CONNECT_TIMEOUT_MS=ms first peer wait (default 300000, clamped 1000..600000)
+ *   MELEE_NET_CONNECT_TIMEOUT_MS=ms first peer wait (default 300000 to join, no limit to host; clamped 1000..600000)
  *   MELEE_NET_RECONNECT_MS=ms    resume an interrupted session for this long (default 3000, 0 off)
  *   MELEE_NET_SIM_LOSS=percent   drop that share of outgoing packets
  *   MELEE_NET_SIM_DELAY_MS=ms    hold every outgoing packet that long
@@ -59,6 +59,7 @@ _Static_assert(PC_MATCH_HEALTH_QUALITY_WIRE_SIZE <= REL_MAX, "quality telemetry 
 #include <SDL3/SDL_thread.h>
 #include <SDL3/SDL_timer.h>
 #include <errno.h>
+#include <limits.h>
 #include <stdatomic.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -1717,7 +1718,7 @@ static int initial_connect_timeout_ms(bool matched) {
     }
     const char* value = getenv("MELEE_NET_CONNECT_TIMEOUT_MS");
     if (value == NULL) {
-        return CONNECT_TIMEOUT_MS;
+        return s_direct_mode == 1 ? INT_MAX : CONNECT_TIMEOUT_MS; /* a host waits until its player stops */
     }
     char* end = NULL;
     errno = 0;
@@ -2383,6 +2384,7 @@ void net_status_publish(void) {
     status.listening = net.active && s_direct_mode == 1 && !atomic_load(&s_direct_peer_ready);
     status.failed = net.hs == HS_FAILED || s_status >= PC_NET_PEER_TIMEOUT ||
         (s_status == PC_NET_PEER_LEFT && s_peer_left);
+    status.listening = status.listening && !status.failed;
     status.local_player = net.local;
     status.local_port = s_bound_port;
     status.ping_ms = (int)(net.ping_us / 1000);
@@ -2396,11 +2398,11 @@ void net_status_publish(void) {
         SDL_UnlockMutex(net.tx_lock);
     }
     const char* exchange = pc_net_builder_exchange_status();
-    const char* label = status.listening ? "Hosting: waiting for your friend to Join." :
-        status.connected ? "Connected: rollback active in matches." :
+    const char* label = status.listening ? "Waiting for your friend to join." :
         status.failed ? failure_text() :
+        status.connected ? "Connected." :
         exchange ? exchange :
-        status.active ? "Connecting: waiting for the peer and match handshake." : "Disconnected.";
+        status.active ? "Connecting to your friend." : "Disconnected.";
     snprintf(status.status, sizeof status.status, "%s", label);
     ui_lock();
     if (!status.active && s_ui_status.failed) {
@@ -3731,6 +3733,7 @@ static void timeline_request(unsigned reason, bool fatal) {
         p->active = true;
         p->target = net.frame;
         p->reason = reason;
+        p->since_ns = SDL_GetTicksNS();
         pc_match_health_pause_begin(reason, SDL_GetTicksNS());
         pc_log_line("net timeline: pause generation=%u target=%d reason=%u", generation,
             p->target, reason);
@@ -3774,6 +3777,7 @@ void net_timeline_rel(const void* payload, int len) {
         p->generation = generation;
         p->target = target > net.frame ? target : net.frame;
         p->reason = reason;
+        p->since_ns = SDL_GetTicksNS();
         p->active = true;
         if (!was_paused) pc_match_health_pause_begin(reason, SDL_GetTicksNS());
         pc_log_line("net timeline: peer pause generation=%u target=%d reason=%u", generation,
@@ -3813,8 +3817,9 @@ void net_timeline_phase(int32_t offset_us) {
 }
 
 /* Read the state belonging to this frame's original deadline, including when
- * several fresh ticks run after a stall. Never turn an uncertified interval
- * into a repeated last value. Already transmitted pads remain immutable. */
+ * several fresh ticks run after a stall. Where this computer froze and read
+ * nothing, the last sample is held: both sides only ever play what was sent,
+ * so a few held frames cost far less than the match. */
 static bool capture_local_sample(bool fresh) {
     if (!fresh) return true;
     PADStatus pads[4];
@@ -3823,13 +3828,10 @@ static bool capture_local_sample(bool fresh) {
         if (deadline > SDL_GetTicksNS()) return false;
         PcInputHistoryResult result = pc_input_history_read(deadline, pads);
         if (result != PC_INPUT_HISTORY_OK) {
-            bool overflow = result == PC_INPUT_HISTORY_EXPIRED;
-            pc_match_health_input_gap(overflow);
-            timeline_request(overflow ? PC_MATCH_PAUSE_HISTORY_OVERFLOW : PC_MATCH_PAUSE_INPUT_GAP,
-                true);
-            pc_log_line("net timeline: history refused frame=%d deadline_ns=%llu result=%d",
+            pc_match_health_input_gap(result == PC_INPUT_HISTORY_EXPIRED);
+            pc_log_line("net timeline: no input for frame=%d deadline_ns=%llu result=%d, holding the last",
                 net.frame, (unsigned long long)deadline, result);
-            return false;
+            return true;
         }
         if (getenv("MELEE_INPUT_TRACE"))
             pc_log_line("net input: capture=%d target=%d deadline_ns=%llu button=%04x stick=%d,%d",
@@ -3887,6 +3889,24 @@ static bool timeline_service(uint64_t now) {
     return true;
 }
 
+/* A parked clock never reaches wait_remote(), so the bounds that end a lost
+ * session are kept here too: a peer that is gone, one that still sends but
+ * never agrees, or a history that cannot be continued. */
+static bool timeline_pause_over(void) {
+    const PcTimelinePause* p = &s_timeline_pause;
+    if (!net.active || !p->active) return false;
+    uint64_t heard = rx_heard_ns(), now = SDL_GetTicksNS();
+    uint64_t silent = (uint64_t)(STALL_TIMEOUT_MS + s_rc_window_ms) * 1000000ull;
+    bool quiet = heard && now > heard + silent;
+    bool stuck = now > p->since_ns + (p->fatal ? silent : NO_PROGRESS_TIMEOUT_MS * 1000000ull);
+    if (!quiet && !stuck) return false;
+    pc_log_line("net timeline: pause at frame %d ends the session (%s)", net.frame,
+        quiet ? "peer silent" : p->fatal ? "history lost" : "no agreement");
+    s_status = PC_NET_PEER_TIMEOUT;
+    pc_net_disconnect();
+    return true;
+}
+
 static bool timeline_prepare(void) {
     timeline_health_update();
     timeline_health_send();
@@ -3896,6 +3916,7 @@ static bool timeline_prepare(void) {
         pc_net_disconnect();
         return false;
     }
+    if (timeline_pause_over()) return false;
     uint64_t now = SDL_GetTicksNS();
     if (!timeline_eligible()) {
         /* An editor/scene request can close gameplay while a pause proposal
@@ -4645,7 +4666,7 @@ static bool run_idle_correction(int32_t from, bool (*tick)(void*),
 
 bool pc_net_finish_deferred_replay(bool (*tick)(void*), bool (*complete)(void*),
                                     void* context) {
-    if (s_timeline_pause.active && s_timeline_pause.fatal) return false;
+    if (s_timeline_pause.active && s_timeline_pause.fatal) return timeline_pause_over();
     if (!net.active || s_idle_deferred_at < 0 || s_rb_frame < 0) return true;
     /* A no-wait XFB or a missed idle budget must not let a new tick raise an
      * I/O barrier over the outstanding history. A recording frame can already
