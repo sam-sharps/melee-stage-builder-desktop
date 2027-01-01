@@ -73,6 +73,9 @@ static bool grCustomEditNativeUseLocal(void) {
   mounted = false;
   return true;
 }
+static bool grCustomEditNativeUseShared(void) {
+  return grCustomEditNativeUseLocal();
+}
 static bool grCustomEditNativeExportLibrary(uint8_t *out, uint32_t capacity,
                                             uint32_t *size) {
   *size = mounted ? imported_size : local_size;

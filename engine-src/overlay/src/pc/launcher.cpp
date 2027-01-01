@@ -2369,7 +2369,7 @@ public:
     // overlay pauses the game nothing redraws it, so the frozen frame behind
     // the menu would go black: hold the change until the menu closes.
     bool resize_pending = false;
-    bool connection_waiting = false, connection_opened_menu = false;
+    bool connection_waiting = false, connection_opened_menu = false, session_active = false;
     int connection_previous_tab = 0;
     bool confirm_session = false, confirm_return = true, confirm_connect = false;
     bool chrome_initialized = false, chrome_visible = false;
@@ -3027,6 +3027,28 @@ public:
             }
         }
     }
+    void open_connection() {
+        if (open) return;
+        open = true;
+        binding = -1;
+        PADBlockInput(true);
+        pc_android_set_launcher_active(true);
+        refresh();
+        quiet = true;
+        document->Show();
+        show_tab(4);
+        quiet = false;
+    }
+    // A session can also end after both players have connected. Say why instead
+    // of leaving the player in an offline game that looks the same.
+    void check_session() {
+        if (!document) return;
+        PcNetStatus state{};
+        pc_net_get_status(&state);
+        const bool ended = session_active && !state.active && state.failed;
+        session_active = state.active;
+        if (ended && !connection_waiting) open_connection();
+    }
     void connection_wait(bool waiting) {
         if (!document)
             return;
@@ -3036,34 +3058,14 @@ public:
             connection_waiting = true;
             connection_previous_tab = tab;
             connection_opened_menu = !open && !state.connected;
-            if (connection_opened_menu) {
-                open = true;
-                binding = -1;
-                PADBlockInput(true);
-                pc_android_set_launcher_active(true);
-                refresh();
-                quiet = true;
-                document->Show();
-                show_tab(4);
-                quiet = false;
-            }
+            if (connection_opened_menu) open_connection();
         } else if (!waiting) {
             const bool close_automatic = connection_waiting && connection_opened_menu;
             connection_waiting = false;
             connection_opened_menu = false;
             if (state.failed) {
                 // Keep the reason visible instead of silently continuing offline.
-                if (!open) {
-                    open = true;
-                    binding = -1;
-                    PADBlockInput(true);
-                    pc_android_set_launcher_active(true);
-                    refresh();
-                    quiet = true;
-                    document->Show();
-                    show_tab(4);
-                    quiet = false;
-                }
+                open_connection();
             } else if (close_automatic) {
                 open = false;
                 binding = -1;
@@ -3772,6 +3774,7 @@ extern "C" bool pc_menu_event(const SDL_Event* event) {
 extern "C" void pc_menu_update(void) {
     port_menu.native_actions();
     port_menu.update_chrome();
+    port_menu.check_session();
 #if defined(__APPLE__)
     const bool library_button = window_fullscreen(port_menu.window);
 #else

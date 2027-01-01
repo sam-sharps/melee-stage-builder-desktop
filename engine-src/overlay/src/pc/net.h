@@ -82,7 +82,7 @@ typedef struct PcNetStatus {
     int local_player, local_port, ping_ms, input_delay, fixed_fight_delay;
     int simulated_latency_ms, simulated_jitter_ms;
     uint32_t rollbacks, max_rollback_depth;
-    char status[160], peer[256];
+    char status[256], peer[256];
 } PcNetStatus;
 /* A copied presentation snapshot, safe for launcher/F1 reads. */
 void pc_net_get_status(PcNetStatus* out);
@@ -257,14 +257,16 @@ bool pc_net_desync(void);
 /* Why the last session ended (kept until the next connect): 0 still up /
  * never broke, 1 the peer left (BYE), 2 timeout, 3 desync, 4 incompatible
  * protocol version, 5 an interruption could not be resumed (the input gap
- * outran the rings, or the peer answered for another session or seed). */
+ * outran the rings, or the peer answered for another session or seed), 6 the
+ * two players do not have the same stages installed. */
 enum {
     PC_NET_PEER_OK,
     PC_NET_PEER_LEFT,
     PC_NET_PEER_TIMEOUT,
     PC_NET_PEER_DESYNC,
     PC_NET_PEER_INCOMPATIBLE,
-    PC_NET_PEER_RESUME
+    PC_NET_PEER_RESUME,
+    PC_NET_PEER_STAGES
 };
 int pc_net_peer_status(void);
 void pc_net_peer_status_clear(void);

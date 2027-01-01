@@ -22,6 +22,7 @@ struct {
     Counter* document = nullptr;
     uint64_t last_fps = 0, last_network_status = 0;
     void native_actions() {}
+    void check_session() {}
     void update_chrome() {}
     void update_quality() {}
     void refresh_bindings() {}

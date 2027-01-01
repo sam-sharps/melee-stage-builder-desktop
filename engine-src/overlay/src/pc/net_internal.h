@@ -392,6 +392,7 @@ struct NetSession {
     /* match handshake (net_handshake.c) */
     int hs; /* HS_* */
     bool hs_host;
+    bool stages_differ;
     bool direct;   /* MELEE_NET: no lobby, so the session agrees its own match */
     uint32_t seed; /* agreed RNG seed (0: none) */
     int32_t start_frame;

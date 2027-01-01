@@ -325,6 +325,8 @@ def serve(root: Path, profile: Path, parent: int, *, embedded=False) -> None:
         module.WEB_API.playtest.owner = parent
         module.WEB_API.playtest.owner_alive = parent_alive
         module.WEB_API.playtest.prepare_handoff = lambda view: embedded_preview_handoff(root, profile, parent, view, ready)
+        import online_library
+        online_library.start(module.WEB_API, profile, ready)
 
     def load_fixed_catalog():
         receipt = json.loads((profile / INSTALL_RECEIPT).read_bytes())

@@ -964,7 +964,7 @@ static void rx_dispatch(void* buf, int n) {
             return;
         }
         s_rx_left = true;
-        s_rx_why = u->bye.reason <= PC_NET_PEER_RESUME ? u->bye.reason : PC_NET_PEER_LEFT;
+        s_rx_why = u->bye.reason <= PC_NET_PEER_STAGES ? u->bye.reason : PC_NET_PEER_LEFT;
         pc_log_line("net: peer left (reason %d) at frame %d", s_rx_why, atomic_load(&s_frame_pub));
         break;
     default:
@@ -2167,6 +2167,7 @@ static void session_reset(void) {
     rel_reset();
     net.hs = HS_IDLE;
     net.hs_host = false;
+    net.stages_differ = false;
     net.direct = false; /* pc_net_init() sets it back for a MELEE_NET session */
     net.seed = 0;
     net.start_frame = -1;
@@ -2361,12 +2362,27 @@ void pc_net_get_status(PcNetStatus* out) {
     sim_status(&out->simulated_latency_ms, &out->simulated_jitter_ms);
 }
 
+/* What the player can do about a session that could not start or go on. */
+static const char* failure_text(void) {
+    if (s_status == PC_NET_PEER_STAGES)
+        return "You and your friend have different stages installed. In the stage library, open Stage select and "
+               "both choose Use default stages. Your own stages are still shared.";
+    if (s_status == PC_NET_PEER_INCOMPATIBLE)
+        return "You and your friend have different versions of Melee Stage Builder. Update both, then reconnect.";
+    if (s_status == PC_NET_PEER_TIMEOUT && rx_heard_ns() == 0)
+        return "Could not reach your friend. Check the address and port, then reconnect.";
+    if (s_status == PC_NET_PEER_LEFT) return "Your friend left the game.";
+    if (s_status == PC_NET_PEER_TIMEOUT) return "Lost the connection to your friend. Return to Home to reconnect.";
+    return "The connection ended. Return to Home to reconnect.";
+}
+
 void net_status_publish(void) {
     PcNetStatus status = {0};
     status.active = net.active;
     status.connected = net.active && net.hs == HS_DONE;
     status.listening = net.active && s_direct_mode == 1 && !atomic_load(&s_direct_peer_ready);
-    status.failed = net.hs == HS_FAILED || s_status >= PC_NET_PEER_TIMEOUT;
+    status.failed = net.hs == HS_FAILED || s_status >= PC_NET_PEER_TIMEOUT ||
+        (s_status == PC_NET_PEER_LEFT && s_peer_left);
     status.local_player = net.local;
     status.local_port = s_bound_port;
     status.ping_ms = (int)(net.ping_us / 1000);
@@ -2382,7 +2398,7 @@ void net_status_publish(void) {
     const char* exchange = pc_net_builder_exchange_status();
     const char* label = status.listening ? "Hosting: waiting for your friend to Join." :
         status.connected ? "Connected: rollback active in matches." :
-        status.failed ? "Connection failed. Return to the launcher to reconnect." :
+        status.failed ? failure_text() :
         exchange ? exchange :
         status.active ? "Connecting: waiting for the peer and match handshake." : "Disconnected.";
     snprintf(status.status, sizeof status.status, "%s", label);
@@ -4561,7 +4577,7 @@ static bool after_tick(bool scene_ending, bool idle_replay) {
          * desync a minute later. INCOMPATIBLE rides the BYE, so the peer
          * reports the same class even when its own side of the exchange was
          * still waiting. */
-        s_status = PC_NET_PEER_INCOMPATIBLE;
+        s_status = net.stages_differ ? PC_NET_PEER_STAGES : PC_NET_PEER_INCOMPATIBLE;
         pc_log_line("net: refusing this session at frame %d, the peers did not agree on the "
                     "match parameters",
             net.frame);

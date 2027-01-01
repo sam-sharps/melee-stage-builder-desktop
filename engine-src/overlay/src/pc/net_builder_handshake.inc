@@ -73,7 +73,7 @@ static void builder_authenticated(void) {
         s_builder_calendar_ready = true;
     }
     uint32_t size = 0;
-    if (!grCustomEditNativeUseLocal() ||
+    if (!grCustomEditNativeUseShared() ||
         !grCustomEditNativeExportLibrary(s_builder_rx.data, sizeof s_builder_rx.data, &size) ||
         !grCustomEditNativeValidateLibrary(s_builder_rx.data, size, &s_builder_has_stages[net.hs_host ? 0 : 1]) ||
         !pc_builder_store_tx_init(&s_builder_tx, s_builder_rx.data, size, s_builder_tag, s_builder_started_ms)) {

@@ -484,6 +484,12 @@ static void on_rules(const uint8_t* payload, int len) {
     pc_custom_stage_digest(custom_stage_digest);
     if (memcmp(custom_stage_digest, ru.custom_stage_digest, sizeof custom_stage_digest) != 0) {
         hs_drop(LOG_RULES_CUSTOM_STAGE, "RULES", "custom stage mismatch; use the same pack on both peers");
+        /* The two players of a direct session chose each other, and waiting
+         * cannot change either one's installed stages. Say so now. */
+        if (net.direct) {
+            net.stages_differ = true;
+            net.hs = HS_FAILED;
+        }
         return;
     }
     /* Pin our unlock surface, then check the host's came out the same. Both
@@ -574,6 +580,7 @@ static void on_ready(const uint8_t* payload, int len) {
     pc_custom_stage_digest(custom_stage_digest);
     if (memcmp(custom_stage_digest, rd.custom_stage_digest, sizeof custom_stage_digest) != 0) {
         pc_log_line("net: READY rejected: custom stage mismatch; use the same pack on both peers");
+        net.stages_differ = true;
         net.hs = HS_FAILED;
         return;
     }

@@ -15,6 +15,9 @@ static u32 grCustomEditNativeSize;
 static u32 grCustomEditNativeHash;
 static bool grCustomEditNativeInitialized, grCustomEditNativeLoadError;
 static bool grCustomEditNativeSession, grCustomEditNativeCreated;
+/* The library writes the stages it offers online to a file of its own, so that
+ * sharing them never touches the edits this player saved in the game. */
+static bool grCustomEditNativeShared;
 
 static void grCustomEditNativeRehash(void)
 {
@@ -33,7 +36,7 @@ static bool grCustomEditNativePath(char* out, size_t capacity, bool temporary)
     pref = pc_get_pref_path();
     if (!pref) return false;
     count = SDL_snprintf(out, capacity, "%sstage-builder-%s.bin%s", pref,
-        grCustomEditNativeSession ? "session" : "local", temporary ? ".pending" : "");
+        grCustomEditNativeSession ? "session" : grCustomEditNativeShared ? "shared" : "local", temporary ? ".pending" : "");
     SDL_free(pref);
     return count >= 0 && (size_t)count < capacity;
 }
@@ -45,7 +48,8 @@ static bool grCustomEditNativeExists(bool* exists)
     pref = pc_get_pref_path();
     if (!pref) return false;
     matches = SDL_GlobDirectory(pref, grCustomEditNativeSession ?
-        "stage-builder-session.bin" : "stage-builder-local.bin", 0, &count);
+        "stage-builder-session.bin" : grCustomEditNativeShared ?
+        "stage-builder-shared.bin" : "stage-builder-local.bin", 0, &count);
     SDL_free(pref);
     if (!matches) return false;
     *exists = count != 0;
@@ -234,13 +238,17 @@ bool grCustomEditNativeAuthoredStage(u32 id)
         grCustomEditCardGetMusicPreferences(id, NULL);
 }
 
-bool grCustomEditNativeUseLocal(void)
+static bool grCustomEditNativeUseFile(bool shared)
 {
     if (pc_net_resim() || grCustomEditCardIsBusy() || !grCustomEditCardShutdown()) return false;
+    grCustomEditNativeShared = shared;
     grCustomEditNativeSession = grCustomEditNativeInitialized = false;
     grCustomEditNativeCreated = grCustomEditNativeLoadError = false;
     return grCustomEditNativeInitialize();
 }
+
+bool grCustomEditNativeUseLocal(void) { return grCustomEditNativeUseFile(false); }
+bool grCustomEditNativeUseShared(void) { return grCustomEditNativeUseFile(true); }
 
 u32 grCustomEditNativeStateHash(void) { return grCustomEditNativeHash; }
 

@@ -103,6 +103,7 @@
     "stage-editor/native_stage_files.py",
     "stage-editor/native_stage_photos.py",
     "stage-editor/neutral_stage_prefabs.py",
+    "stage-editor/online_library.py",
     "stage-editor/player-stage-library.json",
     "stage-editor/runtime_palette_assets.py",
     "stage-editor/server.py",

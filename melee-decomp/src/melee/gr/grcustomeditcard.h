@@ -17,6 +17,7 @@ bool grCustomEditNativeValidateLibrary(const u8* bytes, u32 size, bool* has_stag
 bool grCustomEditNativeMountLibrary(const u8* bytes, u32 size);
 bool grCustomEditNativeAuthoredStage(u32 id);
 bool grCustomEditNativeUseLocal(void);
+bool grCustomEditNativeUseShared(void);
 u32 grCustomEditNativeStateHash(void);
 u32 grCustomEditCardPhotoDigest(u32 id);
 u32 grCustomEditCardStateHash(void);
