@@ -33,6 +33,11 @@ class GameOpen(ValueError):
     """The player has to close the game first; the text says so."""
 
 
+def locked(folder):
+    """What to say when the system keeps this folder from us."""
+    return ("Windows does not let this app" if sys.platform == "win32" else "This app may not") + f" change the files in {folder}."
+
+
 def _sha(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -149,7 +154,7 @@ def add(game):
         with tempfile.TemporaryFile(dir=game.parent):
             pass
     except PermissionError as error:
-        raise ValueError(f"Windows does not let this app change the files in {game.parent}.") from error
+        raise ValueError(locked(game.parent)) from error
     try:
         # Windows refuses these while the game runs. The library alone does not tell: the game can read it into
         # memory and close it.
@@ -168,6 +173,9 @@ def add(game):
             _write(library, data)
             _write(listed, exclusions)
     except PermissionError as error:
+        # A read-only file refuses the same way as one in use.
+        if not all(os.access(path, os.W_OK) for path in game.parent.glob("melee_*")):
+            raise ValueError(locked(game.parent)) from error
         raise GameOpen("Close Melee Unlocked first.") from error
 
 

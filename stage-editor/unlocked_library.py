@@ -96,6 +96,8 @@ def choose(profile):
     result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8",
                             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     path = result.stdout.strip()
+    if result.returncode and sys.platform == "win32":  # a cancelled window ends with 0 there
+        raise ValueError("Windows did not open the folder window.")
     if not path:
         return False
     if not _game(Path(path)):
@@ -271,7 +273,10 @@ def send(server, profile, slug, patch=False):
             unlocked_patch.add(game)
         unlocked_patch.require(game)
         target = folder / IMPORTS
-        target.mkdir(parents=True, exist_ok=True)
+        try:
+            target.mkdir(parents=True, exist_ok=True)
+        except PermissionError as error:
+            raise ValueError(unlocked_patch.locked(target)) from error
         disc = _disc(profile)
         record = _record(profile)
         files = record.setdefault("files", {})
@@ -297,8 +302,15 @@ def send(server, profile, slug, patch=False):
             return {"error": str(several[0]["message"] if several else error)}
         file = _file_name(name, listed)
         temporary = target / (file + ".tmp")
-        temporary.write_bytes(data)
-        os.replace(temporary, target / file)
+        try:
+            temporary.write_bytes(data)
+            os.replace(temporary, target / file)
+        except PermissionError as error:
+            try:
+                temporary.unlink(missing_ok=True)
+            except OSError:
+                pass
+            raise ValueError(unlocked_patch.locked(target)) from error
         if old and old != file:
             if old.lower() != file.lower():  # else it is the file just written
                 (target / old).unlink(missing_ok=True)
