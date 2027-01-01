@@ -75,7 +75,10 @@ def names(setup):
     return sorted(path.name for path in setup.imports.iterdir())
 
 
-def test_a_rename_of_capitals_keeps_the_file(setup):
+def test_a_rename_of_capitals_keeps_the_file(setup, tmp_path):
+    (tmp_path / "case").touch()
+    if not (tmp_path / "CASE").exists():
+        pytest.skip("This disk tells capitals apart; those of Windows and Macs do not")
     setup.add("a", "Levels")
     setup.send("a")
     setup.add("a", "LEVELS")
@@ -368,7 +371,7 @@ def test_a_track_stays_while_any_stage_there_lists_it(setup, tracks):
 def test_a_stage_that_cannot_be_written_leaves_no_track(setup, tracks):
     setup.add("a", "One", **tracks.music((98, 1)))
     (setup.imports / "One.sbstage.tmp").mkdir(parents=True)
-    with pytest.raises(OSError):
+    with pytest.raises((OSError, ValueError)):  # Windows takes the folder in the way for one it may not write
         setup.send("a")
     assert tracks.files() == []
 
