@@ -276,6 +276,29 @@ def embedded_preview_handoff(root, profile, parent, view, ready):
     return open_in_player
 
 
+def stage_support(profile: Path, on: bool) -> tuple[int, str]:
+    """Turn stage support in Melee Unlocked on or off for the installer and the uninstaller, without a workspace.
+
+    Returns what they go by: 0 done, 3 if the player has to close the game first, else 1; and what to tell the player."""
+    os.environ["MELEE_STAGE_BUILDER_UNLOCKED_PATCH"] = str(HERE / "stage-patch")
+    archive = HERE / "workspace.zip"
+    sys.path[:0] = [str(archive), str(archive / "stage-editor")]
+    import unlocked_library
+    import unlocked_patch
+    if not on and not profile.is_dir():
+        return 0, ""
+    try:
+        profile.mkdir(parents=True, exist_ok=True)
+        unlocked_library.switch(profile, on)
+    except unlocked_library.NotFound as error:
+        return (1, str(error)) if on else (0, "")
+    except unlocked_patch.GameOpen as error:
+        return 3, str(error)
+    except (OSError, ValueError) as error:
+        return 1, str(error)
+    return 0, ""
+
+
 def serve(root: Path, profile: Path, parent: int, *, embedded=False) -> None:
     os.environ.setdefault("MELEE_STAGE_PHOTO_DEFAULTS", str(HERE / "stage-photos"))
     os.environ.setdefault("MELEE_STAGE_BUILDER_UNLOCKED_PATCH", str(HERE / "stage-patch"))
@@ -284,6 +307,9 @@ def serve(root: Path, profile: Path, parent: int, *, embedded=False) -> None:
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
+    import unlocked_library
+    if sys.platform == "win32":
+        threading.Thread(target=unlocked_library.keep, args=(profile,), daemon=True).start()
     # The launcher verifies this exact installation before giving the library write access.
     verified = profile / f"studio-verified-{parent}.txt"
     def ready():
@@ -848,14 +874,21 @@ def finish_status(status, message, code):
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["serve", "prepare", "assets", "previous-setup", "verify-assets", "verify-session"])
+    parser.add_argument("action", choices=["serve", "prepare", "assets", "previous-setup", "verify-assets", "verify-session",
+                                           "stage-support-on", "stage-support-off"])
     parser.add_argument("--profile", type=Path, required=True)
-    parser.add_argument("--parent", type=int, required=True)
+    parser.add_argument("--parent", type=int, default=0)
     parser.add_argument("--embedded", action="store_true")
     parser.add_argument("--iso", type=Path)
     parser.add_argument("--input-dir", type=Path)
     parser.add_argument("--pack", type=Path)
+    parser.add_argument("--message", type=Path, help="Where stage-support writes what to tell the player")
     args = parser.parse_args(argv)
+    if args.action.startswith("stage-support-"):
+        code, message = stage_support(args.profile.resolve(), args.action.endswith("on"))
+        if args.message:
+            args.message.write_text(message, encoding="utf-8")
+        return code
     if args.parent <= 0:
         parser.error("parent must be a live native process ID")
     args.profile = args.profile.resolve()

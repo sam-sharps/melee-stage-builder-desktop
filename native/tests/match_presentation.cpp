@@ -13,13 +13,17 @@ namespace launcher {
 int main(int argc, char** argv) {
     assert(argc == 2);
     const auto fresh = launcher::load_preferences(argv[1]);
-    assert(!fresh.match_health_hud && !fresh.connection_quality_hud && !fresh.fps && fresh.google_probe);
-    std::ofstream(argv[1]) << "match_health_hud 1\nconnection_quality_hud 1\ngoogle_probe 0\n";
+    assert(!fresh.connection_quality_hud && !fresh.fps && !fresh.google_probe);
+    // Older releases saved a default-on internet check, hidden filters and a
+    // simulated delay. None of them may outlive the controls that set them.
+    std::ofstream(argv[1]) << "connection_quality_hud 1\ngoogle_probe 1\nsimulated_latency_ms 100\n"
+                              "filter_mode 2\nreverb 0\nhud_mode 1\nwidescreen 1\nvolume 0.5\n";
     const auto legacy = launcher::load_preferences(argv[1]);
-    assert(!legacy.match_health_hud && !legacy.connection_quality_hud && !legacy.google_probe);
-    std::ofstream(argv[1]) << "show_live_frame_counters 1\nshow_live_quality_panel 1\n";
+    assert(!legacy.connection_quality_hud && !legacy.google_probe && !legacy.simulated_latency_ms);
+    assert(!legacy.filter_mode && legacy.reverb && !legacy.hud_mode && !legacy.widescreen && legacy.volume == 0.5f);
+    std::ofstream(argv[1]) << "show_live_quality_panel 1\ninternet_check 1\n";
     const auto opted_in = launcher::load_preferences(argv[1]);
-    assert(opted_in.match_health_hud && opted_in.connection_quality_hud);
+    assert(opted_in.connection_quality_hud && opted_in.google_probe);
 
     PcHealthQualitySnapshot local{}, peer{};
     local.flags = peer.flags = PC_HEALTH_QUALITY_HAS_DATA | PC_HEALTH_QUALITY_COMPLETED_MATCH;

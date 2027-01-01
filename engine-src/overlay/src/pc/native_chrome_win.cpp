@@ -62,9 +62,6 @@ LRESULT CALLBACK menu_proc(HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam
 void add(HMENU target, const wchar_t* title, unsigned action) {
     AppendMenuW(target, MF_STRING, command_base + action, title);
 }
-void check(unsigned action, bool value) {
-    CheckMenuItem(menu, command_base + action, MF_BYCOMMAND | (value ? MF_CHECKED : MF_UNCHECKED));
-}
 void enable(unsigned action, bool value) {
     EnableMenuItem(menu, command_base + action, MF_BYCOMMAND | (value ? MF_ENABLED : MF_GRAYED));
 }
@@ -75,9 +72,9 @@ extern "C" bool pc_native_chrome_init(SDL_Window* sdl_window) {
     HWND native = static_cast<HWND>(SDL_GetPointerProperty(SDL_GetWindowProperties(sdl_window),
         SDL_PROP_WINDOW_WIN32_HWND_POINTER, nullptr));
     if (!native || GetWindowThreadProcessId(native, nullptr) != GetCurrentThreadId()) return false;
-    HMENU root = CreateMenu(), game = CreatePopupMenu(), diagnostics = CreatePopupMenu();
-    if (!root || !game || !diagnostics) {
-        if (root) DestroyMenu(root); if (game) DestroyMenu(game); if (diagnostics) DestroyMenu(diagnostics);
+    HMENU root = CreateMenu(), game = CreatePopupMenu();
+    if (!root || !game) {
+        if (root) DestroyMenu(root); if (game) DestroyMenu(game);
         return false;
     }
     add(game, L"Settings…\tF1", PC_NATIVE_SETTINGS);
@@ -87,13 +84,7 @@ extern "C" bool pc_native_chrome_init(SDL_Window* sdl_window) {
     add(game, L"Choose Fighter…\tF5", PC_NATIVE_STAGE_FIGHTER);
     add(game, L"Full Screen\tAlt+Enter", PC_NATIVE_FULLSCREEN);
     AppendMenuW(game, MF_SEPARATOR, 0, nullptr); add(game, L"Back to Home", PC_NATIVE_STOP);
-    add(diagnostics, L"Match report…", PC_NATIVE_DETAILS);
-    AppendMenuW(diagnostics, MF_SEPARATOR, 0, nullptr);
-    add(diagnostics, L"Connection quality", PC_NATIVE_QUALITY);
-    add(diagnostics, L"Compact counters", PC_NATIVE_COMPACT);
-    add(diagnostics, L"Internet check", PC_NATIVE_INTERNET);
     AppendMenuW(root, MF_POPUP, reinterpret_cast<UINT_PTR>(game), L"&Game");
-    AppendMenuW(root, MF_POPUP, reinterpret_cast<UINT_PTR>(diagnostics), L"&Diagnostics");
     previous_menu = GetMenu(native);
     SetLastError(0);
     previous_proc = reinterpret_cast<WNDPROC>(SetWindowLongPtrW(native, GWLP_WNDPROC,
@@ -108,16 +99,12 @@ extern "C" bool pc_native_chrome_init(SDL_Window* sdl_window) {
 extern "C" void pc_native_chrome_update(const PcNativeChromeState* next) {
     if (!next || !window || GetWindowThreadProcessId(window, nullptr) != GetCurrentThreadId()) return;
     const bool changed = state.game_active != next->game_active || state.fullscreen != next->fullscreen ||
-        state.quality_visible != next->quality_visible || state.compact_visible != next->compact_visible ||
-        state.internet_enabled != next->internet_enabled || state.live_editor != next->live_editor ||
+        state.live_editor != next->live_editor ||
         state.studio_preview != next->studio_preview;
     const bool visibility_changed = state.fullscreen != next->fullscreen || state.game_active != next->game_active;
     state = *next;
     if (!changed) return;
-    check(PC_NATIVE_QUALITY, state.quality_visible); check(PC_NATIVE_COMPACT, state.compact_visible);
-    check(PC_NATIVE_INTERNET, state.internet_enabled);
-    enable(PC_NATIVE_SETTINGS, state.game_active); enable(PC_NATIVE_QUALITY, state.game_active);
-    enable(PC_NATIVE_COMPACT, state.game_active); enable(PC_NATIVE_DETAILS, state.game_active);
+    enable(PC_NATIVE_SETTINGS, state.game_active);
     ModifyMenuW(menu, command_base + PC_NATIVE_STOP, MF_BYCOMMAND | MF_STRING,
         command_base + PC_NATIVE_STOP, state.studio_preview ? L"Return to Library" : L"Back to Home");
     enable(PC_NATIVE_STOP, state.game_active);

@@ -411,3 +411,111 @@ def test_an_imported_stage_keeps_its_original_music(setup, tracks, monkeypatch):
     setup.add("b", "Mine", importedStage={"assetId": "akaneia_fichina"}, **tracks.music((98, 10)))
     setup.send("a", "b")
     assert tracks.rows == {"Fichina": [(133, 89)], "Mine": [(98, 10)]}
+
+
+SIGNED_IN = b"fullscreen=1\r\nyougame_session=made-up\r\n"
+
+
+@pytest.fixture
+def support(setup, monkeypatch):
+    """The patch as a flag in the one library file, and a launcher with settings."""
+    library, state = setup.game / "melee_game.dll", SimpleNamespace(open=set())
+    library.write_bytes(b"official")
+    (setup.game / "launcher.ini").write_bytes(SIGNED_IN)
+
+    def put(data):
+        if "game" in state.open:
+            raise unlocked_patch.GameOpen(unlocked_patch.CLOSE)
+        library.write_bytes(data)
+
+    def require(game):
+        if game.read_bytes() == b"official":
+            raise unlocked_patch.PatchNeeded("Add stage support to Melee Unlocked?")
+        if game.read_bytes() != unlocked_patch.PATCHED:
+            raise ValueError(unlocked_patch.UNSUPPORTED)
+    monkeypatch.setattr(unlocked_patch, "add", lambda game: game.read_bytes() == b"official" and put(unlocked_patch.PATCHED))
+    monkeypatch.setattr(unlocked_patch, "remove", lambda game: put(b"official"))
+    monkeypatch.setattr(unlocked_patch, "require", require)
+    monkeypatch.setattr(unlocked_patch, "in_use", lambda path: path.name == unlocked_library.LAUNCHER and "launcher" in state.open)
+    state.library, state.ini, state.profile = library, setup.game / "launcher.ini", setup.profile
+    state.switch = lambda on: unlocked_library.switch(setup.profile, on)
+    state.now = lambda: unlocked_library.support(setup.profile)
+    return state
+
+
+def test_the_switch_also_allows_friends_stages_and_takes_it_back(support):
+    assert not support.now()["on"] and support.ini.read_bytes() == SIGNED_IN
+    shown = support.switch(True)
+    assert shown["on"] and shown["opponents"] and "made-up" not in json.dumps(shown)
+    assert support.ini.read_bytes() == SIGNED_IN + b"sbdownloads=1\r\n"
+    assert not support.switch(False)["on"] and support.ini.read_bytes() == SIGNED_IN
+    support.ini.write_bytes(b"sbdownloads=0\nfullscreen=1")
+    support.switch(True)
+    support.switch(True)
+    assert support.ini.read_bytes() == b"fullscreen=1\nsbdownloads=1\n"
+    support.switch(False)
+    assert support.ini.read_bytes() == b"fullscreen=1\nsbdownloads=0\n"
+
+
+def test_a_choice_the_player_made_stays(support):
+    support.ini.write_bytes(b"sbdownloads=1\n")
+    support.switch(True)
+    support.switch(False)
+    assert support.ini.read_bytes() == b"sbdownloads=1\n"
+    support.switch(True)
+    support.ini.write_bytes(b"sbdownloads=0\n")  # turned off later, in the launcher
+    unlocked_library.keep(support.profile)
+    assert support.ini.read_bytes() == b"sbdownloads=0\n" and not support.now()["opponents"]
+
+
+@pytest.mark.parametrize("program", ["launcher", "game"])
+def test_an_open_game_switches_nothing(support, program):
+    support.open.add(program)
+    with pytest.raises(unlocked_patch.GameOpen):
+        support.switch(True)
+    assert support.library.read_bytes() == b"official" and support.ini.read_bytes() == SIGNED_IN
+    support.open.clear()
+    support.switch(True)
+    support.open.add(program)
+    with pytest.raises(unlocked_patch.GameOpen):
+        support.switch(False)
+    assert support.now()["on"] and support.ini.read_bytes().endswith(b"sbdownloads=1\r\n")
+
+
+def test_a_game_that_never_ran_gets_no_settings_file(support):
+    support.ini.unlink()
+    assert support.switch(True)["on"] and not support.ini.exists()
+
+
+def test_it_stays_on_after_an_update_and_off_when_switched_off(support):
+    support.switch(True)
+    support.library.write_bytes(b"official")  # Melee Unlocked updated itself
+    unlocked_library.keep(support.profile)
+    assert support.now()["on"]
+    support.library.write_bytes(b"official")
+    support.open.add("game")
+    shown = support.now()
+    assert not shown["on"] and shown["problem"] == unlocked_patch.CLOSE
+    support.open.clear()
+    support.library.write_bytes(b"next version")
+    shown = support.now()
+    assert not shown["on"] and shown["problem"] == unlocked_patch.UNSUPPORTED
+    support.library.write_bytes(b"official")
+    support.switch(False)
+    unlocked_library.keep(support.profile)
+    assert support.library.read_bytes() == b"official" and not support.now()["problem"]
+
+
+def test_support_from_an_older_app_is_kept_up(support):
+    support.library.write_bytes(unlocked_patch.PATCHED)
+    unlocked_library.keep(support.profile)
+    support.library.write_bytes(b"official")
+    assert support.now()["on"]
+
+
+def test_no_game_found(support, monkeypatch):
+    def locate(_):
+        raise unlocked_library.NotFound("Melee Unlocked was not found")
+    monkeypatch.setattr(unlocked_library, "locate", locate)
+    assert support.now() == {"found": False}
+    unlocked_library.keep(support.profile)

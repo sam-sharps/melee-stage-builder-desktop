@@ -498,8 +498,6 @@ input.range sliderarrowdec, input.range sliderarrowinc { width: 0; height: 0; }
     #descbar { width: 92%; }
 }
 
-.android-only { display: none; }
-.android .android-only { display: flex; }
 
 /* Private direct-connect controls share the existing renderer settings layout. */
 #tab-debug { margin-left: 6%; }
@@ -523,16 +521,6 @@ input.range sliderarrowdec, input.range sliderarrowinc { width: 0; height: 0; }
 @media (max-height: 640dp) {
     #categories .plate.small { height: 47dp; line-height: 50dp; font-size: 20dp; }
     #back { margin-top: 14dp; }
-}
-
-/* Match health stays readable in both launcher and in-game settings. */
-.health-columns { display: flex; width: 100%; }
-.health-player { width: 50%; min-width: 0; box-sizing: border-box; padding-right: 16dp; }
-.health-player h3 { font-size: 18dp; color: #ffd84a; margin: 6dp 0; }
-.health-player p { font-size: 18dp; line-height: 1.35; margin: 4dp 0; color: #eeeef6; word-break: break-word; }
-@media (max-width: 900dp) {
-    .health-columns { display: block; }
-    .health-player { width: 100%; padding-right: 0; margin-bottom: 12dp; }
 }
 
 /* Purpose-built native home: play first; configuration and repair on demand. */
@@ -588,9 +576,8 @@ button.mini.selected { background-color: #c59e22; color: #0b1020; border-color: 
 .trigger-track { flex: 1; height: 8dp; margin: 0 12dp 0 8dp; background-color: #303b55; border-radius: 4dp; }
 .trigger-track div { height: 8dp; background-color: #8df0bf; border-radius: 4dp; width: 0%; }
 #controller-dpad { font-size: 12dp; color: #bac5de; margin: 10dp 0; }
-#categories .advanced-category, #categories .online-category { display: none; }
-.advanced-open #categories .advanced-category { display: block; }
-.port-menu #categories .advanced-category, .port-menu #categories .online-category { display: block; }
+#categories .online-category { display: none; }
+.port-menu #categories .online-category { display: block; }
 #page-launcher #disc-panel { padding: 14dp; margin: 16dp 0; border: 1dp #59627e; }
 #page-launcher #disc-panel h3 { margin: 7dp 0; font-size: 16dp; }
 #page-launcher #disc-panel p { font-size: 12dp; }
@@ -605,6 +592,8 @@ button.mini.selected { background-color: #c59e22; color: #0b1020; border-color: 
 #online-join-pane { display: none; }
 .joining #online-host-pane { display: none; }
 .joining #online-join-pane { display: block; }
+#remote-port-row, .joining #net-delay-row { display: none; }
+.joining #remote-port-row { display: flex; }
 #direct-host-game, #direct-join-game { width: 320dp; max-width: 90%; margin: 18dp 0; }
 #online-port-toggle { margin: 15dp 0; }
 #online-ports { display: none; }
@@ -629,9 +618,6 @@ button.mini.selected { background-color: #c59e22; color: #0b1020; border-color: 
   .testing-controller #side { margin-top: -215dp; }
 }
 
-#display-more { margin: 16dp 0; }
-#display-extra { display: none; }
-.more-display #display-extra { display: block; }
 /* The tester stays in the available Home area at every interface scale. */
 .testing-controller #home { justify-content: center; align-items: stretch; }
 .testing-controller #home #plates { display: none; }
@@ -651,7 +637,7 @@ button.mini.selected { background-color: #c59e22; color: #0b1020; border-color: 
 #home #setup-first { display: none; width: 98%; height: 78dp; line-height: 80dp; font-size: 35dp; margin-bottom: 10dp; }
 .needs-setup #home #setup-first { display: block; }
 .needs-setup #home #library, .needs-setup #home #play, .needs-setup #home #connect,
-.needs-setup #home #show-pack, .needs-setup #home #pack-library, #home #browse-stages { display: none; }
+#home #browse-stages { display: none; }
 .needs-setup #home #browse-stages { display: inline-block; }
 #home .home-secondary { flex-wrap: wrap; margin: 12dp 6dp 4dp 15dp; }
 #home .home-secondary button { font-size: 16dp; min-width: 80dp; padding: 8dp 12dp; margin: 0 7dp 7dp 0; }
@@ -784,7 +770,7 @@ button.mini:focus, #home .home-secondary button:focus { color: #201b11; border-c
 .row.current { background-color: #e7bf5730; }
 button.value { transform: none; border: 1dp #677489; border-radius: 4dp; }
 button.value:focus { border-color: #ffe7a4; background-color: #efc358; }
-#display-more, #online-port-toggle { display: inline-block; width: auto; height: 36dp; line-height: 33dp; padding: 0 14dp; }
+#online-port-toggle { display: inline-block; width: auto; height: 36dp; line-height: 33dp; padding: 0 14dp; }
 .binding-list { display: flex; flex-wrap: wrap; }
 .binding-list p { display: flex; box-sizing: border-box; align-items: center; width: 48%; margin: 2dp 1%; padding: 5dp 9dp; background-color: #ffffff09; }
 .binding-list p span { flex: 1; }

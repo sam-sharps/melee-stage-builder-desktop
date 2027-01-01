@@ -13,7 +13,6 @@
   <body>
     <button id="app-settings">Settings <span class="key">F1</span></button>
     <button id="app-edit-play" style="display: none;">Edit stage <span class="key">F2</span></button>
-    <button id="app-diagnostics">Diagnostics</button>
     <button id="app-fullscreen">Fullscreen <span class="key" id="fullscreen-shortcut">Alt + Enter</span></button>
     <button id="app-stop">Back to Home</button>
   </body>

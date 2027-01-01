@@ -170,6 +170,66 @@ def test_a_running_game_changes_nothing(game, monkeypatch, name):
     assert files(game) == before
 
 
+def test_removing_it_leaves_the_folder_as_it_was(game):
+    compat = game.with_name("melee_game_compat.dll")
+    put(compat, COMPAT)
+    before = files(game)
+    unlocked_patch.remove(game)  # nothing was added yet
+    assert files(game) == before and not unlocked_patch.added(game)
+    unlocked_patch.add(game)
+    assert unlocked_patch.added(game)
+    unlocked_patch.remove(game)
+    assert files(game) == before and not unlocked_patch.added(game)
+
+
+def test_removing_it_again_finishes_what_was_stopped(game):
+    before = files(game)
+    unlocked_patch.add(game)
+    game.with_suffix(".snapexcl").write_bytes(MAIN[1])  # the list is back, the library is not
+    unlocked_patch.remove(game)
+    assert files(game) == before
+    unlocked_patch.add(game)
+    game.write_bytes(MAIN[0])  # the game's updater brought the library, and our list is beside it
+    unlocked_patch.remove(game)
+    assert files(game) == before
+
+
+def test_removing_it_after_an_update_keeps_the_new_version(game):
+    unlocked_patch.add(game)
+    newer = library(b"next version")
+    put(game, newer)
+    unlocked_patch.remove(game)
+    assert read(game) == newer and len(files(game)) == 2
+
+
+@pytest.mark.parametrize("damage", ["missing", "another"])
+def test_without_the_right_originals_nothing_is_removed(game, damage):
+    unlocked_patch.add(game)
+    kept = game.with_name(game.name + ".original")
+    kept.unlink() if damage == "missing" else kept.write_bytes(b"MZ of another version")
+    before = files(game)
+    with pytest.raises(ValueError, match="Install Melee Unlocked again"):
+        unlocked_patch.remove(game)
+    assert files(game) == before
+
+
+def test_a_running_game_keeps_the_patch(game, monkeypatch):
+    unlocked_patch.add(game)
+    before = files(game)
+    monkeypatch.setattr(unlocked_patch, "in_use", lambda path: path.name == "melee_source.exe")
+    with pytest.raises(unlocked_patch.GameOpen):
+        unlocked_patch.remove(game)
+    assert files(game) == before
+
+
+def test_what_each_system_is_offered(game, monkeypatch):
+    assert unlocked_patch.offered() == "switch"
+    monkeypatch.setattr(unlocked_patch.sys, "platform", "darwin")
+    assert unlocked_patch.offered() == "open"
+    monkeypatch.setenv("MELEE_STAGE_BUILDER_UNLOCKED_PATCH", str(game.parent / "none"))
+    assert not unlocked_patch.offered()
+
+
 def test_damaged_files_of_the_app_change_nothing(game, carried):
     before = files(game)
     (carried / "windows/melee_game.dll").write_bytes(b"cut short")
@@ -246,9 +306,9 @@ def test_a_mac_app_that_was_patched_itself(mac, tmp_path):
 
 @pytest.mark.parametrize("manifest", ['{"libraries": {"dar', "[]", "{}", '{"libraries": {"darwin": {"a": 1}}}'])
 def test_a_damaged_manifest_only_stops_sending(mac, carried, manifest):
-    assert unlocked_patch.can_open()
+    assert unlocked_patch.offered()
     (carried / "manifest.json").write_text(manifest)
-    assert not unlocked_patch.can_open()
+    assert not unlocked_patch.offered()
     with pytest.raises(ValueError, match="damaged"):
         unlocked_patch.require(mac[1])
 
@@ -258,6 +318,7 @@ def test_a_mac_app_that_is_not_found_can_be_chosen_when_opening(mac, monkeypatch
     import unlocked_library
     import web_api
     api, answers = web_api.WebApi.__new__(web_api.WebApi), []
+    monkeypatch.setattr(unlocked_library.Path, "home", lambda: tmp_path)
     monkeypatch.setattr(api, "_send_json", lambda _, status, body: answers.append(body), raising=False)
     monkeypatch.setattr(api, "_read_json_object", lambda body: body, raising=False)
     monkeypatch.setattr(native_library, "profile_directory", lambda: tmp_path)

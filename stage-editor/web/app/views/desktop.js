@@ -74,6 +74,15 @@ export function sendQuestion({ code, message }, options = {}) {
     text: confirm === "Add" ? "Needed to play your stages. Online, your friend needs it too." : "" };
 }
 
+// What the switch for stage support says under it, and the label of a button that turns it on again.
+export function supportMessage({ found, on, problem, opponents }) {
+  if (!found) return { lines: ["It was not found on this computer."] };
+  if (problem) return { lines: [problem], retry: problem.startsWith("Close") ? "Try again" : "" };
+  if (!on) return { lines: ["Turn it on to play your stages and your friends' stages there."] };
+  if (!opponents) return { lines: ["Your friends' stages are off in Melee Unlocked."], retry: "Turn them on" };
+  return { lines: ["Your stages and your friends' stages work there."] };
+}
+
 function filePicker(accept, receive) {
   const input = h("input", { type: "file", accept, onChange: async () => {
     if (input.files.length) {
@@ -172,12 +181,66 @@ export function mountDesktop(mount, ctx, route, signal) {
     type: "button", "aria-current": route.view === view ? "page" : undefined,
     "data-testid": view === "library" ? "stage-library" : view === "play" ? "play-selection" : "console-iso",
     onClick: () => switchTo(view),
-  }, view === "library" ? "Stage library" : view === "play" ? "Play & netplay" : "Console ISO"));
+  }, view === "library" ? "Stage library" : view === "play" ? "Stage select" : "Console ISO"));
   const actions = h("div.desk-actions");
+  const { api } = ctx;
+  const unlocked = ctx.data.melee_unlocked;
   replace(top, h("button.btn.btn-ghost", { type: "button", onClick: ctx.desktopHome }, icon("back"), "Home"),
     h("nav.desk-tabs", { "aria-label": "Stages" }, tabs), actions,
+    unlocked ? h("button.btn.btn-ghost", { type: "button", "data-testid": "melee-unlocked",
+      onClick: () => (unlocked === "open" ? openUnlocked() : unlockedSupport()) }, unlocked === "open" ? "Open Melee Unlocked" : "Melee Unlocked") : null,
     h("button.btn.btn-ghost.desk-help", { type: "button", title: "Controls", "aria-label": "Controls", onClick: showControls },
       icon("help"), h("span", null, "Controls")));
+
+  function ask({ title, text, confirm, options }, retry) {
+    openDialog({ title, body: text ? h("p.body", null, text) : null, actions: [{ label: "Cancel", ghost: true },
+      { label: confirm, primary: true, autofocus: true, testId: "dialog-confirm", onClick: () => { retry(options); } }] });
+  }
+
+  async function openUnlocked(options) {
+    let question = null;
+    const result = await run("Opening Melee Unlocked…", async () => {
+      try { return await api.openUnlocked(options); }
+      catch (error) { question = sendQuestion(error, options) || { title: "Melee Unlocked did not open", text: error.message, confirm: "Try again" }; }
+    });
+    if (signal.aborted) return;
+    if (question) ask(question, openUnlocked);
+    else if (result && !result.cancelled && !result.supported) {
+      openDialog({ title: "Melee Unlocked opened without your stages", body: h("p.body", null,
+        "Stage support is not ready for this version of it yet. Look for an update of Melee Stage Builder."), actions: [{ label: "Done", primary: true, autofocus: true }] });
+    }
+  }
+
+  // Windows: stage support is files in the game's folder, so it can be switched.
+  async function unlockedSupport(options = {}) {
+    let question = null;
+    const label = options.on === undefined ? "Looking for Melee Unlocked…" : options.on ? "Turning on stage support…" : "Turning off stage support…";
+    const state = await run(label, async () => {
+      try { return await api.unlockedSupport(options); }
+      catch (error) {
+        question = sendQuestion(error, options);
+        if (!question) throw error;
+      }
+    });
+    if (signal.aborted) return;
+    if (question) return ask(question, unlockedSupport);
+    if (!state) return options.on === undefined ? undefined : unlockedSupport();
+    if (!state.cancelled) showSupport(state);
+  }
+
+  function showSupport(state) {
+    const again = (options) => { dialog.close(); unlockedSupport(options); };
+    const { lines, retry } = supportMessage(state);
+    const dialog = openDialog({ title: "Melee Unlocked", body: h("div.stack", null,
+      state.found ? h("button.toggle", { type: "button", role: "switch", "aria-checked": String(state.on), autofocus: true,
+        "data-testid": "stage-support", onClick: () => again({ on: !state.on }) },
+      "Stage support", h("span.toggle-value", null, state.on ? "On" : "Off")) : null,
+      lines.map((line) => h("p.body", null, line)),
+      retry ? h("button.btn", { type: "button", onClick: () => again({ on: true }) }, retry) : null,
+      state.found ? h("p.faint.mono", null, state.folder) : null),
+    actions: [{ label: state.found ? "Change folder…" : "Choose it…", left: state.found, primary: !state.found, autofocus: !state.found,
+      onClick: () => { unlockedSupport({ choose: true }); } }, state.found ? { label: "Done", primary: true } : null].filter(Boolean) });
+  }
 
   function back() {
     if (cancel) stop.click();
@@ -187,7 +250,7 @@ export function mountDesktop(mount, ctx, route, signal) {
     else ctx.desktopHome();
   }
   const controls = desktopControls(mount, { back, signal });
-  const surface = { ctx, actions, body, footer, signal, documents, folders, setBusy, run };
+  const surface = { ctx, actions, body, footer, signal, documents, folders, setBusy, run, ask, openUnlocked };
   let resuming = false;
 
   async function syncEditor() {
@@ -236,7 +299,7 @@ export function mountDesktop(mount, ctx, route, signal) {
   };
 }
 
-function mountLibrary({ ctx, actions, body, footer, signal, documents, folders, setBusy, run }) {
+function mountLibrary({ ctx, actions, body, footer, signal, documents, folders, setBusy, run, ask, openUnlocked }) {
   const state = ctx.desktopState;
   const { api } = ctx;
   const rail = h("nav.desk-rail", { "aria-label": "Folders" });
@@ -425,32 +488,13 @@ function mountLibrary({ ctx, actions, body, footer, signal, documents, folders, 
   }
 
   function showSent(results) {
-    const opens = ctx.data.opens_melee_unlocked && results.some((stage) => stage.music_missing);
+    const opens = ctx.data.melee_unlocked === "open" && results.some((stage) => stage.music_missing);
     const { title, lines } = sentMessage(results, opens);
     if (lines.length < 2 && !opens && results.every((stage) => stage.music_missing)) return toast(title, { detail: lines[0], tone: "ok", timeout: 5000 });
     openDialog({ title, body: h("div.stack", null, lines.map((line) => h("p", null, line))), actions: [
       results.some((stage) => stage.full) ? { label: "Open stage folder", left: true, onClick: () => { run("Opening folder…", api.showUnlockedFolder); } } : null,
       { label: "Done", primary: !opens, autofocus: !opens },
       opens ? { label: "Open Melee Unlocked", primary: true, autofocus: true, onClick: () => { openUnlocked(); } } : null].filter(Boolean) });
-  }
-
-  function ask({ title, text, confirm, options }, retry) {
-    openDialog({ title, body: text ? h("p.body", null, text) : null, actions: [{ label: "Cancel", ghost: true },
-      { label: confirm, primary: true, autofocus: true, testId: "dialog-confirm", onClick: () => { retry(options); } }] });
-  }
-
-  async function openUnlocked(options) {
-    let question = null;
-    const result = await run("Opening Melee Unlocked…", async () => {
-      try { return await api.openUnlocked(options); }
-      catch (error) { question = sendQuestion(error, options) || { title: "Melee Unlocked did not open", text: error.message, confirm: "Try again" }; }
-    });
-    if (signal.aborted) return;
-    if (question) ask(question, openUnlocked);
-    else if (result && !result.cancelled && !result.supported) {
-      openDialog({ title: "Melee Unlocked opened without your stages", body: h("p.body", null,
-        "Stage support is not ready for this version of it yet. Look for an update of Melee Stage Builder."), actions: [{ label: "Done", primary: true, autofocus: true }] });
-    }
   }
 
   function stageMenu(anchor, entry) {
@@ -460,7 +504,6 @@ function mountLibrary({ ctx, actions, body, footer, signal, documents, folders, 
       { label: "Move to…", onClick: () => move(entry) },
       { sep: true },
       { label: "Send to Melee Unlocked", testId: "send-unlocked", onClick: () => sendToUnlocked([entry]) },
-      ctx.data.opens_melee_unlocked ? { label: "Open Melee Unlocked", testId: "open-unlocked", onClick: () => openUnlocked() } : null,
       { sep: true },
       { label: "Choose photo…", onClick: () => filePicker("image/png,image/jpeg,image/webp", async (file) => {
         await api.setIcon(entry.slug, await dataUrlFromFile(file));

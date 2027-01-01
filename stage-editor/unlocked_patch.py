@@ -7,6 +7,7 @@ game is started with the patched library instead.
 """
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import os
@@ -21,7 +22,9 @@ import tempfile
 PATCHED = b"studio: %s on stage"
 WINDOWS_LIBRARIES = ("melee_game.dll", "melee_game_compat.dll")
 WINDOWS_PROGRAMS = ("melee_source.exe", "melee_source_compat.exe")
+CLOSE = "Close Melee Unlocked first."
 UNSUPPORTED = "Stage support is not ready for this version of Melee Unlocked yet. Look for an update of Melee Stage Builder."
+NO_ORIGINALS = "The original files of Melee Unlocked are gone. Install Melee Unlocked again to remove stage support."
 DAMAGED = "This app's stage support files are damaged. Install a fresh copy of the app."
 
 
@@ -71,7 +74,8 @@ def _files(entry):
     return result
 
 
-def _write(path, data):
+def write(path, data):
+    """The whole file, or the one that was there."""
     temporary = path.with_name(path.name + ".tmp")
     try:
         temporary.write_bytes(data)
@@ -123,7 +127,7 @@ def _windows(folder):
             raise ValueError("This Melee Unlocked does not have the Stage Builder patch. Add the patch, then send again.")
         return {}
     if used == "missing":
-        raise ValueError("Press Play in Melee Unlocked once, so it gets the files this computer needs. Then send again.")
+        raise ValueError("Press Play in Melee Unlocked once, so it gets the files this computer needs. Then try again.")
     if used == "unknown":
         raise ValueError(UNSUPPORTED)
     return {folder / name: (state, entry) for name, (state, entry) in states.items() if state in ("official", "old")}
@@ -150,52 +154,114 @@ def add(game):
     if not pending:
         return
     work = [(library, state, _files(entry)) for library, (state, entry) in pending.items()]
+    with _closed(game, pending):
+        for library, state, (data, exclusions) in work:
+            listed = library.with_suffix(".snapexcl")
+            if state == "official":
+                write(_original(library), library.read_bytes())
+                # Not one that belongs to another library: a good one may be kept already.
+                official = listed.read_bytes() if listed.is_file() else b""
+                if _sha(official) == pending[library][1]["official_exclusions_sha256"]:
+                    write(_original(listed), official)
+            write(library, data)
+            write(listed, exclusions)
+
+
+def added(game):
+    """Whether the library this computer plays with has the patch, this build of it or another."""
+    library = game.with_name(WINDOWS_LIBRARIES[_needs_compat()])
+    return library.is_file() and PATCHED in library.read_bytes()
+
+
+def _fits(exclusions, library):
+    """A snapshot list names the size of the one library it belongs to."""
+    return exclusions.split(b"\n", 1)[0].split() == [b"#", b"dll_size", str(len(library)).encode()]
+
+
+def remove(game):
+    """Put the official files back. Nothing of ours stays, nor the copies that were kept."""
+    libraries = [game.with_name(name) for name in WINDOWS_LIBRARIES]
+    work = []
+    for library in filter(Path.is_file, libraries):
+        listed = library.with_suffix(".snapexcl")
+        now, kept = ([path.read_bytes() if path.is_file() else b"" for path in pair]
+                     for pair in ((library, listed), (_original(library), _original(listed))))
+        if PATCHED in now[0]:
+            if PATCHED in kept[0] or not _fits(kept[1], kept[0]):
+                raise ValueError(NO_ORIGINALS)
+        elif kept[0] != now[0] or not _fits(kept[1], kept[0]):
+            continue  # the official library; else only its list may still be ours
+        work.append((library, listed, kept))
+    if work:
+        with _closed(game, [library for library, _, _ in work]):
+            for library, listed, kept in work:
+                # The library last: until then it counts as patched, and the next try finishes.
+                write(listed, kept[1])
+                write(library, kept[0])
+    for library in libraries:
+        for path in (library, library.with_suffix(".snapexcl")):
+            _original(path).unlink(missing_ok=True)
+
+
+def in_use(path):
+    """Windows refuses to write a program or library that is running."""
+    try:
+        with path.open("r+b"):
+            return False
+    except FileNotFoundError:
+        return False
+    except PermissionError:
+        return os.access(path, os.W_OK)  # a read-only file refuses the same way
+
+
+@contextlib.contextmanager
+def _closed(game, libraries):
+    """Write in the game's folder, or say what is in the way before anything is written."""
     try:
         with tempfile.TemporaryFile(dir=game.parent):
             pass
     except PermissionError as error:
         raise ValueError(locked(game.parent)) from error
+    # The library alone does not tell: the game can read it into memory and close it.
+    if any(map(in_use, [*libraries, *map(game.with_name, WINDOWS_PROGRAMS)])):
+        raise GameOpen(CLOSE)
     try:
-        # Windows refuses these while the game runs. The library alone does not tell: the game can read it into
-        # memory and close it.
-        for path in [*pending, *map(game.with_name, WINDOWS_PROGRAMS)]:
-            if path.is_file():
-                with path.open("r+b"):
-                    pass
-        for library, state, (data, exclusions) in work:
-            listed = library.with_suffix(".snapexcl")
-            if state == "official":
-                _write(_original(library), library.read_bytes())
-                # Not one that belongs to another library: a good one may be kept already.
-                official = listed.read_bytes() if listed.is_file() else b""
-                if _sha(official) == pending[library][1]["official_exclusions_sha256"]:
-                    _write(_original(listed), official)
-            _write(library, data)
-            _write(listed, exclusions)
+        yield
     except PermissionError as error:
-        # A read-only file refuses the same way as one in use.
         if not all(os.access(path, os.W_OK) for path in game.parent.glob("melee_*")):
             raise ValueError(locked(game.parent)) from error
-        raise GameOpen("Close Melee Unlocked first.") from error
+        raise GameOpen(CLOSE) from error
 
 
-def can_open():
+def offered():
+    """What this app can do for Melee Unlocked here: "open" it with stage support, "switch" that on and off, or ""."""
     try:
-        return sys.platform == "darwin" and bool(_carried())
+        return {"darwin": "open", "win32": "switch"}.get(sys.platform, "") if _carried() else ""
     except ValueError:  # sending says what is wrong; the library page has to load
-        return False
+        return ""
 
 
 def _ps(*options):
     return subprocess.run(["/bin/ps", *options], capture_output=True, text=True, errors="replace").stdout.splitlines()
 
 
-def _open_without(app, setting):
-    """Whether its launcher or its game runs, from this copy of the app or another, but was not started with this."""
+def running(app):
+    """The processes of its launcher and its game, from this copy of the Mac app or another."""
     programs = tuple("/Contents/MacOS/" + path.name for path in (app / "Contents/MacOS").iterdir())
-    running = [line.split()[0] for line in _ps("-axo", "pid=,comm=") if line.strip().endswith(programs)]
+    return [line.split()[0] for line in _ps("-axo", "pid=,comm=") if line.strip().endswith(programs)]
+
+
+def _open_without(app, setting):
+    """Whether it runs, but was not started with this."""
+    processes = running(app)
     # -E adds what each was started with.
-    return bool(running) and any(setting not in line for line in _ps("-Eww", "-o", "command=", "-p", ",".join(running)))
+    return bool(processes) and any(setting not in line for line in _ps("-Eww", "-o", "command=", "-p", ",".join(processes)))
+
+
+def supported(game):
+    """Whether open_game() would start this Mac game with stage support."""
+    data = game.read_bytes()
+    return PATCHED in data or _sha(data) in _carried()
 
 
 def _version(app):
@@ -217,7 +283,7 @@ def open_game(profile, game):
     setting = f"MELEE_GAME_DLL={library}" if entry else ""
     # open only brings a running app to the front, still with the library it has.
     if _open_without(app, setting):
-        raise GameOpen("Close Melee Unlocked first.")
+        raise GameOpen(CLOSE)
     command = ["/usr/bin/open"]
     if entry:
         _keep_for_mac(library, entry)

@@ -7,7 +7,10 @@ AppPublisher=Native Melee Stage Builder
 VersionInfoVersion={#NumericVersion}
 DefaultDirName=C:\GameInstall\Melee Stage Builder
 AppMutex=Local\MeleeStageBuilder.Playing.2F8A2D6E
-DisableDirPage=no
+; One page with the choices on it, then the install. The folder has a button there.
+DisableDirPage=yes
+DisableReadyPage=yes
+DisableWelcomePage=yes
 DefaultGroupName={#DisplayName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
@@ -32,7 +35,13 @@ SignedUninstaller=yes
 ; Saved stages/settings live outside {app}; never delete them during uninstall.
 
 [Tasks]
-Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Shortcuts:"
+Name: "unlocked"; Description: "Play my stages and my friends' stages in Melee Unlocked"; Check: UnlockedFound
+Name: "desktopicon"; Description: "Create a desktop shortcut"
+
+[Messages]
+WizardSelectTasks=Install {#DisplayName}
+SelectTasksDesc=
+SelectTasksLabel2=
 
 [Files]
 Source: "{#Payload}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -55,6 +64,120 @@ Type: files; Name: "{autodesktop}\Melee Stage Builder Studio.lnk"; Check: Previo
 Type: files; Name: "{autoprograms}\Melee Stage Builder Studio.lnk"; Check: PreviousStudioShortcut('{autoprograms}')
 
 [Code]
+var
+  FolderLabel: TNewStaticText;
+  SupportNote: String;
+
+function UnlockedFolder: String;
+var
+  Command: String;
+begin
+  Result := '';
+  if not RegQueryStringValue(HKCU, 'Software\Classes\meleeunlocked\shell\open\command', '', Command) then Exit;
+  if Copy(Command, 1, 1) <> '"' then Exit;
+  Delete(Command, 1, 1);
+  Result := ExtractFileDir(Copy(Command, 1, Pos('"', Command) - 1));
+end;
+
+function UnlockedFound: Boolean;
+begin
+  Result := (UnlockedFolder <> '') and FileExists(AddBackslash(UnlockedFolder) + 'melee_game.dll');
+end;
+
+// 0 done, 3 if Melee Unlocked has to be closed first. Note is what to tell the player.
+function StageSupport(const Action: String; var Note: String): Integer;
+var
+  Studio, MessageFile: String;
+  Text: TArrayOfString;
+begin
+  Studio := ExpandConstant('{app}\resources\studio');
+  MessageFile := ExpandConstant('{%TEMP}\melee-stage-builder-support.txt');
+  Note := '';
+  if not Exec(Studio + '\python\python.exe', '-I -B "' + Studio + '\studio.py" stage-support-' + Action
+      + ' --profile "' + ExpandConstant('{userappdata}\native-melee-stage-builder') + '" --message "' + MessageFile + '"',
+      Studio, SW_HIDE, ewWaitUntilTerminated, Result) then Result := 1;
+  if LoadStringsFromFile(MessageFile, Text) and (GetArrayLength(Text) > 0) then Note := Text[0];
+  DeleteFile(MessageFile);
+  Log('Stage support ' + Action + ': ' + IntToStr(Result) + ' ' + Note);
+end;
+
+procedure SwitchSupport(const Action: String);
+begin
+  while (StageSupport(Action, SupportNote) = 3)
+    and (MsgBox('Close Melee Unlocked, then choose Retry.', mbConfirmation, MB_RETRYCANCEL) = IDRETRY) do;
+end;
+
+procedure ShowFolder;
+begin
+  FolderLabel.Caption := MinimizePathName(WizardForm.DirEdit.Text, FolderLabel.Font, FolderLabel.Width);
+end;
+
+procedure ChangeFolder(Sender: TObject);
+var
+  Folder: String;
+begin
+  Folder := WizardForm.DirEdit.Text;
+  if not BrowseForFolder('Install {#DisplayName} in this folder:', Folder, True) then Exit;
+  if CompareText(ExtractFileName(RemoveBackslash(Folder)), '{#DisplayName}') <> 0 then
+    Folder := AddBackslash(Folder) + '{#DisplayName}';
+  WizardForm.DirEdit.Text := Folder;
+  ShowFolder;
+end;
+
+procedure InitializeWizard;
+var
+  Button: TNewButton;
+  Page: TNewNotebookPage;
+begin
+  Page := WizardForm.SelectTasksPage;
+  WizardForm.SelectTasksLabel.Visible := False;
+  WizardForm.TasksList.Top := 0;
+  Button := TNewButton.Create(WizardForm);
+  Button.Parent := Page;
+  Button.Caption := 'Change folder...';
+  Button.Width := ScaleX(120);
+  Button.Height := WizardForm.NextButton.Height;
+  Button.Left := Page.ClientWidth - Button.Width;
+  Button.Top := Page.ClientHeight - Button.Height;
+  Button.Anchors := [akRight, akBottom];
+  Button.OnClick := @ChangeFolder;
+  FolderLabel := TNewStaticText.Create(WizardForm);
+  FolderLabel.Parent := Page;
+  FolderLabel.AutoSize := False;
+  FolderLabel.Left := 0;
+  FolderLabel.Width := Button.Left - ScaleX(8);
+  FolderLabel.Height := ScaleY(16);
+  FolderLabel.Top := Button.Top + (Button.Height - FolderLabel.Height) div 2;
+  FolderLabel.Anchors := [akLeft, akRight, akBottom];
+  WizardForm.TasksList.Height := Button.Top - ScaleY(12);
+end;
+
+procedure CurPageChanged(CurPageID: Integer);
+begin
+  if CurPageID = wpSelectTasks then begin
+    ShowFolder;
+    WizardForm.NextButton.Caption := SetupMessage(msgButtonInstall);
+  end;
+  if (CurPageID = wpFinished) and (SupportNote <> '') then
+    WizardForm.FinishedLabel.Caption := 'Your stages are not in Melee Unlocked yet. ' + SupportNote;
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  // A silent update asks nothing: the app puts stage support back where it is on.
+  if (CurStep = ssPostInstall) and not WizardSilent and WizardIsTaskSelected('unlocked') then SwitchSupport('on');
+end;
+
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+var
+  Note: String;
+begin
+  if CurUninstallStep <> usUninstall then Exit;
+  while (StageSupport('off', Note) = 3) and not UninstallSilent
+    and (MsgBox('Close Melee Unlocked, then choose Retry to remove stage support from it.', mbConfirmation, MB_RETRYCANCEL) = IDRETRY) do;
+  if (Note <> '') and not UninstallSilent then MsgBox(Note, mbInformation, MB_OK);
+end;
+
 function PreviousStudioShortcut(const Folder: String): Boolean;
 var
   OldDirectory, LinkPath: String;

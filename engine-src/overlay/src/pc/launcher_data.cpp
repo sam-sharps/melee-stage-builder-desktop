@@ -431,11 +431,6 @@ Preferences load_preferences(const std::filesystem::path& path) {
             int port;
             if (row >> value && parse_direct_port(value, port))
                 (key == "direct_local_port" ? prefs.direct_local_port : prefs.direct_remote_port) = port;
-        } else if (key == "simulated_latency_ms" || key == "simulated_jitter_ms") {
-            int value;
-            if (row >> value && value >= 0 &&
-                value <= (key == "simulated_latency_ms" ? 250 : 100))
-                (key == "simulated_latency_ms" ? prefs.simulated_latency_ms : prefs.simulated_jitter_ms) = value;
         } else if (key == "net_delay" || key == "net_port") {
             int value;
             if (row >> value && value >= 0 &&
@@ -463,16 +458,9 @@ Preferences load_preferences(const std::filesystem::path& path) {
             int value;
             if (row >> value && (value == 0 || value == 1))
                 (key == "vsync" ? prefs.vsync : prefs.fullscreen) = value;
-        } else if (key == "widescreen") {
+        } else if (key == "internet_check") {
             int value;
-            if (row >> value && value >= 0 && value <= 2)
-                prefs.widescreen = value;
-        // Older releases saved their default-on counters and a one-time report
-        // inspection as overlay preferences. Only persist deliberate live views.
-        } else if (key == "show_live_frame_counters" || key == "google_probe") {
-            int value;
-            if (row >> value && (value == 0 || value == 1))
-                (key == "show_live_frame_counters" ? prefs.match_health_hud : prefs.google_probe) = value;
+            if (row >> value && (value == 0 || value == 1)) prefs.google_probe = value;
         } else if (key == "show_live_quality_panel") {
             int value;
             if (row >> value && (value == 0 || value == 1)) prefs.connection_quality_hud = value;
@@ -492,10 +480,6 @@ Preferences load_preferences(const std::filesystem::path& path) {
             if (row >> value && std::isfinite(value) && value >= 0 &&
                 value <= (key == "volume" ? 1 : 10))
                 (key == "volume" ? prefs.volume : prefs.render_scale) = value;
-        } else if (key == "filter_mode") {
-            int value;
-            if (row >> value && value >= 0 && value <= 3)
-                prefs.filter_mode = value;
         } else if (key == "backend") {
             int value;
             if (row >> value && value >= 0 && value <= 3)
@@ -505,25 +489,17 @@ Preferences load_preferences(const std::filesystem::path& path) {
             int value;
             if (row >> value && (value == 1 || value == 4))
                 prefs.msaa = value;
-        } else if (key == "anisotropy") {
-            int value;
-            if (row >> value &&
-                (value == 1 || value == 2 || value == 4 || value == 8 || value == 16))
-                prefs.anisotropy = value;
         } else if (key == "scale") {
             float value;
             if (row >> value && std::isfinite(value) && value >= 0.75f && value <= 1.5f)
                 prefs.scale = value;
-        } else if (key == "check_updates" || key == "custom_textures" || key == "unlock_all" ||
-                   key == "frozen_stadium" || key == "free_camera" || key == "ucf" ||
-                   key == "reverb")
+        } else if (key == "check_updates" || key == "unlock_all" ||
+                   key == "frozen_stadium" || key == "free_camera" || key == "ucf")
         {
             int value;
             if (row >> value && (value == 0 || value == 1)) {
                 if (key == "check_updates")
                     prefs.check_updates = value;
-                else if (key == "custom_textures")
-                    prefs.custom_textures = value;
                 else if (key == "unlock_all")
                     prefs.unlock_all = value;
                 else if (key == "frozen_stadium")
@@ -532,13 +508,7 @@ Preferences load_preferences(const std::filesystem::path& path) {
                     prefs.free_camera = value;
                 else if (key == "ucf")
                     prefs.ucf = value;
-                else if (key == "reverb")
-                    prefs.reverb = value;
             }
-        } else if (key == "hud_mode") {
-            int value;
-            if (row >> value && (value == 0 || value == 1))
-                prefs.hud_mode = value;
         } else if (key == "music_volume" || key == "sfx_volume") {
             float value;
             if (row >> value && std::isfinite(value) && value >= 0.0f && value <= 1.0f)
@@ -565,25 +535,21 @@ bool save_preferences(
          << prefs.net_port << "\n";
     text << "direct_host " << std::quoted(prefs.direct_host)
          << "\ndirect_local_port " << prefs.direct_local_port
-         << "\ndirect_remote_port " << prefs.direct_remote_port
-         << "\nsimulated_latency_ms " << prefs.simulated_latency_ms
-         << "\nsimulated_jitter_ms " << prefs.simulated_jitter_ms << '\n';
+         << "\ndirect_remote_port " << prefs.direct_remote_port << '\n';
     text << "disc " << std::quoted(prefs.disc) << "\nvsync " << prefs.vsync << "\nfullscreen "
          << prefs.fullscreen << "\nscale " << prefs.scale << '\n'
          << "render_scale " << prefs.render_scale << "\nvolume " << prefs.volume << "\nmsaa "
-         << prefs.msaa << "\nanisotropy " << prefs.anisotropy << "\nwidescreen " << prefs.widescreen
+         << prefs.msaa
          << "\nmute " << prefs.mute << "\nfps " << prefs.fps
          << "\nflight_recorder " << prefs.flight_recorder
          << "\nshow_live_quality_panel " << prefs.connection_quality_hud << "\nquality_window " << prefs.quality_window
-         << "\nshow_live_frame_counters " << prefs.match_health_hud << "\ngoogle_probe " << prefs.google_probe << "\nfilter_mode "
-         << prefs.filter_mode << "\nbackend " << prefs.backend << "\ncheck_updates "
-         << prefs.check_updates << "\ncustom_textures " << prefs.custom_textures << "\nunlock_all "
-         << prefs.unlock_all << "\nhud_mode " << prefs.hud_mode << "\nfrozen_stadium "
+         << "\ninternet_check " << prefs.google_probe << "\nbackend " << prefs.backend << "\ncheck_updates "
+         << prefs.check_updates << "\nunlock_all "
+         << prefs.unlock_all << "\nfrozen_stadium "
          << prefs.frozen_stadium << "\nfree_camera " << prefs.free_camera << "\nucf " << prefs.ucf
          << "\nmusic_volume " << prefs.music_volume << "\nsfx_volume " << prefs.sfx_volume
          << "\ninstall_id " << std::hex << prefs.install_id << std::dec << '\n';
-    text << "reverb " << prefs.reverb << '\n'
-         << "menu_button " << prefs.menu_button << '\n'
+    text << "menu_button " << prefs.menu_button << '\n'
          << "keys";
     for (int code : prefs.keys)
         text << ' ' << code;

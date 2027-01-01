@@ -32,7 +32,7 @@ struct Preferences {
     int net_port = 0;        // operating-system allocated
     std::string direct_host;
     int direct_local_port = 41000, direct_remote_port = 41000;
-    int simulated_latency_ms = 0, simulated_jitter_ms = 0;
+    int simulated_latency_ms = 0, simulated_jitter_ms = 0;  // debugging; never saved
 
     // Match the low-latency netplay presentation default. Simulation remains
     // 60 Hz; saved settings and the explicit VSync control still take priority.
@@ -51,7 +51,7 @@ struct Preferences {
     int backend = 0;
     bool mute = false, fps = false, reverb = true;
     bool flight_recorder = true;
-    bool match_health_hud = false, google_probe = true;
+    bool google_probe = false;
     bool connection_quality_hud = false;
     int quality_window = 0;  // current/last, 1/10/30 minutes, last five/all completed
     bool check_updates = false;

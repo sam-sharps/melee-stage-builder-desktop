@@ -377,8 +377,8 @@ public:
 #endif
         server = launch(args);
     }
-    std::string library(bool console, const std::string& stage = {}) {
-        fragment = !stage.empty() ? "#/edit/" + stage : console ? "#/iso" : "#/library";
+    std::string library(const std::string& stage = {}) {
+        fragment = stage.empty() ? "#/library" : "#/edit/" + stage;
         if (!available()) return "Install the Studio companion from the matching Stage Builder package.";
         if (browsing()) return {};
         warm_library();

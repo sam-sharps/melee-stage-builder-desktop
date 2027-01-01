@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { restoreStage, sendQuestion, sentMessage, suggestedName } from "../app/views/desktop.js";
+import { restoreStage, sendQuestion, sentMessage, suggestedName, supportMessage } from "../app/views/desktop.js";
 import { folderName, isSelection, selectionFromPack, selectionSize } from "../app/views/desktop-selection.js";
 
 test("controller users get a fresh copy name even with case differences", () => {
@@ -112,4 +112,15 @@ test("a request waits while the launcher checks a new pack", async () => {
   try { assert.equal((await api.jobs.get("job", 0)).status, "done"); }
   finally { globalThis.fetch = real; }
   assert.equal(calls, 3);
+});
+
+test("the stage support dialog says what is the matter and offers to fix it", () => {
+  const on = { found: true, on: true, problem: "", opponents: true };
+  assert.equal(supportMessage(on).retry, undefined);
+  assert.match(supportMessage(on).lines[0], /work there/);
+  assert.match(supportMessage({ ...on, on: false }).lines[0], /Turn it on/);
+  assert.equal(supportMessage({ ...on, opponents: false }).retry, "Turn them on");
+  assert.equal(supportMessage({ ...on, on: false, problem: "Close Melee Unlocked first." }).retry, "Try again");
+  assert.equal(supportMessage({ ...on, on: false, problem: "This version is newer." }).retry, "");
+  assert.match(supportMessage({ found: false }).lines[0], /not found/);
 });

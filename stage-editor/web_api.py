@@ -2301,6 +2301,7 @@ class WebApi:
                 "/api/web/reveal": self._post_reveal,
                 "/api/web/melee-unlocked": self._post_melee_unlocked,
                 "/api/web/melee-unlocked/open": self._open_melee_unlocked,
+                "/api/web/melee-unlocked/support": self._support_melee_unlocked,
                 "/api/web/melee-unlocked/folder": self._show_melee_unlocked_folder,
                 "/api/web/playtest/stop": self._stop_playtest,
                 "/api/stages/duplicate": self._post_duplicate,
@@ -2429,9 +2430,14 @@ class WebApi:
     def _open_melee_unlocked(self, handler: Any) -> None:
         """``{choose: bool}``: start the Mac app with stage support."""
         import unlocked_library
-        import unlocked_patch
         self._melee_unlocked(handler, lambda profile, _: {
-            "supported": unlocked_patch.open_game(profile, unlocked_library.locate(profile)[1])})
+            "supported": unlocked_library.open_game(profile)})
+
+    def _support_melee_unlocked(self, handler: Any) -> None:
+        """``{on: bool, choose: bool}``: turn stage support on or off on Windows, or only tell how it is."""
+        import unlocked_library
+        self._melee_unlocked(handler, lambda profile, body: unlocked_library.switch(profile, body["on"])
+                             if isinstance(body.get("on"), bool) else unlocked_library.support(profile))
 
     def _show_melee_unlocked_folder(self, handler: Any) -> None:
         import unlocked_library
@@ -2587,7 +2593,7 @@ class WebApi:
             "definitions": definitions,
             "sources": self._sources(definitions, templates),
             "music": server.music_catalog.public_music_catalog(),
-            "opens_melee_unlocked": unlocked_patch.can_open(),
+            "melee_unlocked": unlocked_patch.offered(),
         }
 
     def _all_definitions(self) -> dict[str, dict[str, Any]]:

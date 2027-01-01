@@ -67,10 +67,11 @@ def main() -> None:
     elif not (source / ".stage-source-id").is_file() or (source / ".stage-source-id").read_text().strip() != identity:
         parser.error("The engine inputs have changed. Supply a new --source directory to prepare the current sources.")
     env = os.environ.copy()
+    release = (HERE.parent / "native/stage_builder/windows/release-version.txt").read_text().strip()
     args_cmake = ["-G", "Ninja", "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
                   "-DAURORA_SDL3_PROVIDER=vendor", "-DAURORA_SDL3_LINKAGE=shared",
                   "-DAURORA_DAWN_PROVIDER=package", "-DAURORA_NOD_PROVIDER=package",
-                  "-DAURORA_ENABLE_TESTS=OFF", "-DMELEE_VERSION=0.2.0-stage-builder-preview.17",
+                  "-DAURORA_ENABLE_TESTS=OFF", f"-DMELEE_VERSION={release}",
                   f"-DPython3_EXECUTABLE={sys.executable}"]
     if target == "windows":
         tools = args.toolchain_bin.resolve()

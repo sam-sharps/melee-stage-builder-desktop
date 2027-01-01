@@ -74,6 +74,7 @@ export const api = {
   validate: (stage) => request("POST", "/api/web/validate", { stage }),
   sendToUnlocked: (stage, options = {}) => request("POST", "/api/web/melee-unlocked", { stage, ...options }),
   openUnlocked: (options = {}) => request("POST", "/api/web/melee-unlocked/open", options),
+  unlockedSupport: (options = {}) => request("POST", "/api/web/melee-unlocked/support", options),
   showUnlockedFolder: () => request("POST", "/api/web/melee-unlocked/folder", {}),
   reveal: (path) => request("POST", "/api/web/reveal", { path }),
   setIcon: (slug, dataUrl) => request("POST", "/api/stages/icon", { slug, data_url: dataUrl }),

@@ -46,7 +46,7 @@ export function mountSelection({ ctx, actions, body, footer, signal, documents, 
   const list = h("div.desk-list");
   const queue = h("div.desk-queue");
   const primary = h("button.btn.btn-primary", { type: "button", "data-testid": iso ? "build-iso" : "build-native",
-    onClick: () => build(iso ? "build" : "build-native") }, icon(iso ? "card" : "play"), iso ? "Build console ISO" : "Use for play & netplay");
+    onClick: () => build(iso ? "build" : "build-native") }, icon(iso ? "card" : "play"), iso ? "Build console ISO" : "Use these stages");
   const summary = h("div.desk-selected");
   const options = h("button.btn", { type: "button", onClick: showOptions }, "Settings");
   const group = h("div.desk-tools", null, heading, h("label.desk-search", null, icon("search"), search));
@@ -68,7 +68,7 @@ export function mountSelection({ ctx, actions, body, footer, signal, documents, 
   replace(body, rail, h("section.desk-main", null, group, list), side);
   replace(footer, summary, iso ? null : h("button.btn.btn-ghost", {
     type: "button", onClick: () => build("build-curated"),
-  }, "Use Sam’s pack"), options, primary);
+  }, "Use default stages"), options, primary);
 
   function choose(id) {
     folder = id;
@@ -231,7 +231,7 @@ export function mountSelection({ ctx, actions, body, footer, signal, documents, 
   async function build(kind) {
     if (panel.running) return;
     const builtIn = kind === "build-curated";
-    const title = iso ? "Console ISO" : "Play & netplay";
+    const title = iso ? "Console ISO" : "Stage select";
     const dialog = openDialog({ title, body: panel.el, onClose: () => {
       if (panel.running) toast("Your selection is still being prepared");
     } });

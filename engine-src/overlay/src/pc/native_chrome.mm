@@ -24,7 +24,6 @@ void track(bool value) {
 @property(nonatomic, strong) NSToolbar* originalToolbar;
 @property(nonatomic, strong) NSToolbar* toolbar;
 @property(nonatomic, strong) NSMenuItem* gameRoot;
-@property(nonatomic, strong) NSMenuItem* diagnosticsRoot;
 @property(nonatomic, strong) NSMutableArray<NSMenuItem*>* actionItems;
 @property(nonatomic, strong) NSMutableSet<NSMenu*>* trackingMenus;
 @property(nonatomic) NSWindowToolbarStyle originalToolbarStyle;
@@ -86,16 +85,6 @@ void track(bool value) {
     [self.actionItems addObject:item];
     return item;
 }
-- (NSMenu*)diagnosticMenu {
-    NSMenu* menu = [[NSMenu alloc] initWithTitle:@"Diagnostics"];
-    menu.delegate = self;
-    [menu addItem:[self item:@"Match report…" action:PC_NATIVE_DETAILS]];
-    [menu addItem:NSMenuItem.separatorItem];
-    [menu addItem:[self item:@"Connection quality" action:PC_NATIVE_QUALITY]];
-    [menu addItem:[self item:@"Compact counters" action:PC_NATIVE_COMPACT]];
-    [menu addItem:[self item:@"Internet check" action:PC_NATIVE_INTERNET]];
-    return menu;
-}
 - (void)menuWillOpen:(NSMenu*)menu {
     [self.trackingMenus addObject:menu]; track(true);
 }
@@ -113,13 +102,10 @@ void track(bool value) {
 }
 - (BOOL)validateMenuItem:(NSMenuItem*)item {
     const unsigned action = unsigned(item.tag);
-    if (action == PC_NATIVE_QUALITY) item.state = state.quality_visible ? NSControlStateValueOn : NSControlStateValueOff;
-    if (action == PC_NATIVE_COMPACT) item.state = state.compact_visible ? NSControlStateValueOn : NSControlStateValueOff;
-    if (action == PC_NATIVE_INTERNET) item.state = state.internet_enabled ? NSControlStateValueOn : NSControlStateValueOff;
     if (action == PC_NATIVE_STOP) item.title = state.studio_preview ? @"Return to Library" : @"Back to Home";
     if (action == PC_NATIVE_FULLSCREEN) item.title = state.fullscreen ? @"Exit Full Screen" : @"Enter Full Screen";
     if (action == PC_NATIVE_EDIT_PLAY || action == PC_NATIVE_STAGE_CONTROLS || action == PC_NATIVE_STAGE_FIGHTER) return state.live_editor;
-    return state.game_active || action == PC_NATIVE_FULLSCREEN || action == PC_NATIVE_INTERNET;
+    return state.game_active || action == PC_NATIVE_FULLSCREEN;
 }
 - (BOOL)validateToolbarItem:(NSToolbarItem*)item {
     if (item.tag == PC_NATIVE_STOP) {
@@ -134,7 +120,7 @@ void track(bool value) {
 }
 - (NSArray<NSToolbarItemIdentifier>*)toolbarAllowedItemIdentifiers:(NSToolbar*)toolbar {
     (void)toolbar;
-    return @[@"melee.settings", @"melee.diagnostics", @"melee.editPlay", @"melee.fullscreen", NSToolbarFlexibleSpaceItemIdentifier, @"melee.stop"];
+    return @[@"melee.settings", @"melee.editPlay", @"melee.fullscreen", NSToolbarFlexibleSpaceItemIdentifier, @"melee.stop"];
 }
 - (NSArray<NSToolbarItemIdentifier>*)toolbarDefaultItemIdentifiers:(NSToolbar*)toolbar {
     return [self toolbarAllowedItemIdentifiers:toolbar];
@@ -143,13 +129,6 @@ void track(bool value) {
         willBeInsertedIntoToolbar:(BOOL)flag {
     (void)toolbar; (void)flag;
     NSToolbarItem* item;
-    if ([identifier isEqualToString:@"melee.diagnostics"]) {
-        NSMenuToolbarItem* dropdown = [[NSMenuToolbarItem alloc] initWithItemIdentifier:identifier];
-        dropdown.menu = [self diagnosticMenu]; dropdown.showsIndicator = YES;
-        dropdown.label = @"Diagnostics"; dropdown.paletteLabel = @"Diagnostics";
-        dropdown.image = [NSImage imageWithSystemSymbolName:@"waveform.path.ecg" accessibilityDescription:@"Diagnostics"];
-        return dropdown;
-    }
     item = [[NSToolbarItem alloc] initWithItemIdentifier:identifier];
     NSString* symbol;
     if ([identifier isEqualToString:@"melee.settings"]) {
@@ -212,20 +191,16 @@ extern "C" bool pc_native_chrome_init(SDL_Window* window) {
         [game addItem:[chrome item:@"Back to Home" action:PC_NATIVE_STOP]];
         chrome.gameRoot = [[NSMenuItem alloc] initWithTitle:@"Game" action:nil keyEquivalent:@""];
         chrome.gameRoot.submenu = game; [main addItem:chrome.gameRoot];
-        chrome.diagnosticsRoot = [[NSMenuItem alloc] initWithTitle:@"Diagnostics" action:nil keyEquivalent:@""];
-        chrome.diagnosticsRoot.submenu = [chrome diagnosticMenu]; [main addItem:chrome.diagnosticsRoot];
     }
     return true;
 }
 extern "C" void pc_native_chrome_update(const PcNativeChromeState* next) {
     if (!next || !chrome || ![NSThread isMainThread]) return;
     const bool changed = state.game_active != next->game_active || state.fullscreen != next->fullscreen ||
-        state.quality_visible != next->quality_visible || state.compact_visible != next->compact_visible ||
-        state.internet_enabled != next->internet_enabled || state.live_editor != next->live_editor || state.editing != next->editing ||
+        state.live_editor != next->live_editor || state.editing != next->editing ||
         state.studio_preview != next->studio_preview;
     if (state.game_active != next->game_active) {
         chrome.gameRoot.hidden = !next->game_active;
-        chrome.diagnosticsRoot.hidden = !next->game_active;
         chrome.window.toolbar = next->game_active ? chrome.toolbar : chrome.originalToolbar;
         chrome.window.toolbarStyle = next->game_active ? NSWindowToolbarStyleUnifiedCompact : chrome.originalToolbarStyle;
     }
@@ -256,7 +231,6 @@ extern "C" void pc_native_chrome_shutdown(void) {
             native.toolbarStyle = chrome.originalToolbarStyle;
         }
         if (chrome.gameRoot.menu) [chrome.gameRoot.menu removeItem:chrome.gameRoot];
-        if (chrome.diagnosticsRoot.menu) [chrome.diagnosticsRoot.menu removeItem:chrome.diagnosticsRoot];
         chrome.toolbar.delegate = nil;
         chrome = nil; pending.store(0); tracking_callback = nullptr; state = {};
     }

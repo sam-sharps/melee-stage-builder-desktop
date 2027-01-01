@@ -28,6 +28,8 @@ ONE_PASS = {142: (7, 3_072_850)}
 # Its stage select lists this many files from a folder.
 LISTED = 32
 APPLICATIONS = Path("/Applications")
+LAUNCHER = "MeleeUnlockedLauncher.exe"
+OPPONENTS = b"sbdownloads="
 # Held while the record and the game's folder change.
 _changing = threading.RLock()
 
@@ -127,6 +129,110 @@ def show_folder(profile):
     """Open the folder of the sent stages, where the player can delete some."""
     folder = locate(profile)[0] / IMPORTS
     subprocess.run(["explorer.exe" if sys.platform == "win32" else "/usr/bin/open", str(folder)])
+
+
+def _settings(game):
+    """The launcher's settings file. It can hold the player's sign-in: show and log nothing from it."""
+    if sys.platform == "darwin":
+        return Path.home() / "Library/Application Support/Melee Unlocked/launcher.ini"
+    return game.with_name("launcher.ini")
+
+
+def _opponents_stages(game, value=None):
+    """The launcher's switch for stages that opponents send: "1", "0" or "" for never chosen, which is off.
+
+    With a value it is set. None if there is no settings file: only the launcher can start one."""
+    path = _settings(game)
+    try:
+        data = path.read_bytes()
+    except OSError:
+        return None
+    lines = data.splitlines(keepends=True)
+    chosen = [line.strip()[len(OPPONENTS):].decode("ascii", "replace") for line in lines if line.startswith(OPPONENTS)]
+    if value is None:
+        return chosen[-1] if chosen else ""
+    lines = [line for line in lines if not line.startswith(OPPONENTS)]
+    if value:
+        end = b"\r\n" if b"\r\n" in data else b"\n"
+        if lines and not lines[-1].endswith(b"\n"):
+            lines[-1] += end
+        lines.append(OPPONENTS + value.encode() + end)
+    unlocked_patch.write(path, b"".join(lines))
+    return value
+
+
+def _switch(profile, on):
+    """Stage support on or off: the patch, and the launcher's switch for opponents' stages with it."""
+    _, game = locate(profile)
+    opponents = _opponents_stages(game)
+    record = _record(profile)
+    before = record.get("opponents")  # how the switch was, if it was changed here
+    new = "1" if on else before if opponents == "1" else None
+    change = opponents is not None and new is not None and opponents != new
+    # The launcher writes its settings again from memory.
+    if change and unlocked_patch.in_use(game.with_name(LAUNCHER)):
+        raise unlocked_patch.GameOpen(unlocked_patch.CLOSE)
+    (unlocked_patch.add if on else unlocked_patch.remove)(game)
+    record["support"] = on
+    if not on:
+        record.pop("opponents", None)
+    elif change:
+        record["opponents"] = opponents
+    _save(profile, record)  # first, so that the switch is never changed without a record
+    if change:
+        _opponents_stages(game, new)
+
+
+def switch(profile, on):
+    with _changing:
+        _switch(profile, on)
+        return support(profile)
+
+
+def support(profile):
+    """Stage support on Windows, for the player: {found, folder, on, problem, opponents: whether theirs are on too}."""
+    with _changing:
+        try:
+            _, game = locate(profile)
+        except NotFound:
+            return {"found": False}
+        keep(profile)
+        on, problem = False, ""
+        try:
+            unlocked_patch.require(game)
+            on = True
+        except unlocked_patch.PatchNeeded:
+            if _record(profile).get("support"):
+                problem = unlocked_patch.CLOSE
+        except ValueError as error:
+            problem = str(error)
+        return {"found": True, "folder": str(game.parent), "on": on, "problem": problem,
+                "opponents": _opponents_stages(game) == "1"}
+
+
+def keep(profile):
+    """Where stage support is on, put it back after an update of Melee Unlocked. Quiet: support() and send() say
+    what is wrong."""
+    with _changing:
+        try:
+            _, game = locate(profile)
+            record = _record(profile)
+            if "support" not in record and unlocked_patch.added(game):  # added by an older app
+                record["support"] = True
+                _save(profile, record)
+            if record.get("support"):
+                unlocked_patch.add(game)
+        except (OSError, ValueError):
+            pass
+
+
+def open_game(profile):
+    """Start the Mac app with stage support. False if it opened without."""
+    _, game = locate(profile)
+    # The launcher writes its settings again from memory, so only while it is closed. A player's own choice stays.
+    if unlocked_patch.supported(game) and not unlocked_patch.running(game.parents[2]) and _opponents_stages(game) == "":
+        _opponents_stages(game, "1")
+    return unlocked_patch.open_game(profile, game)
 
 
 def _file_name(name, taken):
@@ -270,6 +376,8 @@ def send(server, profile, slug, patch=False):
     with _changing:
         folder, game = locate(profile)
         if patch:
+            _switch(profile, True)
+        elif _record(profile).get("support"):
             unlocked_patch.add(game)
         unlocked_patch.require(game)
         target = folder / IMPORTS

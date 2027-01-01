@@ -18,4 +18,6 @@ Here’s some photos from when we hijacked a setup at a tournament to try an ear
 
 The app runs on Windows (x64) and Mac (Apple Silicon, macOS 27.2 or later). You’ll need your own unmodified US 1.02 Melee ISO. The app looks for it through Slippi Launcher or asks you to pick it. Click **Get Assets**, or choose **Open asset pack** if a friend sent you their `.msbpack`.
 
+If you have Melee Unlocked, your stages work there too. The Windows installer sets it up. On Mac, choose **Open Melee Unlocked** in the stage library.
+
 [Download for Windows](https://github.com/sam-sharps/melee-stage-builder-desktop/releases/latest/download/Melee-Stage-Builder-Setup.exe) · [Download for Mac](https://github.com/sam-sharps/melee-stage-builder-desktop/releases/latest/download/Melee-Stage-Builder-macOS.dmg)

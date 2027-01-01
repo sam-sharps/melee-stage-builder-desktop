@@ -119,8 +119,7 @@ float host_chrome_scale(float display_scale, float ui_scale) {
 }
 
 
-void size_diagnostics_documents(Rml::ElementDocument* quality, Rml::ElementDocument* diagnostics,
-                                float density, float toolbar_height, int view_width, int view_height) {
+void size_report(Rml::ElementDocument* quality, float density, float toolbar_height, int view_height) {
     // Launcher dp is the user's UI scale, not the monitor's pixel density.
     // New host overlays use em units, anchored to the same physical scale as
     // the toolbar, so Retina/Windows scaling enlarges text and hit targets.
@@ -129,14 +128,6 @@ void size_diagnostics_documents(Rml::ElementDocument* quality, Rml::ElementDocum
         quality->SetProperty("top", std::to_string(toolbar_height + 8.f * density) + "px");
         quality->SetProperty("right", std::to_string(8.f * density) + "px");
         quality->SetProperty("max-height", std::to_string(std::max(40.f, view_height - toolbar_height - 16.f * density)) + "px");
-    }
-    if (diagnostics) {
-        diagnostics->SetProperty("font-size", std::to_string(14.f * density) + "px");
-        if (auto* panel = diagnostics->GetElementById("diagnostics-panel")) {
-            panel->SetProperty("top", std::to_string(toolbar_height + 4.f * density) + "px");
-            panel->SetProperty("left", std::to_string(std::max(8.f * density,
-                std::min(104.f * density, view_width - 300.f * density))) + "px");
-        }
     }
 }
 
@@ -363,85 +354,12 @@ bool focus_connection_port(Rml::ElementDocument* doc) {
     port->ScrollIntoView();
     return doc->GetContext()->GetFocusElement() == port;
 }
-std::string health_ms(uint64_t ns) {
-    char text[48];
-    std::snprintf(text, sizeof(text), "%.1f ms", double(ns)/1000000.0);
-    return text;
-}
-void refresh_health_player(Rml::ElementDocument* doc, const char* prefix,
-                          const PcMatchHealthSnapshot& s) {
-    const auto text = [&](const char* suffix, const std::string& value) {
-        const std::string id = std::string(prefix) + suffix;
-        document_text(doc, id.c_str(), value);
-    };
-    text("pauses", "Pauses " + std::to_string(s.pauses) + " · " + health_ms(s.pause_ns) + " total" +
-        ((s.flags & PC_MATCH_HEALTH_PAUSED) ? " · PAUSED" : ""));
-    text("rollbacks", "Rollbacks " + std::to_string(s.rollbacks) + " · depth " + std::to_string(s.max_depth) +
-        " · catch-up " + std::to_string(s.catchup_ticks));
-    text("images", "Late frames " + std::to_string(s.late_images) + " · skipped slots ~" + std::to_string(s.missed_slots));
-    text("work", (s.work_frames && !s.max_cpu_ns ? "CPU timing unavailable" :
-        "CPU overruns " + std::to_string(s.cpu_overruns) + " (max " + health_ms(s.max_cpu_ns) + ")") +
-        " · slow work " + std::to_string(s.wall_overruns) + " (max " + health_ms(s.max_work_ns) + ")");
-    text("input", "Input gaps " + std::to_string(s.input_gaps) + " · history overflows " +
-        std::to_string(s.history_overflows) + " · diagnostic drops " + std::to_string(s.diagnostic_drops));
-    if (!(s.flags & PC_MATCH_HEALTH_PROBE_ENABLED)) {
-        text("probe", "Internet check: off"); text("probe-loss", "");
-    } else if (!s.probe_successes) {
-        text("probe", "Internet check: waiting");
-        text("probe-loss", "Timeouts " + std::to_string(s.probe_timeouts) + " · errors " + std::to_string(s.probe_errors));
-    } else {
-        text("probe", "Internet latency " + health_ms(uint64_t(s.probe_last_us)*1000) +
-            " · baseline " + health_ms(uint64_t(s.probe_baseline_us)*1000));
-        text("probe-loss", "Spikes " + std::to_string(s.probe_spikes) + " · timeouts " +
-            std::to_string(s.probe_timeouts) + "/" + std::to_string(s.probe_attempts) +
-            " · errors " + std::to_string(s.probe_errors) +
-            (s.probe_age_ns > 6000000000ull ? " · stale" : ""));
-    }
-}
 void refresh_match_health(Rml::ElementDocument* doc) {
-    PcMatchHealthSnapshot local{}, remote{};
-    pc_match_health_get(&local);
-    const bool has_match = local.flags & PC_MATCH_HEALTH_HAS_MATCH;
-    std::string state = !has_match ? "Start a match to record its health." :
-        (local.flags & PC_MATCH_HEALTH_ACTIVE) ? "Current match" : "Last match";
-    if (local.flags & PC_MATCH_HEALTH_PAUSED)
-        state += " · Paused: " + std::string(pc_match_health_pause_name(local.pause_reason));
-    if (local.input_gaps || local.history_overflows || local.diagnostic_drops)
-        state += " · Timing evidence incomplete";
-    if (local.flags & PC_MATCH_HEALTH_REPORT_FAILED) state += " · Summary recording unavailable";
-    document_text(doc, "health-state", state);
-    refresh_health_player(doc, "health-local-", local);
-    uint64_t age = 0;
-    if (pc_match_health_peer(&remote, &age)) {
-        refresh_health_player(doc, "health-peer-", remote);
-        document_text(doc, "health-peer-age", age > 5000000000ull ?
-            "Friend statistics are stale (" + std::to_string(age/1000000000ull) + " seconds old)." :
-            "Friend statistics received recently.");
-    } else {
-        for (const char* suffix : {"pauses", "rollbacks", "images", "work", "input", "probe", "probe-loss"}) {
-            const std::string id = std::string("health-peer-") + suffix;
-            document_text(doc, id.c_str(), "—");
-        }
-        document_text(doc, "health-peer-age", "Waiting for this match's friend statistics.");
-    }
-    PcHealthQualitySnapshot quality{}, peer_quality{};
-    uint64_t quality_peer_age = 0;
-    pc_match_health_quality(prefs.quality_window, &quality);
-    const bool has_quality_peer = pc_match_health_quality_peer(prefs.quality_window, &peer_quality, &quality_peer_age);
-    const auto quality_view = quality_ui::make(quality, peer_quality, has_quality_peer, quality_peer_age);
-    document_text(doc, "quality-history-summary", quality_view.summary);
-    document_text(doc, "quality-pause-association", quality_view.association);
-    document_text(doc, "quality-sample-coverage", quality_view.coverage);
     document_text(doc, "connection-quality-hud", prefs.connection_quality_hud ? "On" : "Off");
-    document_text(doc, "quality-window", quality_ui::window_name(prefs.quality_window));
-    document_text(doc, "match-health-hud", prefs.match_health_hud ? "On" : "Off");
     document_text(doc, "google-probe", pc_match_health_probe_enabled() ? "On" : "Off");
 }
 void refresh_recorder(Rml::ElementDocument* doc) {
-    char status[256];
-    pc_flight_recorder_status(status, sizeof(status));
     document_text(doc, "flight-recorder", pc_flight_recorder_enabled() ? "On" : "Off");
-    document_text(doc, "recorder-status", status);
 }
 bool open_recordings() {
     const char* directory = pc_flight_recorder_directory();
@@ -581,7 +499,6 @@ void refresh_network_status(Rml::ElementDocument* doc) {
     document_text(doc, "net-peer", state.peer[0] ? state.peer : "No peer connected");
     document_text(doc, "net-ping", state.connected ? std::to_string(state.ping_ms) + " ms" : "—");
     document_text(doc, "net-current-delay", state.active ? std::to_string(state.input_delay) + " frames" : "—");
-    document_text(doc, "net-fight-delay", state.active ? std::to_string(state.fixed_fight_delay) + " frames" : "—");
     document_text(doc, "net-rollbacks", std::to_string(state.rollbacks));
     document_text(doc, "net-depth", std::to_string(state.max_rollback_depth) + " frames");
 }
@@ -630,21 +547,6 @@ bool set_network_simulation(const Rml::String& id, int value) {
     pc_net_set_simulated_latency(prefs.simulated_latency_ms, prefs.simulated_jitter_ms);
     return true;
 }
-bool network_preset(const Rml::String& id) {
-    if (id != "latency-off" && id != "latency-50" && id != "latency-100")
-        return false;
-    prefs.simulated_jitter_ms = 0;
-    set_network_simulation("net-latency", id == "latency-off" ? 0 : id == "latency-50" ? 50 : 100);
-    return true;
-}
-
-const char* filter_name(int mode) {
-    // Mode 0 is the plain present blit -- no effect at all, so it is the
-    // "off" setting; the bilinear filter it uses is just the scaler.
-    static const char* const names[] = {"Off", "Area sampling", "CRT scanlines", "Vibrant"};
-    return names[mode & 3];
-}
-
 const char* backend_name(int mode) {
 #if defined(__APPLE__)
     return "Metal";
@@ -770,7 +672,7 @@ constexpr bool is_mobile = true;
 constexpr bool is_mobile = false;
 #endif
 /* Melee colours the menu frame after the entry under the cursor. */
-constexpr const char* main_ids[] = {"setup-first", "library", "play", "connect", "open-pack", "show-pack", "asset-details", "asset-retry", "asset-next", "asset-back", "browse-stages", "pack-library", "settings", "quit", "controller-port-0", "controller-port-1", "controller-port-2", "controller-port-3", "controller-test", "repair-files"};
+constexpr const char* main_ids[] = {"setup-first", "library", "play", "connect", "open-pack", "asset-details", "asset-retry", "asset-next", "asset-back", "browse-stages", "settings", "quit", "controller-port-0", "controller-port-1", "controller-port-2", "controller-port-3", "controller-test", "repair-files"};
 
 class Launcher final : public Rml::EventListener {
     SDL_Window* window;
@@ -804,7 +706,6 @@ class Launcher final : public Rml::EventListener {
     // draining: the game starts by itself when the queue empties, and a second
     // press starts it immediately.
     bool shaders_waited = false;
-    bool console_view = false;
     uint32_t last_pending = 0, last_shader_pending = 0;
     // The settings row holding the focus, lit as Melee lights its options.
     Rml::Element* current_row = nullptr;
@@ -1035,18 +936,17 @@ class Launcher final : public Rml::EventListener {
     std::vector<std::string> page_focus() const {
         switch (tab) {
         case 0:
-            return {"display", "sync", "resolution", "display-more", "aspect", "hud-mode", "aa", "filter",
-                "filter-mode", "fps", "custom-textures", "backend", "performance"};
+            return {"display", "sync", "resolution", "aa", "scale", "fps"};
         case 1:
-            return {"volume", "music-volume", "sfx-volume", "mute", "reverb"};
+            return {"volume", "music-volume", "sfx-volume", "mute"};
         case 2:
             return {"unlock-all", "frozen-stadium", "free-camera", "ucf"};
         case 4:
-            return {"direct-host-game", "direct-host", "direct-join-game", "online-host", "online-join", "host-copy-address", "online-port-toggle", "direct-local-port", "direct-remote-port", "online-back"};
+            return {"direct-host-game", "direct-host", "direct-join-game", "online-host", "online-join", "host-copy-address", "online-port-toggle", "net-delay", "direct-local-port", "direct-remote-port", "online-back"};
         case 5:
-            return {"connection-quality-hud", "quality-window", "match-health-hud", "google-probe", "flight-recorder", "mark-hitch", "open-recordings", "net-delay", "net-latency", "net-jitter", "latency-off", "latency-50", "latency-100"};
+            return {"connection-quality-hud", "google-probe", "flight-recorder", "open-recordings", "backend", "net-latency", "net-jitter"};
         case 6:
-            return {"prepare-game", "import-assets", "advanced-gameplay", "advanced-diagnostics", "choose", "verify", "scale", "export-logs"};
+            return {"prepare-game", "import-assets", "choose", "verify", "show-pack"};
         default:
             return {};
         }
@@ -1072,9 +972,8 @@ class Launcher final : public Rml::EventListener {
             return focus_ids;
         if (in_rows(document->GetContext()->GetFocusElement()))
             return page_focus();
-        std::vector<std::string> ids(std::begin(tab_ids), std::end(tab_ids));
-        ids.push_back("back");
-        return ids;
+        // In the order they are drawn.
+        return {"tab-graphics", "tab-audio", "tab-cheats", "tab-controls", "tab-launcher", "tab-debug", "back"};
     }
     void set_theme(const char* name) {
         for (const char* t : main_ids)
@@ -1157,7 +1056,6 @@ class Launcher final : public Rml::EventListener {
         enabled("open-pack", !busy());
         if (auto* e = element("open-pack")) e->SetProperty("display", supported ? "none" : "inline-block");
         enabled("show-pack", supported);
-        enabled("pack-library", true);
         enabled("play", supported && !busy());
         enabled("choose", !busy());
         for (const auto* id : {"prepare-game", "import-assets"}) enabled(id, needs_setup && idle);
@@ -1182,7 +1080,6 @@ class Launcher final : public Rml::EventListener {
             if (auto* e = element(page_id.c_str()))
                 e->SetClass("selected", i == tab);
         }
-        document->SetClass("advanced-open", tab == 2 || tab == 5);
         if (auto* e = element("settings-content"))
             e->SetScrollTop(0);
     }
@@ -1272,21 +1169,6 @@ class Launcher final : public Rml::EventListener {
         if (id == "backend") {
             action(id, direction);
             return true;
-        } else if (id == "aspect") {
-#if MELEE_STAGE_BUILDER_MOD
-            prefs.widescreen = 0;
-#else
-            prefs.widescreen = wrap(prefs.widescreen + direction, 3);
-#endif
-        }
-        else if (id == "filter") {
-            int power = 0;
-            while (power < 4 && (1 << power) < prefs.anisotropy)
-                ++power;
-            prefs.anisotropy = 1 << wrap(power + direction, 5);
-        } else if (id == "filter-mode") {
-            prefs.filter_mode = wrap(prefs.filter_mode + direction, 4);
-            aurora_set_resampler(static_cast<AuroraSampler>(prefs.filter_mode));
         } else if (id == "net-delay")
             prefs.net_delay = wrap(prefs.net_delay + direction, 5);
         else
@@ -1318,23 +1200,16 @@ class Launcher final : public Rml::EventListener {
             std::string(effective_vsync ? "On" : "Off") + (override ? " (environment)" : ""));
         slider("resolution", prefs.render_scale);
         text("resolution-val", resolution_name(prefs.render_scale));
-#if MELEE_STAGE_BUILDER_MOD
-        text("aspect", "Original (shared editor)");
-#else
-        text("aspect", prefs.widescreen == 0 ? "Original (73:60)" :
-                       prefs.widescreen == 1 ? "Widescreen 16:9" :
-                                               "Auto (window aspect)");
-#endif
         text("aa", prefs.msaa == 1 ? "Off" : std::to_string(prefs.msaa) + "x MSAA");
-        text("filter", std::to_string(prefs.anisotropy) + "x");
-        text("filter-mode", filter_name(prefs.filter_mode));
-        text("custom-textures", prefs.custom_textures ? "Enabled" : "Disabled");
-        text("hud-mode", prefs.hud_mode == 0 ? "Classic (4:3)" : "Wide (16:9)");
-        text("frozen-stadium", prefs.frozen_stadium ? "Hazardless" : "Normal");
-        text("free-camera", prefs.free_camera ? "Free" : "Normal");
+        text("frozen-stadium", prefs.frozen_stadium ? "On" : "Off");
+        text("free-camera", prefs.free_camera ? "On" : "Off");
         text("ucf", std::getenv("MELEE_UCF") ? "Environment override" : prefs.ucf ? "On" : "Off");
-        text("unlock-all", prefs.unlock_all ? "Unlocked" : "Normal");
+        text("unlock-all", prefs.unlock_all ? "On" : "Off");
+#if defined(__APPLE__)
+        element("backend-row")->SetProperty("display", "none");  // Metal is the only one.
+#else
         text("backend", backend_name(prefs.backend));
+#endif
         slider("volume", prefs.volume * 100.0f);
         text("volume-val", std::to_string(int(prefs.volume * 100 + 0.5f)) + "%");
         slider("music-volume", prefs.music_volume * 100.0f);
@@ -1342,7 +1217,6 @@ class Launcher final : public Rml::EventListener {
         slider("sfx-volume", prefs.sfx_volume * 100.0f);
         text("sfx-volume-val", std::to_string(int(prefs.sfx_volume * 100 + 0.5f)) + "%");
         text("mute", prefs.mute ? "On" : "Off");
-        text("reverb", prefs.reverb ? "On" : "Off");
         text("fps", prefs.fps ? "On" : "Off");
         slider("scale", prefs.scale * 100.0f);
         text("scale-val", std::to_string(int(prefs.scale * 100 + 0.5f)) + "%");
@@ -1532,7 +1406,6 @@ class Launcher final : public Rml::EventListener {
                 display_name = stage_studio::utf8(std::filesystem::u8path(prefs.disc).filename());
             }
             text("disc-name", display_name);
-            text("disc-path", prefs.disc);
             text("disc-info", info.message);
             using stage_studio::SetupState;
             const auto state = studio.setup_progress().state;
@@ -1550,7 +1423,6 @@ class Launcher final : public Rml::EventListener {
             if (!supported) {
                 text("disc-name", "Game files unavailable");
                 text("disc-info", info.message);
-                text("disc-path", pending_path);
             } else {
                 text("disc-name", std::filesystem::path(prefs.disc).filename().string());
             }
@@ -1582,17 +1454,7 @@ class Launcher final : public Rml::EventListener {
         // RmlUi can retain focus on hidden elements. The tester is an input
         // boundary even if an asynchronous task or synthetic click targets Home.
         if (!tester_action_allowed(controller_testing, id)) return;
-        if (id == "display-more") {
-            const bool more = !document->IsClassSet("more-display");
-            document->SetClass("more-display", more);
-            text("display-more", more ? "Fewer display options" : "More display options");
-            return;
-        }
-        if (id == "export-logs") {
-            pc_android_export_logs();
-            return;
-        }
-        if (id == "net-delay" || id == "aspect" || id == "filter" || id == "filter-mode") {
+        if (id == "net-delay") {
             cycle(id, 1);
             return;
         }
@@ -1642,9 +1504,6 @@ class Launcher final : public Rml::EventListener {
             return;
         }
         if (id == "repair-files") { show_settings(true); show_tab(6); note(last_status); enter_rows(); return; }
-        if (id == "advanced-gameplay" || id == "advanced-diagnostics") {
-            show_tab(id == "advanced-gameplay" ? 2 : 5); enter_rows(); return;
-        }
         if (id == "settings" || id == "back") {
             if (id == "settings") { tab = 0; text("title-sub", "/ Settings"); }
             show_settings(id == "settings");
@@ -1652,11 +1511,6 @@ class Launcher final : public Rml::EventListener {
         }
         if (id == "setup-first") {
             if (!supported && !busy()) run_setup("assets");
-            return;
-        }
-        if (network_preset(id)) {
-            save();
-            refresh_settings();
             return;
         }
         if (id == "direct-host-game" || id == "direct-join-game") {
@@ -1709,10 +1563,9 @@ class Launcher final : public Rml::EventListener {
                 status("Could not reveal the asset pack in its folder.", true);
             return;
         }
-        if (id == "library" || id == "browse-stages" || id == "pack-library") {
+        if (id == "library" || id == "browse-stages") {
             navigation_armed = false;
-            console_view = id == "pack-library";
-            status(studio.library(console_view));
+            status(studio.library());
             return;
         }
         if (id == "choose" || id == "prepare-game" || id == "import-assets" || id == "asset-iso" || id == "open-pack") {
@@ -1784,30 +1637,16 @@ class Launcher final : public Rml::EventListener {
             refresh_settings();
             element("aa")->Focus();
         } else if (id == "backend") {
-#if defined(__APPLE__)
-            status("Graphics backend is Metal (hardware accelerated).");
-#else
             if (std::getenv("MELEE_BACKEND")) {
                 status("Backend is controlled by the MELEE_BACKEND environment setting.");
             } else {
                 prefs.backend = backend_next(prefs.backend, direction);
                 save();
                 refresh_settings();
-                status("Graphics backend set to " + std::string(backend_name(prefs.backend)) +
+                status("Graphics API set to " + std::string(backend_name(prefs.backend)) +
                        " (takes effect on restart).");
             }
-#endif
             element("backend")->Focus();
-        } else if (id == "custom-textures") {
-            prefs.custom_textures = !prefs.custom_textures;
-            save();
-            refresh_settings();
-            element("custom-textures")->Focus();
-        } else if (id == "hud-mode") {
-            prefs.hud_mode = (prefs.hud_mode + 1) % 2;
-            save();
-            refresh_settings();
-            element("hud-mode")->Focus();
         } else if (id == "frozen-stadium") {
             prefs.frozen_stadium = !prefs.frozen_stadium;
             save();
@@ -1851,38 +1690,13 @@ class Launcher final : public Rml::EventListener {
             save();
             refresh_settings();
             element("mute")->Focus();
-        } else if (id == "reverb") {
-            prefs.reverb = !prefs.reverb;
-            save();
-            refresh_settings();
-            element("reverb")->Focus();
-        } else if (id == "performance") {
-            // The cheapest settings for a slow GPU or CPU, in one press.
-            prefs.render_scale = 1;
-            prefs.msaa = 1;
-            prefs.anisotropy = 1;
-            prefs.reverb = false;
-#if defined(__ANDROID__)
-            // Mailbox reduces presentation stalls; simulation still paces to 60 Hz.
-            if (!std::getenv("MELEE_VSYNC")) {
-                prefs.vsync = false;
-                aurora_enable_vsync(false);
-            }
-#endif
-            save();
-            refresh_settings();
-            note("Performance preset: internal resolution 1x, anti-aliasing off, filtering 1x "
-                 "and reverb off. Anti-aliasing and filtering apply after a restart.");
-            element("performance")->Focus();
         } else if (id == "fps") {
             prefs.fps = !prefs.fps;
             save();
             refresh_settings();
             element("fps")->Focus();
-        } else if (id == "match-health-hud" || id == "google-probe" || id == "connection-quality-hud" || id == "quality-window") {
+        } else if (id == "google-probe" || id == "connection-quality-hud") {
             if (id == "connection-quality-hud") prefs.connection_quality_hud = !prefs.connection_quality_hud;
-            else if (id == "quality-window") prefs.quality_window = (prefs.quality_window + 1) % PC_HEALTH_WINDOW_COUNT;
-            else if (id == "match-health-hud") prefs.match_health_hud = !prefs.match_health_hud;
             else { prefs.google_probe = !prefs.google_probe; pc_match_health_set_probe(prefs.google_probe); }
             save();
             refresh_match_health(document);
@@ -1893,10 +1707,6 @@ class Launcher final : public Rml::EventListener {
             save();
             refresh_recorder(document);
             element("flight-recorder")->Focus();
-        } else if (id == "mark-hitch") {
-            pc_flight_recorder_mark();
-            refresh_recorder(document);
-            note(pc_flight_recorder_enabled() ? "Hitch marked in the recording." : "Turn on the flight recorder to mark a hitch.");
         } else if (id == "open-recordings") {
             if (!open_recordings())
                 note("The recordings folder is not available yet.");
@@ -1928,7 +1738,7 @@ public:
 #endif
         pc_controller_preview_begin();
         document->Show();
-        text("app-version", pc::get_app_version());
+        text("app-version", "Version " + std::string(pc::get_app_version()));
         refresh_network_status(document);
         controls();
         connect_port_focus_pending = return_to_connect;
@@ -2069,7 +1879,7 @@ public:
                     show_setup_status();
                 } else {
                     studio.migrate_setup_receipt();
-                    status(initial_error.empty() ? "Open a complete asset pack or choose Get assets." : initial_error, !initial_error.empty());
+                    status(initial_error, !initial_error.empty());
                 }
                 focus_after_work("setup-first");
             }
@@ -2146,8 +1956,8 @@ public:
             auto message = studio.poll(prepared, choose_iso, setup_changed);
             if (was_browsing && !studio.browsing()) {
                 navigation_armed = false;
-                if (message.empty()) status(supported ? "" : "Open a complete asset pack or choose Get assets.");
-                focus_after_work(supported ? (console_view ? "pack-library" : "library") : "browse-stages");
+                if (message.empty()) status("");
+                focus_after_work(supported ? "library" : "browse-stages");
             }
             if (setup_changed) {
                 render_setup();
@@ -2216,7 +2026,7 @@ public:
                     } else if (dialog_action == "asset-iso") status("Setup canceled. Choose Get assets when you are ready.");
                     controls();
                     if (path.empty() && !document->IsClassSet("asset-open"))
-                        focus_after_work(settings ? "choose" : (supported ? "show-pack" : "setup-first"));
+                        focus_after_work(settings ? "choose" : (supported ? "library" : "setup-first"));
                 }
             }
             if (inspection.valid() &&
@@ -2230,7 +2040,7 @@ public:
                     if (route && valid_editor_route(route)) {
                         const std::string stage(route);
                         SDL_unsetenv_unsafe("MELEE_STUDIO_RETURN_STAGE");
-                        studio.library(false, stage);
+                        studio.library(stage);
                     }
                 }
                 if (play_after_check) {
@@ -2531,9 +2341,7 @@ public:
     Rml::ElementDocument* document = nullptr;
     Rml::ElementDocument* counter = nullptr;
     Rml::ElementDocument* toolbar = nullptr;
-    Rml::ElementDocument* diagnostics = nullptr;
     Rml::ElementDocument* quality = nullptr;
-    bool diagnostics_open = false;
     bool report_open = false;
     uint64_t report_opened_match = 0;
     bool native_chrome = false, quality_interacting = false, quality_quiet = false;
@@ -2566,7 +2374,6 @@ public:
     bool confirm_session = false, confirm_return = true, confirm_connect = false;
     bool chrome_initialized = false, chrome_visible = false;
     float chrome_density = 0.f;
-    float chrome_ui_density = 0.f;
     int chrome_view_height = 0, chrome_view_width = 0;
 
     void label_stop_action() {
@@ -2580,8 +2387,7 @@ public:
     }
     void update_chrome() {
         if (native_chrome) {
-            const PcNativeChromeState state{true, window_fullscreen(window), prefs.connection_quality_hud,
-                prefs.match_health_hud, pc_match_health_probe_enabled(), grCustomLiveEditorIsActive(),
+            const PcNativeChromeState state{true, window_fullscreen(window), grCustomLiveEditorIsActive(),
                 bool(grCustomEditDesktopState()->active), !preview_stage.empty()};
             pc_native_chrome_update(&state);
         }
@@ -2591,23 +2397,20 @@ public:
         }
         const bool shown = toolbar && !native_chrome && !is_mobile && !window_fullscreen(window);
         const auto* context = aurora::rmlui::get_context();
-        const float ui_density = context ? context->GetDensityIndependentPixelRatio() : 1.f;
         const int view_height = context ? context->GetDimensions().y : 0;
         const int view_width = context ? context->GetDimensions().x : 0;
-        // The shared menu's explicit UI scale replaces RmlUi's automatic DPI
-        // ratio. Host chrome still needs native display scaling: 32 logical
-        // points must reserve 64 pixels on a Retina screen, not 32 pixels.
-        const float density = host_chrome_scale(window ? SDL_GetWindowDisplayScale(window) : 1.f, ui_density);
+        // One scale for everything drawn over the game: the display's, so that it is
+        // as large on a Retina or scaled Windows screen, times the player's own.
+        const float density = host_chrome_scale(window ? SDL_GetWindowDisplayScale(window) : 1.f, prefs.scale);
         if (chrome_initialized && chrome_visible == shown && chrome_density == density &&
-            chrome_ui_density == ui_density && chrome_view_height == view_height && chrome_view_width == view_width)
+            chrome_view_height == view_height && chrome_view_width == view_width)
             return;
         chrome_initialized = true;
         chrome_visible = shown;
         chrome_density = density;
-        chrome_ui_density = ui_density;
+        aurora::rmlui::set_ui_scale(density);
         chrome_view_height = view_height;
         chrome_view_width = view_width;
-        if (!shown && diagnostics_open) set_diagnostics_open(false);
         const float height = shown ? 32.f * density : 0.f;
         if (toolbar) {
             toolbar->SetProperty("font-size", std::to_string(14.f * density) + "px");
@@ -2619,11 +2422,11 @@ public:
         }
         if (document) {
             document->SetClass("windowed", shown);
-            if (shown) document->SetProperty("padding-top", std::to_string(height + 10.f * ui_density) + "px");
+            if (shown) document->SetProperty("padding-top", std::to_string(height + 10.f * density) + "px");
             else document->RemoveProperty("padding-top");
         }
-        if (counter) counter->SetProperty("top", std::to_string(height + 8.f * ui_density) + "px");
-        size_diagnostics_documents(quality, diagnostics, density, height, view_width, view_height);
+        if (counter) counter->SetProperty("top", std::to_string(height + 8.f * density) + "px");
+        size_report(quality, density, height, view_height);
 #if defined(__APPLE__) && !TARGET_OS_IPHONE
         document_text(toolbar, "fullscreen-shortcut", "Command + Enter");
 #endif
@@ -2641,10 +2444,6 @@ public:
         if (actions & PC_NATIVE_STAGE_FIGHTER) live_edit_fighter = true;
         if (actions & PC_NATIVE_STAGE_CONTROLS) stage_editor_ui::toggle_help();
         if (actions & PC_NATIVE_SETTINGS) { if (!open) toggle(); }
-        if (actions & PC_NATIVE_QUALITY) diagnostics_action("diag-quality");
-        if (actions & PC_NATIVE_COMPACT) diagnostics_action("diag-counters");
-        if (actions & PC_NATIVE_INTERNET) diagnostics_action("diag-google");
-        if (actions & PC_NATIVE_DETAILS) diagnostics_action("diag-details");
         if (actions & PC_NATIVE_FULLSCREEN) { toggle_fullscreen(window); refresh(); }
         if (actions & PC_NATIVE_STOP) { if (!confirm_session) request_session_end(true); }
     }
@@ -2658,7 +2457,7 @@ public:
             if (auto* focus = quality->GetContext()->GetFocusElement(); focus && focus->GetOwnerDocument() == quality)
                 focus->Blur();
         }
-        PADBlockInput(open || diagnostics_open || pc_native_chrome_tracking());
+        PADBlockInput(open || pc_native_chrome_tracking());
     }
     void quality_engage() {
         if (quality_interacting) return;
@@ -2738,117 +2537,33 @@ public:
         PcHealthMatchInfo info{};
         if(pc_match_health_history_info(unsigned(index),&info)) quality_choose("m:"+std::to_string(info.key));
     }
-    bool diagnostics_gamepad(const SDL_Event& e) {
-        if (!diagnostics_open) return false;
-        {
-            if (e.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN) {
-                const auto button = e.gbutton.button;
-                if (button == SDL_GAMEPAD_BUTTON_DPAD_UP) diagnostics_focus_step(-1);
-                else if (button == SDL_GAMEPAD_BUTTON_DPAD_DOWN) diagnostics_focus_step(1);
-                else if (button == SDL_GAMEPAD_BUTTON_SOUTH) {
-                    auto* focus = diagnostics->GetContext()->GetFocusElement();
-                    if (focus) diagnostics_action(focus->GetId());
-                } else if (button == SDL_GAMEPAD_BUTTON_EAST || button == SDL_GAMEPAD_BUTTON_START ||
-                           button == SDL_GAMEPAD_BUTTON_GUIDE || button == prefs.menu_button) set_diagnostics_open(false);
-            } else if (e.type == SDL_EVENT_GAMEPAD_AXIS_MOTION && e.gaxis.axis == SDL_GAMEPAD_AXIS_LEFTY &&
-                       std::abs(e.gaxis.value) > 18000 && SDL_GetTicks() - last_axis_y > 200) {
-                diagnostics_focus_step(e.gaxis.value > 0 ? 1 : -1);
-                last_axis_y = SDL_GetTicks();
-            }
-            return true;
-        }
-    }
-    void refresh_diagnostics_actions() {
-        document_text(diagnostics, "diag-quality", std::string("Connection quality: ") + (prefs.connection_quality_hud ? "On" : "Off"));
-        document_text(diagnostics, "diag-window", std::string("History: ") + quality_ui::window_name(prefs.quality_window));
-        document_text(diagnostics, "diag-counters", std::string("Compact counters: ") + (prefs.match_health_hud ? "On" : "Off"));
-        document_text(diagnostics, "diag-google", std::string("Internet check: ") + (pc_match_health_probe_enabled() ? "On" : "Off"));
-    }
-    void set_diagnostics_open(bool next) {
-        if (!diagnostics || diagnostics_open == next) return;
-        diagnostics_open = next;
-        // The popup uses exactly the menu's timestamped input-neutral gate.
-        // Closing it must not unblock an underlying F1 settings page.
-        PADBlockInput(open || diagnostics_open || quality_interacting || pc_native_chrome_tracking());
-        if (next) {
-            refresh_diagnostics_actions();
-            diagnostics->Show();
-            if (auto* first = diagnostics->GetElementById("diag-details")) first->Focus();
-        } else {
-            diagnostics->Hide();
-            if (open && document) {
-                if (auto* resume = document->GetElementById("resume")) resume->Focus();
-            }
-        }
-    }
-    void diagnostics_focus_step(int direction) {
-        static const std::vector<std::string> ids = {"diag-details", "diag-quality", "diag-window", "diag-counters", "diag-google"};
-        auto* focus = diagnostics->GetContext()->GetFocusElement();
-        auto it = std::find(ids.begin(), ids.end(), focus ? focus->GetId() : "");
-        int index = it == ids.end() ? 0 : int(it - ids.begin());
-        if (auto* next = diagnostics->GetElementById(ids[(index + direction + int(ids.size())) % ids.size()])) next->Focus();
-    }
-    void diagnostics_action(const Rml::String& id) {
-        if (id == "quality-files") { open_recordings(); return; }
-        if (id == "quality-previous" || id == "quality-next") { quality_step(id=="quality-previous" ? 1 : -1); return; }
-        if (id == "quality-close") { prefs.connection_quality_hud=false; quality_release(); }
-        else if (id == "quality-window") return; // real select handles Change
-        else if (id.starts_with("quality-") && id.ends_with("-toggle")) {
-            const auto section=id.substr(0,id.size()-7)+"-section";
-            if (auto* element=quality->GetElementById(section)) element->SetClass("expanded",!element->IsClassSet("expanded"));
-            return;
-        }
-        if (id == "diag-details") {
-            set_diagnostics_open(false);
-            if (open) toggle();
-            PcHealthMatchInfo latest{}, current{};
-            report_open = true;
-            report_opened_match = pc_match_health_current_info(&current) ? current.key : 0;
-            quality_match_key = pc_match_health_history_info(0, &latest) ? latest.key : 0;
-            if (!quality_match_key) prefs.quality_window = PC_HEALTH_CURRENT_MATCH;
-            last_quality = 0;
-            update_quality();
-            if (quality) {
-                if (auto* history = quality->GetElementById("quality-window")) history->Focus();
-            }
-            refresh_diagnostics_actions();
-            return;
-        }
-        if (id == "diag-quality") { prefs.connection_quality_hud = !prefs.connection_quality_hud; if (!prefs.connection_quality_hud) quality_release(); }
-        else if (id == "diag-counters") prefs.match_health_hud = !prefs.match_health_hud;
-        else if (id == "diag-google") {
-            prefs.google_probe = !prefs.google_probe;
-            pc_match_health_set_probe(prefs.google_probe);
-        } else if (id == "diag-window") { quality_match_key=0; prefs.quality_window = (prefs.quality_window + 1) % PC_HEALTH_WINDOW_COUNT; }
-        else if (id != "quality-close") return;
-        std::string error;
-        if (!launcher::save_preferences(config_path, prefs, error)) SDL_Log("Diagnostics preference: %s", error.c_str());
-        refresh_diagnostics_actions();
-        if (open) refresh_match_health(document);
+    void open_report() {
+        if (open) toggle();
+        PcHealthMatchInfo latest{}, current{};
+        report_open = true;
+        report_opened_match = pc_match_health_current_info(&current) ? current.key : 0;
+        quality_match_key = pc_match_health_history_info(0, &latest) ? latest.key : 0;
+        if (!quality_match_key) prefs.quality_window = PC_HEALTH_CURRENT_MATCH;
         last_quality = 0;
+        update_quality();
+        if (auto* history = quality ? quality->GetElementById("quality-window") : nullptr) history->Focus();
+    }
+    void report_action(const Rml::String& id) {
+        if (id == "quality-files") open_recordings();
+        else if (id == "quality-previous" || id == "quality-next") quality_step(id == "quality-previous" ? 1 : -1);
+        else if (id == "quality-close") {
+            prefs.connection_quality_hud = false;
+            quality_release();
+            std::string error;
+            if (!launcher::save_preferences(config_path, prefs, error)) SDL_Log("Report preference: %s", error.c_str());
+        } else if (id.starts_with("quality-") && id.ends_with("-toggle")) {
+            const auto section = id.substr(0, id.size() - 7) + "-section";
+            if (auto* element = quality->GetElementById(section)) element->SetClass("expanded", !element->IsClassSet("expanded"));
+        }
     }
     bool chrome_event(Rml::Event& event) {
         auto* source = event.GetTargetElement();
         auto* owner = source ? source->GetOwnerDocument() : nullptr;
-        if (owner == diagnostics && diagnostics_open) {
-            if (event.GetId() == Rml::EventId::Keydown) {
-                const auto key = event.GetParameter<int>("key_identifier", 0);
-                if (key == Rml::Input::KI_ESCAPE) set_diagnostics_open(false);
-                else if (key == Rml::Input::KI_UP) diagnostics_focus_step(-1);
-                else if (key == Rml::Input::KI_DOWN || key == Rml::Input::KI_TAB) diagnostics_focus_step(1);
-                else if (key == Rml::Input::KI_RETURN || key == Rml::Input::KI_SPACE) {
-                    auto* focus = diagnostics->GetContext()->GetFocusElement();
-                    if (focus) diagnostics_action(focus->GetId());
-                }
-                event.StopPropagation();
-            } else if (event.GetId() == Rml::EventId::Click) {
-                while (source && source != diagnostics && source->GetTagName() != "button") source = source->GetParentNode();
-                if (source && source != diagnostics) diagnostics_action(source->GetId());
-                else set_diagnostics_open(false);
-                event.StopPropagation();
-            }
-            return true;
-        }
         if (owner == quality) {
             if (!quality->IsVisible() || quality_quiet) return true;
             if (event.GetId() == Rml::EventId::Change && source->GetId()=="quality-window")
@@ -2860,12 +2575,12 @@ public:
                 const auto key = event.GetParameter<int>("key_identifier", 0);
                 if (key == Rml::Input::KI_RETURN || key == Rml::Input::KI_SPACE) {
                     quality_engage();
-                    diagnostics_action(source->GetId());
+                    report_action(source->GetId());
                     event.StopPropagation();
                 }
             } else if (event.GetId() == Rml::EventId::Click) {
                 while (source && source != quality && source->GetTagName() != "button") source = source->GetParentNode();
-                if (source && source != quality) { quality_engage(); diagnostics_action(source->GetId()); }
+                if (source && source != quality) { quality_engage(); report_action(source->GetId()); }
             }
             return true;
         }
@@ -2874,14 +2589,10 @@ public:
         while (source && source != toolbar && source->GetTagName() != "button") source = source->GetParentNode();
         if (!source || source == toolbar) return true;
         const auto id = source->GetId();
-        if (id == "app-diagnostics") set_diagnostics_open(!diagnostics_open);
-        else {
-            set_diagnostics_open(false);
-            if (id == "app-edit-play") live_edit_toggle = true;
-            else if (id == "app-settings") { if (!open) toggle(); }
-            else if (id == "app-fullscreen") { toggle_fullscreen(window); refresh(); }
-            else if (id == "app-stop" && !confirm_session) request_session_end(true);
-        }
+        if (id == "app-edit-play") live_edit_toggle = true;
+        else if (id == "app-settings") { if (!open) toggle(); }
+        else if (id == "app-fullscreen") { toggle_fullscreen(window); refresh(); }
+        else if (id == "app-stop" && !confirm_session) request_session_end(true);
         return true;
     }
     void update_quality() {
@@ -2891,7 +2602,7 @@ public:
             if (pc_match_health_current_info(&current) && current.key != report_opened_match)
                 quality_release();
         }
-        if ((!report_open && !prefs.connection_quality_hud) || open || diagnostics_open) {
+        if ((!report_open && !prefs.connection_quality_hud) || open) {
             if (quality_interacting) quality_release();
             if (quality->IsVisible()) quality->Hide();
             return;
@@ -2988,14 +2699,13 @@ public:
     }
 
     bool navigation_tab_visible(int index) const {
-        if (index == 2 || index == 5) return document->IsClassSet("advanced-open");
         if (index == 4) return document->IsClassSet("connection-visible");
         return index >= 0 && index < int(std::size(tab_ids) - 1);
     }
     std::vector<std::string> sidebar_focus() const {
         std::vector<std::string> ids;
-        for (const char* id : {"resume", "match-report", "tab-graphics", "tab-audio", "tab-controls", "tab-online",
-                              "menu-advanced", "tab-cheats", "tab-debug", "stop-game", "quit-game"}) {
+        for (const char* id : {"resume", "tab-graphics", "tab-audio", "tab-cheats", "tab-controls", "tab-online",
+                              "tab-debug", "stop-game", "quit-game"}) {
             auto* e = document->GetElementById(id);
             if (e && e->IsVisible(true) && !e->IsPseudoClassSet("disabled")) ids.emplace_back(id);
         }
@@ -3004,8 +2714,6 @@ public:
     void refresh_sidebar() {
         PcNetStatus state{};
         pc_net_get_status(&state);
-        if (auto* report = document->GetElementById("match-report"))
-            report->SetProperty("display", state.connected || pc_match_health_history_count() ? "block" : "none");
         document->SetClass("connection-visible", state.active || state.connected || state.listening || state.failed);
         if (!navigation_tab_visible(tab)) {
             const bool was_quiet = quiet;
@@ -3013,20 +2721,8 @@ public:
             quiet = was_quiet;
         }
     }
-    void toggle_advanced() {
-        const bool expanded = !document->IsClassSet("advanced-open");
-        document->SetClass("advanced-open", expanded);
-        label("menu-advanced-label", expanded ? "Advanced −" : "Advanced +");
-        if (!navigation_tab_visible(tab)) show_tab(0);
-        if (auto* e = document->GetElementById("menu-advanced")) {
-            e->SetAttribute("aria-expanded", expanded ? "true" : "false");
-            e->Focus();
-            e->ScrollIntoView();
-        }
-    }
     static bool is_sidebar(const Rml::String& id) {
-        return index_of(tab_ids, id) >= 0 || id == "resume" || id == "match-report" || id == "menu-advanced" ||
-               id == "stop-game" || id == "quit-game";
+        return index_of(tab_ids, id) >= 0 || id == "resume" || id == "stop-game" || id == "quit-game";
     }
     static bool is_slider(const Rml::String& id) {
         return id == "volume" || id == "resolution" || id == "scale" || id == "music-volume" ||
@@ -3047,16 +2743,15 @@ public:
     std::vector<std::string> page_focus() const {
         switch (tab) {
         case 0:
-            return {"display", "sync", "resolution", "aspect", "hud-mode", "aa", "filter",
-                "filter-mode", "fps", "custom-textures", "backend"};
+            return {"display", "sync", "resolution", "aa", "scale", "fps"};
         case 1:
-            return {"volume", "music-volume", "sfx-volume", "mute", "reverb", "scale"};
+            return {"volume", "music-volume", "sfx-volume", "mute"};
         case 2:
             return {"unlock-all", "frozen-stadium", "free-camera", "ucf"};
         case 4:
             return {"host-copy-address", "host-change-port"};
         case 5:
-            return {"connection-quality-hud", "quality-window", "match-health-hud", "google-probe", "flight-recorder", "mark-hitch", "open-recordings", "net-delay", "net-latency", "net-jitter", "latency-off", "latency-50", "latency-100"};
+            return {"match-report", "connection-quality-hud", "google-probe", "flight-recorder", "mark-hitch", "open-recordings", "net-latency", "net-jitter"};
         default: {
             std::vector<std::string> ids{"pad-port", "pad-haybox"};
             for (int i = 0; i < PAD_BUTTON_COUNT; ++i)
@@ -3277,23 +2972,11 @@ public:
                                                    "Off");
         slider("resolution", prefs.render_scale);
         label("resolution-val", resolution_name(prefs.render_scale));
-#if MELEE_STAGE_BUILDER_MOD
-        label("aspect", "Original (shared editor)");
-#else
-        label("aspect", prefs.widescreen == 0 ? "Original (73:60)" :
-                        prefs.widescreen == 1 ? "Widescreen 16:9" :
-                                                "Auto (window aspect)");
-#endif
         label("aa", prefs.msaa == 1 ? "Off" : std::to_string(prefs.msaa) + "x MSAA");
-        label("filter", std::to_string(prefs.anisotropy) + "x");
-        label("filter-mode", filter_name(prefs.filter_mode));
-        label("custom-textures", prefs.custom_textures ? "Enabled" : "Disabled");
-        label("hud-mode", prefs.hud_mode == 0 ? "Classic (4:3)" : "Wide (16:9)");
-        label("frozen-stadium", prefs.frozen_stadium ? "Hazardless" : "Normal");
-        label("free-camera", prefs.free_camera ? "Free" : "Normal");
+        label("frozen-stadium", prefs.frozen_stadium ? "On" : "Off");
+        label("free-camera", prefs.free_camera ? "On" : "Off");
         label("ucf", std::getenv("MELEE_UCF") ? "Environment override" : prefs.ucf ? "On" : "Off");
-        label("unlock-all", prefs.unlock_all ? "Unlocked" : "Normal");
-        label("backend", backend_name(prefs.backend));
+        label("unlock-all", prefs.unlock_all ? "On" : "Off");
         slider("volume", prefs.volume * 100.0f);
         label("volume-val", std::to_string(int(prefs.volume * 100 + 0.5f)) + "%");
         slider("music-volume", prefs.music_volume * 100.0f);
@@ -3301,7 +2984,6 @@ public:
         slider("sfx-volume", prefs.sfx_volume * 100.0f);
         label("sfx-volume-val", std::to_string(int(prefs.sfx_volume * 100 + 0.5f)) + "%");
         label("mute", prefs.mute ? "On" : "Off");
-        label("reverb", prefs.reverb ? "On" : "Off");
         label("fps", prefs.fps ? "On" : "Off");
         slider("scale", prefs.scale * 100.0f);
         label("scale-val", std::to_string(int(prefs.scale * 100 + 0.5f)) + "%");
@@ -3323,7 +3005,6 @@ public:
             return;
         open = !open;
         quality_release();
-        set_diagnostics_open(false);
         confirm_session = false;
         document->SetClass("confirm-session", false);
         binding = -1;
@@ -3386,7 +3067,7 @@ public:
             } else if (close_automatic) {
                 open = false;
                 binding = -1;
-                PADBlockInput(diagnostics_open || quality_interacting || pc_native_chrome_tracking());
+                PADBlockInput(quality_interacting || pc_native_chrome_tracking());
                 pc_android_set_launcher_active(false);
                 document->Hide();
                 tab = connection_previous_tab;
@@ -3553,19 +3234,8 @@ public:
             return;
         }
         if (confirm_session) return;
-        if (id == "match-report") { diagnostics_action("diag-details"); return; }
-        if (id == "menu-advanced") { toggle_advanced(); return; }
+        if (id == "match-report") { open_report(); return; }
         if (hosting_action(id)) return;
-        if (network_preset(id)) {
-            saved();
-            return;
-        }
-        if (id == "net-delay") {
-            prefs.net_delay = (prefs.net_delay + direction + 5) % 5;
-            saved();
-            refresh();
-            return;
-        }
         if (id == "quit-game") {
             request_session_end(false);
             return;
@@ -3599,13 +3269,13 @@ public:
         }
         if (id == "pad-haybox") {
             if (pad_port == 4 || !PADApplyHayBoxProfile(pad_port)) {
-                say("Select a connected USB gamepad. GameCube adapters use the original controls.");
+                say("Select a connected USB gamepad.");
                 return;
             }
             PADSerializeMappings();
             binding = -1;
             lbAudioAx_80024030(SFX_CONFIRM);
-            say("GRAM / HayBox profile applied to this device. Restore Defaults returns to standard controls.");
+            say("Box controller preset applied.");
             refresh_bindings();
             return;
         }
@@ -3643,27 +3313,9 @@ public:
         } else if (id == "resolution") {
             prefs.render_scale = prefs.render_scale >= 10 ? 0 : int(prefs.render_scale) + 1;
             resize_pending = true;
-        } else if (id == "aspect") {
-#if MELEE_STAGE_BUILDER_MOD
-            prefs.widescreen = 0;
-#else
-            prefs.widescreen = (prefs.widescreen + direction + 3) % 3;
-#endif
-            resize_pending = true;
         } else if (id == "aa")
             prefs.msaa = prefs.msaa == 1 ? 4 : 1;
-        else if (id == "filter")
-            prefs.anisotropy = direction > 0 ? (prefs.anisotropy >= 16 ? 1 : prefs.anisotropy * 2) :
-                                               (prefs.anisotropy <= 1 ? 16 : prefs.anisotropy / 2);
-        else if (id == "filter-mode") {
-            prefs.filter_mode = (prefs.filter_mode + direction + 4) % 4;
-            aurora_set_resampler(static_cast<AuroraSampler>(prefs.filter_mode));
-        } else if (id == "custom-textures") {
-            prefs.custom_textures = !prefs.custom_textures;
-            pc_textures_reload();
-        } else if (id == "hud-mode") {
-            prefs.hud_mode = (prefs.hud_mode + 1) % 2;
-        } else if (id == "frozen-stadium") {
+        else if (id == "frozen-stadium") {
             prefs.frozen_stadium = !prefs.frozen_stadium;
         } else if (id == "free-camera") {
             prefs.free_camera = !prefs.free_camera;
@@ -3671,18 +3323,6 @@ public:
             prefs.ucf = !prefs.ucf;
         } else if (id == "unlock-all") {
             prefs.unlock_all = !prefs.unlock_all;
-        } else if (id == "backend") {
-#if defined(__APPLE__)
-            say("Graphics backend is Metal (hardware accelerated).");
-#else
-            if (std::getenv("MELEE_BACKEND")) {
-                say("Backend set by MELEE_BACKEND environment.");
-            } else {
-                prefs.backend = backend_next(prefs.backend, direction);
-                say("Backend set to " + std::string(backend_name(prefs.backend)) +
-                                         " (restart required).");
-            }
-#endif
         } else if (id == "volume") {
             int step = int(prefs.volume * 10 + 0.5f);
             prefs.volume = (step >= 10 ? 0 : step + 1) / 10.0f;
@@ -3694,14 +3334,7 @@ public:
             prefs.sfx_volume = (step >= 10 ? 0 : step + 1) / 10.0f;
         } else if (id == "mute")
             prefs.mute = !prefs.mute;
-        else if (id == "reverb")
-            prefs.reverb = !prefs.reverb;
         else if (id == "connection-quality-hud") prefs.connection_quality_hud = !prefs.connection_quality_hud;
-        else if (id == "quality-window") {
-            quality_match_key = 0;
-            prefs.quality_window = (prefs.quality_window + direction + PC_HEALTH_WINDOW_COUNT) % PC_HEALTH_WINDOW_COUNT;
-        }
-        else if (id == "match-health-hud") prefs.match_health_hud = !prefs.match_health_hud;
         else if (id == "google-probe") {
             prefs.google_probe = !prefs.google_probe;
             pc_match_health_set_probe(prefs.google_probe);
@@ -3721,7 +3354,6 @@ public:
             prefs.fps = !prefs.fps;
         else if (id == "scale") {
             prefs.scale = prefs.scale >= 1.5f ? 0.75f : prefs.scale + 0.25f;
-            aurora::rmlui::set_ui_scale(prefs.scale);
         } else
             return;
         pc_audio_set_volume(prefs.mute ? 0 : prefs.volume);
@@ -3747,7 +3379,6 @@ public:
             resize_pending = true;
         } else if (id == "scale") {
             prefs.scale = std::clamp(value / 100.0f, 0.75f, 1.5f);
-            aurora::rmlui::set_ui_scale(prefs.scale);
         } else
             return;
         pc_audio_set_volume(prefs.mute ? 0 : prefs.volume);
@@ -3762,10 +3393,6 @@ public:
         if (!focus)
             return;
         const auto id = focus->GetId();
-        if (id == "menu-advanced") {
-            if ((direction > 0) != document->IsClassSet("advanced-open")) toggle_advanced();
-            return;
-        }
         if (index_of(tab_ids, id) >= 0) {
             if (direction > 0)
                 enter_rows();
@@ -3793,7 +3420,6 @@ public:
             resize_pending = true;
         } else if (id == "scale") {
             prefs.scale = std::clamp(prefs.scale + direction * 0.25f, 0.75f, 1.5f);
-            aurora::rmlui::set_ui_scale(prefs.scale);
         } else {
             if (direction < 0)
                 show_tab(tab);
@@ -3813,7 +3439,6 @@ public:
             pad_devices_changed = true;
         if (!document)
             return;
-        if (diagnostics_gamepad(e)) return;
         if (!open && e.type == SDL_EVENT_KEY_DOWN && !e.key.repeat && e.key.scancode == SDL_SCANCODE_F4) {
             pc_stage_photo_request();
             return;
@@ -3975,7 +3600,7 @@ public:
                 activate_focus();
                 event.StopPropagation();
             } else if ((key == Rml::Input::KI_LEFT || key == Rml::Input::KI_RIGHT) && focus &&
-                       (id == "menu-advanced" || index_of(tab_ids, id) >= 0 || is_slider(id) || focus->IsClassSet("value")))
+                       (index_of(tab_ids, id) >= 0 || is_slider(id) || focus->IsClassSet("value")))
             {
                 step(key == Rml::Input::KI_LEFT ? -1 : 1);
                 event.StopPropagation();
@@ -4025,7 +3650,6 @@ extern "C" bool pc_studio_run_editor(void) {
     aurora_dvd_close();
     pc_input_poll_shutdown();
     if (port_menu.open) port_menu.toggle();
-    if (port_menu.diagnostics_open) port_menu.set_diagnostics_open(false);
     if (port_menu.quality_interacting) port_menu.quality_release();
     for (auto* doc : {port_menu.counter, port_menu.quality, port_menu.toolbar})
         if (doc) doc->Hide();
@@ -4051,7 +3675,7 @@ extern "C" bool pc_studio_run_editor(void) {
     return true;
 }
 extern "C" bool pc_menu_is_open(void) {
-    return !preview_return_requested && (port_menu.open || port_menu.diagnostics_open ||
+    return !preview_return_requested && (port_menu.open ||
         port_menu.quality_interacting || pc_native_chrome_tracking());
 }
 extern "C" void pc_menu_init(SDL_Window* window) {
@@ -4070,16 +3694,14 @@ extern "C" void pc_menu_init(SDL_Window* window) {
     auto resources = pc_resources_path();
     if (!load_menu_fonts(resources))
         return;
-    aurora::rmlui::set_ui_scale(prefs.scale);
     port_menu.window = window;
     port_menu.native_chrome = pc_native_chrome_init(window);
     pc_native_chrome_set_tracking_callback([](bool tracking) {
-        PADBlockInput(port_menu.open || port_menu.diagnostics_open || port_menu.quality_interacting || tracking);
+        PADBlockInput(port_menu.open || port_menu.quality_interacting || tracking);
     });
     port_menu.document = context->LoadDocument((resources / "port-menu.rml").string());
     port_menu.counter = context->LoadDocument((resources / "fps.rml").string());
     port_menu.toolbar = context->LoadDocument((resources / "app-toolbar.rml").string());
-    port_menu.diagnostics = context->LoadDocument((resources / "diagnostics-popup.rml").string());
     port_menu.quality = context->LoadDocument((resources / "connection-quality.rml").string());
     if (!port_menu.document) {
         SDL_Log("F1 menu: could not load port-menu.rml");
@@ -4093,10 +3715,6 @@ extern "C" void pc_menu_init(SDL_Window* window) {
     port_menu.document->AddEventListener(Rml::EventId::Focus, &port_menu, true);
     if (port_menu.toolbar)
         port_menu.toolbar->AddEventListener(Rml::EventId::Click, &port_menu);
-    if (port_menu.diagnostics) {
-        port_menu.diagnostics->AddEventListener(Rml::EventId::Click, &port_menu);
-        port_menu.diagnostics->AddEventListener(Rml::EventId::Keydown, &port_menu);
-    }
     if (port_menu.quality) {
         for (auto event : {Rml::EventId::Click,Rml::EventId::Change,Rml::EventId::Keydown})
             port_menu.quality->AddEventListener(event,&port_menu);
@@ -4160,18 +3778,17 @@ extern "C" void pc_menu_update(void) {
     const bool library_button = true;
 #endif
     stage_editor_ui::update({port_menu.chrome_density, port_menu.chrome_visible ? 32.f * port_menu.chrome_density : 0.f,
-                             port_menu.open || port_menu.diagnostics_open, library_button});
+                             port_menu.open, library_button});
     port_menu.update_quality();
     if (port_menu.counter) {
-        PcMatchHealthSnapshot health{}, remote{};
+        PcMatchHealthSnapshot health{};
         pc_match_health_get(&health);
-        const bool show_health = prefs.match_health_hud && (health.flags & PC_MATCH_HEALTH_HAS_MATCH);
         int ping_ms = 0, delay = 0;
         unsigned rollbacks = 0;
         const bool show_ping = (health.flags & PC_MATCH_HEALTH_ACTIVE) &&
                                pc_net_stats(&ping_ms, &delay, &rollbacks);
-        if (!port_menu.open && !port_menu.diagnostics_open && !port_menu.quality_interacting &&
-            (show_ping || prefs.fps || show_health)) {
+        if (!port_menu.open && !port_menu.quality_interacting &&
+            (show_ping || prefs.fps)) {
             const bool opening = !port_menu.counter->IsVisible();
             if (opening || SDL_GetTicks() - port_menu.last_fps >= 500) {
                 std::string text = show_ping ? "Ping " + std::to_string(ping_ms) + " ms" : "";
@@ -4182,23 +3799,6 @@ extern "C" void pc_menu_update(void) {
                     if (pending > 0) text += " · " + std::to_string(pending) + " shaders";
                 }
                 document_text(port_menu.counter, "count", text);
-                std::string status;
-                if (show_health) {
-                    const auto line = [](const char* who, const PcMatchHealthSnapshot& h) {
-                        return std::string(who) + " pauses " + std::to_string(h.pauses) +
-                            " · rollbacks " + std::to_string(h.rollbacks) +
-                            " · display delays " + std::to_string(h.late_images) +
-                            ((h.flags & PC_MATCH_HEALTH_PAUSED) ? " · PAUSED" : "") +
-                            ((h.input_gaps || h.history_overflows || h.diagnostic_drops) ? " · INPUT / LOG GAP" : "");
-                    };
-                    status = line("You:", health);
-                    uint64_t age=0;
-                    if (pc_match_health_peer(&remote, &age))
-                        status += "<br/>" + line("Friend:", remote) + (age>5000000000ull ? " · stale" : "");
-                    else status += "<br/>Friend: waiting";
-                }
-                // Only fixed labels and numeric counters enter this RML.
-                if (auto* e=port_menu.counter->GetElementById("health-count")) e->SetInnerRML(status);
                 port_menu.last_fps = SDL_GetTicks();
             }
             if (opening) port_menu.counter->Show(Rml::ModalFlag::None, Rml::FocusFlag::None);
