@@ -1,4 +1,5 @@
 #pragma once
+#include <stddef.h>
 #include <stdbool.h>
 #include <stdint.h>
 #ifdef __cplusplus
@@ -30,6 +31,9 @@ bool pc_stage_photo_load(uint32_t id, uint32_t base, const uint8_t sha[20], uint
 typedef bool (*PcStagePhotoLoader)(uint16_t package, uint32_t stage, uint16_t* pixels);
 const uint16_t* pc_stage_photo_texture(uint16_t package, uint32_t stage, uint32_t generation, PcStagePhotoLoader);
 void pc_stage_photo_cache_reset(void);
+/* Working memory that rollback never saves or restores. */
+void* pc_stage_photo_scratch(size_t size);
+bool pc_net_active(void);
 #ifdef __cplusplus
 }
 #endif

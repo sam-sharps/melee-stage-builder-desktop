@@ -11,10 +11,12 @@ extern "C" {
 #include <melee/mn/mnstagepreview.h>
 }
 #include <atomic>
+#include <cstddef>
 #include <cstdio>
 #include <filesystem>
 #include <memory>
 #include <string>
+#include <vector>
 extern "C" {
 PcStagePhotoPose pc_stage_photo_pose{};
 bool pcStagePhotoRendering=false;
@@ -243,16 +245,12 @@ extern "C" bool pc_stage_photo_load(uint32_t id,uint32_t base,const uint8_t* sha
                                     void* tiled,unsigned w,unsigned h) {
     auto path=find_photo(id,base,sha,digest);
     if (path.empty()) {
-        if (pc_net_active()) {
-            // Shared edits carry geometry only. Use the installed source-stage
-            // photograph until this computer has a photo of the exact edit.
-            path=find_photo(base,base,sha,0);
-            if (path.empty()) return false;
-        } else {
+        if (pc_net_active() && !digest) path=find_photo(base,base,sha,0);
+        if (path.empty() && !pc_net_active()) {
             const uint32_t target = digest ? id : base;
             pc_photo_jobs_enqueue(target, package_index, digest, utf8(directory() / filename(target,sha,digest,false)).c_str());
-            return false;
         }
+        if (path.empty()) return false;
     }
     if (!w || !h || (w%4) || (h%4)) return false;
     // Validate the fixed bitmap header before handing dimensions to the decoder.
@@ -293,6 +291,13 @@ struct SelectorPhoto {
 };
 std::array<SelectorPhoto, 24> selectorPhotos;
 uint32_t selectorClock;
+}
+
+extern "C" void* pc_stage_photo_scratch(size_t size) {
+    static std::vector<std::max_align_t> memory;
+    if (memory.size() * sizeof(std::max_align_t) < size)
+        memory.resize(size / sizeof(std::max_align_t) + 1);
+    return memory.data();
 }
 
 extern "C" void pc_stage_photo_cache_reset() {

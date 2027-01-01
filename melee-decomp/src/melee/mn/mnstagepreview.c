@@ -6,48 +6,17 @@
 #include <sysdolphin/baselib/memory.h>
 #include <dolphin/os/OSCache.h>
 #include <dolphin/gx/GXTexture.h>
+#include <math.h>
+#include <string.h>
 #if defined(TARGET_PC)
 #include <pc/stage_photo.h>
 #include <pc/stage_photo_jobs.h>
+#endif
 
-/* Only immutable package/card inputs cross into the host renderer. The result,
- * cache counters and allocation must never enter rollback's heap or statics. */
-static bool loadStagePhoto(u16 package_index, u32 logical_id, u16* pixels)
-{
-    const GrCustomMetaBundleHeader* bundle;
-    const GrCustomMetaBundleStage* stage;
-    const GrCustomMetaHeader* package;
-    if (!grCustomMetaReadBundleHeader(grCustomMetaBundleBuffer,
-        GR_CUSTOM_META_BUNDLE_BUFFER_SIZE, &bundle)) return false;
-    stage = grCustomMetaGetBundleStage(bundle, package_index);
-    package = grCustomMetaGetBundlePackageHeader(bundle, package_index);
-    if (stage == NULL || package == NULL) return false;
-    if (!pc_stage_photo_load(logical_id, grCustomMetaGetMetadata(package)->stage_id_hash,
-            stage->package_sha1, grCustomEditCardPhotoDigest(logical_id), package_index,
-            pixels, MN_STAGE_PREVIEW_WIDTH, MN_STAGE_PREVIEW_HEIGHT)) return false;
-    DCFlushRange(pixels, MN_STAGE_PREVIEW_WIDTH * MN_STAGE_PREVIEW_HEIGHT * sizeof(*pixels));
-    GXInvalidateTexAll();
-    return true;
-}
-
-void mnStagePreviewReset(void)
-{
-    pc_stage_photo_cache_reset();
-}
-
-const u16* mnStagePreviewTexture(u16 package_index, u32 logical_id)
-{
-    pc_photo_jobs_picker_drawn();
-    return pc_stage_photo_texture(package_index, logical_id, grCustomEditCardGetGeneration(), loadStagePhoto);
-}
-
-#else
-#include <math.h>
-#include <string.h>
-
-#define PREVIEW_CACHE_COUNT 24
 #define PREVIEW_PIXELS (MN_STAGE_PREVIEW_WIDTH * MN_STAGE_PREVIEW_HEIGHT)
 #define PREVIEW_RAD (0.017453292519943295F)
+/* The outline is laid out on a 64 by 56 card. */
+#define PREVIEW_UNIT (MN_STAGE_PREVIEW_WIDTH / 64)
 
 /* Lobby cards show the playable outline. Flat ink leaves open space visible
  * between platforms; the lightest stroke is the solid landing surface. */
@@ -56,29 +25,25 @@ const u16* mnStagePreviewTexture(u16 package_index, u32 logical_id)
 #define PREVIEW_PLATFORM 0x86FC
 #define PREVIEW_EDGE     0x5C91
 
-typedef struct PreviewCache {
-    void* allocation;
-    u16* pixels;
-    u32 id, generation, used;
-    u16 package;
-} PreviewCache;
-
 typedef struct PreviewCanvas {
     u16* pixels;
     f32 left, right, top, bottom, scale, cx, cy;
     u16 segments;
 } PreviewCanvas;
 
-static PreviewCache previewCache[PREVIEW_CACHE_COUNT];
-static u32 previewClock;
-static GrCustomEditOverride previewRecords[GR_CUSTOM_EDIT_MAX_RECORDS_PER_STAGE];
 /* A thumbnail is drawn synchronously into its owned texture; scratch never
  * reaches GX and does not adopt or modify the live stage collision runtime. */
-static GrCustomEditShape previewShape;
-static GrCustomShapeCollisionSegment previewShapeSegments[GR_CUSTOM_SHAPE_COLLISION_MAX_SEGMENTS];
-/* Exported counters permit proving cache invalidation without guest writes. */
-volatile u32 mnStagePreviewRenderCount;
-volatile u32 mnStagePreviewLastId;
+typedef struct PreviewScratch {
+    GrCustomEditOverride records[GR_CUSTOM_EDIT_MAX_RECORDS_PER_STAGE];
+    GrCustomEditShape shape;
+    GrCustomShapeCollisionSegment segments[GR_CUSTOM_SHAPE_COLLISION_MAX_SEGMENTS];
+} PreviewScratch;
+#if defined(TARGET_PC)
+/* Each computer draws at its own times, so rollback must not see the scratch. */
+#define previewScratch (*(PreviewScratch*) pc_stage_photo_scratch(sizeof(PreviewScratch)))
+#else
+static PreviewScratch previewScratch;
+#endif
 
 static bool previewFinite(f32 value)
 {
@@ -103,7 +68,7 @@ static void previewPixel(PreviewCanvas* out, int x, int y, u16 color)
 static void previewSegment(PreviewCanvas* out, f32 x0, f32 y0,
                            f32 x1, f32 y1, u16 color)
 {
-    int ax, ay, bx, by, dx, dy, span_x, span_y, steps, i;
+    int ax, ay, bx, by, dx, dy, span_x, span_y, steps, i, k;
     if (!previewFinite(x0) || !previewFinite(y0) ||
         !previewFinite(x1) || !previewFinite(y1)) return;
     if (out->pixels == NULL) {
@@ -121,10 +86,10 @@ static void previewSegment(PreviewCanvas* out, f32 x0, f32 y0,
         out->segments++;
         return;
     }
-    ax = (int) (31.5F + (x0 - out->cx) * out->scale + 0.5F);
-    ay = (int) (27.5F - (y0 - out->cy) * out->scale + 0.5F);
-    bx = (int) (31.5F + (x1 - out->cx) * out->scale + 0.5F);
-    by = (int) (27.5F - (y1 - out->cy) * out->scale + 0.5F);
+    ax = (int) ((MN_STAGE_PREVIEW_WIDTH - 1) * 0.5F + (x0 - out->cx) * out->scale + 0.5F);
+    ay = (int) ((MN_STAGE_PREVIEW_HEIGHT - 1) * 0.5F - (y0 - out->cy) * out->scale + 0.5F);
+    bx = (int) ((MN_STAGE_PREVIEW_WIDTH - 1) * 0.5F + (x1 - out->cx) * out->scale + 0.5F);
+    by = (int) ((MN_STAGE_PREVIEW_HEIGHT - 1) * 0.5F - (y1 - out->cy) * out->scale + 0.5F);
     dx = bx - ax; dy = by - ay;
     span_x = dx < 0 ? -dx : dx;
     span_y = dy < 0 ? -dy : dy;
@@ -133,11 +98,12 @@ static void previewSegment(PreviewCanvas* out, f32 x0, f32 y0,
     for (i = 0; i <= steps; i++) {
         int x = ax + dx * i / steps;
         int y = ay + dy * i / steps;
-        previewPixel(out, x, y, color);
-        if (span_x >= span_y)
-            previewPixel(out, x, y + 1, color);
-        else
-            previewPixel(out, x + 1, y, color);
+        for (k = 0; k < 2 * PREVIEW_UNIT; k++) {
+            if (span_x >= span_y)
+                previewPixel(out, x, y + k, color);
+            else
+                previewPixel(out, x + k, y, color);
+        }
     }
 }
 
@@ -145,9 +111,9 @@ static const GrCustomEditOverride* previewRecord(u32 component, u16 count)
 {
     u16 i;
     for (i = 0; i < count; i++)
-        if (previewRecords[i].component_id_hash == component &&
-            previewRecords[i].prototype_stage_id_hash == 0)
-            return &previewRecords[i];
+        if (previewScratch.records[i].component_id_hash == component &&
+            previewScratch.records[i].prototype_stage_id_hash == 0)
+            return &previewScratch.records[i];
     return NULL;
 }
 
@@ -184,8 +150,8 @@ static void previewComponent(PreviewCanvas* out,
     if (record != NULL && (record->property_mask & GR_CUSTOM_EDIT_PROPERTY_SHAPE)) {
         shape = &record->shape;
     } else {
-        if (!grCustomMetaGetPackageComponentShape(package, index, &previewShape)) return;
-        shape = &previewShape;
+        if (!grCustomMetaGetPackageComponentShape(package, index, &previewScratch.shape)) return;
+        shape = &previewScratch.shape;
     }
     if (shape->point_count == 0) shape = NULL;
     else if (!grCustomMetaGetPackageComponentLocalBounds(package, index, &bounds)) return;
@@ -228,11 +194,11 @@ static void previewComponent(PreviewCanvas* out,
                 py[endpoint] = (py[endpoint] - bounds.bottom) / height;
             }
             n = grCustomShapeCollisionSplit(shape, px[0], py[0], px[1], py[1],
-                previewShapeSegments, GR_CUSTOM_SHAPE_COLLISION_MAX_SEGMENTS);
+                previewScratch.segments, GR_CUSTOM_SHAPE_COLLISION_MAX_SEGMENTS);
             /* Splitting is essential: a new mid-edge point may make a peak
              * without changing either original endpoint of this line. */
             for (segment = 0; segment < n; segment++) {
-                const GrCustomShapeCollisionSegment* piece = &previewShapeSegments[segment];
+                const GrCustomShapeCollisionSegment* piece = &previewScratch.segments[segment];
                 f32 ax = bounds.left + width * piece->x0;
                 f32 ay = bounds.bottom + height * piece->y0;
                 f32 bx = bounds.left + width * piece->x1;
@@ -269,7 +235,7 @@ static bool previewRecordsValid(const GrCustomMetaHeader* package,
 {
     u16 i, clones = 0;
     for (i = 0; i < count; i++) {
-        const GrCustomEditOverride* r = &previewRecords[i];
+        const GrCustomEditOverride* r = &previewScratch.records[i];
         if (!grCustomEditFormatRecordMatchesBase(r, identity)) return false;
         if (r->property_mask == GR_CUSTOM_EDIT_PROPERTY_BLAST_BOUNDS) continue;
         if (r->property_mask == GR_CUSTOM_EDIT_PROPERTY_SPAWN ||
@@ -300,7 +266,7 @@ static void previewGeometry(PreviewCanvas* out,
             previewComponent(out, package, i, previewRecord(component->id_hash, count), false);
     }
     for (i = 0; i < count; i++) {
-        const GrCustomEditOverride* record = &previewRecords[i];
+        const GrCustomEditOverride* record = &previewScratch.records[i];
         if (record->prototype_stage_id_hash == 0) continue;
         {
             s32 source = previewFindComponent(package, record->prototype_component_id_hash, true);
@@ -309,11 +275,22 @@ static void previewGeometry(PreviewCanvas* out,
     }
 }
 
-static bool previewRender(u16* pixels, const GrCustomMetaHeader* package, u16 count)
+static void previewRender(u16* pixels, const GrCustomMetaBundleStage* stage,
+    const GrCustomMetaHeader* package, u32 logical_id)
 {
+    GrCustomEditBaseIdentity identity;
+    u16 count;
     PreviewCanvas canvas;
     f32 width, height, scaleY;
     int x, y;
+    count = grCustomEditCardCopyStage(logical_id, previewScratch.records,
+                                    GR_CUSTOM_EDIT_MAX_RECORDS_PER_STAGE);
+    identity.stage_id_hash = logical_id;
+    identity.package_version = package->version;
+    identity.identity_version = GR_CUSTOM_EDIT_BASE_IDENTITY_VERSION;
+    memcpy(identity.package_sha1, stage->package_sha1, sizeof(identity.package_sha1));
+    if (!previewRecordsValid(package, &identity, count))
+        count = 0; /* Match runtime's transactional rejection of stale edits. */
     memset(&canvas, 0, sizeof(canvas));
     previewGeometry(&canvas, package, count);
     width = canvas.right - canvas.left;
@@ -321,8 +298,8 @@ static bool previewRender(u16* pixels, const GrCustomMetaHeader* package, u16 co
     if (width < 1.0F) width = 1.0F;
     if (height < 1.0F) height = 1.0F;
     /* A padded bounding box of actual geometry, independent of blast zones. */
-    canvas.scale = 54.0F / width;
-    scaleY = 44.0F / height;
+    canvas.scale = 54.0F * PREVIEW_UNIT / width;
+    scaleY = 44.0F * PREVIEW_UNIT / height;
     if (scaleY < canvas.scale) canvas.scale = scaleY;
     canvas.cx = (canvas.left + canvas.right) * 0.5F;
     canvas.cy = (canvas.top + canvas.bottom) * 0.5F;
@@ -331,8 +308,61 @@ static bool previewRender(u16* pixels, const GrCustomMetaHeader* package, u16 co
         for (x = 0; x < MN_STAGE_PREVIEW_WIDTH; x++)
             previewPixel(&canvas, x, y, PREVIEW_INK);
     previewGeometry(&canvas, package, count);
+    DCFlushRange(pixels, PREVIEW_PIXELS * sizeof(u16));
+    GXInvalidateTexAll();
+}
+
+#if defined(TARGET_PC)
+/* Only immutable package/card inputs cross into the host renderer. The result,
+ * cache counters and allocation must never enter rollback's heap or statics. */
+static bool loadStagePhoto(u16 package_index, u32 logical_id, u16* pixels)
+{
+    const GrCustomMetaBundleHeader* bundle;
+    const GrCustomMetaBundleStage* stage;
+    const GrCustomMetaHeader* package;
+    if (!grCustomMetaReadBundleHeader(grCustomMetaBundleBuffer,
+        GR_CUSTOM_META_BUNDLE_BUFFER_SIZE, &bundle)) return false;
+    stage = grCustomMetaGetBundleStage(bundle, package_index);
+    package = grCustomMetaGetBundlePackageHeader(bundle, package_index);
+    if (stage == NULL || package == NULL) return false;
+    if (!pc_stage_photo_load(logical_id, grCustomMetaGetMetadata(package)->stage_id_hash,
+            stage->package_sha1, grCustomEditCardPhotoDigest(logical_id), package_index,
+            pixels, MN_STAGE_PREVIEW_WIDTH, MN_STAGE_PREVIEW_HEIGHT)) {
+        /* Photos are not rendered during online play: draw the shared stage. */
+        if (!pc_net_active()) return false;
+        previewRender(pixels, stage, package, logical_id);
+        return true;
+    }
+    DCFlushRange(pixels, PREVIEW_PIXELS * sizeof(u16));
+    GXInvalidateTexAll();
     return true;
 }
+
+void mnStagePreviewReset(void)
+{
+    pc_stage_photo_cache_reset();
+}
+
+const u16* mnStagePreviewTexture(u16 package_index, u32 logical_id)
+{
+    pc_photo_jobs_picker_drawn();
+    return pc_stage_photo_texture(package_index, logical_id, grCustomEditCardGetGeneration(), loadStagePhoto);
+}
+
+#else
+#define PREVIEW_CACHE_COUNT 24
+typedef struct PreviewCache {
+    void* allocation;
+    u16* pixels;
+    u32 id, generation, used;
+    u16 package;
+} PreviewCache;
+
+static PreviewCache previewCache[PREVIEW_CACHE_COUNT];
+static u32 previewClock;
+/* Exported counters permit proving cache invalidation without guest writes. */
+volatile u32 mnStagePreviewRenderCount;
+volatile u32 mnStagePreviewLastId;
 
 void mnStagePreviewReset(void)
 {
@@ -348,10 +378,9 @@ const u16* mnStagePreviewTexture(u16 package_index, u32 logical_id)
     const GrCustomMetaBundleHeader* bundle;
     const GrCustomMetaBundleStage* stage;
     const GrCustomMetaHeader* package;
-    GrCustomEditBaseIdentity identity;
     PreviewCache* cache = NULL;
     u32 generation = grCustomEditCardGetGeneration();
-    u16 count, i;
+    u16 i;
     if (logical_id == 0) return NULL;
     for (i = 0; i < PREVIEW_CACHE_COUNT; i++) {
         PreviewCache* item = &previewCache[i];
@@ -368,26 +397,13 @@ const u16* mnStagePreviewTexture(u16 package_index, u32 logical_id)
     stage = grCustomMetaGetBundleStage(bundle, package_index);
     package = grCustomMetaGetBundlePackageHeader(bundle, package_index);
     if (stage == NULL || package == NULL) return NULL;
-    count = grCustomEditCardCopyStage(logical_id, previewRecords,
-                                    GR_CUSTOM_EDIT_MAX_RECORDS_PER_STAGE);
-    identity.stage_id_hash = logical_id;
-    identity.package_version = package->version;
-    identity.identity_version = GR_CUSTOM_EDIT_BASE_IDENTITY_VERSION;
-    memcpy(identity.package_sha1, stage->package_sha1, sizeof(identity.package_sha1));
-    if (!previewRecordsValid(package, &identity, count))
-        count = 0; /* Match runtime's transactional rejection of stale edits. */
     if (cache->allocation == NULL) {
         cache->allocation = HSD_MemAlloc(PREVIEW_PIXELS * sizeof(u16) + 31);
         if (cache->allocation == NULL) return NULL;
         cache->pixels = (u16*) ((u8*) cache->allocation +
             ((32 - ((unsigned long) cache->allocation & 31)) & 31));
     }
-    if (!previewRender(cache->pixels, package, count)) {
-        cache->id = 0;
-        return NULL;
-    }
-    DCFlushRange(cache->pixels, PREVIEW_PIXELS * sizeof(u16));
-    GXInvalidateTexAll();
+    previewRender(cache->pixels, stage, package, logical_id);
     cache->id = logical_id; cache->package = package_index;
     cache->generation = generation; cache->used = ++previewClock;
     mnStagePreviewLastId = logical_id;
