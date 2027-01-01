@@ -190,12 +190,18 @@ def fetch_one(mode, url, dst, item, override, on_bytes=None):
         command = [tool, "--ignore-config", "--no-playlist", "--no-part", "--no-progress", "--no-cache-dir",
                    "--socket-timeout", "20", "--retries", "1", "--fragment-retries", "1", "--fixup", "never",
                    "-f", "251[ext=webm]", "--max-filesize", str(item["size"]), "-o", str(dst), "--", url]
-        try:
-            run = subprocess.run(command, capture_output=True, text=True, errors="replace", timeout=90)
-        except subprocess.TimeoutExpired as exc:
-            raise ValueError("yt-dlp timed out retrieving WebM format 251") from exc
-        if run.returncode:
+        # YouTube refuses some requests at random and serves the same one moments later.
+        for delay in (2, 5, 10, None):
+            try:
+                run = subprocess.run(command, capture_output=True, text=True, errors="replace", timeout=90)
+            except subprocess.TimeoutExpired as exc:
+                raise ValueError("yt-dlp timed out retrieving WebM format 251") from exc
             error = run.stderr.lower()
+            if not run.returncode or delay is None or not any(code in error for code in ("403", "429")):
+                break
+            dst.unlink(missing_ok=True)
+            time.sleep(delay)
+        if run.returncode:
             if "format is not available" in error or "no video formats" in error:
                 raise ValueError("YouTube is not offering the recorded WebM format 251")
             if any(word in error for word in ("sign in", "sign-in", "bot", "403", "429", "private video",

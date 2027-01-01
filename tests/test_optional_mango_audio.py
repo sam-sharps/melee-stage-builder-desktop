@@ -89,10 +89,26 @@ def test_youtube_failures_do_not_publish(monkeypatch, tmp_path, result, warning)
                          stderr={"unavailable": "Requested format is not available", "denied": "HTTP Error 403",
                                  "error": "DNS connection failure"}.get(result, ""))
     monkeypatch.setattr(pack_inputs.subprocess, "run", run)
+    monkeypatch.setattr(pack_inputs.time, "sleep", lambda seconds: None)
     with pytest.raises(ValueError, match=warning):
         pack_inputs.acquire("mango_2010", item, tmp_path, {}, download.load_overrides(), False)
     assert not (tmp_path / item["vault_path"]).exists()
     assert not list(tmp_path.rglob(".download-*"))
+
+
+def test_a_refused_youtube_request_is_tried_again(monkeypatch, tmp_path):
+    url, (_, raw, item) = next(iter(originals().items()))
+    monkeypatch.setattr(pack_inputs.shutil, "which", lambda name: "/installed/yt-dlp")
+    waits, answers = [], iter(["HTTP Error 403: Forbidden", "HTTP Error 429", ""])
+    def run(command, **kwargs):
+        error = next(answers)
+        if not error:
+            Path(command[command.index("-o")+1]).write_bytes(raw)
+        return Namespace(returncode=bool(error), stderr=error)
+    monkeypatch.setattr(pack_inputs.subprocess, "run", run)
+    monkeypatch.setattr(pack_inputs.time, "sleep", waits.append)
+    pack_inputs.fetch_one("youtube", url, tmp_path / "track.webm", item, {})
+    assert (tmp_path / "track.webm").read_bytes() == raw and waits == [2, 5]
 
 
 def test_full_ready_and_exact_resume(monkeypatch, tmp_path):
