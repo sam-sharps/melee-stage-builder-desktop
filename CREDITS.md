@@ -8,6 +8,8 @@ The [stage and costume catalog](asset-catalog/catalog/) records source pages, ve
 
 The desktop port includes native translations of stage behavior from the Akaneia Build, including Fichina and Hyrule Castle. The [Akaneia source record](asset-catalog/catalog/akaneia_1_0_1.json) identifies the creators and release. This repository has no recorded redistribution permission for those translations. Review that point and the [native port’s source terms](engine-src/overlay/licenses/LICENSE.md) before public distribution.
 
+The stage support that the app adds to Melee Unlocked is a changed game library of [Melee Unlocked](https://github.com/Hero88go/melee-unlocked), by Hero88go and its contributors, under the GPL-3.0. The installed app keeps the library, its source patch and the license together in `stage-patch`.
+
 Chakra Petch, JetBrains Mono, and Silkscreen are distributed with their authors’ [SIL Open Font License](stage-editor/web/fonts/LICENSE.txt).
 
 This repository retains the terms attached to the upstream work. Sam has not selected a separate license for his original Stage Builder contributions.

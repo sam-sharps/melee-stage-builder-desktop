@@ -2300,6 +2300,8 @@ class WebApi:
                 "/api/jobs": self._post_job,
                 "/api/web/reveal": self._post_reveal,
                 "/api/web/melee-unlocked": self._post_melee_unlocked,
+                "/api/web/melee-unlocked/open": self._open_melee_unlocked,
+                "/api/web/melee-unlocked/folder": self._show_melee_unlocked_folder,
                 "/api/web/playtest/stop": self._stop_playtest,
                 "/api/stages/duplicate": self._post_duplicate,
                 "/api/stages/move": self._post_move,
@@ -2392,25 +2394,48 @@ class WebApi:
             raise HttpError(409, str(exc)) from exc
         self._send_json(handler, 200, stage)
 
-    def _post_melee_unlocked(self, handler: Any) -> None:
-        """``{stages: [slug], choose: bool}``: put the stages in Melee Unlocked's custom stage folder."""
+    def _melee_unlocked(self, handler: Any, action: Callable[..., dict[str, Any]]) -> None:
+        """Answer with what ``action(profile, body)`` returns. ``choose`` asks the player where the game is first."""
         import native_library
         import unlocked_library
+        import unlocked_patch
         body = self._read_json_object(handler)
-        slugs = body.get("stages")
-        if not isinstance(slugs, list) or not slugs or not all(isinstance(slug, str) for slug in slugs):
-            raise HttpError(400, "stages must list stage slugs")
         profile = native_library.profile_directory()
         try:
             if body.get("choose") and not unlocked_library.choose(profile):
                 result = {"cancelled": True}
             else:
-                result = unlocked_library.send(self.server, profile, slugs)
+                result = action(profile, body)
         except unlocked_library.NotFound as exc:
             raise HttpError(409, str(exc), error_code="melee_unlocked_not_found") from exc
+        except unlocked_patch.PatchNeeded as exc:
+            raise HttpError(409, str(exc), error_code="melee_unlocked_needs_patch") from exc
+        except unlocked_patch.GameOpen as exc:
+            raise HttpError(409, str(exc), error_code="melee_unlocked_is_open") from exc
         except (ValueError, RuntimeError, OSError) as exc:
             raise HttpError(409, str(exc)) from exc
         self._send_json(handler, 200, {"success": True, **result})
+
+    def _post_melee_unlocked(self, handler: Any) -> None:
+        """``{stage: slug, choose: bool, patch: bool}``: put the stage in Melee Unlocked's custom stage folder."""
+        import unlocked_library
+
+        def send(profile: Path, body: dict[str, Any]) -> dict[str, Any]:
+            if not isinstance(body.get("stage"), str):
+                raise HttpError(400, "stage must be a stage slug")
+            return unlocked_library.send(self.server, profile, body["stage"], bool(body.get("patch")))
+        self._melee_unlocked(handler, send)
+
+    def _open_melee_unlocked(self, handler: Any) -> None:
+        """``{choose: bool}``: start the Mac app with stage support."""
+        import unlocked_library
+        import unlocked_patch
+        self._melee_unlocked(handler, lambda profile, _: {
+            "supported": unlocked_patch.open_game(profile, unlocked_library.locate(profile)[1])})
+
+    def _show_melee_unlocked_folder(self, handler: Any) -> None:
+        import unlocked_library
+        self._melee_unlocked(handler, lambda profile, _: unlocked_library.show_folder(profile) or {})
 
     def _stop_playtest(self, handler: Any) -> None:
         self._read_json_object(handler)
@@ -2522,6 +2547,7 @@ class WebApi:
             return self._installed_catalog
 
     def bootstrap_payload(self) -> dict[str, Any]:
+        import unlocked_patch
         server = self.server
         fixed = self.installed_catalog()
         editor_result = None
@@ -2561,6 +2587,7 @@ class WebApi:
             "definitions": definitions,
             "sources": self._sources(definitions, templates),
             "music": server.music_catalog.public_music_catalog(),
+            "opens_melee_unlocked": unlocked_patch.can_open(),
         }
 
     def _all_definitions(self) -> dict[str, dict[str, Any]]:
@@ -3285,8 +3312,7 @@ class WebApi:
         import native_library
         profile = native_library.profile_directory()
         in_pack = (resolved.name == "game.iso" and resolved.parent.parent == (profile / "packs").resolve())
-        import unlocked_library
-        if not in_pack and not unlocked_library.sent_file(profile, resolved) and not any(_inside(resolved, allowed) for allowed in allowed_roots):
+        if not in_pack and not any(_inside(resolved, allowed) for allowed in allowed_roots):
             raise HttpError(
                 400,
                 "Reveal is limited to .runtime/ and stage-editor/output/",

@@ -5,18 +5,31 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
+import struct
 import subprocess
 import sys
+import threading
 
+import unlocked_patch
 import unlocked_stage
 
 RECORD = "melee-unlocked.json"
-IMPORTS = Path("Mods/StageBuilder/imports")
+STAGES = Path("Mods/StageBuilder")
+IMPORTS = STAGES / "imports"
+MUSIC = STAGES / "music"
+# Tracks below this are on the disc.
+DISC_TRACKS = 98
+# The game reads no larger track.
+MAX_TRACK = 64 << 20
+# Terminal Battlefield's song is 83 seconds of music, repeated for half an hour. The game sends an opponent no song
+# over 16 MB, so one pass goes there: {track: (the block it returns to, its samples in all)}.
+ONE_PASS = {142: (7, 3_072_850)}
 # Its stage select lists this many files from a folder.
 LISTED = 32
 APPLICATIONS = Path("/Applications")
-# Only a game with the stage patch has this text (studio_stage.c).
-PATCHED = b"studio: %s on stage"
+# Held while the record and the game's folder change.
+_changing = threading.RLock()
 
 
 class NotFound(ValueError):
@@ -87,7 +100,8 @@ def choose(profile):
         return False
     if not _game(Path(path)):
         raise NotFound("That is not a Melee Unlocked " + ("folder" if sys.platform == "win32" else "app"))
-    _save(profile, {**_record(profile), "folder": path})
+    with _changing:
+        _save(profile, {**_record(profile), "folder": path})
     return True
 
 
@@ -96,22 +110,21 @@ def _save(profile, record):
     atomic_text(profile / RECORD, json.dumps(record, indent=2) + "\n")
 
 
-def sent_file(profile, path):
-    """Whether this is a file that send() wrote."""
-    try:
-        return path.name in _record(profile).get("files", {}) and path.parent == (locate(profile)[0] / IMPORTS).resolve()
-    except NotFound:
-        return False
-
-
 def follow(profile, slug, moved_to=None):
     """A stage left its place in the library. What was sent of a deleted stage is the player's to keep."""
-    record = _record(profile)
-    files = record.get("files", {})
-    if slug in files.values():
-        record["files"] = {file: moved_to if owner == slug else owner for file, owner in files.items()
-                           if owner != slug or moved_to}
-        _save(profile, record)
+    with _changing:
+        record = _record(profile)
+        files = record.get("files", {})
+        if slug in files.values():
+            record["files"] = {file: moved_to if owner == slug else owner for file, owner in files.items()
+                               if owner != slug or moved_to}
+            _save(profile, record)
+
+
+def show_folder(profile):
+    """Open the folder of the sent stages, where the player can delete some."""
+    folder = locate(profile)[0] / IMPORTS
+    subprocess.run(["explorer.exe" if sys.platform == "win32" else "/usr/bin/open", str(folder)])
 
 
 def _file_name(name, taken):
@@ -136,35 +149,152 @@ def _disc(profile):
     return unlocked_stage.Disc(path)
 
 
-def send(server, profile, slugs):
-    """Write each stage where the game lists it. A stage sent again replaces its earlier file."""
-    folder, game = locate(profile)
-    if PATCHED not in game.read_bytes():
-        raise ValueError("This Melee Unlocked does not have the Stage Builder patch. Add the patch, then send again.")
-    target = folder / IMPORTS
-    target.mkdir(parents=True, exist_ok=True)
-    disc = _disc(profile)
-    record = _record(profile)
-    files = record.setdefault("files", {})
-    sent, failed = [], []
-    for slug in slugs:
-        path = server.stage_json_path_from_slug(slug)
-        if not server.is_stage_library_file(path):
-            raise ValueError("This stage is no longer in the library.")
-        document = server.validate_authoring_stage_payload(server.read_stage_json(path), source=slug)
-        name = str(document.get("name") or path.stem)
-        try:
-            data, size = unlocked_stage.stage_file(document, disc)
-        except (ValueError, RuntimeError, OSError) as error:
-            failed.append({"name": name, "error": str(error)})
+def _music(document):
+    """([(catalog track, weight)], what could not be read)"""
+    from tools import music_catalog
+    try:
+        return [(entry["track"], entry["weight"]) for entry in music_catalog.stage_playlist(document)], []
+    except Exception:  # whatever is wrong with its music, the stage still plays
+        return [], ["Its music list"]
+
+
+def _plays(path):
+    """Whether the game can play this file. The same check as st_plays() in its studio_music.c."""
+    size = path.stat().st_size
+    with open(path, "rb") as file:
+        head = file.read(0x80)
+        if size < 0xC0 or size > MAX_TRACK or head[:8] != b" HALPST\0":
+            return False
+        rate, channels, left = struct.unpack_from(">3I", head, 8)
+        if not 8000 <= rate <= 48000 or channels != 2 or left != 0x10000 or head[0x48:0x4C] != head[0x10:0x14]:
+            return False
+        blocks, last, at = set(), 0, 0x80
+        while at not in blocks:
+            if at % 32 or not last < at <= size - 32:
+                return False
+            blocks.add(at)
+            last = at
+            file.seek(at)
+            length, end, following = struct.unpack(">3I", file.read(12))
+            if not 0 < length <= min(0x10000, size - at - 32) or length % 32 or not 2 <= end < length:
+                return False
+            if following == 0xFFFFFFFF:
+                break
+            at = following
+        return True
+
+
+def _one_pass(song, back_to, samples):
+    """A song of whole 64 KB blocks, ended after so many samples and looped to the start of a block."""
+    block, channel = 0x10020, 0x8000
+    blocks, rest = divmod(samples, channel // 8 * 14)
+    frame, last = divmod(rest - 1, 14)
+    size = (frame // 2 + 1) * 16
+    at = 0x80 + blocks * block
+    left, right = at + 32, at + 32 + channel
+    return (song[:at] + struct.pack(">3I", size * 2, frame * 16 + 2 + last, 0x80 + back_to * block) + song[at + 12:left]
+            + song[left:left + size] + song[right:right + size])
+
+
+def _track_file(folder, track):
+    return folder / MUSIC / f"{track}.hps"
+
+
+def _stamp(path):
+    stat = path.stat()
+    return [stat.st_size, stat.st_mtime_ns]
+
+
+def _put_tracks(folder, tracks, ours, save):
+    """Put the tracks that are not on the disc where the game looks for them. ours: {id: stamp}, the files send()
+    wrote there. Returns the names of the tracks that will not play. Any other file with a track's number is the
+    player's, or came from an opponent, and stays."""
+    missing = []
+    for track in tracks:
+        number = track["runtime_music_id"]
+        if number < DISC_TRACKS:
             continue
+        source, target = Path(track["source_path"]), _track_file(folder, number)
+        temporary = target.with_suffix(".tmp")
+        try:
+            if target.is_file():
+                if _plays(target):
+                    continue
+                if _stamp(target) != ours.get(str(number)):
+                    raise OSError("damaged, and not ours to replace")
+            if not _plays(source):
+                raise OSError("damaged")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if number in ONE_PASS:
+                temporary.write_bytes(_one_pass(source.read_bytes(), *ONE_PASS[number]))
+            else:
+                shutil.copyfile(source, temporary)
+            ours[str(number)] = _stamp(temporary)
+            save()  # before the file has its name, so that none is ever left without a record
+            os.replace(temporary, target)
+        except OSError:
+            missing.append(track["name"])
+            try:
+                temporary.unlink(missing_ok=True)
+            except OSError:
+                pass
+    return missing
+
+
+def _prune_tracks(folder, ours):
+    """Remove the tracks send() wrote that no stage in the game's folders lists any more."""
+    used = set()
+    try:
+        for path in (folder / STAGES).rglob("*.sbstage") if ours else ():
+            used.update(unlocked_stage.listed_tracks(path))
+    except (OSError, ValueError):
+        return  # a stage that cannot be read may need any of them
+    for number, stamp in list(ours.items()):
+        if int(number) in used:
+            continue
+        path = _track_file(folder, number)
+        try:
+            if path.is_file() and _stamp(path) == stamp:  # else it is the player's own
+                path.unlink()
+        except OSError:
+            continue  # the game is reading it: the next send tries again
+        del ours[number]
+
+
+def send(server, profile, slug, patch=False):
+    """Write a stage where the game lists it, in place of the file it got before. patch: add stage support first.
+
+    Returns {music_missing}, {error} if there is something wrong with this stage, or {full: True}."""
+    with _changing:
+        folder, game = locate(profile)
+        if patch:
+            unlocked_patch.add(game)
+        unlocked_patch.require(game)
+        target = folder / IMPORTS
+        target.mkdir(parents=True, exist_ok=True)
+        disc = _disc(profile)
+        record = _record(profile)
+        files = record.setdefault("files", {})
+        tracks = record.setdefault("tracks", {}).setdefault(str(folder), {})
         listed = {item.name.lower() for item in target.glob("*.sbstage")}
         old = next((file for file, owner in files.items() if owner == slug), None)
         listed.discard((old or "").lower())
         if len(listed) >= LISTED:
-            failed.append({"name": name, "error":
-                           f"Melee Unlocked lists {LISTED} stages at most. Delete some from its imports folder first."})
-            continue
+            return {"full": True}
+        path = server.stage_json_path_from_slug(slug)
+        if not server.is_stage_library_file(path):
+            return {"error": "It is no longer in the library."}
+        try:
+            document = server.read_stage_json(path)
+            name = str(document.get("name") or path.stem)
+            playlist, music_missing = _music(document)
+            music = unlocked_stage.music_rows([(track["runtime_music_id"], weight) for track, weight in playlist])
+            data = unlocked_stage.stage_file(server.validate_authoring_stage_payload(document, source=slug), disc, music)
+        except (json.JSONDecodeError, UnicodeDecodeError, AttributeError, LookupError, TypeError):
+            return {"error": "This stage file is damaged."}
+        except (ValueError, RuntimeError, OSError) as error:
+            several = getattr(error, "errors", None)
+            return {"error": str(several[0]["message"] if several else error)}
         file = _file_name(name, listed)
         temporary = target / (file + ".tmp")
         temporary.write_bytes(data)
@@ -175,5 +305,8 @@ def send(server, profile, slugs):
             files.pop(old)
         files[file] = slug
         _save(profile, record)
-        sent.append({"name": name, "path": str(target / file), "online": size <= unlocked_stage.ONLINE_LIMIT})
-    return {"sent": sent, "failed": failed}
+        # Last, so that a full disk costs the stage its music and not the other way round.
+        music_missing += _put_tracks(folder, [track for track, _ in playlist], tracks, lambda: _save(profile, record))
+        _prune_tracks(folder, tracks)
+        _save(profile, record)
+        return {"music_missing": music_missing}

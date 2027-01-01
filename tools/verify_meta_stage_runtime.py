@@ -182,8 +182,10 @@ def _shape_cell_affine(shape: dict[str, Any], triangle: list[int]) -> list[float
 
 def _shape_split_line(shape: dict[str, Any], start: tuple[float, float], end: tuple[float, float]) -> list[dict[str, Any]]:
     """Mirror the portable C splitter, including float32 cut deduplication."""
-    if any(not 0 <= v <= 1 for v in (*start, *end)):
+    if any(not -1e-5 <= v <= 1 + 1e-5 for v in (*start, *end)):
         raise ValueError("shape source line outside normalized cage")
+    # The corner of a turned piece can round to just outside its own cage.
+    start, end = ([min(max(v, 0.), 1.) for v in point] for point in (start, end))
     if start == end:
         return []
     x0, y0 = start

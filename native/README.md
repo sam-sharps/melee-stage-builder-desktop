@@ -22,6 +22,8 @@ To include default pictures for the stage picker, render the stages with the nat
 uv run python native/stage_builder/capture_stage_photos.py --game /path/to/melee --pack /path/to/installed/pack --output build/stage-photos --cache build/photo-cache
 ```
 
+To let the app add stage support to Melee Unlocked, pass the `stage-patch` folder with `--stage-patch`. It holds the patched game libraries for each system, a `manifest.json` that names the SHA-256 of the official library each one replaces, their source patch and the GPL-3.0 text. The packager takes the files for its own system. A build without it can only send stages to a copy that already has the patch.
+
 To check a packaged release, set `STAGE_BUILDER_TEST_PLAYER` to the installed executable and `STAGE_BUILDER_TEST_PROFILE` to a complete player profile that has played once. Run `uv run pytest native/tests/test_photo_graphics_inputs.py`. The release checks render Battlefield once from the player's ISO and once using only its cached graphics. Both use scratch profiles.
 
 ## Windows x64

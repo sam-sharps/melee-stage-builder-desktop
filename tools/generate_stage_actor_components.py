@@ -7,11 +7,13 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "stage-editor"))
 from component_schema import COMPONENT_SCHEMA
 from hyrule64_visuals import decode_source_stage_visual_inventory
+from native_base_snapshot import bake_shared_joint_meshes
 from source_stage_importer import _curated_owned_visual, _source_dobj_reference
 from stage_components import component_definition
 from stage_actor_assets import prepare_whispy_source, WHISPY_SOURCE_METHOD, WHISPY_RETAIL_SHA1
@@ -24,6 +26,9 @@ WHISPY_JOINTS = {0x22A8, 0x22E8, 0x2328, 0x2368, 0x23A8,
 WHISPY_CANOPY = (0x2428, 4)
 MANIFESTS = ROOT / "stage-editor/components/manifests"
 ASSETS = ROOT / "stage-editor/components/assets"
+# The asset pack pins the terrain's manifest, which lacks two bushes, the
+# leaves over Whispy and the flowers. stage_components adds them from this file.
+SCENERY = ROOT / "stage-editor/components/dream-land-scenery.json"
 
 
 def is_whispy_mesh(group: dict) -> bool:
@@ -153,6 +158,7 @@ def terrain_manifest() -> dict:
     groups = [g for g in inventory["visual_groups"] if not is_whispy_mesh(g) and (
         g["descriptor_index"] == 5 or (g["descriptor_index"] == 4 and
         int(g["jobj_offset"], 0) not in (0x10AC8, 0x10B08, 0x10B48)))]
+    # The asset pack pins these bytes; "Get assets" fails if the selection changes.
     if len(groups) != 33 or any(not g["runtime_static_supported"] for g in groups):
         raise ValueError("Dream Land terrain ownership changed")
     definition["visual"]["kind"] = "source_mesh_reference"
@@ -170,6 +176,19 @@ def terrain_manifest() -> dict:
             "definitions": [definition], "gameplay_components": [TERRAIN], "decorative_components": []}
 
 
+def terrain_scenery() -> list[dict]:
+    path = ROOT / ".runtime/stage-builder/raw/GrOp.dat"
+    groups = decode_source_stage_visual_inventory(path)["visual_groups"]
+    # Each row of flowers hangs between two joints, so the stage builder freezes it.
+    flowers = {g["pobj_offset"] for g in groups if not g["runtime_static_supported"]}
+    with tempfile.TemporaryDirectory() as folder:
+        frozen = Path(folder) / path.name
+        frozen.write_bytes(bake_shared_joint_meshes(path, sorted(int(at, 0) for at in flowers))[0])
+        groups = decode_source_stage_visual_inventory(frozen)["visual_groups"]
+    return [_source_dobj_reference(g) for g in groups if g["jobj_offset"] in ("0x035A8", "0x035E8")
+            or (int(g["jobj_offset"], 0), g["dobj_index"]) == WHISPY_CANOPY or g["pobj_offset"] in flowers]
+
+
 def terrain_inventory(definition: dict) -> dict:
     inventory = decode_source_stage_visual_inventory(ROOT / definition["source"]["sourceDat"])
     selectors = {(s["jobjOffset"], s["dobjIndex"], s["pobjOffset"])
@@ -183,6 +202,7 @@ def main() -> None:
     for prototype in (WHISPY, TORNADO):
         (MANIFESTS / f"{prototype}_portable_manifest.json").write_text(json.dumps(actor_manifest(prototype), indent=2) + "\n")
         (ASSETS / f"{prototype}_visuals.json").write_text(json.dumps(actor_inventory(prototype), indent=2) + "\n")
+    SCENERY.write_text(json.dumps(terrain_scenery(), separators=(",", ":")) + "\n")
     terrain = terrain_manifest()
     (MANIFESTS / f"{TERRAIN}_portable_manifest.json").write_text(json.dumps(terrain, indent=2) + "\n")
     inventory = terrain_inventory(terrain["definitions"][0])

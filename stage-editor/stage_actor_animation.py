@@ -174,17 +174,17 @@ def append_actor_animation(archive: bytes, prototype_id: str,
                 desc.joint_ptr, source.u32(desc.anim_joint_ptr + state * 4)))
     result = patcher._append_data_block(bytearray(archive), payload, relocs)
     size, n_reloc, n_root, n_extern = struct.unpack_from(">IIII", result, 4)
-    if n_extern:
-        raise ValueError("Portable actor archive cannot contain externals")
     roots_start = 32 + size + n_reloc * 4
-    strings_start = roots_start + n_root * 8
-    roots = bytes(result[roots_start:strings_start])
+    externs_start = roots_start + n_root * 8
+    strings_start = externs_start + n_extern * 8
+    roots = bytes(result[roots_start:externs_start])
+    externs = bytes(result[externs_start:strings_start])
     strings = bytes(result[strings_start:]).rstrip(b"\0") + b"\0"
     new_roots = [(symbol, animation), *extra_roots]
     for name, offset in new_roots:
         roots += struct.pack(">II", offset, len(strings))
         strings += name.encode("ascii") + b"\0"
-    result = result[:roots_start] + roots + strings
+    result = result[:roots_start] + roots + externs + strings
     result += bytes((-len(result)) % 32)
     struct.pack_into(">I", result, 0, len(result))
     struct.pack_into(">I", result, 12, n_root + len(new_roots))

@@ -31,6 +31,8 @@ LOCKED_COMPONENT_INSTANCE_SCHEMA = COMPONENT_SCHEMA
 COMPONENT_MANIFEST_SCHEMA = "melee.stage_builder.component_import_manifest/v1"
 SOURCE_COMPONENT_MANIFEST_SCHEMA = "melee.stage_builder.source_component_manifest/v1"
 COMPONENT_MANIFEST_DIR = Path(__file__).resolve().parent / "components/manifests"
+# Bushes, leaves and flowers that the asset pack's Dream Land Terrain lacks.
+TERRAIN_SCENERY = Path(__file__).resolve().parent / "components/dream-land-scenery.json"
 
 # The in-game editor embeds these portable gameplay components as dormant
 # clone sources. Keep this list deliberately small and limited to parts whose
@@ -630,6 +632,8 @@ def _load_source_component_definitions() -> dict[str, dict[str, Any]]:
                     ),
                 }
             definitions[definition_id] = definition
+    if "dream_land_terrain" in definitions:
+        definitions["dream_land_terrain"]["visual"]["sourceDObjs"] += json.loads(TERRAIN_SCENERY.read_text())
     return definitions
 
 

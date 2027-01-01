@@ -38,10 +38,11 @@ int grCustomShapeCollisionSplitPrepared(const GrCustomShapeCollisionContext* con
     GrCustomShapeCollisionSegment* out, unsigned int capacity);
 
 /* Split a line at all source-cell edges before deforming it. Shape endpoints
- * must be inside the unit cage (boundary included); NULL is identity and has
- * no coordinate bounds. Returns segment count, 0 for identical endpoints,
- * or -1 for invalid input/capacity. Failure never changes output. Caller owns
- * total runtime capacity and source endpoint adjacency/ledge inheritance. */
+ * must be inside the unit cage (boundary included); one that rounds to just
+ * outside is moved onto it. NULL is identity and has no coordinate bounds.
+ * Returns segment count, 0 for identical endpoints, or -1 for invalid
+ * input/capacity. Failure never changes output. Caller owns total runtime
+ * capacity and source endpoint adjacency/ledge inheritance. */
 int grCustomShapeCollisionSplit(const GrCustomEditShape* shape,
     float x0, float y0, float x1, float y1,
     GrCustomShapeCollisionSegment* out, unsigned int capacity);

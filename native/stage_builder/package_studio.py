@@ -70,6 +70,27 @@ def bundle_stage_photos(source: Path, destination: Path) -> None:
         shutil.copyfile(path, destination / path.name)
 
 
+def bundle_stage_patch(source: Path, destination: Path, platform: str) -> None:
+    """Package this system's patched Melee Unlocked libraries, with the source and licence they come under."""
+    manifest = json.loads((source / "manifest.json").read_bytes())
+    if manifest.get("schema") != "melee.stage-builder.unlocked-patch/v1" or not manifest["libraries"].get(platform):
+        raise ValueError("The stage patch folder has no Melee Unlocked library for this system.")
+    manifest["libraries"] = {platform: manifest["libraries"][platform]}
+    destination.mkdir()
+    for name in ("source.patch", "LICENSE.txt", "README.txt"):
+        shutil.copyfile(source / name, destination / name)
+    for official, entry in manifest["libraries"][platform].items():
+        if not re.fullmatch("[a-f0-9]{64}", official):
+            raise ValueError("Invalid official library hash in the stage patch manifest.")
+        for part in ("library", "exclusions"):
+            path = PurePosixPath(entry[part])
+            if path.is_absolute() or ".." in path.parts or sha(source / path) != entry[part + "_sha256"]:
+                raise ValueError(f"Stage patch file differs from its manifest: {path}")
+            (destination / path).parent.mkdir(exist_ok=True)
+            shutil.copyfile(source / path, destination / path)
+    (destination / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+
+
 def workspace_files(prepared_artwork: Path | None = None):
     """Assemble the same reviewed compiler/editor workspace from this release checkout."""
     manifest = json.loads((ROOT / "tools/studio-workspace-files.json").read_bytes())
@@ -125,7 +146,7 @@ def bundle_pack_inputs(destination: Path, creator_zip: Path | None, terminal_pat
 
 def build(output: Path, recipe: Path, python: Path, curated_recipe: Path | None = None,
           creator_zip: Path | None = None, terminal_patch: Path | None = None, prepared_artwork: Path | None = None,
-          stage_photos: Path | None = None, archived_pages: Path | None = None,
+          stage_photos: Path | None = None, archived_pages: Path | None = None, stage_patch: Path | None = None,
           *, console_recipe: Path | None = None, curated_console_recipe: Path | None = None):
     sys.path.insert(0, str(ROOT))
     from tools.prepare_player_pack import CURATED_PROFILE, load_recipe
@@ -142,6 +163,8 @@ def build(output: Path, recipe: Path, python: Path, curated_recipe: Path | None 
         bundle_pack_inputs(stage / "pack-inputs", creator_zip, terminal_patch, archived_pages)
         if stage_photos is not None:
             bundle_stage_photos(stage_photos, stage / "stage-photos")
+        if stage_patch is not None:
+            bundle_stage_patch(stage_patch, stage / "stage-patch", sys.platform)
         runtime = stage / "python"
         shutil.copytree(prefix, runtime, symlinks=True, ignore=shutil.ignore_patterns(
             "__pycache__", "*.pyc", "*.pyo", "*.a", "site-packages", "pip", "pip3", "pip3.*"))
@@ -229,15 +252,18 @@ def main():
     parser.add_argument("--creator-inputs", type=Path, help="Bundle the verified creator artwork ZIP with the player")
     parser.add_argument("--prepared-artwork", type=Path, help="Bundle the verified portrait PNGs and texture archives from this DBZ artwork directory")
     parser.add_argument("--stage-photos", type=Path, help="Bundle default stage renders from capture_stage_photos.py")
+    parser.add_argument("--stage-patch", type=Path, help="Bundle the patched Melee Unlocked libraries from this stage-patch folder")
     parser.add_argument("--terminal-patch", type=Path, help="Bundle the pinned Terminal V2 stage patch with the player")
     parser.add_argument("--archived-pages", type=Path, help="Bundle the two pinned historical pages from the Mango evidence directory")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--python", type=Path, help="Base python-build-standalone interpreter")
     args = parser.parse_args()
+    if args.stage_patch is None:
+        print("No --stage-patch: this app cannot add stage support to Melee Unlocked.", file=sys.stderr)
     python = args.python or Path(subprocess.check_output(
         ["uv", "python", "find", "--managed-python", "--no-project", "3.13"], text=True).strip())
     build(args.output.resolve(), args.recipe, python, args.curated_recipe,
-          args.creator_inputs, args.terminal_patch, args.prepared_artwork, args.stage_photos, args.archived_pages,
+          args.creator_inputs, args.terminal_patch, args.prepared_artwork, args.stage_photos, args.archived_pages, args.stage_patch,
           console_recipe=args.console_recipe, curated_console_recipe=args.curated_console_recipe)
 
 

@@ -18,22 +18,25 @@ import struct
 import zipfile
 import zlib
 
+import unlocked_shapes
+
 MAGIC = b"MSBS"
 VERSION = 1
-# Melee Unlocked sends a stage to the other player only up to this size.
-ONLINE_LIMIT = 32_000
 HOSTS = {"battlefield": 31, "final_destination": 32, "dream_land": 28,
          "yoshis_story": 8, "fountain_of_dreams": 2}
 HOST_FILES = {"battlefield": "GrNBa.dat", "final_destination": "GrNLa.dat", "dream_land": "GrOp.dat",
               "yoshis_story": "GrSt.dat", "fountain_of_dreams": "GrIz.dat"}
 # The stage's own code binds these collision groups to its scenery, so custom
 # collision starts after them (stage_patcher's runtime joint layouts).
-STATIC_JOINT = {"yoshis_story": 1, "fountain_of_dreams": 3}
+STATIC_JOINT = {"final_destination": 1, "yoshis_story": 1, "fountain_of_dreams": 3}
 NONE = 0xFFFF
 FLOOR, CEILING, RIGHT_WALL, LEFT_WALL = 1, 2, 4, 8
 KINDS = (FLOOR, CEILING, RIGHT_WALL, LEFT_WALL)
 LEDGE, EMPTY = 0x200, 0x80
-SURFACE_NO_TECH = 1
+SURFACE_NO_TECH, SURFACE_NO_LEFT_LEDGE, SURFACE_NO_RIGHT_LEDGE = 1, 2, 4
+# What the game's own reader accepts.
+MAX_ARCHIVE = 4 << 20
+MAX_FILE = 2_000_000
 ACTORS = {"dream_land_whispy": 1, "akaneia_hyrule64_tornado": 2}
 
 
@@ -273,10 +276,15 @@ def replace_collision(data, collision):
 
 # --------------------------------------------------------------- the runtime
 
-def _runtime(package, collision, stage, music):
+def _map_count(archive):
+    return struct.unpack_from(">I", archive, 0x20 + _roots(archive)["map_head"] + 12)[0]
+
+
+def _runtime(package, collision, stage, music, added=()):
+    """added: the scenery groups that the host's own file does not have. Its code shows only its own."""
     components = package["components"]
     out = bytearray()
-    maps = sorted({c[19] for c in components if c[19] != NONE and c[4] & 0x40})
+    maps = sorted({c[19] for c in components if c[19] != NONE and c[4] & 0x40} | set(added))
     if any(m > 63 for m in maps):
         raise UnlockedStageError("This stage has too many scenery groups for Melee Unlocked.")
     out += bytes([len(maps), *maps])
@@ -301,6 +309,9 @@ def _runtime(package, collision, stage, music):
             continue
         c = components[line["component"]]
         flags = SURFACE_NO_TECH if c[4] & 0x20 else 0
+        if line["kind"] == FLOOR and line["low"] & LEDGE:
+            left, right = package["inner_ends"].get(line["line"], (False, False))
+            flags |= SURFACE_NO_LEFT_LEDGE * left | SURFACE_NO_RIGHT_LEDGE * right
         traction = c[14]
         if flags or traction:
             surfaces.append(struct.pack(">HBB", index, traction, flags))
@@ -344,16 +355,87 @@ def _source_names(disc, compiled, base):
     return [name for name in dict.fromkeys(Path(name).name for name in names) if name in disc.files]
 
 
-def build_payload(document, disc):
+def music_rows(playlist):
+    """[(track, 1..255)], from [(track, weight)]. The odds stay the same."""
+    odds = {}
+    for track, weight in playlist:
+        odds[track] = odds.get(track, 0) + weight
+    top = max(odds.values(), default=0)
+    return [(track, weight if top <= 255 else max(1, round(weight * 255 / top))) for track, weight in odds.items()]
+
+
+def listed_tracks(path):
+    """The tracks a .sbstage lists. A stage of the game's own editor has none."""
+    try:
+        with zipfile.ZipFile(path) as archive:
+            with archive.open("stage.json") as file:
+                stage = json.loads(file.read(MAX_FILE))
+    except (zipfile.BadZipFile, KeyError, ValueError, RuntimeError, EOFError, zlib.error):
+        return []  # nor does the game read it
+    if not isinstance(stage, dict) or stage.get("format") != "studio":
+        return []
+    try:
+        data = zlib.decompressobj(-15).decompress(base64.b64decode(stage["data"]), MAX_ARCHIVE)
+        at = 16
+
+        def count(size):
+            nonlocal at
+            at += size
+            return int.from_bytes(data[at - size:at], "big")
+
+        def varint():
+            nonlocal at
+            value = shift = 0
+            while True:
+                byte = data[at + shift // 7]
+                value |= (byte & 127) << shift
+                shift += 7
+                if byte < 128:
+                    at += shift // 7
+                    return value
+                if shift > 28:
+                    raise ValueError
+        for _ in range(count(1)):
+            at += data[at] + 9
+        steps = varint()
+        if steps > 1 << 17:
+            raise ValueError
+        for _ in range(steps):
+            varint()
+            if varint():
+                at += 1
+                varint()
+        new = varint()
+        at += new
+        at += data[at] + 1  # map objects
+        for _ in range(2):  # spawn points and respawn points
+            at += data[at] * 8 + 1
+        for _ in range(count(1)):  # moving pieces
+            at += 27 + data[at + 26] * 8
+        for size, each in ((2, 4), (1, 25)):  # surfaces and hazards
+            number = count(size)
+            at += number * each
+        rows = list(struct.iter_unpack(">HB", data[at + 1:]))
+        if len(rows) != data[at]:
+            raise ValueError
+        return [track for track, _ in rows]
+    except (KeyError, IndexError, TypeError, ValueError, struct.error, zlib.error):
+        raise UnlockedStageError(f"{Path(path).name} could not be read.") from None
+
+
+def build_payload(document, disc, music=()):
     stage, compiled, archive = compile_stage(document)
     base = compiled.summary["stage"]["base_template"]
     if base not in HOSTS:
         raise UnlockedStageError("Melee Unlocked has no stage to host this one.")
-    if compiled.summary.get("shapes") or b"GCKD" in compiled.package:
-        raise UnlockedStageError("Reshaped pieces don't work in Melee Unlocked yet.")
     package = _package(compiled)
+    bent = unlocked_shapes.cages(package, compiled.package)
+    archive = unlocked_shapes.bend_art(archive, package, compiled, bent)
+    unlocked_shapes.bend_collision(package, compiled.package, bent)
     collision = _collision(package, STATIC_JOINT.get(base, 0))
     archive = replace_collision(archive, collision)
+    if len(archive) > MAX_ARCHIVE:
+        raise UnlockedStageError(unlocked_shapes.TOO_MUCH_ART)
     names = _source_names(disc, compiled, base)
     # Files that add nothing cost the game a read, so only the used ones stay.
     used = sorted({source for _, source, _, length in make_delta(archive, [disc.read(n) for n in names]) if length})
@@ -363,22 +445,27 @@ def build_payload(document, disc):
     head += bytes([len(names)])
     for name, source in zip(names, sources):
         head += bytes([len(name)]) + name.encode("ascii") + struct.pack(">II", len(source), zlib.crc32(source))
-    return head + encode_delta(archive, sources) + _runtime(package, collision, stage, []), archive, base
+    added = range(_map_count(disc.read(HOST_FILES[base])), _map_count(archive))
+    return head + encode_delta(archive, sources) + _runtime(package, collision, stage, music, added), archive, base
 
 
-def stage_json(document, disc):
-    payload, _, base = build_payload(document, disc)
+def stage_json(document, disc, music=()):
+    payload, _, base = build_payload(document, disc, music)
     packer = zlib.compressobj(9, zlib.DEFLATED, -15)
     packed = packer.compress(payload) + packer.flush()
-    return json.dumps({"format": "studio", "version": VERSION, "name": str(document.get("name") or "Stage")[:32],
+    data = json.dumps({"format": "studio", "version": VERSION, "name": str(document.get("name") or "Stage")[:32],
                        "host": HOSTS[base], "size": len(payload),
                        "data": base64.b64encode(packed).decode("ascii")}, separators=(",", ":")).encode("utf-8")
+    if len(data) >= MAX_FILE:
+        raise UnlockedStageError("This stage is too big for Melee Unlocked. Use fewer pieces, "
+                                 "or fewer points in the reshaped ones.")
+    return data
 
 
-def stage_file(document, disc):
-    """A .sbstage: a stored zip holding stage.json."""
-    data = stage_json(document, disc)
+def stage_file(document, disc, music=()):
+    """A .sbstage: a stored zip holding stage.json. music: what music_rows() gives."""
+    data = stage_json(document, disc, music)
     out = io.BytesIO()
     with zipfile.ZipFile(out, "w", zipfile.ZIP_STORED) as archive:
         archive.writestr(zipfile.ZipInfo("stage.json", (2000, 1, 1, 0, 0, 0)), data)
-    return out.getvalue(), len(data)
+    return out.getvalue()

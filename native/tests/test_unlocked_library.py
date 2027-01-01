@@ -1,10 +1,16 @@
 """Stages sent to Melee Unlocked: where they go, what is kept, and the copy list that rebuilds them."""
+import base64
+from concurrent.futures import ThreadPoolExecutor
+import io
 import json
 from pathlib import Path
 import random
 import struct
 import sys
+import time
 from types import SimpleNamespace
+import zipfile
+import zlib
 
 import pytest
 
@@ -12,7 +18,9 @@ ROOT = Path(__file__).resolve().parents[2]
 for folder in (ROOT, ROOT / "stage-editor"):
     if str(folder) not in sys.path:
         sys.path.append(str(folder))
+from authoring_validation import StageAuthoringValidationError
 import unlocked_library
+import unlocked_patch
 import unlocked_stage
 
 
@@ -21,11 +29,13 @@ def setup(monkeypatch, tmp_path):
     profile, game, stages = tmp_path / "profile", tmp_path / "game", tmp_path / "stages"
     for folder in (profile, game, stages):
         folder.mkdir()
-    (game / "melee_game.dll").write_bytes(b"MZ" + unlocked_library.PATCHED)
+    (game / "melee_game.dll").write_bytes(b"MZ" + unlocked_patch.PATCHED)
     monkeypatch.setattr(unlocked_library, "locate", lambda _: (game, game / "melee_game.dll"))
     monkeypatch.setattr(unlocked_library, "_disc", lambda _: None)
+    monkeypatch.setattr(unlocked_patch.sys, "platform", "win32")
+    monkeypatch.setattr(unlocked_patch, "_needs_compat", lambda: False)
     monkeypatch.setattr(unlocked_stage, "stage_file",
-                        lambda document, disc: (document["name"].encode(), document.get("size", 100)))
+                        lambda document, disc, music: document["name"].encode())
     server = SimpleNamespace(
         stage_json_path_from_slug=lambda slug: stages / (slug + ".json"),
         is_stage_library_file=Path.is_file,
@@ -34,8 +44,8 @@ def setup(monkeypatch, tmp_path):
 
     def add(slug, name, **fields):
         (stages / (slug + ".json")).write_text(json.dumps({"name": name, **fields}))
-    return SimpleNamespace(profile=profile, game=game, imports=game / unlocked_library.IMPORTS, add=add,
-                           send=lambda *slugs: unlocked_library.send(server, profile, slugs))
+    return SimpleNamespace(profile=profile, game=game, imports=game / unlocked_library.IMPORTS, add=add, stages=stages,
+                           send=lambda *slugs: [unlocked_library.send(server, profile, slug) for slug in slugs])
 
 
 def test_long_names_stay_listed_in_the_game():
@@ -85,17 +95,18 @@ def test_a_sent_stage_is_followed_in_the_library(setup):
     assert names(setup) == ["Another.sbstage", "Levels.sbstage"]
 
 
-def test_one_bad_stage_does_not_stop_the_others(setup, monkeypatch):
-    def stage_file(document, disc):
-        if document["name"] == "Bad":
-            raise RuntimeError("Its art is missing.")
-        return b"stage", 5
+def test_a_bad_stage_says_what_is_wrong(setup, monkeypatch):
+    def stage_file(document, disc, music):
+        raise {"Bad": RuntimeError("Its art is missing."), "Twice": StageAuthoringValidationError([{"message": "No floor."}, {}])}[document["name"]]
     monkeypatch.setattr(unlocked_stage, "stage_file", stage_file)
     setup.add("a", "Bad")
-    setup.add("b", "Good")
-    result = setup.send("a", "b")
-    assert [item["name"] for item in result["sent"]] == ["Good"]
-    assert result["failed"] == [{"name": "Bad", "error": "Its art is missing."}]
+    setup.add("b", "Twice")
+    for slug, text in (("cut", '{"name":'), ("list", "[]")):
+        (setup.stages / (slug + ".json")).write_text(text)
+    assert setup.send("a", "b", "cut", "list", "gone") == [
+        {"error": "Its art is missing."}, {"error": "No floor."}, {"error": "This stage file is damaged."},
+        {"error": "This stage file is damaged."}, {"error": "It is no longer in the library."}]
+    assert not names(setup)
 
 
 def test_sending_again_follows_a_rename_and_keeps_other_files(setup):
@@ -103,8 +114,7 @@ def test_sending_again_follows_a_rename_and_keeps_other_files(setup):
     setup.add("b", "Levels")
     setup.imports.mkdir(parents=True)
     (setup.imports / "Temple.sbstage").write_bytes(b"from the game's own editor")
-    result = setup.send("a", "b")
-    assert [item["online"] for item in result["sent"]] == [True, True]
+    setup.send("a", "b")
     assert names(setup) == ["Levels 2.sbstage", "Levels.sbstage", "Temple.sbstage"]
     setup.add("a", "Temple")
     setup.send("a")
@@ -114,37 +124,45 @@ def test_sending_again_follows_a_rename_and_keeps_other_files(setup):
 
 def test_a_name_the_menu_cannot_show(setup):
     setup.add("a", "../Ünder: World?")
-    result = setup.send("a")
+    setup.send("a")
     assert names(setup) == ["nder World.sbstage"]
-    assert unlocked_library.sent_file(setup.profile, Path(result["sent"][0]["path"]).resolve())
-    assert not unlocked_library.sent_file(setup.profile, (setup.game / "melee_game.dll").resolve())
 
 
-def test_one_stage_that_cannot_be_sent_does_not_stop_the_rest(setup, monkeypatch):
-    def stage_file(document, disc):
-        if document["name"] == "Bad":
-            raise unlocked_stage.UnlockedStageError("Too many surfaces.")
-        return b"stage", unlocked_stage.ONLINE_LIMIT + 1
-    monkeypatch.setattr(unlocked_stage, "stage_file", stage_file)
-    setup.add("a", "Bad")
-    setup.add("b", "Big")
-    result = setup.send("a", "b")
-    assert result["failed"] == [{"name": "Bad", "error": "Too many surfaces."}]
-    assert [item["online"] for item in result["sent"]] == [False]
-
-
-def test_an_unpatched_game_or_a_full_list_is_refused(setup):
+def test_an_unpatched_game_or_a_full_list_is_refused(setup, monkeypatch):
     setup.add("a", "Levels")
     (setup.game / "melee_game.dll").write_bytes(b"MZ")
     with pytest.raises(ValueError, match="patch"):
         setup.send("a")
     assert not setup.imports.exists()
-    (setup.game / "melee_game.dll").write_bytes(unlocked_library.PATCHED)
+    (setup.game / "melee_game.dll").write_bytes(unlocked_patch.PATCHED)
     setup.imports.mkdir(parents=True)
     for number in range(unlocked_library.LISTED):
         (setup.imports / f"{number}.sbstage").touch()
-    result = setup.send("a")
-    assert not result["sent"] and "32" in result["failed"][0]["error"]
+    monkeypatch.setattr(unlocked_stage, "stage_file", None)  # nothing is built for a stage that has no place
+    assert setup.send("a") == [{"full": True}]
+
+
+def test_a_full_list_still_takes_a_newer_copy(setup):
+    setup.add("a", "Levels")
+    setup.send("a")
+    for number in range(unlocked_library.LISTED - 1):
+        (setup.imports / f"{number}.sbstage").touch()
+    setup.add("a", "Towers")
+    setup.add("b", "Another")
+    assert setup.send("a", "b") == [{"music_missing": []}, {"full": True}]
+    assert len(names(setup)) == unlocked_library.LISTED
+
+
+def test_stages_sent_at_the_same_time_are_all_remembered(setup, monkeypatch):
+    build = unlocked_stage.stage_file
+    monkeypatch.setattr(unlocked_stage, "stage_file", lambda *given: time.sleep(.02) or build(*given))
+    for slug in "abcd":
+        setup.add(slug, "Levels")
+    with ThreadPoolExecutor() as pool:
+        list(pool.map(setup.send, "abcd"))
+    assert sorted(unlocked_library._record(setup.profile)["files"].values()) == list("abcd")
+    setup.send(*"abcd")
+    assert len(names(setup)) == 4
 
 
 def decode_delta(data, sources):
@@ -192,3 +210,201 @@ def test_the_copy_list_rebuilds_the_file_and_stays_small():
     encoded = unlocked_stage.encode_delta(bytes(data), sources)
     assert decode_delta(encoded, sources) == data
     assert len(encoded) < 4_600
+
+
+def song(number, blocks=2):
+    """The smallest track the game plays, different for each number."""
+    data = bytearray(b" HALPST\0" + struct.pack(">3I", 32000, 2, 0x10000) + bytes(0x6C))
+    struct.pack_into(">I", data, 0x48, 0x10000)
+    for index in range(blocks):
+        following = len(data) + 64 if index + 1 < blocks else 0x80
+        data += struct.pack(">3I", 32, 31, following) + bytes(20) + bytes([number]) * 32
+    return bytes(data)
+
+
+def sent_stage(name, music):
+    """A .sbstage as stage_file() writes it, with a little of everything before its music."""
+    package = {"components": [], "spawns": [(1, 2)], "respawns": [(3, 4)], "motions": [], "motion_points": []}
+    payload = b"MSBS" + bytes(12) + b"\1\4Gr.d" + bytes(8) + unlocked_stage.encode_delta(b"new" + bytes(range(90)), [
+        bytes(range(90))]) + unlocked_stage._runtime(package, {"joint_of": {}, "lines": []}, {"blocks": []}, music)
+    packer = zlib.compressobj(9, zlib.DEFLATED, -15)
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w") as archive:
+        archive.writestr("stage.json", json.dumps({"format": "studio", "name": name, "data": base64.b64encode(
+            packer.compress(payload) + packer.flush()).decode()}))
+    return out.getvalue()
+
+
+@pytest.fixture
+def tracks(setup, monkeypatch, tmp_path):
+    """Four of the app's own tracks as small files; the fourth is damaged."""
+    from tools import music_catalog
+    known = music_catalog.music_catalog()["by_id"]
+    ids = {number: next(id for id, track in known.items() if track["runtime_music_id"] == number)
+           for number in (98, 133, 141, 147)}
+    for number, id in ids.items():
+        source = tmp_path / f"source-{number}.hps"
+        source.write_bytes(song(number) if number != 147 else b"version https://git-lfs")
+        monkeypatch.setitem(known[id], "source_path", source)
+    rows = {}
+
+    def stage_file(document, disc, music):
+        rows[document["name"]] = music
+        return sent_stage(document["name"], music)
+    monkeypatch.setattr(unlocked_stage, "stage_file", stage_file)
+    folder = lambda: setup.game / unlocked_library.MUSIC
+    return SimpleNamespace(
+        rows=rows, folder=folder,
+        files=lambda: sorted(path.name for path in folder().iterdir()) if folder().is_dir() else [],
+        music=lambda *numbers, **extra: {"music": {"playlist": [
+            {"track": ids.get(number, extra.get(str(number))), "weight": weight} for number, weight in numbers]}})
+
+
+def test_music_goes_with_its_stage(setup, tracks):
+    setup.add("a", "One", **tracks.music((98, 1000), (141, 1), (81, 500), **{"81": "melee:81:sp_zako"}))
+    setup.add("b", "Two", **tracks.music((141, 50)))
+    setup.add("c", "Plain")
+    result = setup.send("a", "b", "c")
+    assert [item["music_missing"] for item in result] == [[], [], []]
+    assert tracks.rows == {"One": [(98, 255), (141, 1), (81, 128)], "Two": [(141, 50)], "Plain": []}
+    assert tracks.files() == ["141.hps", "98.hps"]
+    # Shared: it stays until neither uses it.
+    setup.add("a", "One")
+    setup.send("a")
+    assert tracks.files() == ["141.hps"]
+    (setup.imports / "Two.sbstage").unlink()
+    setup.send("c")
+    assert tracks.files() == []
+
+
+def test_a_missing_or_damaged_track_does_not_stop_a_stage(setup, tracks):
+    (setup.profile.parent / "source-141.hps").unlink()
+    setup.add("a", "One", **tracks.music((141, 75), (147, 50), (98, 50)))
+    setup.add("b", "Two", music={"playlist": [{"track": "nobody:7:knows"}]})
+    result = setup.send("a", "b")
+    assert result[0]["music_missing"] == ["Gerudo Valley (3DS)", "Final Fantasy X - Battle Theme"]
+    assert result[1]["music_missing"]
+    # The list says the same whatever is installed: the stage's identity online comes from it.
+    assert tracks.rows == {"One": [(141, 75), (147, 50), (98, 50)], "Two": []}
+    assert tracks.files() == ["98.hps"]
+
+
+def test_the_players_own_track_files_stay(setup, tracks):
+    tracks.folder().mkdir(parents=True)
+    theirs = song(1, blocks=3)
+    (tracks.folder() / "98.hps").write_bytes(theirs)
+    setup.add("a", "One", **tracks.music((98, 1), (141, 1)))
+    assert setup.send("a")[0]["music_missing"] == []
+    assert (tracks.folder() / "98.hps").read_bytes() == theirs
+    (tracks.folder() / "141.hps").write_bytes(b"their own version")
+    setup.add("a", "One")
+    setup.send("a")
+    assert tracks.files() == ["141.hps", "98.hps"]
+
+
+def test_only_whole_tracks_count(setup, tracks):
+    source = setup.profile.parent / "source-98.hps"
+    source.write_bytes(song(98)[:-32])
+    setup.add("a", "One", **tracks.music((98, 1), (141, 1)))
+    tracks.folder().mkdir(parents=True)
+    (tracks.folder() / "141.hps").write_bytes(song(141)[:-1])  # not ours, so it stays
+    missing = setup.send("a")[0]["music_missing"]
+    assert missing == ["Metal Mario Fight", "Gerudo Valley (3DS)"]
+    assert tracks.files() == ["141.hps"]
+    source.write_bytes(song(98))
+    (tracks.folder() / "141.hps").unlink()
+    assert setup.send("a")[0]["music_missing"] == []
+    assert tracks.files() == ["141.hps", "98.hps"]
+
+
+def test_a_song_that_repeats_for_half_an_hour_goes_once():
+    channel, music = 0x8000, random.Random(1)
+    song = bytearray(b" HALPST\0" + bytes(0x78))
+    parts = [(music.randbytes(channel), music.randbytes(channel)) for _ in range(4)]
+    for index, (left, right) in enumerate(parts):
+        song += struct.pack(">3I", 0x10000, 0xFFFF, 0x80 + (index + 1) % 4 * 0x10020) + bytes([index]) * 20 + left + right
+    # Two blocks, two frames of 14 samples and 5 samples more.
+    cut = unlocked_library._one_pass(bytes(song), 1, 2 * channel // 8 * 14 + 33)
+    at = 0x80 + 2 * 0x10020
+    assert cut[:at] == song[:at]
+    assert struct.unpack_from(">3I", cut, at) == (64, 2 * 16 + 2 + 4, 0x80 + 0x10020) and cut[at + 12:at + 32] == bytes([2]) * 20
+    assert cut[at + 32:] == parts[2][0][:32] + parts[2][1][:32]
+
+
+@pytest.mark.parametrize("at, value", [
+    (0, 0), (8, 7999), (12, 1), (16, 0x8000), (0x48, 0), (0x80, 0), (0x80, 33), (0x80, 1 << 30), (0x84, 32),
+    (0x84, 1), (0x88, 0x40), (0x88, 0xA0), (0x88, 0x100000), (0xC8, 0xA0)])
+def test_tracks_the_game_would_refuse(tmp_path, at, value):
+    path = tmp_path / "track.hps"
+    data = bytearray(song(98))
+    path.write_bytes(data)
+    assert unlocked_library._plays(path)
+    struct.pack_into(">I", data, at, value)
+    path.write_bytes(data)
+    assert not unlocked_library._plays(path)
+
+
+def test_a_track_stays_while_any_stage_there_lists_it(setup, tracks):
+    setup.add("a", "One", **tracks.music((98, 1), (141, 1)))
+    setup.send("a")
+    # A stage somebody else sent, or one sent from here and renamed.
+    (setup.imports / "Other.sbstage").write_bytes(sent_stage("Other", [(98, 5)]))
+    setup.add("a", "One")
+    setup.send("a")
+    assert tracks.files() == ["98.hps"]
+    # One that cannot be read may list it too; one that is not from this app does not.
+    (setup.imports / "Other.sbstage").write_bytes(sent_stage("Other", [(98, 5)] * 3)[:-400])
+    with zipfile.ZipFile(setup.imports / "Editor.sbstage", "w") as archive:
+        archive.writestr("stage.json", '{"format": "sb", "data": 5}')
+    with zipfile.ZipFile(setup.imports / "Later.sbstage", "w") as archive:
+        archive.writestr("stage.json", '{"format": "studio", "data": ""}')
+    setup.send("a")
+    assert tracks.files() == ["98.hps"]
+    (setup.imports / "Later.sbstage").unlink()
+    setup.send("a")
+    assert tracks.files() == []
+
+
+def test_a_stage_that_cannot_be_written_leaves_no_track(setup, tracks):
+    setup.add("a", "One", **tracks.music((98, 1)))
+    (setup.imports / "One.sbstage.tmp").mkdir(parents=True)
+    with pytest.raises(OSError):
+        setup.send("a")
+    assert tracks.files() == []
+
+
+def test_a_full_disk_costs_only_the_music(setup, tracks, monkeypatch):
+    def copyfile(source, target):
+        Path(target).write_bytes(b"part of it")
+        raise OSError("No space left on device")
+    monkeypatch.setattr(unlocked_library.shutil, "copyfile", copyfile)
+    setup.add("a", "One", **tracks.music((98, 1)))
+    assert setup.send("a")[0]["music_missing"] == ["Metal Mario Fight"]
+    assert names(setup) == ["One.sbstage"] and tracks.files() == []
+
+
+def test_another_game_folder_keeps_its_own_tracks(setup, tracks, monkeypatch, tmp_path):
+    setup.add("a", "One", **tracks.music((98, 1)))
+    setup.send("a")
+    first, setup.game = setup.game, tmp_path / "another game"
+    setup.game.mkdir()
+    (setup.game / "melee_game.dll").write_bytes(unlocked_patch.PATCHED)
+    monkeypatch.setattr(unlocked_library, "locate", lambda _: (setup.game, setup.game / "melee_game.dll"))
+    setup.send("a")
+    assert tracks.files() == ["98.hps"]
+    setup.add("a", "One")
+    setup.send("a")
+    assert tracks.files() == []
+    assert (first / unlocked_library.MUSIC / "98.hps").is_file()
+
+
+def test_an_imported_stage_keeps_its_original_music(setup, tracks, monkeypatch):
+    from tools import music_catalog
+    # None of its files are here, and the list is still the same.
+    stages = {"akaneia_fichina": {"files": [
+        {"role": "music", "music_id": 133, "iso_path": "fichina.hps", "weight": 89}]}}
+    monkeypatch.setattr(music_catalog.external_stage_catalog, "_raw_installation_catalog", lambda: ({}, stages))
+    setup.add("a", "Fichina", importedStage={"assetId": "akaneia_fichina"})
+    setup.add("b", "Mine", importedStage={"assetId": "akaneia_fichina"}, **tracks.music((98, 10)))
+    setup.send("a", "b")
+    assert tracks.rows == {"Fichina": [(133, 89)], "Mine": [(98, 10)]}

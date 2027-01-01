@@ -4725,7 +4725,6 @@ def append_custom_geometry_descriptor(
         texture_bundles = {}
     base_stage_id = normalize_stage_id(base_stage_id or stage_def.get("baseStage"))
     default_visual_z = _BASE_STAGE_OVERLAY_VISUAL_Z.get(base_stage_id, 0.0)
-    descriptor_has_motion = any(block_has_motion(block) for block in blocks)
     editor_wrapped = runtime_editor_component_policy(stage_def) is not None
 
     data_block_size = _u32(dat, 0x04)
@@ -5530,6 +5529,10 @@ def append_custom_geometry_descriptor(
         return bytes(out)
 
     def overlay_exact_platform_type(block):
+        # Without a wrapper the game moves the art's own joint, and resets the
+        # turn and size that place a native mesh.
+        if block_has_motion(block) and not editor_wrapped:
+            return None
         return _generic_exact_platform_type(block)
 
     def overlay_texture_name(block):
@@ -5545,8 +5548,6 @@ def append_custom_geometry_descriptor(
     if blocks_dir:
         exact_filenames = set()
         for block in blocks:
-            if descriptor_has_motion or block_has_motion(block):
-                continue
             canonical = overlay_exact_platform_type(block)
             if canonical is not None:
                 shared, _source = _native_exact_platform_source(canonical)
@@ -5642,6 +5643,9 @@ def append_custom_geometry_descriptor(
                 return 0.0
             return (height - visual_height) / 2.0
 
+        if editor_wrapped:
+            # The wrapper stands at the piece's middle, and its floor is the top edge.
+            return (height - visual_height) / 2.0
         if is_surface_line_visual(block):
             return -visual_height / 2.0
         if is_imported_platform_visual(block):
@@ -5717,7 +5721,8 @@ def append_custom_geometry_descriptor(
 
     def write_pe_desc():
         pe = alloc(0x0C)
-        write_u8(pe + 0x00, 0x07)
+        # Color, alpha and destination alpha, depth test and depth write.
+        write_u8(pe + 0x00, 0x37)
         write_u8(pe + 0x01, 0)
         write_u8(pe + 0x02, 0)
         write_u8(pe + 0x03, 0xFF)
@@ -5727,6 +5732,7 @@ def append_custom_geometry_descriptor(
         write_u8(pe + 0x07, 0)
         # Custom overlay platforms are authored gameplay surfaces; keep base
         # stage decoration from depth-occluding them, as Dream Land bushes do.
+        # They still write their depth, or scenery drawn later would cover them.
         write_u8(pe + 0x08, 7)
         write_u8(pe + 0x09, 7)
         write_u8(pe + 0x0A, 0)
@@ -6145,6 +6151,7 @@ def append_custom_geometry_descriptor(
 
         pobj = alloc(0x18)
         write_ptr(pobj + 0x08, vdl)
+        write_u16(pobj + 0x0C, 0x8000)  # Hide back faces: with no depth compare they would cover the front.
         write_u16(pobj + 0x0E, len(dl_bytes) // 0x20)
         write_ptr(pobj + 0x10, dl_offset)
         mat = write_material(color, bundle=bundle)
@@ -6237,6 +6244,7 @@ def append_custom_geometry_descriptor(
 
         pobj = alloc(0x18)
         write_ptr(pobj + 0x08, vdl)
+        write_u16(pobj + 0x0C, 0x8000)  # Hide back faces: with no depth compare they would cover the front.
         write_u16(pobj + 0x0E, len(dl_bytes) // 0x20)
         write_ptr(pobj + 0x10, dl_offset)
         mat = write_material(color)
@@ -6339,11 +6347,7 @@ def append_custom_geometry_descriptor(
             block_jobjs.append(jobj)
             block_visuals.append({"jobj": jobj, "exact": True})
             continue
-        canonical = (
-            None
-            if descriptor_has_motion or block_has_motion(block)
-            else overlay_exact_platform_type(block)
-        )
+        canonical = overlay_exact_platform_type(block)
         if (
             base_stage_id == "yoshis_story"
             and block.get("type") in _NATIVE_YOSHI_STORY_PLATFORM_TYPES
@@ -6379,7 +6383,7 @@ def append_custom_geometry_descriptor(
         write_f32(jobj + 0x20, 1.0)
         write_f32(jobj + 0x24, 1.0)
         write_f32(jobj + 0x28, 1.0)
-        if block_has_motion(block):
+        if block_has_motion(block) and not editor_wrapped:
             translate_x = 0.0
             translate_y = 0.0
         else:
@@ -6695,6 +6699,8 @@ def _signature_blocks_for_base(base_stage_id):
 
 def _matching_signature_index(base_stage_id, block, used_signature_indexes):
     """Return the matching template block index for an unchanged authored block."""
+    if block_has_motion(block):
+        return None  # The stage's own platform has no wrapper to move it by.
     for index, signature in enumerate(_signature_blocks_for_base(base_stage_id)):
         if index in used_signature_indexes:
             continue
@@ -7574,6 +7580,17 @@ def _source_component_visual_entries(stage_def, default_source_dat_path=None):
     return entries
 
 
+def _source_visual_bytes(path, source_dobjs=()):
+    """A source archive, with the chosen meshes that hang between two joints frozen in place."""
+    from native_base_snapshot import bake_shared_joint_meshes
+    from source_bind_pose import prepare_source_visual_bytes
+    raw = prepare_source_visual_bytes(path.read_bytes())
+    pobjs = {int(str(source_dobj["pobjOffset"]), 0) for source_dobj in source_dobjs}
+    shared = sorted(pobj for pobj in pobjs
+                    if _source_u32(raw, pobj + 0x14) and not _source_u16(raw, pobj + 0x0C) & 0x3000)
+    return bytearray(bake_shared_joint_meshes(path, shared)[0] if shared else raw)
+
+
 def _source_joint(path, offset):
     """One joint record. Baked archives only append, so its bytes are the file's own."""
     with path.open("rb") as source:
@@ -7612,11 +7629,10 @@ def append_source_stage_component_visuals(
     visual_entries = [entry for entry in entries if not (
         stage_def.get("_externalRuntimeEditorPalette") and entry["block"].get("_runtimeEditorPalette")
     )]
-    from source_bind_pose import prepare_source_visual_bytes
-    source_raws = {
-        entry["source_path"]: bytearray(prepare_source_visual_bytes(entry["source_path"].read_bytes()))
-        for entry in visual_entries
-    }
+    selected = {}
+    for entry in visual_entries:
+        selected.setdefault(entry["source_path"], []).append(entry["source_dobj"])
+    source_raws = {path: _source_visual_bytes(path, source_dobjs) for path, source_dobjs in selected.items()}
     imported = stage_def.get("importedStage")
     source_environment_roots = (
         imported.get("sourceEnvironmentRoots", [])
@@ -7631,7 +7647,7 @@ def append_source_stage_component_visuals(
         )
         source_raw = source_raws.get(main_source_path)
         if source_raw is None:
-            source_raw = bytearray(prepare_source_visual_bytes(main_source_path.read_bytes()))
+            source_raw = _source_visual_bytes(main_source_path)
             source_raws[main_source_path] = source_raw
         dat = _replace_dat_roots_from_source(
             dat,

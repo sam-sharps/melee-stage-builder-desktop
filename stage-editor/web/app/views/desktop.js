@@ -48,28 +48,30 @@ export function suggestedName(name, entries) {
   return name + " " + number;
 }
 
-// Where the stage went, and what an opponent needs. Stages within the game's
-// own transfer limit reach the opponent by themselves.
-export function sentMessage({ sent, failed }) {
-  const large = sent.filter((stage) => !stage.online);
+// Where the stages went, and what did not go. results: what sending each of them returned.
+export function sentMessage(results, opens) {
+  const sent = results.filter((stage) => stage.music_missing);
+  const full = results.filter((stage) => stage.full).length;
   return {
     title: !sent.length ? "Not sent" : sent.length === 1 ? sent[0].name + " is in Melee Unlocked" : plural(sent.length, "stage") + " sent to Melee Unlocked",
     lines: [
-      sent.length ? "Pick Custom stage on its stage select." : "",
-      large.length ? (sent.length === 1 ? "It is" : large.map((stage) => stage.name).join(", ") + (large.length === 1 ? " is" : " are")) +
-        " too big to send during a match. To play online, give your opponent the file first." : "",
-      ...failed.map((stage) => stage.name + ": " + stage.error),
+      !sent.length ? "" : opens ? "Always open Melee Unlocked from here. Then pick Custom stage on its stage select." : "Pick Custom stage on its stage select.",
+      full ? "Melee Unlocked holds 32 stages." + (results.length > 1 ? " " + full + (full === 1 ? " was" : " were") + " not sent." : "") : "",
+      ...sent.filter((stage) => stage.music_missing.length).map((stage) =>
+        "Music missing from " + stage.name + ": " + stage.music_missing.join(", ") + "."),
+      ...results.filter((stage) => stage.error).map((stage) => stage.name + ": " + stage.error),
     ].filter(Boolean),
-    file: large[0]?.path,
   };
 }
 
-function showSent(result, api) {
-  const { title, lines, file } = sentMessage(result);
-  if (!file && !result.failed.length) return toast(title, { detail: lines[0], tone: "ok", timeout: 5000 });
-  openDialog({ title, body: h("div.stack", null, lines.map((line) => h("p", null, line))), actions: [
-    file ? { label: "Show file", onClick: async () => { try { await api.reveal(file); } catch (error) { toastError(error); } return false; } } : null,
-    { label: "Done", primary: true, autofocus: true }].filter(Boolean) });
+// What the player has to settle before a stage can be sent or the game opened, and what to try again with.
+export function sendQuestion({ code, message }, options = {}) {
+  if (code === "melee_unlocked_not_found") return { title: message, confirm: "Choose it…", options: { choose: true } };
+  if (code === "melee_unlocked_is_open") return { title: message, confirm: "Try again", options };
+  if (code !== "melee_unlocked_needs_patch") return null;
+  const confirm = message.split(" ")[0];
+  return { title: message, confirm, options: { patch: true },
+    text: confirm === "Add" ? "Needed to play your stages. Online, your friend needs it too." : "" };
 }
 
 function filePicker(accept, receive) {
@@ -121,17 +123,26 @@ export function mountDesktop(mount, ctx, route, signal) {
   const top = h("header.desk-top");
   const body = h("div.desk-body");
   const footer = h("footer.desk-footer");
-  const banner = h("div.desk-busy", { role: "status", hidden: true });
+  const note = h("span");
+  const stop = h("button.btn", { type: "button", onClick: () => { stop.disabled = true; cancel(); } }, "Cancel");
+  const banner = h("div.desk-busy", { role: "status", hidden: true }, h("span.spin"), note, stop);
   replace(mount, top, body, footer, banner);
   let busy = false;
   let working = null;
   let page;
-  function setBusy(message) {
+  let cancel = null;
+  function setBusy(message, onCancel = null) {
     busy = Boolean(message);
     if (busy && !top.inert) working = document.activeElement;
     top.inert = body.inert = footer.inert = busy;
     banner.hidden = !busy;
-    replace(banner, busy ? [h("span.spin"), message] : null);
+    note.textContent = message;
+    stop.hidden = !onCancel;
+    if (onCancel && onCancel !== cancel) {
+      stop.disabled = false;
+      stop.focus();
+    }
+    cancel = onCancel;
     if (busy) return;
     // Work must not cost a controller its place on the page.
     if (mount.contains(working) && (document.activeElement ?? document.body) === document.body) working.focus({ preventScroll: true });
@@ -169,6 +180,7 @@ export function mountDesktop(mount, ctx, route, signal) {
       icon("help"), h("span", null, "Controls")));
 
   function back() {
+    if (cancel) stop.click();
     if (busy) return;
     if (page.back?.()) return;
     if (selecting) switchTo("library");
@@ -214,7 +226,7 @@ export function mountDesktop(mount, ctx, route, signal) {
   update();
   mount.dataset.ready = "true";
   return {
-    controller: (action) => { if (!busy) controls(action); },
+    controller: (action) => { if (!busy || cancel) controls(action); },
     beforeLeave: () => !busy,
     onData: update,
     destroy() {
@@ -224,7 +236,7 @@ export function mountDesktop(mount, ctx, route, signal) {
   };
 }
 
-function mountLibrary({ ctx, actions, body, footer, signal, documents, folders, run }) {
+function mountLibrary({ ctx, actions, body, footer, signal, documents, folders, setBusy, run }) {
   const state = ctx.desktopState;
   const { api } = ctx;
   const rail = h("nav.desk-rail", { "aria-label": "Folders" });
@@ -384,20 +396,61 @@ function mountLibrary({ ctx, actions, body, footer, signal, documents, folders, 
     });
   }
 
-  async function sendToUnlocked(stages, label, choose = false) {
-    let missing = false;
-    const result = await run("Sending " + label + "…", async () => {
-      try { return await api.sendToUnlocked(stages.map((entry) => entry.slug), choose); }
-      catch (error) {
-        if (error.code !== "melee_unlocked_not_found") throw error;
-        missing = error.message;
+  // One at a time, so that the player sees how far it is and what is sent stays sent.
+  async function sendToUnlocked(stages, options) {
+    const results = [];
+    let question = null;
+    let stopped = false;
+    const cancel = stages.length > 1 ? () => { stopped = true; } : null;
+    await run("Sending " + stages[0].name + "…", async () => {
+      for (const [index, entry] of stages.entries()) {
+        if (stopped || signal.aborted) return;
+        if (cancel) setBusy("Sending " + (index + 1) + " of " + stages.length + "…", cancel);
+        try {
+          const result = await api.sendToUnlocked(entry.slug, index ? {} : options);
+          if (result.cancelled) return;
+          results.push({ ...result, name: entry.name });
+        } catch (error) {
+          question = sendQuestion(error, options);
+          if (question) return;
+          if (!index) throw error;
+          results.push({ name: entry.name, error: error.message });
+          return;
+        }
       }
     });
     if (signal.aborted) return;
-    if (missing) {
-      openDialog({ title: missing, actions: [{ label: "Cancel", ghost: true },
-        { label: "Choose it…", primary: true, autofocus: true, onClick: () => { sendToUnlocked(stages, label, true); } }] });
-    } else if (result && !result.cancelled) showSent(result, api);
+    if (question) ask(question, (again) => sendToUnlocked(stages.slice(results.length), again));
+    else if (results.length) showSent(results);
+  }
+
+  function showSent(results) {
+    const opens = ctx.data.opens_melee_unlocked && results.some((stage) => stage.music_missing);
+    const { title, lines } = sentMessage(results, opens);
+    if (lines.length < 2 && !opens && results.every((stage) => stage.music_missing)) return toast(title, { detail: lines[0], tone: "ok", timeout: 5000 });
+    openDialog({ title, body: h("div.stack", null, lines.map((line) => h("p", null, line))), actions: [
+      results.some((stage) => stage.full) ? { label: "Open stage folder", left: true, onClick: () => { run("Opening folder…", api.showUnlockedFolder); } } : null,
+      { label: "Done", primary: !opens, autofocus: !opens },
+      opens ? { label: "Open Melee Unlocked", primary: true, autofocus: true, onClick: () => { openUnlocked(); } } : null].filter(Boolean) });
+  }
+
+  function ask({ title, text, confirm, options }, retry) {
+    openDialog({ title, body: text ? h("p.body", null, text) : null, actions: [{ label: "Cancel", ghost: true },
+      { label: confirm, primary: true, autofocus: true, testId: "dialog-confirm", onClick: () => { retry(options); } }] });
+  }
+
+  async function openUnlocked(options) {
+    let question = null;
+    const result = await run("Opening Melee Unlocked…", async () => {
+      try { return await api.openUnlocked(options); }
+      catch (error) { question = sendQuestion(error, options) || { title: "Melee Unlocked did not open", text: error.message, confirm: "Try again" }; }
+    });
+    if (signal.aborted) return;
+    if (question) ask(question, openUnlocked);
+    else if (result && !result.cancelled && !result.supported) {
+      openDialog({ title: "Melee Unlocked opened without your stages", body: h("p.body", null,
+        "Stage support is not ready for this version of it yet. Look for an update of Melee Stage Builder."), actions: [{ label: "Done", primary: true, autofocus: true }] });
+    }
   }
 
   function stageMenu(anchor, entry) {
@@ -406,7 +459,8 @@ function mountLibrary({ ctx, actions, body, footer, signal, documents, folders, 
       { label: "Duplicate…", onClick: () => makeCopy(entry) },
       { label: "Move to…", onClick: () => move(entry) },
       { sep: true },
-      { label: "Send to Melee Unlocked", testId: "send-unlocked", onClick: () => sendToUnlocked([entry], entry.name) },
+      { label: "Send to Melee Unlocked", testId: "send-unlocked", onClick: () => sendToUnlocked([entry]) },
+      ctx.data.opens_melee_unlocked ? { label: "Open Melee Unlocked", testId: "open-unlocked", onClick: () => openUnlocked() } : null,
       { sep: true },
       { label: "Choose photo…", onClick: () => filePicker("image/png,image/jpeg,image/webp", async (file) => {
         await api.setIcon(entry.slug, await dataUrlFromFile(file));
@@ -438,7 +492,7 @@ function mountLibrary({ ctx, actions, body, footer, signal, documents, folders, 
     const more = pack?.managed && iconButton("more", { title: pack.name + " folder actions", onClick: (event) =>
       openMenu(event.currentTarget, [
         { label: "Rename folder…", onClick: () => renameFolder(pack) },
-        count ? { label: "Send to Melee Unlocked", onClick: () => sendToUnlocked(documents().filter((item) => owner(item) === pack.slug), pack.name) } : null,
+        count ? { label: "Send to Melee Unlocked", onClick: () => sendToUnlocked(documents().filter((item) => owner(item) === pack.slug)) } : null,
         { label: "Delete folder…", danger: true, onClick: () => removeFolder(pack) },
       ]) });
     return h("div.desk-folder-row", { dataset: { selected } }, select, more);

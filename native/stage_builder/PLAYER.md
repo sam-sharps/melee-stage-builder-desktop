@@ -42,6 +42,18 @@ During online play, the small **Ping** reading shows the round trip to your frie
 
 Each computer can also make its own background internet check. A spike on one side can help narrow down a connection problem. Sometimes the measurements only show a delay somewhere between the two players. You can turn the internet check and optional live counters on or off in **Diagnostics**.
 
+## Play in Melee Unlocked
+
+Choose **Actions → Send to Melee Unlocked** for a stage, or use the same item in a folder's menu for all of its stages. In Melee Unlocked, pick **Custom stage** on the stage select. The stage goes there with its music.
+
+Online, your friend needs stage support in their Melee Unlocked too, and **Opponents' stages** turned on in its launcher. They get your stages by themselves when you pick one. A big stage takes a few seconds. With one opponent, music they lack follows during the match and plays from a later one on.
+
+On Windows, the app asks to add stage support the first time, and again after each update of Melee Unlocked. The files it replaces stay beside the new ones, with `.original` after their names. Close the game before you add it.
+
+On a Mac, choose **Open Melee Unlocked** after you send a stage, or from **Actions**. Your stages do not work when you open the game any other way. After Melee Unlocked updates itself, close it and open it from here again.
+
+If Melee Unlocked is newer than the app knows, it says so and changes nothing. A later version of Melee Stage Builder adds support for it.
+
 ## Build a console ISO
 
 Choose **Build console ISO** on Home or open **Console ISO** from the library. Add stages, put them in order, and choose **Build console ISO** to save the disc image. To change a stage, go back to **Stage library**. Your selection stays in place.

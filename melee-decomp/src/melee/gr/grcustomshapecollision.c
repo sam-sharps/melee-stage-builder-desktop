@@ -6,6 +6,7 @@
  * the complete splitter below; this is a bounded reuse limit, not geometry. */
 #define SOURCE_PLAN_LINES 32
 #define SOURCE_PLAN_SEGMENTS 16
+#define SOURCE_TOLERANCE 0.00001F
 typedef struct SourceLinePlan {
     float endpoints[4], cuts[SOURCE_PLAN_SEGMENTS + 1];
     unsigned char cells[SOURCE_PLAN_SEGMENTS], count;
@@ -49,6 +50,14 @@ static void prepare_source_plans(const GrCustomShapeCollisionContext* context)
 
 static int finite_value(float x)
 { return x == x && x <= SHAPE_FLOAT_MAX && x >= -SHAPE_FLOAT_MAX; }
+/* The corner of a turned piece can round to just outside its own cage. */
+static int snap_to_cage(float* v)
+{
+    if (*v < -SOURCE_TOLERANCE || *v > 1 + SOURCE_TOLERANCE) return 0;
+    if (*v < 0) *v = 0;
+    if (*v > 1) *v = 1;
+    return 1;
+}
 static double magnitude(double x) { return x < 0 ? -x : x; }
 static double cross(double ax, double ay, double bx, double by)
 { return ax * by - ay * bx; }
@@ -129,12 +138,13 @@ static int split_lines(const GrCustomEditShape* shape,
     unsigned char cells[GR_CUSTOM_SHAPE_COLLISION_MAX_SEGMENTS];
     GrCustomShapeCollisionSegment segment;
     const SourceLinePlan* plan = 0;
-    double dx = (double) x1 - x0, dy = (double) y1 - y0;
+    double dx, dy;
     int count = 2, i, j;
     if (!finite_value(x0) || !finite_value(y0) ||
         !finite_value(x1) || !finite_value(y1)) return -1;
-    if (shape && (x0 < 0 || x0 > 1 || y0 < 0 || y0 > 1 ||
-        x1 < 0 || x1 > 1 || y1 < 0 || y1 > 1)) return -1;
+    if (shape && (!snap_to_cage(&x0) || !snap_to_cage(&y0) ||
+        !snap_to_cage(&x1) || !snap_to_cage(&y1))) return -1;
+    dx = (double) x1 - x0; dy = (double) y1 - y0;
     if (x0 == x1 && y0 == y1) return 0;
     if (!out || !capacity) return -1;
     if (!shape) {

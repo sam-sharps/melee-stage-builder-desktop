@@ -2059,15 +2059,15 @@
     {
       "prototype_id": "dream_land_terrain",
       "reviewed_asset_sha256": "c10e29638639ae8b2aa95b4e57ef19a585a233bd032d0729f3ffeee94cf5afc8",
-      "definition_sha256": "edb2d5107d1299338e6f6fde56665f23ae687bfd86733f9f6956fd1829cbcd57",
+      "definition_sha256": "f3dbeefb99c2f7198625a4aa25265f14596021c7a3de80917e6492150b0f7f13",
       "collision_sha256": "1cd306756767ee85283993106204455c9b946b6e91ec724bf0fe7dbd3bbdc2a6",
       "source_measurement": {
         "path": ".runtime/stage-builder/raw/GrOp.dat",
         "sha1": "99ce0c92cef70c56c0e6d059ebd9ac8a42897da0",
         "method": "exact owned source triangles in bind-pose world coordinates",
-        "mesh_count": 33,
-        "triangle_count": 138,
-        "unsupported_mesh_count": 0,
+        "mesh_count": 41,
+        "triangle_count": 146,
+        "unsupported_mesh_count": 5,
         "bounds": [
           [
             -108.3125,
@@ -2097,6 +2097,13 @@
           "0x02528",
           "0x02568",
           "0x025A8",
+          "0x035A8",
+          "0x035E8",
+          "0x036A8",
+          "0x03768",
+          "0x0E088",
+          "0x0E148",
+          "0x0E208",
           "0x10A48",
           "0x10A88",
           "0x10BC8",

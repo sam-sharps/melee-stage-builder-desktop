@@ -278,6 +278,7 @@ def embedded_preview_handoff(root, profile, parent, view, ready):
 
 def serve(root: Path, profile: Path, parent: int, *, embedded=False) -> None:
     os.environ.setdefault("MELEE_STAGE_PHOTO_DEFAULTS", str(HERE / "stage-photos"))
+    os.environ.setdefault("MELEE_STAGE_BUILDER_UNLOCKED_PATCH", str(HERE / "stage-patch"))
     sys.path[:0] = [str(path) for path in (root, root / "stage-editor") if str(path) not in sys.path]
     spec = importlib.util.spec_from_file_location("stage_studio_server", root / "stage-editor/server.py")
     module = importlib.util.module_from_spec(spec)

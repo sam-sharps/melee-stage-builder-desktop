@@ -396,19 +396,28 @@ def randomized_runtime_pool() -> list[dict[str, object]]:
     ]
 
 
+def stage_playlist(document: Mapping[str, object]) -> list[dict[str, object]]:
+    """The music a stage document plays, or its original's when it is imported and
+    names none. As written, so it is the same whatever is installed here."""
+    playlist = normalize_playlist(document.get("music"))
+    imported = document.get("importedStage")
+    if not playlist and isinstance(imported, Mapping) and imported.get("assetId"):
+        playlist = external_playlist(str(imported["assetId"]))
+    tracks_by_id = music_catalog()["by_id"]
+    return [{"track": tracks_by_id[str(entry["track"])], "weight": entry["weight"]} for entry in playlist]
+
+
 def default_external_playlist(stage_id: str) -> list[dict[str, object]]:
-    stage = next(
-        (
-            item
-            for item in external_stage_catalog.external_stage_catalog()["stages"]
-            if item["id"] == stage_id
-        ),
-        None,
-    )
-    if stage is None:
+    return playable_playlist(external_playlist(stage_id))
+
+
+def external_playlist(stage_id: str) -> list[dict[str, object]]:
+    """The list its catalog entry gives, whatever of the stage is installed."""
+    stage = external_stage_catalog._raw_installation_catalog()[1].get(stage_id)
+    if stage is None or stage.get("authoring_only"):
         return []
     if stage.get("default_music") is not None:
-        return playable_playlist(stage["default_music"])
+        return normalize_playlist(stage["default_music"])
     tracks_by_runtime_id = {
         int(track["runtime_music_id"]): track
         for track in music_catalog()["tracks"]

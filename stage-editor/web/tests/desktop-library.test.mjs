@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { restoreStage, sentMessage, suggestedName } from "../app/views/desktop.js";
+import { restoreStage, sendQuestion, sentMessage, suggestedName } from "../app/views/desktop.js";
 import { folderName, isSelection, selectionFromPack, selectionSize } from "../app/views/desktop-selection.js";
 
 test("controller users get a fresh copy name even with case differences", () => {
@@ -58,16 +58,43 @@ test("beginning a new disc includes only explicitly chosen stages and accounts f
   assert.deepEqual(selectionSize(selection, { package: { capacity: 13 } }), { count: 8, over: 1 });
 });
 
-test("sending says where to find the stage, and when an opponent needs the file", () => {
-  const small = { name: "Levels", path: "/u/Levels.sbstage", online: true }, large = { name: "Village", path: "/u/Village.sbstage", online: false };
-  assert.deepEqual(sentMessage({ sent: [small], failed: [] }),
-    { title: "Levels is in Melee Unlocked", lines: ["Pick Custom stage on its stage select."], file: undefined });
-  const both = sentMessage({ sent: [small, large], failed: [{ name: "Bent", error: "Too many surfaces." }] });
+test("sending says where to find the stage, and what is missing from it", () => {
+  const whole = { name: "Levels", music_missing: [] }, quiet = { name: "Village", music_missing: ["1 AM", "Opening"] };
+  assert.deepEqual(sentMessage([whole]),
+    { title: "Levels is in Melee Unlocked", lines: ["Pick Custom stage on its stage select."] });
+  const both = sentMessage([whole, { name: "Bent", error: "Too many surfaces." }, quiet]);
   assert.equal(both.title, "2 stages sent to Melee Unlocked");
-  assert.match(both.lines[1], /^Village is too big/);
+  assert.equal(both.lines[1], "Music missing from Village: 1 AM, Opening.");
   assert.equal(both.lines[2], "Bent: Too many surfaces.");
-  assert.equal(both.file, large.path);
-  assert.deepEqual(sentMessage({ sent: [], failed: [{ name: "Bent", error: "No." }] }), { title: "Not sent", lines: ["Bent: No."], file: undefined });
+  assert.deepEqual(sentMessage([{ name: "Bent", error: "No." }]), { title: "Not sent", lines: ["Bent: No."] });
+});
+
+test("a full stage folder is one line, however many stages did not fit", () => {
+  const sent = { name: "Levels", music_missing: [] }, full = { full: true };
+  assert.deepEqual(sentMessage([full]), { title: "Not sent", lines: ["Melee Unlocked holds 32 stages."] });
+  assert.equal(sentMessage([sent, full]).lines[1], "Melee Unlocked holds 32 stages. 1 was not sent.");
+  assert.equal(sentMessage([sent, full, full, full]).lines[1], "Melee Unlocked holds 32 stages. 3 were not sent.");
+});
+
+test("a send that needs something asks once and says what to send again with", async () => {
+  const { ApiError } = await import("../app/api.js");
+  const refused = (error, code) => new ApiError(error, { status: 409, payload: { error, error_code: code } });
+  const add = sendQuestion(refused("Add stage support to Melee Unlocked?", "melee_unlocked_needs_patch"));
+  assert.equal(add.title, "Add stage support to Melee Unlocked?");
+  assert.match(add.text, /friend needs it too/);
+  assert.deepEqual([add.confirm, add.options], ["Add", { patch: true }]);
+  const update = sendQuestion(refused("Update stage support in Melee Unlocked?", "melee_unlocked_needs_patch"));
+  assert.deepEqual([update.confirm, update.text], ["Update", ""]);
+  assert.deepEqual(sendQuestion(refused("Melee Unlocked was not found", "melee_unlocked_not_found")).options, { choose: true });
+  // Adding goes on once the game is closed.
+  const open = sendQuestion(refused("Close Melee Unlocked first.", "melee_unlocked_is_open"), add.options);
+  assert.deepEqual([open.title, open.confirm, open.options], ["Close Melee Unlocked first.", "Try again", { patch: true }]);
+  assert.equal(sendQuestion(refused("Your Melee disc is not where it was.", null)), null);
+});
+
+test("on a Mac the game has to be opened from here", () => {
+  const { lines } = sentMessage([{ name: "Levels", music_missing: [] }], true);
+  assert.match(lines[0], /^Always open Melee Unlocked from here/);
 });
 
 test("whole numbers keep their zeros", async () => {
