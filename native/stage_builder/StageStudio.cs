@@ -133,7 +133,9 @@ internal sealed class StageStudio : NativeWindow, IDisposable
     {
         Application.Idle -= OpenEditor;
         try {
-            var environment = await CoreWebView2Environment.CreateAsync(null, Path.Combine(Profile(), "StudioWebView"));
+            // The page loads while it is hidden. Windows runs hidden pages at the lowest priority, where a busy computer never gets to them.
+            var options = new CoreWebView2EnvironmentOptions("--disable-renderer-backgrounding");
+            var environment = await CoreWebView2Environment.CreateAsync(null, Path.Combine(Profile(), "StudioWebView"), options);
             if (disposed) return;
             var browser = await environment.CreateCoreWebView2ControllerAsync(Handle);
             if (disposed) { browser.Close(); return; }
