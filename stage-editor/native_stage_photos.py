@@ -17,6 +17,8 @@ STEM = re.compile(r"[0-9a-f]{8}-[0-9a-f]{40}-[0-9a-f]{8}")
 # The filesystem cache is shared by all HTTP requests. Only one offscreen game
 # or one-stage compiler should compete with interactive play at a time.
 _RENDER_LOCK = threading.Lock()
+# Opening a stage installs its own picture and must not wait for other photos to render.
+_UPLOAD_LOCK = threading.Lock()
 
 
 def photo_stem(entry, stage_id=None, edits="00000000"):
@@ -110,13 +112,14 @@ def _install_upload(server, profile, slug, stem):
     user = directory / (stem + ".user.bmp")
     if marker.is_symlink() or user.is_symlink():
         raise ValueError("Invalid stage photo file.")
-    if marker.is_file() and marker.read_text() == signature and user.is_file():
-        return  # A later F4 capture is the player's current selection.
-    with Image.open(io.BytesIO(content)) as image:
-        out = io.BytesIO()
-        ImageOps.pad(image.convert("RGB"), (256, 224), method=Image.Resampling.LANCZOS, color=(26, 26, 46)).save(out, "BMP")
-    server.write_bytes_atomic(user, out.getvalue())
-    server.write_text_atomic(marker, signature)
+    with _UPLOAD_LOCK:
+        if marker.is_file() and marker.read_text() == signature and user.is_file():
+            return  # A later F4 capture is the player's current selection.
+        with Image.open(io.BytesIO(content)) as image:
+            out = io.BytesIO()
+            ImageOps.pad(image.convert("RGB"), (256, 224), method=Image.Resampling.LANCZOS, color=(26, 26, 46)).save(out, "BMP")
+        server.write_bytes_atomic(user, out.getvalue())
+        server.write_text_atomic(marker, signature)
 
 
 def install_uploaded_artwork(server, profile, pack, stages):
@@ -130,8 +133,7 @@ def install_uploaded_artwork(server, profile, pack, stages):
         if match:
             stem = photo_stem(catalog["templates"][match["index"]])
             if server.custom_stage_icon_path(slug).is_file():
-                with _RENDER_LOCK:
-                    _install_upload(server, profile, slug, stem)
+                _install_upload(server, profile, slug, stem)
             _, link = _source_link(profile, source, use_curated=catalog.get("profile") == "curated-v1")
             if link is not None:
                 server.write_text_atomic(link, stem)
@@ -143,8 +145,7 @@ def sync_installed_upload(server, profile, slug):
     source = server.stage_json_path_from_slug(slug).read_bytes()
     match = pack_stage(profile, source=source)
     if match:
-        with _RENDER_LOCK:
-            _install_upload(server, profile, slug, match[2])
+        _install_upload(server, profile, slug, match[2])
 
 
 def rendered_photo_for_pack(profile, pack, index):
@@ -178,7 +179,7 @@ def restore_automatic(path, profile):
             return
         stem = link.read_text().strip()
     if STEM.fullmatch(stem) and not (profile / "stage-photos").is_symlink():
-        with _RENDER_LOCK:
+        with _UPLOAD_LOCK:
             (profile / "stage-photos" / f"{stem}.user.bmp").unlink(missing_ok=True)
             (profile / "stage-photos" / f"{stem}.upload").unlink(missing_ok=True)
 
@@ -196,8 +197,7 @@ def photo_for_stage(server, profile, *, slug=None, template=None):
     if match:
         pack, index, stem = match
         if slug is not None and server.custom_stage_icon_path(slug).is_file():
-            with _RENDER_LOCK:
-                _install_upload(server, profile, slug, stem)
+            _install_upload(server, profile, slug, stem)
         return rendered_photo_for_pack(profile, pack, index)
     game = Path(os.environ.get("MELEE_STAGE_BUILDER_GAME", ""))
     if not game.is_file() or not os.environ.get("MELEE_STAGE_BUILDER_RECIPE"):
