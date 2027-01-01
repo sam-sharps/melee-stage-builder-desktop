@@ -493,15 +493,13 @@ Preferences load_preferences(const std::filesystem::path& path) {
             float value;
             if (row >> value && std::isfinite(value) && value >= 0.75f && value <= 1.5f)
                 prefs.scale = value;
-        } else if (key == "check_updates" || key == "unlock_all" ||
+        } else if (key == "check_updates" ||
                    key == "frozen_stadium" || key == "free_camera" || key == "ucf")
         {
             int value;
             if (row >> value && (value == 0 || value == 1)) {
                 if (key == "check_updates")
                     prefs.check_updates = value;
-                else if (key == "unlock_all")
-                    prefs.unlock_all = value;
                 else if (key == "frozen_stadium")
                     prefs.frozen_stadium = value;
                 else if (key == "free_camera")
@@ -544,8 +542,7 @@ bool save_preferences(
          << "\nflight_recorder " << prefs.flight_recorder
          << "\nshow_live_quality_panel " << prefs.connection_quality_hud << "\nquality_window " << prefs.quality_window
          << "\ninternet_check " << prefs.google_probe << "\nbackend " << prefs.backend << "\ncheck_updates "
-         << prefs.check_updates << "\nunlock_all "
-         << prefs.unlock_all << "\nfrozen_stadium "
+         << prefs.check_updates << "\nfrozen_stadium "
          << prefs.frozen_stadium << "\nfree_camera " << prefs.free_camera << "\nucf " << prefs.ucf
          << "\nmusic_volume " << prefs.music_volume << "\nsfx_volume " << prefs.sfx_volume
          << "\ninstall_id " << std::hex << prefs.install_id << std::dec << '\n';

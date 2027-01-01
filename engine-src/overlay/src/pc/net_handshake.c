@@ -349,11 +349,10 @@ void rules_restore(void) {
     s_direct_idle_ns = 0;
 }
 
-bool pc_net_rules(bool* unlock_all, bool* frozen_stadium) {
+bool pc_net_rules(bool* frozen_stadium) {
     if (!s_rules_on) {
         return false;
     }
-    *unlock_all = true;
     *frozen_stadium = s_rules_frozen;
     return true;
 }

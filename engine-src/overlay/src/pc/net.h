@@ -134,14 +134,10 @@ uint32_t pc_net_seed(void);
 /* Match handshake progress: 0 idle, 1 pending, 2 done, 3 failed (15 s). */
 int pc_net_handshake_state(void);
 
-/* Match rules in force from the RULES handshake until disconnect: unlock-all
- * is on for both peers, frozen stadium is the host's setting. False when no
- * rules are in force (use the local prefs).
- *
- * While a session is in force the unlock masks in the save data are actually
- * written all-unlocked (net_handshake.c), so this flag now agrees with them
- * instead of overriding them; the direct mask readers agree too. */
-bool pc_net_rules(bool* unlock_all, bool* frozen_stadium);
+/* Match rules in force from the RULES handshake until disconnect: frozen
+ * stadium is the host's setting. False when no rules are in force (use the
+ * local prefs). */
+bool pc_net_rules(bool* frozen_stadium);
 
 /* Called once per simulation tick before the pad queue head is consumed.
  * Replaces the head sample's four ports with the synced inputs for this

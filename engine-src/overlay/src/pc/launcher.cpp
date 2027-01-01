@@ -940,7 +940,7 @@ class Launcher final : public Rml::EventListener {
         case 1:
             return {"volume", "music-volume", "sfx-volume", "mute"};
         case 2:
-            return {"unlock-all", "frozen-stadium", "free-camera", "ucf"};
+            return {"frozen-stadium", "free-camera", "ucf"};
         case 4:
             return {"direct-host-game", "direct-host", "direct-join-game", "online-host", "online-join", "host-copy-address", "online-port-toggle", "net-delay", "direct-local-port", "direct-remote-port", "online-back"};
         case 5:
@@ -1204,7 +1204,6 @@ class Launcher final : public Rml::EventListener {
         text("frozen-stadium", prefs.frozen_stadium ? "On" : "Off");
         text("free-camera", prefs.free_camera ? "On" : "Off");
         text("ucf", std::getenv("MELEE_UCF") ? "Environment override" : prefs.ucf ? "On" : "Off");
-        text("unlock-all", prefs.unlock_all ? "On" : "Off");
 #if defined(__APPLE__)
         element("backend-row")->SetProperty("display", "none");  // Metal is the only one.
 #else
@@ -1662,11 +1661,6 @@ class Launcher final : public Rml::EventListener {
             save();
             refresh_settings();
             element("ucf")->Focus();
-        } else if (id == "unlock-all") {
-            prefs.unlock_all = !prefs.unlock_all;
-            save();
-            refresh_settings();
-            element("unlock-all")->Focus();
         } else if (id == "volume") {
             int step = int(prefs.volume * 10 + 0.5f);
             prefs.volume = (step >= 10 ? 0 : step + 1) / 10.0f;
@@ -2747,7 +2741,7 @@ public:
         case 1:
             return {"volume", "music-volume", "sfx-volume", "mute"};
         case 2:
-            return {"unlock-all", "frozen-stadium", "free-camera", "ucf"};
+            return {"frozen-stadium", "free-camera", "ucf"};
         case 4:
             return {"host-copy-address", "host-change-port"};
         case 5:
@@ -2976,7 +2970,6 @@ public:
         label("frozen-stadium", prefs.frozen_stadium ? "On" : "Off");
         label("free-camera", prefs.free_camera ? "On" : "Off");
         label("ucf", std::getenv("MELEE_UCF") ? "Environment override" : prefs.ucf ? "On" : "Off");
-        label("unlock-all", prefs.unlock_all ? "On" : "Off");
         slider("volume", prefs.volume * 100.0f);
         label("volume-val", std::to_string(int(prefs.volume * 100 + 0.5f)) + "%");
         slider("music-volume", prefs.music_volume * 100.0f);
@@ -3323,8 +3316,6 @@ public:
             prefs.free_camera = !prefs.free_camera;
         } else if (id == "ucf") {
             prefs.ucf = !prefs.ucf;
-        } else if (id == "unlock-all") {
-            prefs.unlock_all = !prefs.unlock_all;
         } else if (id == "volume") {
             int step = int(prefs.volume * 10 + 0.5f);
             prefs.volume = (step >= 10 ? 0 : step + 1) / 10.0f;
@@ -3822,14 +3813,14 @@ extern "C" void pc_menu_update(void) {
 extern "C" bool pc_is_custom_textures_enabled(void) {
     return prefs.custom_textures;
 }
-extern "C" bool pc_net_rules(bool* unlock_all, bool* frozen_stadium);
+/* Every character and stage is always available, as it is online. */
 extern "C" bool pc_is_unlock_all_enabled(void) {
-    bool unlock_all, frozen;
-    return pc_net_rules(&unlock_all, &frozen) ? unlock_all : prefs.unlock_all;
+    return true;
 }
+extern "C" bool pc_net_rules(bool* frozen_stadium);
 extern "C" bool pc_is_frozen_stadium_enabled(void) {
-    bool unlock_all, frozen;
-    if (pc_net_rules(&unlock_all, &frozen)) {
+    bool frozen;
+    if (pc_net_rules(&frozen)) {
         return frozen;
     }
     /* MELEE_FROZEN_STADIUM=0|1 overrides the preference, so a test can reach

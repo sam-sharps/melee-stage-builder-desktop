@@ -56,7 +56,6 @@ struct Preferences {
     int quality_window = 0;  // current/last, 1/10/30 minutes, last five/all completed
     bool check_updates = false;
     bool custom_textures = true;
-    bool unlock_all = false;
     int hud_mode = 0;
     bool frozen_stadium = false;
     bool free_camera = false;

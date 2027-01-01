@@ -84,7 +84,6 @@
         </div>
         <div id="page-cheats" class="page">
           <h3 class="settings-heading">Gameplay</h3>
-          <div class="row" data-desc="Every character, every stage and All-Star mode."><span class="name">Unlock everything</span><button id="unlock-all" class="value">Off</button></div>
           <div class="row" data-desc="Pokémon Stadium stays in its neutral form."><span class="name">Frozen Stadium</span><button id="frozen-stadium" class="value">Off</button></div>
           <div class="row" data-desc="Turn and zoom the camera freely while paused."><span class="name">Free pause camera</span><button id="free-camera" class="value">Off</button></div>
           <div class="row" data-desc="Easier dashback and shield drops on any controller."><span class="name">Universal Controller Fix</span><button id="ucf" class="value">Off</button></div>
