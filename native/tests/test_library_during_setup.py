@@ -78,7 +78,7 @@ runpy.run_path(sys.argv[0], run_name="__main__")
 
 
 SLOW_LIBRARY = '''
-import http.server, pathlib, sys, time, types
+import http.server, pathlib, socketserver, sys, time, types
 profile = pathlib.Path(sys.argv[2])
 def log(line):
     with (profile / "order.txt").open("a") as out:
@@ -89,7 +89,10 @@ def installed_catalog():
     log("catalog")
 WEB_API = types.SimpleNamespace(playtest=types.SimpleNamespace(), installed_catalog_file=None, installed_catalog=installed_catalog)
 WEB_DIR = OUTPUT_DIR = profile / "web"
-StageEditorHTTPServer = http.server.ThreadingHTTPServer
+class StageEditorHTTPServer(http.server.ThreadingHTTPServer):
+    def server_bind(self):  # Like the real one: no reverse DNS, which is slow on some computers.
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
 class StageEditorHandler(http.server.BaseHTTPRequestHandler):
     def send_json_response(self, code, value):
         self.send_response(code); self.end_headers()
