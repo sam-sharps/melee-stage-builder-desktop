@@ -75,3 +75,56 @@ runpy.run_path(sys.argv[0], run_name="__main__")
                 assert not (profile / f"studio-verified-{parent}.txt").exists()
             finally:
                 server.terminate()
+
+
+SLOW_LIBRARY = '''
+import http.server, pathlib, sys, time, types
+profile = pathlib.Path(sys.argv[2])
+def log(line):
+    with (profile / "order.txt").open("a") as out:
+        out.write(line + "\\n")
+def installed_catalog():
+    while not (profile / "go").exists():
+        time.sleep(0.02)
+    log("catalog")
+WEB_API = types.SimpleNamespace(playtest=types.SimpleNamespace(), installed_catalog_file=None, installed_catalog=installed_catalog)
+WEB_DIR = OUTPUT_DIR = profile / "web"
+StageEditorHTTPServer = http.server.ThreadingHTTPServer
+class StageEditorHandler(http.server.BaseHTTPRequestHandler):
+    def send_json_response(self, code, value):
+        self.send_response(code); self.end_headers()
+sys.modules["unlocked_library"] = types.SimpleNamespace(keep=lambda profile: None)
+sys.modules["native_stage_files"] = types.SimpleNamespace(prepare_recent=lambda server, profile: log("recent"))
+sys.modules["online_library"] = types.SimpleNamespace(start=lambda api, profile, ready: log("online"))
+'''
+
+
+def test_library_answers_before_its_slow_preparation(tmp_path):
+    """After an update the first preparation can outlast the launcher's patience."""
+    root, profile = tmp_path / "root", tmp_path / "player"
+    (root / "stage-editor").mkdir(parents=True)
+    (root / "stage-editor/server.py").write_text(SLOW_LIBRARY)
+    profile.mkdir()
+    parent, identity = str(os.getpid()), "a" * 64
+    (profile / "active-pack.txt").write_text("packs/one")
+    (profile / "installed-assets.json").write_text(json.dumps({"profile_sha256": identity}))
+    (profile / f"studio-verified-{parent}.txt").write_text(f"packs/one\n{identity}\n")
+    port, order = profile / f"studio-port-{parent}.txt", profile / "order.txt"
+    launch = ("import pathlib, sys; sys.path.insert(0, sys.argv[1]); from native.stage_builder import studio; "
+              "studio.serve(pathlib.Path(sys.argv[3]), pathlib.Path(sys.argv[2]), int(sys.argv[4]), embedded=True)")
+    with subprocess.Popen([sys.executable, "-IB", "-c", launch, str(package_studio.ROOT), str(profile), str(root), parent]) as server:
+        def wait_for(done):
+            deadline = time.monotonic() + 15
+            while not done():
+                assert server.poll() is None and time.monotonic() < deadline
+                time.sleep(0.02)
+        try:
+            wait_for(port.is_file)
+            with urllib.request.urlopen(f"http://127.0.0.1:{port.read_text()}/setup/ready", timeout=5) as response:
+                assert response.status == 200
+            assert not order.exists()
+            (profile / "go").touch()
+            wait_for(lambda: order.is_file() and "online" in order.read_text())
+            assert order.read_text().split() == ["catalog", "recent", "online"]
+        finally:
+            server.terminate()

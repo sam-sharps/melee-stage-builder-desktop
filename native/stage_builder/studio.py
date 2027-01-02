@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import traceback
 import uuid
 import zipfile
@@ -325,16 +326,22 @@ def serve(root: Path, profile: Path, parent: int, *, embedded=False) -> None:
         module.WEB_API.playtest.owner = parent
         module.WEB_API.playtest.owner_alive = parent_alive
         module.WEB_API.playtest.prepare_handoff = lambda view: embedded_preview_handoff(root, profile, parent, view, ready)
-        import online_library
-        online_library.start(module.WEB_API, profile, ready)
 
     def load_fixed_catalog():
         receipt = json.loads((profile / INSTALL_RECEIPT).read_bytes())
         configure_library_catalog(module.WEB_API, root, profile, receipt["profile_sha256"])
         module.WEB_API.installed_catalog()
+
+    def prepare():
+        """The slow work, in the order the player is likely to need it."""
+        while not ready():
+            time.sleep(0.25)
+        load_fixed_catalog()
         if embedded:
             from native_stage_files import prepare_recent
-            threading.Thread(target=prepare_recent, args=(module, profile), daemon=True).start()
+            import online_library
+            prepare_recent(module, profile)
+            online_library.start(module.WEB_API, profile, ready)
 
     class LocalHandler(module.StageEditorHandler):
         def parse_request(self):
@@ -386,12 +393,12 @@ def serve(root: Path, profile: Path, parent: int, *, embedded=False) -> None:
             self.send_header("Vary", "Origin")
 
     module.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    if ready():
-        load_fixed_catalog()
     port = profile / f"studio-port-{parent}.txt"
     with module.StageEditorHTTPServer(("127.0.0.1", 0), LocalHandler) as httpd:
         httpd.timeout = 0.75
         atomic_text(port, str(httpd.server_port))
+        # The launcher gives up on a library that does not answer, so nothing slow comes before this.
+        threading.Thread(target=prepare, daemon=True).start()
         try:
             while parent_alive(parent):
                 httpd.handle_request()

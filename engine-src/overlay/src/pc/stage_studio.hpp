@@ -482,7 +482,8 @@ public:
         if (open_when_ready) {
             std::string message;
             if (try_open_library(message)) return message;
-            if (SDL_GetTicks() - library_requested > 30000) {
+            // A busy computer can take most of a minute right after an update. A library that quits is reported above.
+            if (SDL_GetTicks() - library_requested > 120000) {
                 close_library();
                 return "The stage library could not start. Check studio-server.log in your profile.";
             }
